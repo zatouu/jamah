@@ -17,6 +17,7 @@ from .config import Settings, get_settings
 from .embeddings import load_embedder
 from .engine import SearchEngine, SearchFilters
 from .models import ContentKind, IndexDocument, IndexReport, Lang, SearchResponse
+from .rerank import load_reranker
 
 API_VERSION = "v1"
 
@@ -26,7 +27,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
     es = AsyncElasticsearch(settings.es_url, request_timeout=10)
     embedder = load_embedder(settings.embedding_model, settings.embedding_cache_dir)
-    app.state.engine = SearchEngine(es, settings.content_index, embedder, settings.semantic_min_similarity)
+    reranker = load_reranker(settings.rerank_model, settings.embedding_cache_dir)
+    app.state.engine = SearchEngine(
+        es, settings.content_index, embedder, settings.semantic_min_similarity, reranker, settings.rerank_top_n
+    )
     try:
         yield
     finally:

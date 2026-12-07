@@ -34,3 +34,5 @@ Thumbs.db
 
 # transferts git entre postes
 *.bundle
+!services/search/data/
+services/search/data/models/

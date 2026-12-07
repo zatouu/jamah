@@ -10,6 +10,7 @@ from .embeddings import Embedder
 from .fusion import reciprocal_rank_fusion
 from .index_schema import INDEX_SETTINGS, index_mappings
 from .models import Hit, IndexDocument, IndexReport, SearchResponse
+from .rerank import Reranker
 
 MARK_START = "\ue000"
 MARK_END = "\ue001"
@@ -121,11 +122,21 @@ def document_body(doc: IndexDocument, vector: list[float] | None) -> dict[str, A
 
 
 class SearchEngine:
-    def __init__(self, es: AsyncElasticsearch, index: str, embedder: Embedder | None, min_similarity: float) -> None:
+    def __init__(
+        self,
+        es: AsyncElasticsearch,
+        index: str,
+        embedder: Embedder | None,
+        min_similarity: float,
+        reranker: Reranker | None = None,
+        rerank_top_n: int = 12,
+    ) -> None:
         self.es = es
         self.index = index
         self.embedder = embedder
         self.min_similarity = min_similarity
+        self.reranker = reranker
+        self.rerank_top_n = rerank_top_n
 
     async def ensure_index(self) -> bool:
         if await self.es.indices.exists(index=self.index):
@@ -160,7 +171,17 @@ class SearchEngine:
             in_lexical, in_semantic = doc_id in lexical_ids, doc_id in semantic_ids
             return "both" if in_lexical and in_semantic else "lexical" if in_lexical else "semantic"
 
-        hits = [to_hit(by_id[doc_id], score, match_of(doc_id)) for doc_id, score in fused[:limit]]
+        selected = fused[:limit]
+        if self.reranker and selected:
+            # Le cross-encodeur retrie les N premiers candidats : il lit le couple
+            # (requête, passage) en entier, contrairement à la similarité de vecteurs.
+            head = selected[: self.rerank_top_n]
+            pairs = [(query, f"{by_id[doc_id]['_source']['title']}\n{by_id[doc_id]['_source'].get('text', '')[:800]}") for doc_id, _ in head]
+            scores = await asyncio.to_thread(self.reranker.score_pairs, pairs)
+            order = sorted(range(len(head)), key=lambda i: scores[i], reverse=True)
+            selected = [head[i] for i in order] + selected[self.rerank_top_n :]
+
+        hits = [to_hit(by_id[doc_id], score, match_of(doc_id)) for doc_id, score in selected]
         return SearchResponse(query=query, mode="hybrid" if hybrid else "lexical", total=len(fused), hits=hits)
 
     async def suggest(self, prefix: str, limit: int) -> list[str]:
@@ -191,7 +212,8 @@ class SearchEngine:
         withdrawn = [d for d in docs if d.status != "published"]
         vectors: list[list[float] | None] = [None] * len(published)
         if self.embedder and published:
-            texts = [f"{d.title}\n{d.text[:2000]}" for d in published]
+            # Le modèle tronque lui-même à sa limite de tokens ; on lui donne assez pour les passages longs.
+            texts = [f"{d.title}\n{d.text[:4000]}" for d in published]
             vectors = list(await asyncio.to_thread(self.embedder.embed, texts))
 
         operations: list[dict[str, Any]] = []
