@@ -28,7 +28,7 @@ export function SiteHeader({ locale, dict }: Props) {
           <span aria-hidden className="grid size-9 place-items-center rounded-full bg-forest-800 font-display text-sm text-ivory">
             {dict.brand.mark}
           </span>
-          <span className="flex flex-col leading-tight">
+          <span className="hidden min-[400px]:flex flex-col leading-tight">
             <span className="text-[0.7rem] uppercase tracking-[0.18em] text-muted rtl:tracking-normal">{dict.brand.prefix}</span>
             <span className="font-display text-[1.05rem] text-forest-900">{dict.brand.name}</span>
           </span>
