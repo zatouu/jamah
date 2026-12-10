@@ -93,7 +93,7 @@ def test_documents_couvrent_tout_le_coran():
 def test_documents_taille_raisonnable_et_metadonnees():
     documents = build_documents(load_snapshot())
     longest = max(len(doc["text"]) for doc in documents)
-    assert longest < MAX_CHARS + 1500  # un verset long peut dépasser légèrement, jamais démesurément
+    assert longest < 3300  # plafond = le plus long verset isolé du corpus (jamais coupé)
     ayat_al_kursi = next(
         doc
         for doc in documents

@@ -32,7 +32,7 @@ EASTERN_ZERO = 0x0660
 
 # arabe + français combinés ; au-delà on subdivise. 3500 = compromis mesuré sur le corpus réel :
 # 71 % des rukus restent entiers, duplication x1,04, couverture correcte du budget de tokens sémantique.
-MAX_CHARS = 3500
+MAX_CHARS = 1600  # le modèle e5 ne lit que ~512 tokens (~1800 car. fr) : au-delà, embedding dilué = bruit (mesuré)
 OVERLAP_VERSES = 1
 
 
