@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     # Vide = recherche mot à mot seule. Ex. : sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
     embedding_model: str = ""
     embedding_cache_dir: str | None = None
-    semantic_min_similarity: float = 0.55
+    semantic_min_similarity: float = 0.20  # cosinus brut e5 : 0.55 bloquait tout (mesuré)
     # Re-ranking cross-encodeur des premiers candidats (vide = désactivé). Ex. : jinaai/jina-reranker-v2-base-multilingual
     rerank_model: str = ""
     rerank_top_n: int = 12
