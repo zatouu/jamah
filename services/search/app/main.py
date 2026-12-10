@@ -29,7 +29,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     embedder = load_embedder(settings.embedding_model, settings.embedding_cache_dir)
     reranker = load_reranker(settings.rerank_model, settings.embedding_cache_dir)
     app.state.engine = SearchEngine(
-        es, settings.content_index, embedder, settings.semantic_min_similarity, reranker, settings.rerank_top_n
+        es, settings.content_index, embedder, settings.semantic_min_similarity, reranker, settings.rerank_top_n, settings.semantic_weight
     )
     try:
         yield

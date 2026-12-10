@@ -15,7 +15,7 @@ import urllib.request
 
 from .quran_documents import build_documents, load_snapshot
 
-BATCH = 400  # l'API accepte jusqu'à 500 documents par appel
+BATCH = 20  # e5-large sur CPU : ~1-2 s par passage long, petits lots pour rester sous le timeout
 
 
 def post(api: str, path: str, token: str, payload) -> dict:

@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     # Re-ranking cross-encodeur des premiers candidats (vide = désactivé). Ex. : jinaai/jina-reranker-v2-base-multilingual
     rerank_model: str = ""
     rerank_top_n: int = 12
+    # Poids du rang semantique dans la fusion RRF (lexical = 1.0)
+    semantic_weight: float = 2.0
 
     @property
     def content_index(self) -> str:

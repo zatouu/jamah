@@ -34,7 +34,10 @@ class FakeES:
 class FakeEmbedder:
     dims = 3
 
-    def embed(self, texts: list[str]) -> list[list[float]]:
+    def embed_query(self, texts: list[str]) -> list[list[float]]:
+        return self.embed_documents(texts)
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
         return [[0.1, 0.2, 0.3] for _ in texts]
 
 

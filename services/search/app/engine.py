@@ -130,6 +130,7 @@ class SearchEngine:
         min_similarity: float,
         reranker: Reranker | None = None,
         rerank_top_n: int = 12,
+        semantic_weight: float = 2.0,
     ) -> None:
         self.es = es
         self.index = index
@@ -137,6 +138,7 @@ class SearchEngine:
         self.min_similarity = min_similarity
         self.reranker = reranker
         self.rerank_top_n = rerank_top_n
+        self.semantic_weight = semantic_weight
 
     async def ensure_index(self) -> bool:
         if await self.es.indices.exists(index=self.index):
@@ -155,7 +157,7 @@ class SearchEngine:
         semantic_hits: list[dict[str, Any]] = []
         hybrid = self.embedder is not None and not is_exact_phrase(query.strip())
         if hybrid and self.embedder is not None:
-            vector = (await asyncio.to_thread(self.embedder.embed, [query]))[0]
+            vector = (await asyncio.to_thread(self.embedder.embed_query, [query]))[0]
             semantic = await self.es.search(
                 index=self.index, knn=knn_query(vector, filters, size, self.min_similarity), size=size, source_excludes=["embedding"]
             )
@@ -165,7 +167,7 @@ class SearchEngine:
         semantic_ids = [h["_id"] for h in semantic_hits]
         # Les résultats lexicaux priment : ils portent le surlignage des mots trouvés.
         by_id = {h["_id"]: h for h in semantic_hits} | {h["_id"]: h for h in lexical_hits}
-        fused = reciprocal_rank_fusion([lexical_ids, semantic_ids])
+        fused = reciprocal_rank_fusion([lexical_ids, semantic_ids], weights=[1.0, self.semantic_weight])
 
         def match_of(doc_id: str) -> str:
             in_lexical, in_semantic = doc_id in lexical_ids, doc_id in semantic_ids
@@ -214,7 +216,7 @@ class SearchEngine:
         if self.embedder and published:
             # Le modèle tronque lui-même à sa limite de tokens ; on lui donne assez pour les passages longs.
             texts = [f"{d.title}\n{d.text[:4000]}" for d in published]
-            vectors = list(await asyncio.to_thread(self.embedder.embed, texts))
+            vectors = list(await asyncio.to_thread(self.embedder.embed_documents, texts))
 
         operations: list[dict[str, Any]] = []
         for doc, vector in zip(published, vectors, strict=True):
