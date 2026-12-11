@@ -36,3 +36,6 @@ Thumbs.db
 *.bundle
 !services/search/data/
 services/search/data/models/
+
+# artefacts régénérables (export ES avec vecteurs, volumineux)
+services/search/data/*-es-bulk.jsonl*
