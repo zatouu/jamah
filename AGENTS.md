@@ -17,6 +17,7 @@
 - Recherche : `services/search` (FastAPI + Elasticsearch, plugin ICU). Mot à mot (analyseurs `jamah_ar` / `jamah_fr` / `jamah_exact`,
   fuzziness, phrase exacte entre guillemets) + sémantique locale (fastembed, `SEARCH_EMBEDDING_MODEL`, vide = lexical seul),
   fusion RRF calculée en Python (pas le `retriever: rrf` d'ES, soumis à licence). Filtre `status=published` toujours appliqué.
+  Paramètre `kind=quran|hadith` = limiter au corpus (pastilles Coran/Hadiths sur la page de recherche).
   Le site appelle `SEARCH_API_URL` côté serveur (`src/lib/search.ts`) ; surlignage par marqueurs `\ue000`/`\ue001`, jamais de HTML.
   Ne jamais appeler Elasticsearch ni Mongo depuis le site. Ne pas dépendre de MongoDB Atlas.
 - sufi-knowledge (`D:\sufi-knowledge`, Atlas en pause) : **source** de données et de modules à porter, pas un service à raccorder.
