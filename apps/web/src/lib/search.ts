@@ -32,13 +32,14 @@ export const hitKindLabel: Record<SearchHit['kind'], ContentKind> = {
   hadith: 'reference',
 }
 
-export async function searchLibrary(query: string, limit = 20): Promise<SearchResult | null> {
+export async function searchLibrary(query: string, limit = 20, kind?: string): Promise<SearchResult | null> {
   const base = process.env.SEARCH_API_URL
   if (!base || !query) return null
   try {
     const url = new URL('/v1/search', base)
     url.searchParams.set('q', query)
     url.searchParams.set('limit', String(limit))
+    if (kind) url.searchParams.set('kind', kind)
     const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(4000) })
     return res.ok ? ((await res.json()) as SearchResult) : null
   } catch {

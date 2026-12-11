@@ -16,7 +16,7 @@ import { localizedAlternates } from '@/lib/site'
  * Recherche hybride (mot à mot + sens) via le Search Service.
  * Si le service est absent ou indisponible, la page l'annonce et propose de parcourir les rubriques.
  */
-type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ q?: string | string[] }> }
+type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ q?: string | string[]; kind?: string | string[] }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params
@@ -34,7 +34,10 @@ export default async function SearchPage({ params, searchParams }: Props) {
   const { dict } = await getSiteContent(lang)
   const raw = (await searchParams).q
   const query = (Array.isArray(raw) ? raw[0] : raw)?.trim().slice(0, 200) ?? ''
-  const result = await searchLibrary(query)
+  const rawKind = (await searchParams).kind
+  const kindParam = String(Array.isArray(rawKind) ? rawKind[0] : rawKind ?? '')
+  const kindFilter = ['quran', 'hadith'].includes(kindParam) ? kindParam : ''
+  const result = await searchLibrary(query, 20, kindFilter || undefined)
 
   return (
     <div className="container-page py-8 md:py-12">
@@ -50,6 +53,28 @@ export default async function SearchPage({ params, searchParams }: Props) {
       <div className="mt-6 max-w-3xl">
         <SearchForm locale={lang} dict={dict} defaultValue={query} withSuggestions />
       </div>
+
+      {result && (
+        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Corpus">
+          {(['quran', 'hadith'] as const).map((kind) => {
+            const active = !kindFilter || kindFilter === kind
+            const solo = kindFilter === kind
+            const href = `?q=${encodeURIComponent(query)}${solo ? '' : `&kind=${kind}`}`
+            return (
+              <Link
+                key={kind}
+                href={href}
+                aria-pressed={active}
+                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+                  active ? 'border-forest-700 bg-forest-800 text-ivory' : 'border-line bg-paper/70 text-ink/70 hover:border-forest-600'
+                }`}
+              >
+                {kind === 'quran' ? 'Coran' : 'Hadiths'}
+              </Link>
+            )
+          })}
+        </div>
+      )}
 
       <section aria-live="polite" className="mt-8 max-w-3xl">
         {result ? (
