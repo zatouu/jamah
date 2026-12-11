@@ -173,7 +173,25 @@ class SearchEngine:
             in_lexical, in_semantic = doc_id in lexical_ids, doc_id in semantic_ids
             return "both" if in_lexical and in_semantic else "lexical" if in_lexical else "semantic"
 
-        selected = fused[:limit]
+        # Diversité de corpus : un corpus abondant (hadiths) ne doit pas rendre invisible
+        # un corpus rare (Coran). Le meilleur document de chaque kind est garanti en tête,
+        # le reste suit l'ordre de fusion.
+        pool = fused[: limit * 4]
+        best_by_kind: dict[str, tuple[str, float]] = {}
+        for doc_id, score in pool:
+            kind = str(by_id[doc_id]["_source"].get("kind", ""))
+            if kind not in best_by_kind:
+                best_by_kind[kind] = (doc_id, score)
+        guaranteed = sorted(best_by_kind.values(), key=lambda item: item[1], reverse=True)
+        selected: list[tuple[str, float]] = []
+        for item in guaranteed[:limit]:
+            selected.append(item)
+        for item in fused:
+            if len(selected) >= limit:
+                break
+            if item not in selected:
+                selected.append(item)
+        selected = selected[:limit]
         if self.reranker and selected:
             # Le cross-encodeur retrie les N premiers candidats : il lit le couple
             # (requête, passage) en entier, contrairement à la similarité de vecteurs.
