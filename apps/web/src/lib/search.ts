@@ -69,3 +69,10 @@ export function safeHitHref(url: string | null | undefined, anchor?: string | nu
   if (url.startsWith('//')) return null
   return anchor ? `${url}#${encodeURIComponent(anchor)}` : url
 }
+
+/** Déduit la cible de lecture depuis l'identifiant (ex. quran:17:23-30 → islam/coran/17 ancre v23). */
+export function deriveReadingTarget(hit: { id: string }): { path: string; anchor: string | null } | null {
+  const quran = hit.id.match(/^quran:(\d+):(\d+)/)
+  if (quran) return { path: `islam/coran/${quran[1]}`, anchor: `v${quran[2]}` }
+  return null
+}

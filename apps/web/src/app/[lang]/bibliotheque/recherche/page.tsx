@@ -9,7 +9,7 @@ import { SourceNatureBadge } from '@/components/rubric/rubric-parts'
 import type { Dictionary } from '@/i18n/dictionaries/fr'
 import { primaryNav } from '@/lib/navigation'
 import { localePath } from '@/lib/paths'
-import { hitKindLabel, safeHitHref, searchLibrary, splitHighlights, type SearchHit, type SearchResult } from '@/lib/search'
+import { hitKindLabel, safeHitHref, searchLibrary, splitHighlights, type SearchHit, type SearchResult, deriveReadingTarget } from '@/lib/search'
 import { localizedAlternates } from '@/lib/site'
 
 /**
@@ -53,7 +53,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
 
       <section aria-live="polite" className="mt-8 max-w-3xl">
         {result ? (
-          <SearchResults result={result} dict={dict} />
+          <SearchResults result={result} dict={dict} lang={lang} />
         ) : (
           <div className="rounded-card bg-paper p-6 shadow-soft ring-1 ring-line/60">
             {query && (
@@ -83,7 +83,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
   )
 }
 
-function SearchResults({ result, dict }: { result: SearchResult; dict: Dictionary }) {
+function SearchResults({ result, dict, lang }: { result: SearchResult; dict: Dictionary; lang: string }) {
   const t = dict.searchPage
   if (!result.hits.length) {
     return (
@@ -100,7 +100,7 @@ function SearchResults({ result, dict }: { result: SearchResult; dict: Dictionar
       <ol className="mt-4 space-y-3">
         {result.hits.map((hit) => (
           <li key={hit.id}>
-            <ResultCard hit={hit} dict={dict} />
+            <ResultCard hit={hit} dict={dict} lang={lang} />
           </li>
         ))}
       </ol>
@@ -109,8 +109,9 @@ function SearchResults({ result, dict }: { result: SearchResult; dict: Dictionar
   )
 }
 
-function ResultCard({ hit, dict }: { hit: SearchHit; dict: Dictionary }) {
-  const href = safeHitHref(hit.url, hit.anchor)
+function ResultCard({ hit, dict, lang }: { hit: SearchHit; dict: Dictionary; lang: string }) {
+  const derived = deriveReadingTarget(hit)
+  const href = safeHitHref(hit.url, hit.anchor) ?? (derived ? localePath(lang as never, derived.path) + (derived.anchor ? `#${derived.anchor}` : '') : null)
   const isArabic = hit.lang === 'ar'
   const title = <span className="font-display text-lg text-forest-900">{hit.title}</span>
   return (

@@ -1,0 +1,64 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { QuranReader } from '@/components/quran-reader'
+import { localePath } from '@/lib/paths'
+import Link from 'next/link'
+import indexData from '@/content/quran/index.json'
+
+type Params = { params: Promise<{ lang: string; surah: string }> }
+
+export function generateStaticParams() {
+  return indexData.flatMap((s) => [
+    { lang: 'fr', surah: String(s.surah) },
+    { lang: 'ar', surah: String(s.surah) },
+    { lang: 'en', surah: String(s.surah) },
+  ])
+}
+
+async function loadSurah(n: number) {
+  try {
+    return (await import(`@/content/quran/surah-${n}.json`)).default
+  } catch {
+    return null
+  }
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { surah } = await params
+  const data = await loadSurah(Number(surah))
+  if (!data) return {}
+  return { title: `Coran ${data.surah} — ${data.nameFr}`, description: `Lecture de la sourate ${data.nameFr} : arabe, français, translittération.` }
+}
+
+export default async function SurahPage({ params }: Params) {
+  const { lang, surah } = await params
+  const n = Number(surah)
+  const data = Number.isInteger(n) && n >= 1 && n <= 114 ? await loadSurah(n) : null
+  if (!data) notFound()
+
+  const labels = {
+    fr: { arabic: 'Arabe', french: 'Français', transliteration: 'Translittération', verses: 'versets', back: 'Toutes les sourates' },
+    ar: { arabic: 'العربية', french: 'الفرنسية', transliteration: 'النطق', verses: 'آية', back: 'كل السور' },
+    en: { arabic: 'Arabic', french: 'French', transliteration: 'Transliteration', verses: 'verses', back: 'All surahs' },
+  }[lang as 'fr' | 'ar' | 'en'] ?? { arabic: 'Arabe', french: 'Français', transliteration: 'Translittération', verses: 'versets', back: 'Toutes les sourates' }
+
+  return (
+    <div className="container-page max-w-3xl pb-16">
+      <nav className="pt-6 text-sm text-muted">
+        <Link href={localePath(lang as 'fr', 'islam/coran')} className="hover:text-forest-800">
+          ← {labels.back}
+        </Link>
+      </nav>
+      <QuranReader
+        surah={data.surah}
+        nameFr={data.nameFr}
+        nameAr={data.nameAr}
+        revelation={data.revelation}
+        verseCount={data.verseCount}
+        bismillah={data.bismillah}
+        verses={data.verses}
+        labels={labels}
+      />
+    </div>
+  )
+}
