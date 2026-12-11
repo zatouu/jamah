@@ -96,8 +96,8 @@ function SearchResults({ result, dict, lang }: { result: SearchResult; dict: Dic
   }
   // Regroupement par source : le Coran ne doit jamais être invisible derrière les hadiths,
   // bien plus nombreux. L'Écriture d'abord, puis la Tradition, puis le reste.
-  const KIND_ORDER = ['quran', 'hadith']
-  const kinds = [...new Set(result.hits.map((hit) => hit.kind))]
+  const KIND_ORDER: Array<SearchHit['kind']> = ['quran', 'hadith']
+  const kinds: Array<SearchHit['kind']> = [...new Set(result.hits.map((hit) => hit.kind))]
   const grouped = kinds.length > 1
   return (
     <>
@@ -106,7 +106,7 @@ function SearchResults({ result, dict, lang }: { result: SearchResult; dict: Dic
         KIND_ORDER.filter((kind) => kinds.includes(kind)).concat(kinds.filter((kind) => !KIND_ORDER.includes(kind))).map((kind) => (
           <section key={kind} className="mt-6">
             <h2 className="border-b border-line/70 pb-2 font-display text-lg text-forest-900">
-              {dict.contentKinds[hitKindLabel[kind as keyof typeof hitKindLabel]] ?? kind}
+              {dict.contentKinds[hitKindLabel[kind]] ?? kind}
             </h2>
             <ol className="mt-3 space-y-3">
               {result.hits.filter((hit) => hit.kind === kind).map((hit) => (
