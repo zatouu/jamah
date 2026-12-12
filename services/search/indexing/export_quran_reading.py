@@ -53,6 +53,7 @@ def main() -> int:
             "nameAr": sample["surahNameAr"],
             "nameEn": sample.get("surahNameEn"),
             "revelation": sample.get("revelationType"),
+            "nameMeaningEn": sample.get("surahNameTranslation"),
             "verseCount": len(rows),
             # la sourate 1 inclut la bismillah comme verset 1 ; la 9 n'en a pas
             "bismillah": bismillah if surah not in (1, 9) else None,
@@ -63,6 +64,7 @@ def main() -> int:
             "surah": surah,
             "nameFr": payload["nameFr"],
             "nameAr": payload["nameAr"],
+            "nameMeaningEn": payload["nameMeaningEn"],
             "verseCount": len(rows),
             "revelation": sample.get("revelationType"),
         })

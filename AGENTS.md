@@ -30,6 +30,11 @@
   `SEARCH_API_URL` optionnel (vide = la page de recherche annonce « bientôt »).
 - Versions de dépendances épinglées. Pas de nouvelle dépendance npm sans mettre à jour `package-lock.json` (la CI fait `npm ci`).
 
+**Partage éditorial validé (12/12/2026)** : les textes de référence validés (Coran, hadiths — éditions publiées)
+restent **immuables**, régénérés depuis les instantanés, jamais édités dans le CMS ; le CMS gère les interprétations,
+commentaires et contenus propres de la Jamah. Couches éditoriales du corpus (sens des noms de sourates, futurs noms
+de livres de hadiths) : fichiers validables dans `apps/web/src/content/` (ex. `surah-names-fr.ts`, brouillon à valider).
+
 ## Contenu trilingue (12/12/2026)
 
 Coran (ar/fr/**en Sahih International**/translittération) et hadiths Bukhari+Muslim (ar/fr/**en** — 102 sans

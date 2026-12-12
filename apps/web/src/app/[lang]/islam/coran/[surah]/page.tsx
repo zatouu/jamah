@@ -4,6 +4,7 @@ import { QuranReader } from '@/components/quran-reader'
 import { localePath } from '@/lib/paths'
 import Link from 'next/link'
 import indexData from '@/content/quran/index.json'
+import { SURAH_NAME_MEANINGS_FR } from '@/content/surah-names-fr'
 
 type Params = { params: Promise<{ lang: string; surah: string }> }
 
@@ -47,6 +48,9 @@ export default async function SurahPage({ params }: Params) {
     en: { arabic: 'Arabic', french: 'English', transliteration: 'Transliteration', verses: 'verses', back: 'All surahs', ...bismillahText },
   }[lang as 'fr' | 'ar' | 'en'] ?? { arabic: 'Arabe', french: 'Français', transliteration: 'Translittération', verses: 'versets', back: 'Toutes les sourates', ...bismillahText }
   const translationLang = lang === 'en' ? 'en' : 'fr'
+  // sens du nom : couche éditoriale française validable, anglaise fournie par la source ;
+  // inutile en arabe — le nom y est déjà compréhensible
+  const nameMeaning = lang === 'en' ? (data as { nameMeaningEn?: string }).nameMeaningEn : lang === 'ar' ? undefined : SURAH_NAME_MEANINGS_FR[n]
 
   return (
     <div className="container-page max-w-3xl pb-16">
@@ -59,6 +63,7 @@ export default async function SurahPage({ params }: Params) {
         surah={data.surah}
         nameFr={data.nameFr}
         nameAr={data.nameAr}
+        nameMeaning={nameMeaning}
         revelation={data.revelation}
         verseCount={data.verseCount}
         bismillah={data.bismillah}

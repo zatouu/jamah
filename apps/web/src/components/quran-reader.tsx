@@ -7,6 +7,7 @@ type Props = {
   surah: number
   nameFr: string
   nameAr: string
+  nameMeaning?: string
   revelation: string
   verseCount: number
   bismillah: string | null
@@ -18,7 +19,7 @@ type Props = {
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const toArabicDigits = (n: number) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d])
 
-export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah, verses, translationLang, labels }: Props) {
+export function QuranReader({ nameFr, nameAr, nameMeaning, revelation, verseCount, bismillah, verses, translationLang, labels }: Props) {
   // La traduction suit la langue d'interface : anglais en /en/, français sinon ;
   // repli sur le français pour un verset sans anglais (ne devrait pas arriver).
   const trans = (v: Verse) => (translationLang === 'en' && v.en ? v.en : v.fr)
@@ -94,7 +95,8 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
           {nameAr}
         </p>
         <p className="mt-2 text-sm text-muted">
-          {nameFr} · {verseCount} {labels.verses} · {revelation === 'Meccan' ? 'Mecquoise' : 'Médinoise'}
+          {nameFr}
+          {nameMeaning ? <span className="italic"> — {nameMeaning}</span> : null} · {verseCount} {labels.verses} · {revelation === 'Meccan' ? 'Mecquoise' : 'Médinoise'}
         </p>
       </header>
 

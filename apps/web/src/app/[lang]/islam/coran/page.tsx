@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { localePath } from '@/lib/paths'
 import indexData from '@/content/quran/index.json'
+import { SURAH_NAME_MEANINGS_FR } from '@/content/surah-names-fr'
 
 type Params = { params: Promise<{ lang: string }> }
 
@@ -42,6 +43,11 @@ export default async function CoranIndexPage({ params }: Params) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium text-ink group-hover:text-forest-800">{surah.nameFr}</span>
+                {lang !== 'ar' && (
+                  <span className="block truncate text-xs italic text-muted">
+                    {lang === 'en' ? (surah as { nameMeaningEn?: string }).nameMeaningEn : SURAH_NAME_MEANINGS_FR[surah.surah]}
+                  </span>
+                )}
                 <span lang="ar" dir="rtl" className="block truncate font-arabic text-base leading-snug text-ink/80">
                   {surah.nameAr.replace(/^سُورَةُ\s*/, '')}
                 </span>
