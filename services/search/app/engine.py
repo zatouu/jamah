@@ -16,7 +16,7 @@ from .rerank import Reranker
 MARK_START = "\ue000"
 MARK_END = "\ue001"
 SNIPPET_LENGTH = 220
-_TEXT_FIELDS = ["title^3", "title.ar^3", "title.fr^3", "title_ar^3", "text", "text.ar", "text.fr"]
+_TEXT_FIELDS = ["title^3", "title.ar^3", "title.fr^3", "title_ar^3", "text", "text.ar", "text.fr", "text_tr"]
 _PHRASE_FIELDS = ["title^3", "text"]
 
 HIGHLIGHT: dict[str, Any] = {

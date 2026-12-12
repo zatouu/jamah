@@ -16,11 +16,12 @@ from pathlib import Path
 from .hadith_documents import build_documents as build_hadith
 from .hadith_documents import load_snapshot as load_hadith
 from .quran_documents import build_documents as build_quran
-from .quran_documents import load_snapshot as load_quran
+from .quran_documents import load_snapshot as load_quran, load_transliteration
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 SOURCE_BULK = DATA / "jamah-es-bulk.jsonl.gz"
-TARGET_BULK = DATA / "jamah-es-bulk-v2.jsonl.gz"
+TARGET_BULK = DATA / "jamah-es-bulk-v3.jsonl.gz"
+READING_DIR = Path(__file__).resolve().parents[3] / "apps" / "web" / "src" / "content" / "quran"
 
 
 def load_export(path: Path) -> dict[str, dict]:
@@ -41,7 +42,9 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     verify_only = "--verify" in sys.argv
 
-    fresh = build_quran(load_quran()) + build_hadith(load_hadith())
+    tr = load_transliteration(READING_DIR)
+    print(f"translittération : {len(tr)} versets")
+    fresh = build_quran(load_quran(), tr) + build_hadith(load_hadith())
     old = load_export(SOURCE_BULK)
     print(f"documents régénérés : {len(fresh)} | export existant : {len(old)}")
 

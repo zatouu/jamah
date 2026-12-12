@@ -18,6 +18,7 @@ class IndexDocument(BaseModel):
     text: str = Field(default="", max_length=200_000)
     text_fr: str | None = Field(default=None, max_length=200_000)
     text_ar: str | None = Field(default=None, max_length=200_000)
+    text_tr: str | None = Field(default=None, max_length=200_000)
     lang: Lang
     section: str | None = None
     author: str | None = None

@@ -81,13 +81,14 @@ def clean_verse_texts(verses: list[dict[str, Any]], bismillah: str) -> list[dict
         arabic = strip_leading_bismillah(verse["arabic"], bismillah, verse["surah"], verse["ayah"])
         arabic = re.sub(r"\s+", " ", arabic).strip()
         french = re.sub(r"\s+", " ", verse["french"]).strip()
-        cleaned.append(
-            {
-                "ayah": verse["ayah"],
-                "arabic": f"{arabic}{arabic_verse_marker(verse['ayah'])}",
-                "french": f"{french} [{verse['ayah']}]",
-            }
-        )
+        entry = {
+            "ayah": verse["ayah"],
+            "arabic": f"{arabic}{arabic_verse_marker(verse['ayah'])}",
+            "french": f"{french} [{verse['ayah']}]",
+        }
+        if verse.get("tr"):
+            entry["tr"] = f"{verse['tr']} [{verse['ayah']}]"
+        cleaned.append(entry)
     return cleaned
 
 
@@ -145,6 +146,7 @@ def part_to_document(part: list[dict[str, str]], sample: dict[str, Any]) -> dict
         refs.append(f"revelation:{sample['revelationType'].lower()}")
     french_block = " ".join(v["french"] for v in part)
     arabic_block = " ".join(v["arabic"] for v in part)
+    tr_parts = [v["tr"] for v in part if v.get("tr")]
     return {
         "id": f"quran:{span}",
         "kind": "quran",
@@ -154,6 +156,7 @@ def part_to_document(part: list[dict[str, str]], sample: dict[str, Any]) -> dict
         "text": render_text(part),
         "text_fr": french_block,
         "text_ar": arabic_block,
+        "text_tr": " ".join(tr_parts) if len(tr_parts) == len(part) else None,
         "lang": "mixed",
         "section": "islam/coran",
         "work": "Coran",
@@ -162,10 +165,26 @@ def part_to_document(part: list[dict[str, str]], sample: dict[str, Any]) -> dict
     }
 
 
-def build_documents(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
+def load_transliteration(reading_dir: Path) -> dict[tuple[int, int], str]:
+    """Translittération par verset depuis les données de lecture du site (surah-N.json)."""
+    table: dict[tuple[int, int], str] = {}
+    for path in sorted(reading_dir.glob("surah-*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for verse in data["verses"]:
+            table[(data["surah"], int(verse["n"]))] = verse["tr"].strip()
+    return table
+
+
+def build_documents(snapshot: dict[str, Any], transliteration: dict[tuple[int, int], str] | None = None) -> list[dict[str, Any]]:
     verses = snapshot["verses"]
     first = next(v for v in verses if v["surah"] == 1 and v["ayah"] == 1)
     bismillah = first["arabic"].lstrip(FEFF).strip()
+
+    if transliteration:
+        for verse in verses:
+            key = (verse["surah"], verse["ayah"])
+            if key in transliteration:
+                verse["tr"] = transliteration[key]
 
     documents = []
     for ruku_verses in group_by_ruku(verses):
