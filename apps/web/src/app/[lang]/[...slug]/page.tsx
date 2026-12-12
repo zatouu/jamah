@@ -121,7 +121,7 @@ function SectionOverview(page: PageData) {
         </div>
       </header>
 
-      <div className="container-page grid gap-8 py-10 md:py-12 lg:grid-cols-[1fr_20rem]">
+      <div className="container-page grid grid-cols-1 gap-8 py-10 md:py-12 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0 space-y-10">
           {published && rubric && <RubricBody content={rubric} dict={dict} locale={lang} />}
           <section aria-labelledby="sub-title">
@@ -161,7 +161,7 @@ function SiblingNav({ lang, slug, current, labels, dict }: { lang: Locale; slug:
       active ? 'bg-forest-800 text-ivory' : 'text-ink/80 hover:bg-forest-50 hover:text-forest-800'
     }`
   return (
-    <nav aria-label={dict.placeholder.subsections} className="lg:sticky lg:top-24">
+    <nav aria-label={dict.placeholder.subsections} className="min-w-0 lg:sticky lg:top-24">
       <ul className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
         <li>
           <Link href={localePath(lang, slug)} className={linkClass(false)}>{dict.placeholder.overview}</Link>
@@ -193,7 +193,7 @@ function ChildPage(page: PageData & { child: string }) {
   return (
     <div className="container-page py-8 md:py-12">
       <Breadcrumb items={crumbs(page)} label={dict.a11y.breadcrumb} />
-      <div className="mt-6 grid gap-8 lg:grid-cols-[16rem_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[16rem_1fr]">
         <SiblingNav lang={lang} slug={slug} current={child} labels={childLabels} dict={dict} />
         <article className="min-w-0">
           {!published && <StatusBadge label={dict.placeholder.eyebrow} />}
