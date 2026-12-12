@@ -69,7 +69,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
                   active ? 'border-forest-700 bg-forest-800 text-ivory' : 'border-line bg-paper/70 text-ink/70 hover:border-forest-600'
                 }`}
               >
-                {kind === 'quran' ? 'Coran' : 'Hadiths'}
+                {CORPUS_LABELS[kind][lang as 'fr' | 'ar' | 'en'] ?? CORPUS_LABELS[kind].fr}
               </Link>
             )
           })}
@@ -173,13 +173,61 @@ function ResultCard({ hit, dict, lang }: { hit: SearchHit; dict: Dictionary; lan
           href.startsWith('/') ? <Link href={href} className="hover:underline">{title}</Link> : <a href={href} target="_blank" rel="noopener noreferrer" className="hover:underline">{title}</a>
         ) : title}
       </h3>
-      {(hit.author || hit.work) && <p className="mt-1 text-sm text-muted">{[hit.author, hit.work].filter(Boolean).join(' · ')}</p>}
+      {(hit.author || hit.work) && <p className="mt-1 text-sm text-muted">{[hit.author, localizeWork(hit.work, lang)].filter(Boolean).join(' · ')}</p>}
       <p className={`mt-2 leading-relaxed text-ink/85 ${isArabic ? 'font-arabic text-lg' : 'text-sm'}`} lang={hit.lang} dir={isArabic ? 'rtl' : undefined}>
         {splitHighlights(hit.snippet).map((part, i) =>
           part.mark ? <mark key={i} className="rounded bg-ochre-soft px-0.5 text-ink">{part.text}</mark> : <span key={i}>{part.text}</span>,
         )}
       </p>
-      {hit.refs.length > 0 && <p className="mt-2 text-xs text-muted" dir="auto">{hit.refs.join(' · ')}</p>}
+      {hit.refs.length > 0 && <p className="mt-2 text-xs text-muted" dir="auto">{formatRefs(hit.refs, lang)}</p>}
     </article>
   )
+}
+
+const CORPUS_LABELS: Record<'quran' | 'hadith', Record<'fr' | 'ar' | 'en', string>> = {
+  quran: { fr: 'Coran', ar: 'القرآن', en: 'Quran' },
+  hadith: { fr: 'Hadiths', ar: 'الحديث', en: 'Hadiths' },
+}
+
+const WORK_LABELS: Record<string, Record<'fr' | 'ar' | 'en', string>> = {
+  Coran: { fr: 'Coran', ar: 'القرآن الكريم', en: 'Quran' },
+  'Sahih al-Bukhari': { fr: 'Sahih al-Bukhari', ar: 'صحيح البخاري', en: 'Sahih al-Bukhari' },
+  'Sahih Muslim': { fr: 'Sahih Muslim', ar: 'صحيح مسلم', en: 'Sahih Muslim' },
+}
+
+function localizeWork(work: string | null | undefined, lang: string): string | null | undefined {
+  if (!work) return work
+  const labels = WORK_LABELS[work]
+  return labels ? (labels[lang as 'fr' | 'ar' | 'en'] ?? labels.fr) : work
+}
+
+const REF_KEYS: Record<string, Record<'fr' | 'ar' | 'en', string>> = {
+  sourate: { fr: 'sourate', ar: 'سورة', en: 'surah' },
+  versets: { fr: 'versets', ar: 'آيات', en: 'verses' },
+  ruku: { fr: 'rukûʿ', ar: 'ركوع', en: 'ruku' },
+  juz: { fr: 'juz', ar: 'جزء', en: 'juz' },
+  revelation: { fr: 'révélation', ar: 'النزول', en: 'revelation' },
+  livre: { fr: 'livre', ar: 'كتاب', en: 'book' },
+  hadith: { fr: 'hadith', ar: 'حديث', en: 'hadith' },
+  recueil: { fr: 'recueil', ar: 'كتاب', en: 'collection' },
+}
+
+const REF_VALUES: Record<string, Record<'fr' | 'ar' | 'en', string>> = {
+  meccan: { fr: 'mecquoise', ar: 'مكية', en: 'Meccan' },
+  medinan: { fr: 'médinoise', ar: 'مدنية', en: 'Medinan' },
+}
+
+function formatRefs(refs: string[], lang: string): string {
+  const locale = (['fr', 'ar', 'en'].includes(lang) ? lang : 'fr') as 'fr' | 'ar' | 'en'
+  return refs
+    .map((ref) => {
+      const separator = ref.indexOf(':')
+      if (separator === -1) return ref
+      const key = ref.slice(0, separator)
+      const value = ref.slice(separator + 1)
+      const label = REF_KEYS[key]?.[locale] ?? key
+      const display = REF_VALUES[value]?.[locale] ?? value
+      return `${label} ${display}`
+    })
+    .join(' · ')
 }
