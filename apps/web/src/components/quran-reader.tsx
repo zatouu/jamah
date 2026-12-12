@@ -100,7 +100,29 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
         </p>
       )}
 
-      {showAr && (
+      {showTr ? (
+        <ol className="mt-8 space-y-7">
+          {verses.map((v) => (
+            <li key={v.n} id={`v${v.n}`} className={`scroll-mt-32 rounded-xl px-3 py-3 -mx-3${inHighlight(v.n) ? ' bg-ochre/15 ring-1 ring-ochre/30' : ''}`}>
+              <div className="mb-2 flex items-center gap-2">
+                <span className="inline-grid size-7 place-items-center rounded-full border border-ochre/50 text-[0.85rem] text-ochre">
+                  {toArabicDigits(v.n)}
+                </span>
+                <span className="text-xs tabular-nums text-muted">[{v.n}]</span>
+              </div>
+              {showAr && (
+                <p lang="ar" dir="rtl" className="text-right font-display text-[1.45rem] leading-[2.2] text-ink md:text-[1.65rem]">
+                  {v.ar}
+                </p>
+              )}
+              <p className={`text-[0.98rem] italic leading-relaxed text-ink/75${showAr ? ' mt-2' : ''}`}>{v.tr}</p>
+              {showFr && <p className="mt-1.5 text-[1.02rem] leading-relaxed text-ink/90">{v.fr}</p>}
+            </li>
+          ))}
+        </ol>
+      ) : null}
+
+      {!showTr && showAr && (
         <section aria-label={labels.arabic} className="mt-8">
           <p lang="ar" dir="rtl" className="text-justify font-display text-[1.55rem] leading-[2.6] text-ink md:text-[1.8rem]">
             {verses.map((v) => (
@@ -115,22 +137,8 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
         </section>
       )}
 
-      {showTr && (
-        <section aria-label={labels.transliteration} className="mt-8 rounded-[1.25rem] border border-line/70 bg-paper/50 p-5">
-          <p className="text-[1.05rem] italic leading-[2.1] text-ink/85">
-            {verses.map((v) => (
-              <span key={v.n} className={hl(v.n)}>
-                <a href={`#v${v.n}`} className="font-display text-[0.8rem] not-italic text-ochre">
-                  [{v.n}]
-                </a>{' '}
-                {v.tr}{' '}
-              </span>
-            ))}
-          </p>
-        </section>
-      )}
 
-      {showFr && (
+      {!showTr && showFr && (
         <section aria-label={labels.french} className="mt-8">
           <p className="text-[1.05rem] leading-[2] text-ink/90">
             {verses.map((v) => (
