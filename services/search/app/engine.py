@@ -256,6 +256,30 @@ class SearchEngine:
             if item not in selected:
                 selected.append(item)
         selected = selected[:limit]
+
+        # Corpus invisible : la domination peut être totale (ex. « jeûne » noyé sous les
+        # hadiths, aucun passage coranique dans les candidats). Une recherche ciblée
+        # garantit alors la représentation du corpus manquant — sauf filtre explicite.
+        if not filters.kind and selected:
+            present = {str(by_id[doc_id]["_source"].get("kind", "")) for doc_id, _ in selected}
+            for missing in [k for k in ("quran", "hadith") if k not in present]:
+                fallback = await self.es.search(
+                    index=self.index,
+                    query=lexical_query(query, SearchFilters(kind=missing)),
+                    highlight=HIGHLIGHT,
+                    size=1,
+                    source_excludes=["embedding"],
+                )
+                if fallback["hits"]["hits"]:
+                    best = fallback["hits"]["hits"][0]
+                    if best["_id"] not in by_id:
+                        by_id[best["_id"]] = best
+                        lexical_ids.append(best["_id"])
+                    insert_at = min(len(present), len(selected))
+                    selected.insert(insert_at, (best["_id"], selected[insert_at - 1][1] if insert_at else (selected[0][1] if selected else 0.0)))
+                    selected = selected[:limit]
+                    present.add(missing)
+
         if self.reranker and selected:
             # Le cross-encodeur retrie les N premiers candidats : il lit le couple
             # (requête, passage) en entier, contrairement à la similarité de vecteurs.
