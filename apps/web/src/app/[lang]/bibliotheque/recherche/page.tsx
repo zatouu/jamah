@@ -37,7 +37,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
   const rawKind = (await searchParams).kind
   const kindParam = String(Array.isArray(rawKind) ? rawKind[0] : rawKind ?? '')
   const kindFilter = ['quran', 'hadith'].includes(kindParam) ? kindParam : ''
-  const result = await searchLibrary(query, 20, kindFilter || undefined)
+  const result = await searchLibrary(query, 20, kindFilter || undefined, lang)
 
   return (
     <div className="container-page py-8 md:py-12">

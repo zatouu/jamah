@@ -143,12 +143,17 @@ def part_to_document(part: list[dict[str, str]], sample: dict[str, Any]) -> dict
         refs.append(f"juz:{sample['juz']}")
     if sample.get("revelationType"):
         refs.append(f"revelation:{sample['revelationType'].lower()}")
+    french_block = " ".join(v["french"] for v in part)
+    arabic_block = " ".join(v["arabic"] for v in part)
     return {
         "id": f"quran:{span}",
         "kind": "quran",
         "status": "published",
         "title": f"Coran {span} — {sample['surahNameFr'] or sample['surahNameEn']}",
+        "title_ar": f"{sample['surahNameAr']} {span}",
         "text": render_text(part),
+        "text_fr": french_block,
+        "text_ar": arabic_block,
         "lang": "mixed",
         "section": "islam/coran",
         "work": "Coran",

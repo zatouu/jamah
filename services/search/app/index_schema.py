@@ -73,7 +73,10 @@ def index_mappings(embedding_dims: int | None) -> dict[str, Any]:
         "anchor": _STORED_ONLY,
         "published_at": {"type": "date"},
         "title": _multilingual_text(with_suggest=True),
+        "title_ar": {"type": "text", "analyzer": "jamah_ar"},
         "text": _multilingual_text(),
+        "text_fr": {"type": "text", "analyzer": "jamah_fr"},
+        "text_ar": {"type": "text", "analyzer": "jamah_ar"},
     }
     if embedding_dims:
         properties["embedding"] = {"type": "dense_vector", "dims": embedding_dims, "index": True, "similarity": "cosine"}

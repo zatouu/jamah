@@ -1,6 +1,7 @@
 """Recherche hybride : mot à mot (BM25, tolérant aux fautes) + sémantique (kNN), fusionnées par RRF."""
 
 import asyncio
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -15,7 +16,7 @@ from .rerank import Reranker
 MARK_START = "\ue000"
 MARK_END = "\ue001"
 SNIPPET_LENGTH = 220
-_TEXT_FIELDS = ["title^3", "title.ar^3", "title.fr^3", "text", "text.ar", "text.fr"]
+_TEXT_FIELDS = ["title^3", "title.ar^3", "title.fr^3", "title_ar^3", "text", "text.ar", "text.fr"]
 _PHRASE_FIELDS = ["title^3", "text"]
 
 HIGHLIGHT: dict[str, Any] = {
@@ -26,6 +27,8 @@ HIGHLIGHT: dict[str, Any] = {
         "text": {"fragment_size": 180, "number_of_fragments": 2},
         "text.ar": {"fragment_size": 180, "number_of_fragments": 2},
         "text.fr": {"fragment_size": 180, "number_of_fragments": 2},
+        "text_fr": {"fragment_size": 180, "number_of_fragments": 2},
+        "text_ar": {"fragment_size": 180, "number_of_fragments": 2},
     },
 }
 
@@ -85,22 +88,83 @@ def knn_query(vector: list[float], filters: SearchFilters, k: int, min_similarit
     }
 
 
-def build_snippet(hit: dict[str, Any]) -> str:
-    for field in ("text", "text.ar", "text.fr"):
-        fragments = hit.get("highlight", {}).get(field)
-        if fragments:
-            return " … ".join(fragments)
-    text: str = hit["_source"].get("text", "")
+# Marqueurs de versets dans le texte indexé : [n] en français, ﴾n﴿ (chiffres arabes orientaux) en arabe.
+# Ils permettent d'aligner les langues : un passage trouvé d'un côté est cité dans la langue de l'interface.
+_FR_VERSE_MARK = re.compile(r"\s\[(\d{1,3})\]")
+_AR_VERSE_MARK = re.compile(r"﴾([0-9٠-٩]{1,3})﴿")
+_EASTERN = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
+
+
+def _truncate(text: str) -> str:
+    text = text.strip()
     return text[:SNIPPET_LENGTH] + ("…" if len(text) > SNIPPET_LENGTH else "")
 
 
-def to_hit(hit: dict[str, Any], score: float, match: str) -> Hit:
+def _verse_numbers(fragments: list[str]) -> set[int]:
+    """Numéros de versets cités dans des fragments surlignés (marqueurs français et/ou arabes)."""
+    numbers: set[int] = set()
+    for fragment in fragments:
+        plain = fragment.replace(MARK_START, "").replace(MARK_END, "")
+        for match in _FR_VERSE_MARK.finditer(plain):
+            numbers.add(int(match.group(1)))
+        for match in _AR_VERSE_MARK.finditer(plain):
+            numbers.add(int(match.group(1).translate(_EASTERN)))
+    return numbers
+
+
+def _verses_of(text: str, locale: str) -> list[tuple[int, str]]:
+    """Découpe un passage en (numéro, contenu) de versets grâce à ses marqueurs."""
+    pattern = _AR_VERSE_MARK if locale == "ar" else _FR_VERSE_MARK
+    verses: list[tuple[int, str]] = []
+    position = 0
+    for match in pattern.finditer(text):
+        number = int(match.group(1).translate(_EASTERN))
+        content = text[position : match.start()].strip()
+        if content:
+            verses.append((number, content))
+        position = match.end()
+    return verses
+
+
+def build_snippet(hit: dict[str, Any], locale: str = "fr") -> str:
+    """Extrait dans la langue de l'interface : surlignage si la requête y a matché,
+    sinon les mêmes versets que ceux trouvés dans l'autre langue (alignement par marqueurs),
+    sinon le début du texte — les hadiths, courts, y sont cités quasiment entiers."""
+    user_field = "text_ar" if locale == "ar" else "text_fr"
+    other_field = "text_fr" if locale == "ar" else "text_ar"
+    highlights = hit.get("highlight", {})
+    if highlights.get(user_field):
+        return " … ".join(highlights[user_field])
     source = hit["_source"]
+    user_text: str = source.get(user_field) or ""
+    fragments = []
+    for field in (other_field, "text", "text.ar" if locale == "ar" else "text.fr"):
+        fragments.extend(highlights.get(field) or [])
+    numbers = _verse_numbers(fragments)
+    if numbers and user_text:
+        verses = _verses_of(user_text, locale)
+        selected = [content for number, content in verses if number in numbers]
+        if selected:
+            return _truncate(" ".join(selected))
+    if user_text:
+        return _truncate(user_text)
+    # Contenus anciens (CMS) sans champs par langue : comportement historique.
+    for field in ("text", "text.ar", "text.fr"):
+        legacy = hit.get("highlight", {}).get(field)
+        if legacy:
+            return " … ".join(legacy)
+    text: str = source.get("text", "")
+    return _truncate(text)
+
+
+def to_hit(hit: dict[str, Any], score: float, match: str, locale: str = "fr") -> Hit:
+    source = hit["_source"]
+    title = source.get("title_ar") if locale == "ar" and source.get("title_ar") else source["title"]
     return Hit(
         id=hit["_id"],
         kind=source["kind"],
-        title=source["title"],
-        snippet=build_snippet(hit),
+        title=title,
+        snippet=build_snippet(hit, locale),
         lang=source["lang"],
         url=source.get("url"),
         anchor=source.get("anchor"),
@@ -147,7 +211,7 @@ class SearchEngine:
         await self.es.indices.create(index=self.index, settings=INDEX_SETTINGS, mappings=index_mappings(dims))
         return True
 
-    async def search(self, query: str, filters: SearchFilters, limit: int) -> SearchResponse:
+    async def search(self, query: str, filters: SearchFilters, limit: int, locale: str = "fr") -> SearchResponse:
         size = limit * 2
         lexical = await self.es.search(
             index=self.index, query=lexical_query(query, filters), highlight=HIGHLIGHT, size=size, source_excludes=["embedding"]
@@ -201,7 +265,7 @@ class SearchEngine:
             order = sorted(range(len(head)), key=lambda i: scores[i], reverse=True)
             selected = [head[i] for i in order] + selected[self.rerank_top_n :]
 
-        hits = [to_hit(by_id[doc_id], score, match_of(doc_id)) for doc_id, score in selected]
+        hits = [to_hit(by_id[doc_id], score, match_of(doc_id), locale) for doc_id, score in selected]
         return SearchResponse(query=query, mode="hybrid" if hybrid else "lexical", total=len(fused), hits=hits)
 
     async def suggest(self, prefix: str, limit: int) -> list[str]:

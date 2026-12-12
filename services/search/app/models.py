@@ -14,7 +14,10 @@ class IndexDocument(BaseModel):
     kind: ContentKind
     status: Status
     title: str = Field(max_length=500)
+    title_ar: str | None = Field(default=None, max_length=500)
     text: str = Field(default="", max_length=200_000)
+    text_fr: str | None = Field(default=None, max_length=200_000)
+    text_ar: str | None = Field(default=None, max_length=200_000)
     lang: Lang
     section: str | None = None
     author: str | None = None

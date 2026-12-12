@@ -1,14 +1,17 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
 import { getDirection, localeNames, locales, localeShortNames, type Locale } from '@/i18n/config'
 import { switchLocalePath } from '@/lib/paths'
 
 type Props = { locale: Locale; ariaLabel: string }
 
-export function LanguageSwitcher({ locale, ariaLabel }: Props) {
+function Switcher({ locale, ariaLabel }: Props) {
   const pathname = usePathname() ?? `/${locale}`
+  const searchParams = useSearchParams()
+  const query = searchParams.toString()
   return (
     <nav aria-label={ariaLabel}>
       <ul className="flex items-center rounded-full border border-line p-0.5 text-sm">
@@ -21,7 +24,7 @@ export function LanguageSwitcher({ locale, ariaLabel }: Props) {
               </span>
             ) : (
               <Link
-                href={switchLocalePath(pathname, target)}
+                href={`${switchLocalePath(pathname, target)}${query ? `?${query}` : ""}`}
                 hrefLang={target}
                 lang={target}
                 dir={getDirection(target)}
@@ -36,5 +39,13 @@ export function LanguageSwitcher({ locale, ariaLabel }: Props) {
         ))}
       </ul>
     </nav>
+  )
+}
+
+export function LanguageSwitcher(props: Props) {
+  return (
+    <Suspense fallback={null}>
+      <Switcher {...props} />
+    </Suspense>
   )
 }

@@ -38,4 +38,4 @@ Thumbs.db
 services/search/data/models/
 
 # artefacts régénérables (export ES avec vecteurs, volumineux)
-services/search/data/*-es-bulk.jsonl*
+services/search/data/*-es-bulk*.jsonl*

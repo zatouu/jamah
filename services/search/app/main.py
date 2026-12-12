@@ -7,7 +7,7 @@ Le site public ne parle qu'à cette API (jamais directement à Elasticsearch).
 import secrets
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import Annotated, Literal
+from typing import Literal, Annotated, Literal
 
 from elasticsearch import ApiError, AsyncElasticsearch, TransportError
 from fastapi import Body, Depends, FastAPI, Header, HTTPException, Path, Query, Request, Response, status
@@ -94,9 +94,12 @@ async def search(
     lang: Lang | None = None,
     section: Annotated[str | None, Query(max_length=100)] = None,
     limit: Annotated[int, Query(ge=1, le=50)] = 20,
+    locale: Literal["fr", "ar", "en"] | None = None,
 ) -> SearchResponse:
     try:
-        return await engine.search(q, SearchFilters(kind=kind, lang=lang, section=section), limit)
+        # locale = langue d'affichage des extraits et titres ; lang reste un filtre de contenu.
+        display = "ar" if locale == "ar" else "fr"
+        return await engine.search(q, SearchFilters(kind=kind, lang=lang, section=section), limit, display)
     except (ApiError, TransportError) as exc:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Moteur de recherche indisponible") from exc
 
