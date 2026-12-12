@@ -1,0 +1,71 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import { HadithReader } from '@/components/hadith-reader'
+import { localePath } from '@/lib/paths'
+import indexData from '@/content/hadiths/index.json'
+
+type Params = { params: Promise<{ lang: string; collection: string; book: string }> }
+type CollectionKey = keyof typeof indexData
+
+export function generateStaticParams() {
+  return (Object.keys(indexData) as CollectionKey[]).flatMap((collection) =>
+    indexData[collection].sections.flatMap((section) => [
+      { lang: 'fr', collection, book: String(section.n) },
+      { lang: 'ar', collection, book: String(section.n) },
+      { lang: 'en', collection, book: String(section.n) },
+    ])
+  )
+}
+
+async function loadBook(collection: string, book: number) {
+  try {
+    return (await import(`@/content/hadiths/${collection}-${book}.json`)).default
+  } catch {
+    return null
+  }
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { collection, book } = await params
+  const data = await loadBook(collection, Number(book))
+  if (!data) return {}
+  return {
+    title: `${data.nameFr} — Livre ${data.section}`,
+    description: `Lecture des hadiths du livre ${data.section} de ${data.nameFr} : arabe et français.`,
+  }
+}
+
+const LABELS = {
+  fr: { arabic: 'Arabe', french: 'Français', hadiths: 'hadiths', book: 'Livre', back: 'Tous les recueils' },
+  ar: { arabic: 'العربية', french: 'الفرنسية', hadiths: 'حديث', book: 'كتاب', back: 'كل الكتب' },
+  en: { arabic: 'Arabic', french: 'French', hadiths: 'hadiths', book: 'Book', back: 'All collections' },
+}
+
+export default async function HadithBookPage({ params }: Params) {
+  const { lang, collection, book } = await params
+  const n = Number(book)
+  const valid = collection in indexData && Number.isInteger(n)
+  const data = valid ? await loadBook(collection, n) : null
+  if (!data) notFound()
+
+  const labels = LABELS[lang as keyof typeof LABELS] ?? LABELS.fr
+
+  return (
+    <div className="container-page max-w-3xl pb-16">
+      <nav className="pt-6 text-sm text-muted">
+        <Link href={localePath(lang as 'fr', 'islam/hadiths')} className="hover:text-forest-800">
+          ← {labels.back}
+        </Link>
+      </nav>
+      <HadithReader
+        collection={data.collection}
+        section={data.section}
+        nameFr={data.nameFr}
+        nameAr={data.nameAr}
+        hadiths={data.hadiths}
+        labels={labels}
+      />
+    </div>
+  )
+}

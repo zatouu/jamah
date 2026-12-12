@@ -1,4 +1,5 @@
 import type { ContentKind } from '@/content/editorial-spec'
+import hadithIndex from '@/content/hadiths/index.json'
 
 /** Client du Search Service (côté serveur uniquement). Renvoie null si le service est absent ou indisponible. */
 
@@ -76,5 +77,15 @@ export function safeHitHref(url: string | null | undefined, anchor?: string | nu
 export function deriveReadingTarget(hit: { id: string }): { path: string; anchor: string | null } | null {
   const quran = hit.id.match(/^quran:(\d+):(\d+)/)
   if (quran) return { path: `islam/coran/${quran[1]}`, anchor: `v${quran[2]}` }
+  const hadith = hit.id.match(/^hadith:(bukhari|muslim):(\d+(?:\.\d+)?)$/)
+  if (hadith) {
+    const number = Math.floor(Number(hadith[2]))
+    const sections = hadithIndex[hadith[1] as keyof typeof hadithIndex]?.sections ?? []
+    // Le hadith vit dans le livre dont la borne couvre son numéro, ou le dernier livre
+    // commençant avant lui (trous de bornes des métadonnées sources — cf. export).
+    const home = sections.find((s) => s.first <= number && number <= s.last)
+      ?? [...sections].reverse().find((s) => s.last < number)
+    if (home) return { path: `islam/hadiths/${hadith[1]}/${home.n}`, anchor: `h${number}` }
+  }
   return null
 }
