@@ -81,11 +81,14 @@ def clean_verse_texts(verses: list[dict[str, Any]], bismillah: str) -> list[dict
         arabic = strip_leading_bismillah(verse["arabic"], bismillah, verse["surah"], verse["ayah"])
         arabic = re.sub(r"\s+", " ", arabic).strip()
         french = re.sub(r"\s+", " ", verse["french"]).strip()
+        english = re.sub(r"\s+", " ", verse.get("english", "")).strip()
         entry = {
             "ayah": verse["ayah"],
             "arabic": f"{arabic}{arabic_verse_marker(verse['ayah'])}",
             "french": f"{french} [{verse['ayah']}]",
         }
+        if english:
+            entry["english"] = f"{english} [{verse['ayah']}]"
         if verse.get("tr"):
             entry["tr"] = f"{verse['tr']} [{verse['ayah']}]"
         cleaned.append(entry)
@@ -147,16 +150,19 @@ def part_to_document(part: list[dict[str, str]], sample: dict[str, Any]) -> dict
     french_block = " ".join(v["french"] for v in part)
     arabic_block = " ".join(v["arabic"] for v in part)
     tr_parts = [v["tr"] for v in part if v.get("tr")]
+    en_parts = [v["english"] for v in part if v.get("english")]
     return {
         "id": f"quran:{span}",
         "kind": "quran",
         "status": "published",
         "title": f"Coran {span} — {sample['surahNameFr'] or sample['surahNameEn']}",
         "title_ar": f"{sample['surahNameAr']} {span}",
+        "title_en": f"Quran {span} — {sample['surahNameEn']}",
         "text": render_text(part),
         "text_fr": french_block,
         "text_ar": arabic_block,
         "text_tr": " ".join(tr_parts) if len(tr_parts) == len(part) else None,
+        "text_en": " ".join(en_parts) if len(en_parts) == len(part) else None,
         "lang": "mixed",
         "section": "islam/coran",
         "work": "Coran",

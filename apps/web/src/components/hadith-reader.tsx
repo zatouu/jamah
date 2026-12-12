@@ -2,17 +2,20 @@
 
 import { useEffect, useState } from 'react'
 
-type Hadith = { n: number; ar: string; fr: string }
+type Hadith = { n: number; ar: string; fr: string; en: string }
 type Props = {
   collection: string
   section: number
   nameFr: string
   nameAr: string
   hadiths: Hadith[]
+  translationLang: 'fr' | 'en'
   labels: { arabic: string; french: string; hadiths: string; book: string }
 }
 
-export function HadithReader({ nameFr, nameAr, section, hadiths, labels }: Props) {
+export function HadithReader({ nameFr, nameAr, section, hadiths, translationLang, labels }: Props) {
+  // traduction selon la langue d'interface, repli français si l'anglais manque (102 hadiths)
+  const trans = (h: Hadith) => (translationLang === 'en' && h.en ? h.en : h.fr)
   const [showAr, setShowAr] = useState(true)
   const [showFr, setShowFr] = useState(true)
 
@@ -80,7 +83,7 @@ export function HadithReader({ nameFr, nameAr, section, hadiths, labels }: Props
               </p>
             )}
             {showFr && (
-              <p className={`text-base leading-relaxed text-ink/90 ${showAr && hadith.ar ? 'mt-3' : ''}`}>{hadith.fr}</p>
+              <p className={`text-base leading-relaxed text-ink/90 ${showAr && hadith.ar ? 'mt-3' : ''}`}>{trans(hadith)}</p>
             )}
           </li>
         ))}

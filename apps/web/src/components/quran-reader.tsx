@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-type Verse = { n: number; ar: string; fr: string; tr: string; juz: number }
+type Verse = { n: number; ar: string; fr: string; en: string; tr: string; juz: number }
 type Props = {
   surah: number
   nameFr: string
@@ -11,13 +11,17 @@ type Props = {
   verseCount: number
   bismillah: string | null
   verses: Verse[]
-  labels: { arabic: string; french: string; transliteration: string; verses: string; tr: string; fr: string }
+  translationLang: 'fr' | 'en'
+  labels: { arabic: string; french: string; transliteration: string; verses: string; tr: string; fr: string; en: string }
 }
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const toArabicDigits = (n: number) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d])
 
-export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah, verses, labels }: Props) {
+export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah, verses, translationLang, labels }: Props) {
+  // La traduction suit la langue d'interface : anglais en /en/, français sinon ;
+  // repli sur le français pour un verset sans anglais (ne devrait pas arriver).
+  const trans = (v: Verse) => (translationLang === 'en' && v.en ? v.en : v.fr)
   const [showAr, setShowAr] = useState(true)
   const [showFr, setShowFr] = useState(true)
   const [showTr, setShowTr] = useState(false)
@@ -100,7 +104,7 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
             {bismillah}
           </p>
           {showTr && <p className="mt-1 text-sm italic text-ink/70">{labels.tr}</p>}
-          {showFr && <p className="mt-1 text-sm text-ink/80">{labels.fr}</p>}
+          {showFr && <p className="mt-1 text-sm text-ink/80">{translationLang === 'en' ? labels.en : labels.fr}</p>}
         </div>
       )}
 
@@ -120,7 +124,7 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
                 </p>
               )}
               <p className={`text-[0.98rem] italic leading-relaxed text-ink/75${showAr ? ' mt-2' : ''}`}>{v.tr}</p>
-              {showFr && <p className="mt-1.5 text-[1.02rem] leading-relaxed text-ink/90">{v.fr}</p>}
+              {showFr && <p className="mt-1.5 text-[1.02rem] leading-relaxed text-ink/90">{trans(v)}</p>}
             </li>
           ))}
         </ol>
@@ -150,7 +154,7 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
                 <a href={`#v${v.n}`} className="font-display text-[0.8rem] text-ochre">
                   [{v.n}]
                 </a>{' '}
-                {v.fr}{' '}
+                {trans(v)}{' '}
               </span>
             ))}
           </p>

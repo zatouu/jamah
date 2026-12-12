@@ -48,15 +48,23 @@ def flatten(surahs: list[dict]) -> dict[str, dict]:
 
 
 def main() -> int:
-    print("Récupération des éditions : quran-uthmani, fr.hamidullah …")
+    print("Récupération des éditions : quran-uthmani, fr.hamidullah, en.sahih, en.transliteration …")
     arabic = flatten(fetch_edition("quran-uthmani"))
     french = flatten(fetch_edition("fr.hamidullah"))
+    english = flatten(fetch_edition("en.sahih"))
+    translit = flatten(fetch_edition("en.transliteration"))
 
     if len(arabic) != EXPECTED_VERSES:
         raise RuntimeError(f"arabe : {len(arabic)} versets au lieu de {EXPECTED_VERSES}")
     missing_fr = sorted(set(arabic) - set(french))
     if missing_fr:
         raise RuntimeError(f"traduction manquante pour {len(missing_fr)} versets, ex. {missing_fr[:3]}")
+    missing_en = sorted(set(arabic) - set(english))
+    if missing_en:
+        raise RuntimeError(f"traduction en manquante pour {len(missing_en)} versets, ex. {missing_en[:3]}")
+    missing_tr = sorted(set(arabic) - set(translit))
+    if missing_tr:
+        raise RuntimeError(f"translittération manquante pour {len(missing_tr)} versets, ex. {missing_tr[:3]}")
 
     names_fr = fetch_json(API_QURANENC_NAMES)
     if len(names_fr) != EXPECTED_SURAHS:
@@ -64,7 +72,8 @@ def main() -> int:
 
     verses = []
     for key in sorted(arabic, key=lambda k: arabic[k]["ayah"]["number"]):
-        ar, fr = arabic[key], french[key]
+        ar, fr, en = arabic[key], french[key], english[key]
+        tr = translit[key]
         surah = ar["surah"]
         verses.append(
             {
@@ -83,6 +92,8 @@ def main() -> int:
                 "revelationType": surah.get("revelationType"),
                 "arabic": ar["ayah"]["text"].strip(),
                 "french": fr["ayah"]["text"].strip(),
+                "english": en["ayah"]["text"].strip(),
+                "tr": tr["ayah"]["text"].strip(),
             }
         )
 
@@ -91,6 +102,8 @@ def main() -> int:
         "sources": {
             "arabic": "AlQuran Cloud edition quran-uthmani",
             "french": "AlQuran Cloud edition fr.hamidullah",
+            "english": "AlQuran Cloud edition en.sahih (Sahih International)",
+            "transliteration": "AlQuran Cloud edition en.transliteration",
             "surahNamesFr": "QuranEnc API sowar_names fr",
         },
         "licenseNote": "voir data/quran-LICENSE.md",

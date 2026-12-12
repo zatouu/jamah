@@ -98,7 +98,7 @@ async def search(
 ) -> SearchResponse:
     try:
         # locale = langue d'affichage des extraits et titres ; lang reste un filtre de contenu.
-        display = "ar" if locale == "ar" else "fr"
+        display = locale if locale in ("ar", "en") else "fr"
         return await engine.search(q, SearchFilters(kind=kind, lang=lang, section=section), limit, display)
     except (ApiError, TransportError) as exc:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Moteur de recherche indisponible") from exc

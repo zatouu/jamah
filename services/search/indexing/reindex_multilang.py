@@ -1,5 +1,5 @@
 """Migration bilingue : régénère les documents avec text_fr/text_ar/title_ar en réutilisant
-les vecteurs de l'export existant (data/jamah-es-bulk.jsonl.gz) — aucun recalcul d'embedding.
+les vecteurs de l'export existant (data/jamah-es-bulk-v3.jsonl.gz) — aucun recalcul d'embedding.
 
 Sécurité : le texte combiné et le titre, seules entrées de l'embedding, doivent être
 strictement identiques à l'ancienne version ; la migration refuse sinon.
@@ -19,8 +19,8 @@ from .quran_documents import build_documents as build_quran
 from .quran_documents import load_snapshot as load_quran, load_transliteration
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-SOURCE_BULK = DATA / "jamah-es-bulk.jsonl.gz"
-TARGET_BULK = DATA / "jamah-es-bulk-v3.jsonl.gz"
+SOURCE_BULK = DATA / "jamah-es-bulk-v3.jsonl.gz"
+TARGET_BULK = DATA / "jamah-es-bulk-v4.jsonl.gz"
 READING_DIR = Path(__file__).resolve().parents[3] / "apps" / "web" / "src" / "content" / "quran"
 
 

@@ -56,6 +56,7 @@ def main() -> int:
                 "n": number,
                 "ar": hadith["arabic"].strip(),
                 "fr": hadith["french"].strip(),
+                "en": (hadith.get("english") or "").strip(),
             })
         if orphans:
             print(f"{book}: {len(orphans)} hadiths hors sections, ex. {orphans[:5]}")

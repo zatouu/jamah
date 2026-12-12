@@ -31,6 +31,7 @@ INDEX_SETTINGS: dict[str, Any] = {
             },
             "fr_stem": {"type": "stemmer", "language": "light_french"},
             "ar_stem": {"type": "stemmer", "language": "arabic"},
+            "en_stem": {"type": "stemmer", "language": "light_english"},
         },
         "analyzer": {
             # Mot à mot : formes exactes, sans diacritiques ni variantes d'alif
@@ -41,6 +42,7 @@ INDEX_SETTINGS: dict[str, Any] = {
                 "filter": ["lowercase", "decimal_digit", "arabic_normalization", "ar_stem"],
             },
             "jamah_fr": {"tokenizer": "icu_tokenizer", "filter": ["fr_elision", "icu_folding", "fr_stem"]},
+            "jamah_en": {"tokenizer": "icu_tokenizer", "filter": ["icu_folding", "en_stem"]},
         },
     }
 }
@@ -74,10 +76,12 @@ def index_mappings(embedding_dims: int | None) -> dict[str, Any]:
         "published_at": {"type": "date"},
         "title": _multilingual_text(with_suggest=True),
         "title_ar": {"type": "text", "analyzer": "jamah_ar"},
+        "title_en": {"type": "text", "analyzer": "jamah_en"},
         "text": _multilingual_text(),
         "text_fr": {"type": "text", "analyzer": "jamah_fr"},
         "text_ar": {"type": "text", "analyzer": "jamah_ar"},
         "text_tr": {"type": "text", "analyzer": "jamah_exact"},
+        "text_en": {"type": "text", "analyzer": "jamah_en"},
     }
     if embedding_dims:
         properties["embedding"] = {"type": "dense_vector", "dims": embedding_dims, "index": True, "similarity": "cosine"}

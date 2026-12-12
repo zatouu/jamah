@@ -16,7 +16,7 @@ from .rerank import Reranker
 MARK_START = "\ue000"
 MARK_END = "\ue001"
 SNIPPET_LENGTH = 220
-_TEXT_FIELDS = ["title^3", "title.ar^3", "title.fr^3", "title_ar^3", "text", "text.ar", "text.fr", "text_tr"]
+_TEXT_FIELDS = ["title^3", "title.ar^3", "title.fr^3", "title_ar^3", "title_en^3", "text", "text.ar", "text.fr", "text_tr", "text_en"]
 _PHRASE_FIELDS = ["title^3", "text"]
 
 HIGHLIGHT: dict[str, Any] = {
@@ -29,6 +29,7 @@ HIGHLIGHT: dict[str, Any] = {
         "text.fr": {"fragment_size": 180, "number_of_fragments": 2},
         "text_fr": {"fragment_size": 320, "number_of_fragments": 2},
         "text_ar": {"fragment_size": 320, "number_of_fragments": 2},
+        "text_en": {"fragment_size": 320, "number_of_fragments": 2},
     },
 }
 
@@ -150,16 +151,20 @@ def build_snippet(hit: dict[str, Any], locale: str = "fr") -> str:
     """Extrait dans la langue de l'interface : surlignage si la requête y a matché,
     sinon les mêmes versets que ceux trouvés dans l'autre langue (alignement par marqueurs),
     sinon le début du texte — les hadiths, courts, y sont cités quasiment entiers."""
-    user_field = "text_ar" if locale == "ar" else "text_fr"
-    other_field = "text_fr" if locale == "ar" else "text_ar"
+    # langue d'affichage -> champ privilégié ; le repli évite les trous pour les
+    # documents sans texte dans la langue (102 hadiths sans anglais dans la source)
+    user_fields = {"ar": ["text_ar", "text_fr"], "en": ["text_en", "text_fr"], "fr": ["text_fr"]}
+    chain = user_fields.get(locale, ["text_fr"])
+    user_field = next((f for f in chain if hit["_source"].get(f)), chain[-1])
     highlights = hit.get("highlight", {})
     source = hit["_source"]
     user_text: str = source.get(user_field) or ""
     if highlights.get(user_field):
         return " … ".join(_honest_fragment(f, user_text) for f in highlights[user_field])
     fragments = []
-    for field in (other_field, "text", "text.ar" if locale == "ar" else "text.fr"):
-        fragments.extend(highlights.get(field) or [])
+    for field in ("text_ar", "text_fr", "text_en", "text", "text.ar", "text.fr"):
+        if field != user_field:
+            fragments.extend(highlights.get(field) or [])
     numbers = _verse_numbers(fragments)
     if numbers and user_text:
         verses = _verses_of(user_text, locale)
@@ -179,7 +184,8 @@ def build_snippet(hit: dict[str, Any], locale: str = "fr") -> str:
 
 def to_hit(hit: dict[str, Any], score: float, match: str, locale: str = "fr") -> Hit:
     source = hit["_source"]
-    title = source.get("title_ar") if locale == "ar" and source.get("title_ar") else source["title"]
+    localized = {"ar": "title_ar", "en": "title_en"}.get(locale)
+    title = source.get(localized) if localized and source.get(localized) else source["title"]
     return Hit(
         id=hit["_id"],
         kind=source["kind"],

@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 const LABELS = {
   fr: { arabic: 'Arabe', french: 'Français', hadiths: 'hadiths', book: 'Livre', back: 'Tous les recueils' },
   ar: { arabic: 'العربية', french: 'الفرنسية', hadiths: 'حديث', book: 'كتاب', back: 'كل الكتب' },
-  en: { arabic: 'Arabic', french: 'French', hadiths: 'hadiths', book: 'Book', back: 'All collections' },
+  en: { arabic: 'Arabic', french: 'English', hadiths: 'hadiths', book: 'Book', back: 'All collections' },
 }
 
 export default async function HadithBookPage({ params }: Params) {
@@ -64,6 +64,7 @@ export default async function HadithBookPage({ params }: Params) {
         nameFr={data.nameFr}
         nameAr={data.nameAr}
         hadiths={data.hadiths}
+        translationLang={lang === 'en' ? 'en' : 'fr'}
         labels={labels}
       />
     </div>
