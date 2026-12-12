@@ -32,6 +32,7 @@ def main() -> int:
     for book, data in snapshot["books"].items():
         name_fr, name_ar = BOOK_NAMES.get(book, (book, book))
         details = data["metadata"]["section_details"]
+        names_en = data["metadata"].get("sections", {})
         # sections triées par numéro, bornes globales ; la section 0 est vide dans la source
         sections = []
         for key in sorted(details, key=lambda k: int(k)):
@@ -75,6 +76,8 @@ def main() -> int:
             (OUT / f"{book}-{section['n']}.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
             section["count"] = len(hadiths)
             total_written += len(hadiths)
+        for section in sections:
+            section["nameEn"] = names_en.get(str(section["n"])) or None
         index[book] = {"nameFr": name_fr, "nameAr": name_ar, "sections": [s for s in sections if s.get("count")]}
 
     (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")

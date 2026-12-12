@@ -9,11 +9,12 @@ type Props = {
   nameFr: string
   nameAr: string
   hadiths: Hadith[]
+  bookName?: string
   translationLang: 'fr' | 'en'
   labels: { arabic: string; french: string; hadiths: string; book: string }
 }
 
-export function HadithReader({ nameFr, nameAr, section, hadiths, translationLang, labels }: Props) {
+export function HadithReader({ nameFr, nameAr, section, bookName, hadiths, translationLang, labels }: Props) {
   // traduction selon la langue d'interface, repli français si l'anglais manque (102 hadiths)
   const trans = (h: Hadith) => (translationLang === 'en' && h.en ? h.en : h.fr)
   const [showAr, setShowAr] = useState(true)
@@ -60,7 +61,8 @@ export function HadithReader({ nameFr, nameAr, section, hadiths, translationLang
           {nameAr}
         </p>
         <p className="mt-2 text-sm text-muted">
-          {labels.book} {section} · {hadiths.length} {labels.hadiths}
+          {labels.book} {section}
+          {bookName ? <span className="italic"> — {bookName}</span> : null} · {hadiths.length} {labels.hadiths}
         </p>
       </header>
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { localePath } from '@/lib/paths'
 import indexData from '@/content/hadiths/index.json'
+import { HADITH_BOOK_NAMES } from '@/content/hadith-book-names'
 
 type Params = { params: Promise<{ lang: string }> }
 
@@ -47,18 +48,27 @@ export default async function HadithsIndexPage({ params }: Params) {
                   {collection.sections.length} {labels.books} · {total.toLocaleString('fr')} {labels.hadiths}
                 </p>
               </header>
-              <ol className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8">
-                {collection.sections.map((section) => (
-                  <li key={section.n}>
-                    <Link
-                      href={localePath(lang as 'fr', `islam/hadiths/${key}/${section.n}`)}
-                      className="flex h-10 items-center justify-center rounded-lg border border-line/50 bg-paper/60 text-sm font-medium text-ink transition-colors hover:border-forest-600 hover:bg-forest-50 hover:text-forest-800"
-                      title={`${labels.book} ${section.n} — ${section.count} ${labels.hadiths}`}
-                    >
-                      {section.n}
-                    </Link>
-                  </li>
-                ))}
+              <ol className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {collection.sections.map((section) => {
+                  const editorial = HADITH_BOOK_NAMES[key]?.[section.n]
+                  const bookName = lang === 'ar' ? editorial?.[1] : lang === 'en' ? (section as { nameEn?: string }).nameEn : editorial?.[0]
+                  return (
+                    <li key={section.n}>
+                      <Link
+                        href={localePath(lang as 'fr', `islam/hadiths/${key}/${section.n}`)}
+                        className="flex items-center gap-2.5 rounded-lg border border-line/50 bg-paper/60 px-3 py-2 transition-colors hover:border-forest-600 hover:bg-forest-50"
+                        title={`${labels.book} ${section.n} — ${section.count} ${labels.hadiths}`}
+                      >
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest-800 text-xs font-semibold text-ivory">
+                          {section.n}
+                        </span>
+                        <span lang={lang === 'ar' ? 'ar' : undefined} dir={lang === 'ar' ? 'rtl' : undefined} className={`min-w-0 flex-1 truncate text-sm text-ink group-hover:text-forest-800${lang === 'ar' ? ' font-arabic' : ''}`}>
+                          {bookName ?? `${labels.book} ${section.n}`}
+                        </span>
+                      </Link>
+                    </li>
+                  )
+                })}
               </ol>
             </section>
           )

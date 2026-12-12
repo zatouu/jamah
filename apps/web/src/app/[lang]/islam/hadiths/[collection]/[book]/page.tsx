@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { HadithReader } from '@/components/hadith-reader'
 import { localePath } from '@/lib/paths'
 import indexData from '@/content/hadiths/index.json'
+import { HADITH_BOOK_NAMES } from '@/content/hadith-book-names'
 
 type Params = { params: Promise<{ lang: string; collection: string; book: string }> }
 type CollectionKey = keyof typeof indexData
@@ -50,6 +51,11 @@ export default async function HadithBookPage({ params }: Params) {
   if (!data) notFound()
 
   const labels = LABELS[lang as keyof typeof LABELS] ?? LABELS.fr
+  // nom du livre : arabe et français de la couche éditoriale (brouillon à valider),
+  // anglais des métadonnées de la source
+  const editorial = HADITH_BOOK_NAMES[collection]?.[n]
+  const sectionMeta = valid ? (indexData[collection as CollectionKey].sections.find((sec) => sec.n === n) as { nameEn?: string } | undefined) : undefined
+  const bookName = lang === 'ar' ? editorial?.[1] : lang === 'en' ? sectionMeta?.nameEn : editorial?.[0]
 
   return (
     <div className="container-page max-w-3xl pb-16">
@@ -64,6 +70,7 @@ export default async function HadithBookPage({ params }: Params) {
         nameFr={data.nameFr}
         nameAr={data.nameAr}
         hadiths={data.hadiths}
+        bookName={bookName}
         translationLang={lang === 'en' ? 'en' : 'fr'}
         labels={labels}
       />
