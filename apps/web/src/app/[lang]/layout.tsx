@@ -4,6 +4,7 @@ import { Amiri, Inter, Noto_Naskh_Arabic, Source_Serif_4 } from 'next/font/googl
 import { getDirection, isLocale, locales, ogLocales } from '@/i18n/config'
 import { getSiteContent } from '@/content/site-content'
 import { SiteHeader } from '@/components/site-header'
+import { PwaRegister } from '@/components/pwa-register'
 import { SiteFooter } from '@/components/site-footer'
 import { localizedAlternates, siteUrl } from '@/lib/site'
 import { jsonLdScript, siteJsonLd } from '@/lib/structured-data'
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: { default: meta.title, template: `%s — ${meta.siteName}` },
     description: meta.description,
     alternates: localizedAlternates(lang),
+    icons: { apple: '/icons/apple-touch-icon.png' },
     openGraph: {
       type: 'website',
       siteName: meta.siteName,
@@ -66,6 +68,7 @@ export default async function LocaleLayout({ children, params }: Params & { chil
         <SiteHeader locale={lang} dict={dict} />
         <main id="main">{children}</main>
         <SiteFooter locale={lang} dict={dict} contact={content.contact} />
+        <PwaRegister />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(siteJsonLd(lang, dict)) }} />
       </body>
     </html>
