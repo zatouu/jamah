@@ -30,6 +30,15 @@
   `SEARCH_API_URL` optionnel (vide = la page de recherche annonce « bientôt »).
 - Versions de dépendances épinglées. Pas de nouvelle dépendance npm sans mettre à jour `package-lock.json` (la CI fait `npm ci`).
 
+## Contenu trilingue (12/12/2026)
+
+Coran (ar/fr/**en Sahih International**/translittération) et hadiths Bukhari+Muslim (ar/fr/**en** — 102 sans
+anglais dans la source, repli français) : lecteurs et recherche localisés selon `locale` (fr/ar/en) — la couche
+de traduction des lecteurs suit la langue d'interface. Index `text_en`/`title_en` (analyseur `jamah_en`).
+Instantanés : `py -m indexing.fetch_quran` / `fetch_hadith` (en.sahih, en.transliteration, éditions eng-).
+Rechargement index : bulk versionné (`data/jamah-es-bulk-vN.jsonl.gz`, régénéré par `indexing.reindex_multilang`,
+vecteurs réutilisés tant que `text`/`title` ne changent pas) — charger **sur `/jamah-content/_bulk`** par lots de 400.
+
 ## Guide des rédacteurs
 - `apps/web/src/content/guide-redaction.md` (non technique), publié tel quel sur `/fr/guide-redaction` (hors menu,
   `noindex`, rendu par `src/lib/markdown.ts` : tableaux, code, ancres GitHub). Toute évolution visible dans Directus ou sur le site (collection, champ,
