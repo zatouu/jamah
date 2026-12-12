@@ -158,6 +158,14 @@ jobs:
           trap 'docker logout ghcr.io >/dev/null' EXIT
           compose pull web
           compose up -d
+          # Les images search/elasticsearch sont construites sur la VM : sans reconstruction explicite,
+          # le conteneur garderait l'ancien code malgré la synchronisation des sources (strict_dynamic_mapping).
+          sum=$(find services/search infra/elasticsearch -type f ! -path '*__pycache__*' -exec sha256sum {} + | sort | sha256sum)
+          if [ "$sum" != "$(cat data/.search.sha 2>/dev/null)" ]; then
+            compose --profile search build search elasticsearch
+            compose --profile search up -d
+            echo "$sum" > data/.search.sha
+          fi
           # Directus ne recharge ses extensions qu'au démarrage
           sum=$(find cms/extensions -type f -exec sha256sum {} + | sort | sha256sum)
           if [ "$sum" != "$(cat data/.extensions.sha 2>/dev/null)" ]; then
