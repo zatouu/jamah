@@ -27,8 +27,8 @@ HIGHLIGHT: dict[str, Any] = {
         "text": {"fragment_size": 180, "number_of_fragments": 2},
         "text.ar": {"fragment_size": 180, "number_of_fragments": 2},
         "text.fr": {"fragment_size": 180, "number_of_fragments": 2},
-        "text_fr": {"fragment_size": 180, "number_of_fragments": 2},
-        "text_ar": {"fragment_size": 180, "number_of_fragments": 2},
+        "text_fr": {"fragment_size": 320, "number_of_fragments": 2},
+        "text_ar": {"fragment_size": 320, "number_of_fragments": 2},
     },
 }
 
@@ -126,6 +126,26 @@ def _verses_of(text: str, locale: str) -> list[tuple[int, str]]:
     return verses
 
 
+_SENTENCE_END = tuple(".!?”»؟…۔")
+
+
+def _honest_fragment(fragment: str, full_text: str = "") -> str:
+    """Un fragment coupé en plein milieu doit le montrer. La comparaison avec le texte
+    source distingue une vraie coupure d'un extrait complet qui finirait sans point."""
+    plain = fragment.replace(MARK_START, "").replace(MARK_END, "").strip()
+    out = fragment.strip()
+    if not plain:
+        return out
+    source = full_text.strip()
+    starts_text = bool(source) and len(plain) >= 12 and source.startswith(plain[:12])
+    ends_text = bool(source) and len(plain) >= 12 and source.endswith(plain[-12:])
+    if not starts_text and (plain[0].islower() or plain[0] in ",;:" or (source and not source.startswith(plain[:12]))):
+        out = "… " + out
+    if not ends_text and not plain.endswith(_SENTENCE_END):
+        out = out + " …"
+    return out
+
+
 def build_snippet(hit: dict[str, Any], locale: str = "fr") -> str:
     """Extrait dans la langue de l'interface : surlignage si la requête y a matché,
     sinon les mêmes versets que ceux trouvés dans l'autre langue (alignement par marqueurs),
@@ -133,10 +153,10 @@ def build_snippet(hit: dict[str, Any], locale: str = "fr") -> str:
     user_field = "text_ar" if locale == "ar" else "text_fr"
     other_field = "text_fr" if locale == "ar" else "text_ar"
     highlights = hit.get("highlight", {})
-    if highlights.get(user_field):
-        return " … ".join(highlights[user_field])
     source = hit["_source"]
     user_text: str = source.get(user_field) or ""
+    if highlights.get(user_field):
+        return " … ".join(_honest_fragment(f, user_text) for f in highlights[user_field])
     fragments = []
     for field in (other_field, "text", "text.ar" if locale == "ar" else "text.fr"):
         fragments.extend(highlights.get(field) or [])
@@ -152,7 +172,7 @@ def build_snippet(hit: dict[str, Any], locale: str = "fr") -> str:
     for field in ("text", "text.ar", "text.fr"):
         legacy = hit.get("highlight", {}).get(field)
         if legacy:
-            return " … ".join(legacy)
+            return " … ".join(_honest_fragment(f, source.get("text", "")) for f in legacy)
     text: str = source.get("text", "")
     return _truncate(text)
 
