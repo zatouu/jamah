@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 type Verse = { n: number; ar: string; fr: string; tr: string; juz: number }
 type Props = {
@@ -21,6 +21,41 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
   const [showAr, setShowAr] = useState(true)
   const [showFr, setShowFr] = useState(true)
   const [showTr, setShowTr] = useState(false)
+  const [highlight, setHighlight] = useState<[number, number] | null>(null)
+
+  // Arrivée depuis la recherche (#v42, éventuellement ?passage=42-44) : on surligne
+  // le passage visé dans les trois rendus et on corrige le défilement une fois les
+  // polices chargées — l'ancre native du navigateur se calcule avant elles, sur une
+  // hauteur de lignes provisoire, et tombe à côté.
+  useEffect(() => {
+    const parse = (): [number, number] | null => {
+      const m = window.location.hash.match(/^#v(\d+)$/)
+      if (!m) return null
+      const start = Number(m[1])
+      const range = new URLSearchParams(window.location.search).get('passage')?.match(/^(\d+)-(\d+)$/)
+      if (range && Number(range[1]) === start) return [start, Math.max(start, Number(range[2]))]
+      return [start, start]
+    }
+    const apply = () => setHighlight(parse())
+    apply()
+    window.addEventListener('hashchange', apply)
+    let corrected = false
+    const correctScroll = () => {
+      if (corrected) return
+      corrected = true
+      const m = window.location.hash.match(/^#v(\d+)$/)
+      const el = m && document.getElementById(`v${m[1]}`)
+      if (el && Math.abs(el.getBoundingClientRect().top - 128) > 90) {
+        el.scrollIntoView({ block: 'start' })
+      }
+    }
+    document.fonts?.ready.then(() => correctScroll()).catch(() => {})
+    const fallback = window.setTimeout(correctScroll, 1500)
+    return () => {
+      window.removeEventListener('hashchange', apply)
+      window.clearTimeout(fallback)
+    }
+  }, [])
 
   const toggle = (key: 'ar' | 'fr' | 'tr') => {
     if (key === 'ar') setShowAr((v) => !v)
@@ -31,6 +66,8 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
     `rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
       active ? 'border-forest-700 bg-forest-800 text-ivory' : 'border-line bg-paper/70 text-ink/70 hover:border-forest-600'
     }`
+  const inHighlight = (n: number) => highlight !== null && n >= highlight[0] && n <= highlight[1]
+  const hl = (n: number) => (inHighlight(n) ? ' rounded bg-ochre/25 box-decoration-clone transition-colors' : '')
 
   return (
     <div>
@@ -67,7 +104,7 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
         <section aria-label={labels.arabic} className="mt-8">
           <p lang="ar" dir="rtl" className="text-justify font-display text-[1.55rem] leading-[2.6] text-ink md:text-[1.8rem]">
             {verses.map((v) => (
-              <span key={v.n} id={`v${v.n}`}>
+              <span key={v.n} id={`v${v.n}`} className={`scroll-mt-32${hl(v.n)}`}>
                 {v.ar}{' '}
                 <span className="inline-grid size-7 translate-y-1 place-items-center rounded-full border border-ochre/50 align-middle text-[0.85rem] text-ochre">
                   {toArabicDigits(v.n)}
@@ -82,7 +119,7 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
         <section aria-label={labels.transliteration} className="mt-8 rounded-[1.25rem] border border-line/70 bg-paper/50 p-5">
           <p className="text-[1.05rem] italic leading-[2.1] text-ink/85">
             {verses.map((v) => (
-              <span key={v.n}>
+              <span key={v.n} className={hl(v.n)}>
                 <a href={`#v${v.n}`} className="font-display text-[0.8rem] not-italic text-ochre">
                   [{v.n}]
                 </a>{' '}
@@ -97,7 +134,7 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
         <section aria-label={labels.french} className="mt-8">
           <p className="text-[1.05rem] leading-[2] text-ink/90">
             {verses.map((v) => (
-              <span key={v.n}>
+              <span key={v.n} className={hl(v.n)}>
                 <a href={`#v${v.n}`} className="font-display text-[0.8rem] text-ochre">
                   [{v.n}]
                 </a>{' '}

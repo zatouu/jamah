@@ -158,7 +158,7 @@ function SearchResults({ result, dict, lang }: { result: SearchResult; dict: Dic
 
 function ResultCard({ hit, dict, lang }: { hit: SearchHit; dict: Dictionary; lang: string }) {
   const derived = deriveReadingTarget(hit)
-  const href = safeHitHref(hit.url, hit.anchor) ?? (derived ? localePath(lang as never, derived.path) + (derived.anchor ? `#${derived.anchor}` : '') : null)
+  const href = safeHitHref(hit.url, hit.anchor) ?? (derived ? localePath(lang as never, derived.path) + (derived.query ? `?${derived.query}` : '') + (derived.anchor ? `#${derived.anchor}` : '') : null)
   const isArabic = hit.lang === 'ar'
   const title = <span className="font-display text-lg text-forest-900">{hit.title}</span>
   return (

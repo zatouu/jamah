@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 type Hadith = { n: number; ar: string; fr: string }
 type Props = {
@@ -15,6 +15,23 @@ type Props = {
 export function HadithReader({ nameFr, nameAr, section, hadiths, labels }: Props) {
   const [showAr, setShowAr] = useState(true)
   const [showFr, setShowFr] = useState(true)
+
+  // Arrivée depuis la recherche (#h2751) : correction du défilement après chargement
+  // des polices — l'ancre native se calcule sur une hauteur provisoire.
+  useEffect(() => {
+    if (!/^#h\d+$/.test(window.location.hash)) return
+    const el = document.getElementById(window.location.hash.slice(1))
+    if (!el) return
+    let corrected = false
+    const correctScroll = () => {
+      if (corrected) return
+      corrected = true
+      if (Math.abs(el.getBoundingClientRect().top - 128) > 90) el.scrollIntoView({ block: 'start' })
+    }
+    document.fonts?.ready.then(() => correctScroll()).catch(() => {})
+    const fallback = window.setTimeout(correctScroll, 1500)
+    return () => window.clearTimeout(fallback)
+  }, [])
 
   const pill = (active: boolean) =>
     `rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
@@ -49,7 +66,7 @@ export function HadithReader({ nameFr, nameAr, section, hadiths, labels }: Props
           <li
             key={hadith.n}
             id={`h${hadith.n}`}
-            className="scroll-mt-32 rounded-panel border border-line/50 bg-paper/60 p-5 target:border-forest-600 target:bg-forest-50/60"
+            className="scroll-mt-32 rounded-panel border border-line/50 bg-paper/60 p-5 transition-colors target:border-ochre/70 target:bg-ochre/15 target:shadow-md"
           >
             <div className="mb-3 flex items-center gap-2">
               <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-full bg-forest-800 px-2 text-sm font-semibold text-ivory">

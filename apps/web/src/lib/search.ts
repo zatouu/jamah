@@ -74,9 +74,12 @@ export function safeHitHref(url: string | null | undefined, anchor?: string | nu
 }
 
 /** Déduit la cible de lecture depuis l'identifiant (ex. quran:17:23-30 → islam/coran/17 ancre v23). */
-export function deriveReadingTarget(hit: { id: string }): { path: string; anchor: string | null } | null {
-  const quran = hit.id.match(/^quran:(\d+):(\d+)/)
-  if (quran) return { path: `islam/coran/${quran[1]}`, anchor: `v${quran[2]}` }
+export function deriveReadingTarget(hit: { id: string }): { path: string; anchor: string | null; query?: string } | null {
+  const quran = hit.id.match(/^quran:(\d+):(\d+)(?:-(\d+))?/)
+  if (quran) {
+    const query = quran[3] && Number(quran[3]) > Number(quran[2]) ? `passage=${quran[2]}-${quran[3]}` : undefined
+    return { path: `islam/coran/${quran[1]}`, anchor: `v${quran[2]}`, query }
+  }
   const hadith = hit.id.match(/^hadith:(bukhari|muslim):(\d+(?:\.\d+)?)$/)
   if (hadith) {
     const number = Math.floor(Number(hadith[2]))
