@@ -11,7 +11,7 @@ type Props = {
   verseCount: number
   bismillah: string | null
   verses: Verse[]
-  labels: { arabic: string; french: string; transliteration: string; verses: string }
+  labels: { arabic: string; french: string; transliteration: string; verses: string; tr: string; fr: string }
 }
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
@@ -95,9 +95,13 @@ export function QuranReader({ nameFr, nameAr, revelation, verseCount, bismillah,
       </header>
 
       {bismillah && (
-        <p className="mt-8 text-center font-display text-2xl leading-relaxed text-forest-900" lang="ar" dir="rtl">
-          {bismillah}
-        </p>
+        <div className="mt-8 text-center">
+          <p className="font-display text-2xl leading-relaxed text-forest-900" lang="ar" dir="rtl">
+            {bismillah}
+          </p>
+          {showTr && <p className="mt-1 text-sm italic text-ink/70">{labels.tr}</p>}
+          {showFr && <p className="mt-1 text-sm text-ink/80">{labels.fr}</p>}
+        </div>
       )}
 
       {showTr ? (

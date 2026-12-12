@@ -36,11 +36,15 @@ export default async function SurahPage({ params }: Params) {
   const data = Number.isInteger(n) && n >= 1 && n <= 114 ? await loadSurah(n) : null
   if (!data) notFound()
 
+  const frBismillah = {
+    tr: 'Bismillaahir Rahmaanir Raheem',
+    fr: 'Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.',
+  }
   const labels = {
-    fr: { arabic: 'Arabe', french: 'Français', transliteration: 'Translittération', verses: 'versets', back: 'Toutes les sourates' },
-    ar: { arabic: 'العربية', french: 'الفرنسية', transliteration: 'النطق', verses: 'آية', back: 'كل السور' },
-    en: { arabic: 'Arabic', french: 'French', transliteration: 'Transliteration', verses: 'verses', back: 'All surahs' },
-  }[lang as 'fr' | 'ar' | 'en'] ?? { arabic: 'Arabe', french: 'Français', transliteration: 'Translittération', verses: 'versets', back: 'Toutes les sourates' }
+    fr: { arabic: 'Arabe', french: 'Français', transliteration: 'Translittération', verses: 'versets', back: 'Toutes les sourates', ...frBismillah },
+    ar: { arabic: 'العربية', french: 'الفرنسية', transliteration: 'النطق', verses: 'آية', back: 'كل السور', ...frBismillah },
+    en: { arabic: 'Arabic', french: 'French', transliteration: 'Transliteration', verses: 'verses', back: 'All surahs', ...frBismillah },
+  }[lang as 'fr' | 'ar' | 'en'] ?? { arabic: 'Arabe', french: 'Français', transliteration: 'Translittération', verses: 'versets', back: 'Toutes les sourates', ...frBismillah }
 
   return (
     <div className="container-page max-w-3xl pb-16">
