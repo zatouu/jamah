@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { MenuIcon } from './icons'
 
 export type NavItem = { href: string; label: string; children: { href: string; label: string }[] }
@@ -101,7 +102,7 @@ export function MobileNav({ items, labels }: Props) {
         )}
       </button>
 
-      {open && (
+      {open && createPortal(
         <div className="fixed inset-x-0 bottom-0 top-16 z-40 bg-ink/30" onClick={() => setOpen(false)}>
           <nav
             id="mobile-nav"
@@ -142,7 +143,8 @@ export function MobileNav({ items, labels }: Props) {
               ))}
             </ul>
           </nav>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   )
