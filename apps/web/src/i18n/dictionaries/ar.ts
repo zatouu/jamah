@@ -373,7 +373,7 @@ export const ar: Dictionary = {
     tagline: 'منصة تحريرية ووثائقية لجماعة سير العبيد.',
     editorial: 'يُنشر كل نص بمراجعه بعد المراجعة التحريرية.',
     explore: 'استكشف',
-    reading: { quran: 'قراءة القرآن', hadiths: 'كتب الحديث' },
+    reading: { quran: 'قراءة القرآن', hadiths: 'كتب الحديث', memorize: 'الحفظ' },
     rights: 'جميع الحقوق محفوظة.',
   },
 }

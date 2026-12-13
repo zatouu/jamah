@@ -29,6 +29,11 @@ export function SiteFooter({ locale, dict, contact }: { locale: Locale; dict: Di
                 {dict.footer.reading.hadiths}
               </Link>
             </li>
+            <li>
+              <Link href={localePath(locale, 'memorisation')} className="font-medium text-forest-800 transition-colors hover:text-forest-900">
+                {dict.footer.reading.memorize}
+              </Link>
+            </li>
             {sections.map((slug) => (
               <li key={slug}>
                 <Link href={localePath(locale, slug)} className="text-ink/80 transition-colors hover:text-forest-700">

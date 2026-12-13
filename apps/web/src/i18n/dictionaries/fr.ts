@@ -369,7 +369,7 @@ export const fr = {
     tagline: 'Plateforme éditoriale et documentaire de la Jamah Sayroul Abad.',
     editorial: 'Chaque texte est publié avec ses références, après vérification éditoriale.',
     explore: 'Explorer',
-    reading: { quran: 'Lire le Coran', hadiths: 'Recueils de hadiths' },
+    reading: { quran: 'Lire le Coran', hadiths: 'Recueils de hadiths', memorize: 'Mémorisation' },
     rights: 'Tous droits réservés.',
   },
 }

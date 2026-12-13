@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { QuranReader } from '@/components/quran-reader'
 import { Breadcrumb } from '@/components/breadcrumb'
+import { hifzLabels } from '@/lib/hifz/labels'
 import { localePath } from '@/lib/paths'
 import Link from 'next/link'
 import indexData from '@/content/quran/index.json'
@@ -63,6 +64,14 @@ export default async function SurahPage({ params }: Params) {
           { label: `${data.surah}. ${data.nameFr}` },
         ]}
       />
+      <div className="mt-3 flex justify-end">
+        <Link
+          href={`${localePath(lang as 'fr', 'memorisation')}?surah=${data.surah}`}
+          className="rounded-full border border-ochre/60 bg-ochre-soft/60 px-4 py-1.5 text-sm font-medium text-ochre transition-colors hover:bg-ochre-soft"
+        >
+          {hifzLabels(lang as 'fr').memorizeThis}
+        </Link>
+      </div>
       <QuranReader
         surah={data.surah}
         nameFr={data.nameFr}
