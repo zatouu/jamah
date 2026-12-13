@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
 import { HadithReader } from '@/components/hadith-reader'
 import { localePath } from '@/lib/paths'
 import indexData from '@/content/hadiths/index.json'

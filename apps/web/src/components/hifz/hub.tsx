@@ -50,23 +50,29 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
   }, [])
 
   useEffect(() => {
-    refresh()
-  }, [refresh])
-
-  // ouverture directe avec ?surah=N (depuis la page de lecture)
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    const wanted = new URLSearchParams(window.location.search).get('surah')
-    if (!wanted) return
-    const meta = surahIndex.find((s) => s.surah === Number(wanted))
-    if (!meta) return
-    const existing = plans.find((p) => p.kind === 'quran' && p.ref === meta.surah)
-    if (existing) startSession(existing)
-    else setView({ kind: 'pace', surah: meta })
-    // nettoie l'URL pour ne pas relancer la création au retour
-    window.history.replaceState(null, '', window.location.pathname)
+    let cancelled = false
+    Promise.all([hifzStore.plans(), hifzStore.entries()]).then(([p, e]) => {
+      if (cancelled) return
+      const sorted = p.sort((a, b) => b.touchedAt - a.touchedAt)
+      setPlans(sorted)
+      setEntries(e)
+      setLoading(false)
+      // ouverture directe avec ?surah=N (depuis la page de lecture) — traitée une fois
+      // les données chargées, dans cette callback asynchrone
+      const wanted = new URLSearchParams(window.location.search).get('surah')
+      if (!wanted) return
+      window.history.replaceState(null, '', window.location.pathname)
+      const meta = surahIndex.find((s) => s.surah === Number(wanted))
+      if (!meta) return
+      const existing = sorted.find((pl) => pl.kind === 'quran' && pl.ref === meta.surah)
+      if (existing) startSession(existing, e)
+      else setView({ kind: 'pace', surah: meta })
+    })
+    return () => {
+      cancelled = true
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading])
+  }, [])
 
   const dueByPlan = useMemo(() => {
     const map = new Map<string, number>()
@@ -99,14 +105,15 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
     }))
   }
 
-  async function startSession(plan: Plan) {
+  async function startSession(plan: Plan, entriesOverride?: Entry[]) {
     const data = await loadSurah(plan.ref)
     if (!data) return
     const all = segmentsOf(data)
     // révisions dues d'abord (la tradition : la révision avant la leçon nouvelle),
     // puis les versets nouveaux du jour selon le rythme choisi
+    const source = entriesOverride ?? entries
     const dueKeys = new Set(
-      entries.filter((e) => e.kind === plan.kind && e.ref === plan.ref && isDueToday(e.due)).map((e) => e.n)
+      source.filter((e) => e.kind === plan.kind && e.ref === plan.ref && isDueToday(e.due)).map((e) => e.n)
     )
     const reviews = all.filter((s) => dueKeys.has(s.n))
     const fresh = plan.position <= plan.total ? all.slice(plan.position - 1, plan.position - 1 + plan.pace) : []
