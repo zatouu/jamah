@@ -209,6 +209,7 @@ function ChildPage(page: PageData & { child: string }) {
                 <ContactDetails contact={content.contact} dict={dict} className="mt-3" />
               </section>
             )}
+            {path === 'bibliotheque/coran-hadith' && <ReadingCorner locale={lang} />}
             {isVideoPage && <VideoCatalog dict={dict} videos={videos} />}
             <DocumentList documents={documents} dict={dict} locale={lang} />
             {!published && <ExpectedContent kinds={expectedContent(slug, child)} dict={dict} />}
@@ -235,5 +236,55 @@ function ChildPage(page: PageData & { child: string }) {
         </article>
       </div>
     </div>
+  )
+}
+
+/* ---------- Coin lecture : accès direct aux textes de référence ---------- */
+
+const READING_LABELS = {
+  fr: {
+    title: 'Lecture des textes',
+    quran: 'Le Coran',
+    quranDesc: 'Les 114 sourates en arabe, traduction et translittération.',
+    hadiths: 'Recueils de hadiths',
+    hadithsDesc: 'Sahih al-Bukhari et Sahih Muslim, livre par livre.',
+    open: 'Ouvrir',
+  },
+  ar: {
+    title: 'قراءة النصوص',
+    quran: 'القرآن الكريم',
+    quranDesc: '١١٤ سورة بالعربية والترجمة والنطق.',
+    hadiths: 'كتب الحديث',
+    hadithsDesc: 'صحيح البخاري وصحيح مسلم، كتابا كتابا.',
+    open: 'افتح',
+  },
+  en: {
+    title: 'Reading the texts',
+    quran: 'The Quran',
+    quranDesc: 'The 114 surahs in Arabic, with translation and transliteration.',
+    hadiths: 'Hadith collections',
+    hadithsDesc: 'Sahih al-Bukhari and Sahih Muslim, book by book.',
+    open: 'Open',
+  },
+} as const
+
+function ReadingCorner({ locale }: { locale: Locale }) {
+  const l = READING_LABELS[locale] ?? READING_LABELS.fr
+  const entries = [
+    { href: localePath(locale, 'islam/coran'), title: l.quran, desc: l.quranDesc },
+    { href: localePath(locale, 'islam/hadiths'), title: l.hadiths, desc: l.hadithsDesc },
+  ]
+  return (
+    <section aria-label={l.title} className="grid gap-4 md:grid-cols-2">
+      {entries.map((entry) => (
+        <Link key={entry.href} href={entry.href} className="group rounded-card bg-forest-800 p-5 text-ivory shadow-soft transition-colors hover:bg-forest-900">
+          <span className="flex items-center justify-between gap-3">
+            <span className="font-display text-xl">{entry.title}</span>
+            <span className="rounded-full border border-ivory/40 px-3 py-1 text-xs transition-colors group-hover:border-ivory">{l.open}</span>
+          </span>
+          <span className="mt-2 block text-sm leading-relaxed text-ivory/80">{entry.desc}</span>
+        </Link>
+      ))}
+    </section>
   )
 }

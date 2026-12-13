@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { localePath } from '@/lib/paths'
 import indexData from '@/content/quran/index.json'
 import { SURAH_NAME_MEANINGS_FR } from '@/content/surah-names-fr'
+import { Breadcrumb } from '@/components/breadcrumb'
 
 type Params = { params: Promise<{ lang: string }> }
 
@@ -15,9 +16,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const LABELS = {
-  fr: { title: 'Le Coran', subtitle: '114 sourates — lecture en arabe, français et translittération', verses: 'versets', meccan: 'mecquoise', medinan: 'médinoise' },
-  ar: { title: 'القرآن الكريم', subtitle: '١١٤ سورة — بالعربية والفرنسية والنطق', verses: 'آية', meccan: 'مكية', medinan: 'مدنية' },
-  en: { title: 'The Quran', subtitle: '114 surahs — read in Arabic, French and transliteration', verses: 'verses', meccan: 'Meccan', medinan: 'Medinan' },
+  fr: { home: 'Accueil', crumb: 'Fil d’Ariane', title: 'Le Coran', subtitle: '114 sourates — lecture en arabe, français et translittération', verses: 'versets', meccan: 'mecquoise', medinan: 'médinoise' },
+  ar: { home: 'الرئيسية', crumb: 'مسار التنقل', title: 'القرآن الكريم', subtitle: '١١٤ سورة — بالعربية والفرنسية والنطق', verses: 'آية', meccan: 'مكية', medinan: 'مدنية' },
+  en: { home: 'Home', crumb: 'Breadcrumb', title: 'The Quran', subtitle: '114 surahs — read in Arabic, French and transliteration', verses: 'verses', meccan: 'Meccan', medinan: 'Medinan' },
 }
 
 export default async function CoranIndexPage({ params }: Params) {
@@ -26,6 +27,11 @@ export default async function CoranIndexPage({ params }: Params) {
 
   return (
     <div className="container-page max-w-5xl pb-16">
+      <Breadcrumb
+        label={labels.crumb}
+        items={[{ label: labels.home, href: localePath(lang as 'fr', '') }, { label: labels.title }]}
+      />
+
       <header className="pt-8 text-center">
         <h1 className="font-serif text-3xl font-semibold text-ink">{labels.title}</h1>
         <p className="mt-2 text-sm text-muted">{labels.subtitle}</p>

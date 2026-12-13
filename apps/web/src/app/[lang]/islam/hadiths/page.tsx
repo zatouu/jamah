@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { localePath } from '@/lib/paths'
 import indexData from '@/content/hadiths/index.json'
 import { HADITH_BOOK_NAMES } from '@/content/hadith-book-names'
+import { Breadcrumb } from '@/components/breadcrumb'
 
 type Params = { params: Promise<{ lang: string }> }
 
@@ -15,9 +16,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const LABELS = {
-  fr: { title: 'Recueils de hadiths', subtitle: 'Lecture en arabe et français, livre par livre', books: 'livres', hadiths: 'hadiths', book: 'Livre' },
-  ar: { title: 'كتب الحديث', subtitle: 'بالعربية والفرنسية', books: 'كتاب', hadiths: 'حديث', book: 'كتاب' },
-  en: { title: 'Hadith collections', subtitle: 'Read in Arabic and French, book by book', books: 'books', hadiths: 'hadiths', book: 'Book' },
+  fr: { home: 'Accueil', crumb: 'Fil d’Ariane', title: 'Recueils de hadiths', subtitle: 'Lecture en arabe et français, livre par livre', books: 'livres', hadiths: 'hadiths', book: 'Livre' },
+  ar: { home: 'الرئيسية', crumb: 'مسار التنقل', title: 'كتب الحديث', subtitle: 'بالعربية والفرنسية', books: 'كتاب', hadiths: 'حديث', book: 'كتاب' },
+  en: { home: 'Home', crumb: 'Breadcrumb', title: 'Hadith collections', subtitle: 'Read in Arabic and French, book by book', books: 'books', hadiths: 'hadiths', book: 'Book' },
 }
 
 export default async function HadithsIndexPage({ params }: Params) {
@@ -27,6 +28,11 @@ export default async function HadithsIndexPage({ params }: Params) {
 
   return (
     <div className="container-page max-w-4xl pb-16">
+      <Breadcrumb
+        label={labels.crumb}
+        items={[{ label: labels.home, href: localePath(lang as 'fr', '') }, { label: labels.title }]}
+      />
+
       <header className="pt-8 text-center">
         <h1 className="font-serif text-3xl font-semibold text-ink">{labels.title}</h1>
         <p className="mt-2 text-sm text-muted">{labels.subtitle}</p>

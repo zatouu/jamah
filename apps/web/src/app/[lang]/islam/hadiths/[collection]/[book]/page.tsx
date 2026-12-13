@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Breadcrumb } from '@/components/breadcrumb'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { HadithReader } from '@/components/hadith-reader'
@@ -38,9 +39,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 const LABELS = {
-  fr: { arabic: 'Arabe', french: 'Français', hadiths: 'hadiths', book: 'Livre', back: 'Tous les recueils' },
-  ar: { arabic: 'العربية', french: 'الفرنسية', hadiths: 'حديث', book: 'كتاب', back: 'كل الكتب' },
-  en: { arabic: 'Arabic', french: 'English', hadiths: 'hadiths', book: 'Book', back: 'All collections' },
+  fr: { home: 'Accueil', crumb: 'Fil d’Ariane', arabic: 'Arabe', french: 'Français', hadiths: 'hadiths', book: 'Livre', back: 'Tous les recueils', hadithsTitle: 'Recueils de hadiths' },
+  ar: { home: 'الرئيسية', crumb: 'مسار التنقل', arabic: 'العربية', french: 'الفرنسية', hadiths: 'حديث', book: 'كتاب', back: 'كل الكتب', hadithsTitle: 'كتب الحديث' },
+  en: { home: 'Home', crumb: 'Breadcrumb', arabic: 'Arabic', french: 'English', hadiths: 'hadiths', book: 'Book', back: 'All collections', hadithsTitle: 'Hadith collections' },
 }
 
 export default async function HadithBookPage({ params }: Params) {
@@ -59,11 +60,14 @@ export default async function HadithBookPage({ params }: Params) {
 
   return (
     <div className="container-page max-w-3xl pb-16">
-      <nav className="pt-6 text-sm text-muted">
-        <Link href={localePath(lang as 'fr', 'islam/hadiths')} className="hover:text-forest-800">
-          ← {labels.back}
-        </Link>
-      </nav>
+      <Breadcrumb
+        label={labels.crumb}
+        items={[
+          { label: labels.home, href: localePath(lang as 'fr', '') },
+          { label: labels.hadithsTitle, href: localePath(lang as 'fr', 'islam/hadiths') },
+          { label: bookName ? `${labels.book} ${n} — ${bookName}` : `${labels.book} ${n}` },
+        ]}
+      />
       <HadithReader
         collection={data.collection}
         section={data.section}

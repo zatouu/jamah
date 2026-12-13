@@ -372,6 +372,7 @@ export const en: Dictionary = {
     tagline: 'Editorial and documentary platform of the Jamah Sayroul Abad.',
     editorial: 'Every text is published with its references, after editorial review.',
     explore: 'Explore',
+    reading: { quran: 'Read the Quran', hadiths: 'Hadith collections' },
     rights: 'All rights reserved.',
   },
 }

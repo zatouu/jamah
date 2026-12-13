@@ -19,6 +19,16 @@ export function SiteFooter({ locale, dict, contact }: { locale: Locale; dict: Di
         </div>
         <nav aria-label={dict.footer.explore}>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm sm:grid-cols-3">
+            <li>
+              <Link href={localePath(locale, 'islam/coran')} className="font-medium text-forest-800 transition-colors hover:text-forest-900">
+                {dict.footer.reading.quran}
+              </Link>
+            </li>
+            <li>
+              <Link href={localePath(locale, 'islam/hadiths')} className="font-medium text-forest-800 transition-colors hover:text-forest-900">
+                {dict.footer.reading.hadiths}
+              </Link>
+            </li>
             {sections.map((slug) => (
               <li key={slug}>
                 <Link href={localePath(locale, slug)} className="text-ink/80 transition-colors hover:text-forest-700">

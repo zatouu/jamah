@@ -2,14 +2,14 @@
    Stratégies : statique (_next, icônes) cache-first ; pages network-first
    avec repli cache (les textes lus restent consultables hors-ligne) ;
    API de recherche : réseau seul. */
-const VERSION = 'jamah-v1'
+const VERSION = 'jamah-v2'
 const STATIC_CACHE = `${VERSION}-static`
 const PAGES_CACHE = `${VERSION}-pages`
 const MAX_PAGES = 120
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(['/icons/icon-192.png', '/icons/icon-512.png'])).then(() => self.skipWaiting())
+    caches.open(STATIC_CACHE).then((cache) => cache.addAll(['/offline.html', '/icons/icon-192.png', '/icons/icon-512.png'])).then(() => self.skipWaiting())
   )
 })
 
@@ -63,7 +63,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response
         })
-        .catch(() => caches.match(request).then((hit) => hit || caches.match('/fr')))
+        .catch(() => caches.match(request).then((hit) => hit || caches.match('/offline.html')))
     )
   }
 })

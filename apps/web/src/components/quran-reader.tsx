@@ -1,5 +1,7 @@
 'use client'
 
+import { ReadingProgress } from '@/components/reading-progress'
+
 import { useEffect, useState } from 'react'
 
 type Verse = { n: number; ar: string; fr: string; en: string; tr: string; juz: number }
@@ -76,6 +78,7 @@ export function QuranReader({ nameFr, nameAr, nameMeaning, revelation, verseCoun
 
   return (
     <div>
+      <ReadingProgress />
       <div className="sticky top-16 z-30 -mx-4 border-b border-line/60 bg-ivory/95 px-4 py-2.5 backdrop-blur-md">
         <div className="flex flex-wrap items-center justify-center gap-2">
           <button type="button" onClick={() => toggle('ar')} className={pill(showAr)} aria-pressed={showAr}>

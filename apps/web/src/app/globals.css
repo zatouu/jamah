@@ -94,3 +94,15 @@
     padding-inline: 2rem;
   }
 }
+
+/* Transitions de navigation natives (progressive enhancement : ignorées si non supportées) —
+   adoucit le passage entre les pages, sensation « app » sans JavaScript. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
