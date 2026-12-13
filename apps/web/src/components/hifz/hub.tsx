@@ -34,6 +34,13 @@ async function loadSurah(n: number): Promise<SurahData | null> {
   }
 }
 
+function surahName(meta: SurahMeta | undefined, locale: Locale): { primary: string; arabic: string } {
+  if (!meta) return { primary: '', arabic: '' }
+  const arabic = meta.nameAr.replace(/^سُورَةُ\s*/, '')
+  if (locale === 'ar') return { primary: arabic, arabic: '' }
+  return { primary: meta.nameFr, arabic }
+}
+
 export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels: HifzLabels; surahIndex: SurahMeta[] }) {
   const [view, setView] = useState<View>({ kind: 'dashboard' })
   const [plans, setPlans] = useState<Plan[]>([])
@@ -184,8 +191,10 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
       <div className="mx-auto max-w-lg py-10">
         <p className="text-center text-sm uppercase tracking-wide text-ochre">{labels.newPlan}</p>
         <h2 className="mt-3 text-center font-serif text-2xl font-semibold text-ink">
-          {surah.surah}. {surah.nameFr}
-          <span lang="ar" dir="rtl" className="ms-3 font-quran text-2xl text-ink/70">{surah.nameAr.replace(/^سُورَةُ\s*/, '')}</span>
+          {surah.surah}. {surahName(surah, locale).primary}
+          {surahName(surah, locale).arabic && (
+            <span lang="ar" dir="rtl" className="ms-3 font-quran text-2xl text-ink/70">{surahName(surah, locale).arabic}</span>
+          )}
         </h2>
         <p className="mt-2 text-center text-sm text-muted">
           {surah.verseCount} {labels.verses}
@@ -238,7 +247,7 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
                     {surah.surah}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium text-ink">{surah.nameFr}</span>
+                    <span lang={locale === 'ar' ? 'ar' : undefined} dir={locale === 'ar' ? 'rtl' : undefined} className={`block truncate text-sm font-medium text-ink${locale === 'ar' ? ' font-quran text-base' : ''}`}>{surahName(surah, locale).primary}</span>
                     <span className="block text-[11px] text-muted">
                       {surah.verseCount} {labels.verses}
                     </span>
@@ -297,7 +306,7 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
               onClick={() => startSession(plans[0])}
               className="rounded-full bg-ivory px-6 py-3 font-medium text-forest-900 transition-transform hover:scale-[1.02]"
             >
-              {labels.continuePlan} · {plans[0] && surahIndex.find((s) => s.surah === plans[0].ref)?.nameFr}
+              {labels.continuePlan} · {plans[0] && surahName(surahIndex.find((s) => s.surah === plans[0].ref), locale).primary}
             </button>
           </div>
         )}
@@ -327,10 +336,12 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-medium text-ink">
-                        {plan.ref}. {meta?.nameFr}
-                        <span lang="ar" dir="rtl" className="ms-2 font-quran text-lg text-ink/60">
-                          {meta?.nameAr.replace(/^سُورَةُ\s*/, '')}
-                        </span>
+                        {plan.ref}. {surahName(meta, locale).primary}
+                        {surahName(meta, locale).arabic && (
+                          <span lang="ar" dir="rtl" className="ms-2 font-quran text-lg text-ink/60">
+                            {surahName(meta, locale).arabic}
+                          </span>
+                        )}
                       </p>
                       <p className="mt-1 text-xs text-muted">
                         {stats.learned} {labels.learned} · {stats.consolidated} {labels.consolidated}
