@@ -45,5 +45,7 @@ export type Segment = {
   n: number
   ar: string
   tr: string
+  /** translittération mot à mot alignée sur les mots arabes (source Quran.com) — masquage exact */
+  trw?: string[]
   translation: string
 }

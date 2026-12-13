@@ -5,7 +5,7 @@ import type { HifzLabels } from '@/lib/hifz/labels'
 import type { Entry, Plan, Segment } from '@/lib/hifz/types'
 import { entryKey, hifzStore } from '@/lib/hifz/db'
 import { gradeStep, nextReview, statusFor } from '@/lib/hifz/srs'
-import { MaskedTransliteration, MaskedVerse, useVerseMask } from './verse-mask'
+import { MaskedTransliteration, MaskedTransliterationApprox, MaskedVerse, useVerseMask } from './verse-mask'
 
 /**
  * Moteur de session — la boucle de mémorisation traditionnelle traduite à l'écran :
@@ -31,7 +31,9 @@ function maskRatio(rep: number): number {
  * pour les apprenants qui ne lisent pas l'arabe — et disparaît avec son mot arabe.
  */
 function RepeatVerse({ verse, ratio, seed, arabicSize }: { verse: Segment; ratio: number; seed: string; arabicSize: string }) {
-  const { words, masked } = useVerseMask(verse.ar, ratio, seed)
+  const { wordCount, masked } = useVerseMask(verse.ar, ratio, seed)
+  // alignement exact : la translittération mot à mot doit couvrir chaque mot arabe
+  const aligned = verse.trw && verse.trw.length === wordCount
   return (
     <>
       <p className={`mt-6 max-w-2xl ${arabicSize}`}>
@@ -39,7 +41,11 @@ function RepeatVerse({ verse, ratio, seed, arabicSize }: { verse: Segment; ratio
       </p>
       {verse.tr && (
         <p className="mt-4 max-w-xl text-base italic leading-relaxed text-muted">
-          <MaskedTransliteration text={verse.tr} arabicWordCount={words.length} masked={masked} />
+          {aligned ? (
+            <MaskedTransliteration words={verse.trw!} masked={masked} />
+          ) : (
+            <MaskedTransliterationApprox text={verse.tr} arabicWordCount={wordCount} masked={masked} />
+          )}
         </p>
       )}
     </>
@@ -70,7 +76,6 @@ export function HifzSession({
 
   const verse = segments[index]
   const seed = useMemo(() => `${plan.kind}:${plan.ref}:${verse?.n}`, [plan, verse])
-  const isReview = verse ? reviewOf(verse) : false
 
   async function grade(gradeValue: 'known' | 'fragile') {
     const key = entryKey(plan.kind, plan.ref, verse.n)
@@ -93,7 +98,7 @@ export function HifzSession({
       setReps(0)
       setRevealed(false)
       setPhase(reviewOf(next) ? 'test' : 'discover')
-    } else if (!isReview && chain.length > 1) {
+    } else if (chain.length > 1) {
       setPhase('chain')
     } else {
       await finish()

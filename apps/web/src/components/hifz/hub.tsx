@@ -23,7 +23,7 @@ type View =
 
 type SurahData = {
   surah: number
-  verses: Array<{ n: number; ar: string; tr?: string; fr?: string; en?: string }>
+  verses: Array<{ n: number; ar: string; tr?: string; trw?: string[]; fr?: string; en?: string }>
 }
 
 async function loadSurah(n: number): Promise<SurahData | null> {
@@ -107,7 +107,10 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
     return data.verses.map((v) => ({
       n: v.n,
       ar: v.ar,
-      tr: v.tr ?? '',
+      // la translittération mot à mot (alignée) prime sur l'ancienne en bloc :
+      // cohérente avec le masquage synchronisé et plus fidèle à la récitation
+      tr: v.trw ? v.trw.join(' ') : (v.tr ?? ''),
+      trw: v.trw,
       translation: (locale === 'en' ? v.en : v.fr) ?? v.fr ?? v.en ?? '',
     }))
   }
@@ -124,18 +127,33 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
     )
     const reviews = all.filter((s) => dueKeys.has(s.n))
     const fresh = plan.position <= plan.total ? all.slice(plan.position - 1, plan.position - 1 + plan.pace) : []
-    const segments = [...reviews, ...fresh]
-    if (segments.length === 0) return
-    // enfilage : les nouveaux versets rattachés aux trois qui précèdent
+    let segments = [...reviews, ...fresh]
+    let chain: Segment[] = []
     if (fresh.length > 0) {
+      // enfilage : les nouveaux versets rattachés aux trois qui précèdent
       const firstNew = fresh[0].n
       const lastNew = fresh[fresh.length - 1].n
       const chainStart = Math.max(1, firstNew - 3)
-      const chain = all.filter((s) => s.n >= chainStart && s.n <= lastNew)
-      setSessionData({ segments, chain })
-    } else {
-      setSessionData({ segments, chain: [] })
+      chain = all.filter((s) => s.n >= chainStart && s.n <= lastNew)
     }
+    if (segments.length === 0) {
+      // rien de dû et rien de nouveau (sourate terminée ou jour complété) :
+      // session de consolidation — la mémorisation ne finit jamais, la révision
+      // porte sur les versets les plus fragiles d'abord, enfilés à la fin
+      const weakest = source
+        .filter((e) => e.kind === plan.kind && e.ref === plan.ref)
+        .sort((a, b) => a.step - b.step || a.updatedAt - b.updatedAt)
+        .slice(0, Math.max(plan.pace * 2, 5))
+        .map((e) => e.n)
+      segments = all.filter((s) => weakest.includes(s.n))
+      if (segments.length === 0) {
+        // aucune entrée enregistrée (ne devrait pas arriver) : reprise des derniers versets
+        segments = all.slice(Math.max(0, plan.total - plan.pace))
+      }
+      chain = segments.length > 1 ? segments : []
+    }
+    if (segments.length === 0) return
+    setSessionData({ segments, chain })
     setView({ kind: 'session', plan })
   }
 

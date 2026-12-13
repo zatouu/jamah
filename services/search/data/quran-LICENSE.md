@@ -31,3 +31,11 @@ de conformité stricte devait apparaître.
 
 > Traduction française du sens des versets : Muhammad Hamidullah,
 > source Tanzil / AlQuran Cloud (usage non commercial).
+
+## Translittération mot à mot (mémorisation)
+
+- **Translittération alignée par mot** (`trw` dans `apps/web/src/content/quran/surah-N.json`) :
+  API Quran.com v4 (`words[].transliteration`), même édition outhmani Hafs que le texte arabe.
+  Translittération de récitation (élisions des wasla reflétées), usage non commercial avec attribution.
+  Régénération : `node apps/web/scripts/fetch-word-transliteration.mjs` (aligne 6235/6236 versets ;
+  seul 37:130 diverge éditorialement et garde le repli proportionnel).
