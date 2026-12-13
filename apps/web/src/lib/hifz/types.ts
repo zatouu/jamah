@@ -47,5 +47,7 @@ export type Segment = {
   tr: string
   /** translittération mot à mot alignée sur les mots arabes (source Quran.com) — masquage exact */
   trw?: string[]
+  /** numéro global du verset (1–6236) pour l'audio — absent pour les futurs poèmes */
+  audio?: number
   translation: string
 }

@@ -1,10 +1,12 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { HifzLabels } from '@/lib/hifz/labels'
 import type { Entry, Plan, Segment } from '@/lib/hifz/types'
 import { entryKey, hifzStore } from '@/lib/hifz/db'
 import { gradeStep, nextReview, statusFor } from '@/lib/hifz/srs'
+import { pauseVerse, playVerse, verseAudioUrl, type ReciterId } from '@/lib/hifz/audio'
+import { ListenButton } from './listen-button'
 import { MaskedTransliteration, MaskedTransliterationApprox, MaskedVerse, useVerseMask } from './verse-mask'
 
 /**
@@ -56,6 +58,7 @@ export function HifzSession({
   segments,
   chain,
   plan,
+  reciter,
   labels,
   onDone,
 }: {
@@ -64,6 +67,7 @@ export function HifzSession({
   /** chaîne complète à réciter en fin de session (du début jusqu'au dernier verset du jour) */
   chain: Segment[]
   plan: Plan
+  reciter: ReciterId
   labels: HifzLabels
   onDone: () => void
 }) {
@@ -76,6 +80,18 @@ export function HifzSession({
 
   const verse = segments[index]
   const seed = useMemo(() => `${plan.kind}:${plan.ref}:${verse?.n}`, [plan, verse])
+  const audioUrl = verse?.audio ? verseAudioUrl(reciter, verse.audio) : null
+
+  // l'écoute est la moitié de l'apprentissage : le verset est joué à la découverte
+  // et à la répétition ; le test se fait de mémoire, en silence (arrêt de l'écoute)
+  useEffect(() => {
+    if (!audioUrl) return
+    if (phase === 'discover' || phase === 'repeat') playVerse(audioUrl)
+    else pauseVerse()
+  }, [phase, audioUrl])
+
+  // silence en quittant la session
+  useEffect(() => () => pauseVerse(), [])
 
   async function grade(gradeValue: 'known' | 'fragile') {
     const key = entryKey(plan.kind, plan.ref, verse.n)
@@ -149,6 +165,11 @@ export function HifzSession({
           </p>
           {verse.tr && <p className="mt-4 max-w-xl text-sm italic leading-relaxed text-muted">{verse.tr}</p>}
           <p className="mt-3 max-w-xl leading-relaxed text-ink/80">{verse.translation}</p>
+          {audioUrl && (
+            <div className="mt-5">
+              <ListenButton url={audioUrl} label={labels.listen} />
+            </div>
+          )}
           <p className="mt-6 max-w-md text-xs leading-relaxed text-muted">{labels.methodNote}</p>
           <button
             type="button"
@@ -165,6 +186,11 @@ export function HifzSession({
         <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
           <p className="text-sm font-medium uppercase tracking-wide text-ochre">{labels.repeatPhase}</p>
           <RepeatVerse verse={verse} ratio={maskRatio(reps)} seed={seed} arabicSize={arabicSize} />
+          {audioUrl && (
+            <div className="mt-5">
+              <ListenButton url={audioUrl} label={labels.listen} />
+            </div>
+          )}
           <div className="mt-8 flex gap-1.5" aria-hidden>
             {Array.from({ length: REPS_TARGET }).map((_, i) => (
               <span key={i} className={`h-2 w-2 rounded-full transition-colors ${i < reps ? 'bg-ochre' : 'bg-line/60'}`} />
@@ -191,6 +217,11 @@ export function HifzSession({
             <>
               {verse.tr && <p className="mt-4 max-w-xl text-sm italic leading-relaxed text-muted">{verse.tr}</p>}
               <p className="mt-3 max-w-xl leading-relaxed text-ink/80">{verse.translation}</p>
+              {audioUrl && (
+                <div className="mt-4">
+                  <ListenButton url={audioUrl} label={labels.listen} />
+                </div>
+              )}
             </>
           )}
           {!revealed ? (

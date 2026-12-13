@@ -6,6 +6,7 @@ import type { HifzLabels } from '@/lib/hifz/labels'
 import type { Entry, Plan, Segment } from '@/lib/hifz/types'
 import { hifzStore } from '@/lib/hifz/db'
 import { isDueToday } from '@/lib/hifz/srs'
+import { RECITERS, globalAyahNumber, loadReciter, saveReciter, type ReciterId } from '@/lib/hifz/audio'
 import { HifzSession } from './session'
 
 /**
@@ -48,6 +49,8 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
   const [loading, setLoading] = useState(true)
   const [confirmDrop, setConfirmDrop] = useState<string | null>(null)
   const [sessionData, setSessionData] = useState<{ segments: Segment[]; chain: Segment[] } | null>(null)
+  // premier rendu = indicateur de chargement dans tous les cas : pas d'écart d'hydratation
+  const [reciter, setReciter] = useState<ReciterId>(() => loadReciter())
 
   const refresh = useCallback(async () => {
     const [p, e] = await Promise.all([hifzStore.plans(), hifzStore.entries()])
@@ -111,6 +114,7 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
       // cohérente avec le masquage synchronisé et plus fidèle à la récitation
       tr: v.trw ? v.trw.join(' ') : (v.tr ?? ''),
       trw: v.trw,
+      audio: globalAyahNumber(surahIndex, data.surah, v.n) ?? undefined,
       translation: (locale === 'en' ? v.en : v.fr) ?? v.fr ?? v.en ?? '',
     }))
   }
@@ -192,6 +196,7 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
         segments={sessionData.segments}
         chain={sessionData.chain}
         plan={view.plan}
+        reciter={reciter}
         labels={labels}
         onDone={() => {
           setSessionData(null)
@@ -285,6 +290,25 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
       <header className="pt-2 text-center">
         <h1 className="font-serif text-3xl font-semibold text-ink">{labels.hubTitle}</h1>
         <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted">{labels.hubIntro}</p>
+        <p className="mt-4 flex items-center justify-center gap-2 text-sm text-muted">
+          <label htmlFor="hifz-reciter">{labels.reciter}</label>
+          <select
+            id="hifz-reciter"
+            value={reciter}
+            onChange={(e) => {
+              const id = e.target.value as ReciterId
+              setReciter(id)
+              saveReciter(id)
+            }}
+            className="rounded-full border border-line bg-paper px-3 py-1.5 text-sm text-ink shadow-soft"
+          >
+            {RECITERS.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.name}
+              </option>
+            ))}
+          </select>
+        </p>
       </header>
       {/* carte du jour */}
       <section className="rounded-panel bg-forest-800 p-6 text-ivory shadow-soft sm:p-8">

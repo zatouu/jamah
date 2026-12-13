@@ -47,7 +47,9 @@ export const HIFZ_LABELS = {
     newVersesToday: 'nouveaux versets',
     memorizeThis: 'Mémoriser cette sourate',
     verseWord: 'Verset',
-    methodNote: 'La méthode : comprendre, répéter en regardant, puis réciter de mémoire avec le texte masqué — comme dans les cercles de mémorisation.',
+        listen: 'Écouter',
+    reciter: 'Récitateur :',
+methodNote: 'La méthode : comprendre, répéter en regardant, puis réciter de mémoire avec le texte masqué — comme dans les cercles de mémorisation.',
   },
   ar: {
     hubTitle: 'الحفظ',
@@ -94,7 +96,9 @@ export const HIFZ_LABELS = {
     newVersesToday: 'آيات جديدة',
     memorizeThis: 'احفظ هذه السورة',
     verseWord: 'الآية',
-    methodNote: 'الطريقة: افهم، ثم ردد وأنت تنظر، ثم اقرأ عن ظهر قلب والنص مخفي — كما في حلقات التحفيظ.',
+        listen: 'استمع',
+    reciter: 'القارئ:',
+methodNote: 'الطريقة: افهم، ثم ردد وأنت تنظر، ثم اقرأ عن ظهر قلب والنص مخفي — كما في حلقات التحفيظ.',
   },
   en: {
     hubTitle: 'Memorization',
@@ -141,7 +145,9 @@ export const HIFZ_LABELS = {
     newVersesToday: 'new verses',
     memorizeThis: 'Memorize this surah',
     verseWord: 'Verse',
-    methodNote: 'The method: understand, repeat while looking, then recite from memory with the text masked — as in memorization circles.',
+        listen: 'Listen',
+    reciter: 'Reciter:',
+methodNote: 'The method: understand, repeat while looking, then recite from memory with the text masked — as in memorization circles.',
   },
 } as const
 

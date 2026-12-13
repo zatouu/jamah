@@ -8,6 +8,8 @@ const csp = [
   "img-src 'self' data: https://i.ytimg.com",
   "font-src 'self'",
   "connect-src 'self'",
+  // récitations verset par verset (mémorisation) — CDN public Islamic Network
+  "media-src 'self' https://cdn.islamic.network",
   'frame-src https://www.youtube-nocookie.com',
   "base-uri 'self'",
   "form-action 'self'",
