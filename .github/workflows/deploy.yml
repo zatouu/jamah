@@ -191,5 +191,9 @@ jobs:
             || echo "Régénération non effectuée (jeton absent ?) : le site relira Directus sous 5 minutes."
           # Les pages régénérées doivent aussi répondre (ISR écrit dans .next)
           for round in 1 2; do sleep 5; for p in fr ar en fr/awliya; do check "$p"; done; done
-          docker image prune -f >/dev/null
+          # Purge complète après succès : sans -a les anciennes images étiquetées s'accumulent
+          # (19 Go — disque VM plein, échec « no space left » du 13/12/2026). Les images actives
+          # sont en cours d'exécution et ne sont jamais touchées ; les autres se re-tirent/reconstruisent.
+          docker image prune -af >/dev/null
+          docker builder prune -f >/dev/null 2>&1 || true
           EOF
