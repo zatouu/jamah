@@ -44,6 +44,19 @@ Instantanés : `py -m indexing.fetch_quran` / `fetch_hadith` (en.sahih, en.trans
 Rechargement index : bulk versionné (`data/jamah-es-bulk-vN.jsonl.gz`, régénéré par `indexing.reindex_multilang`,
 vecteurs réutilisés tant que `text`/`title` ne changent pas) — charger **sur `/jamah-content/_bulk`** par lots de 400.
 
+## Mémorisation (hifz) — /memorisation
+
+- Moteur :  (SRS dans , IndexedDB  base , libellés trilingues ) ;
+  écrans  (hub, session, verse-mask). Tout est local à l'appareil — pas de compte, pas de serveur.
+- Conçu « segments chaînés » : un verset aujourd'hui, un vers de poème demain — ne pas lier le moteur au Coran en dur.
+- Translittération mot à mot  dans les JSON de sourates (source API Quran.com, alignée 1:1 sur les vrais mots
+  arabes — signes de waqf exclus, jamais masqués). Régénération : alignés : 6235/6236 versets
+repli proportionnel : 1 — 37:130.
+  L'invariant d'alignement est testé sur tout le Coran dans  — toute régénération des données
+  de versets doit le faire passer.
+- Plan terminé + rien de dû = session de consolidation (versets les plus fragiles + enfilage) : le bouton « Continuer »
+  ne doit jamais être mort.
+
 ## Guide des rédacteurs
 - `apps/web/src/content/guide-redaction.md` (non technique), publié tel quel sur `/fr/guide-redaction` (hors menu,
   `noindex`, rendu par `src/lib/markdown.ts` : tableaux, code, ancres GitHub). Toute évolution visible dans Directus ou sur le site (collection, champ,
