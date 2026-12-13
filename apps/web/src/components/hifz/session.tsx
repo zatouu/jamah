@@ -5,7 +5,7 @@ import type { HifzLabels } from '@/lib/hifz/labels'
 import type { Entry, Plan, Segment } from '@/lib/hifz/types'
 import { entryKey, hifzStore } from '@/lib/hifz/db'
 import { gradeStep, nextReview, statusFor } from '@/lib/hifz/srs'
-import { MaskedVerse } from './verse-mask'
+import { MaskedTransliteration, MaskedVerse, useVerseMask } from './verse-mask'
 
 /**
  * Moteur de session — la boucle de mémorisation traditionnelle traduite à l'écran :
@@ -22,6 +22,28 @@ function maskRatio(rep: number): number {
   if (rep < 6) return 0.35
   if (rep < 8) return 0.6
   return 0.8
+}
+
+
+/**
+ * Couche arabe + translittération synchronisées pendant la répétition :
+ * la translittération reste visible pour les parties non masquées — indispensable
+ * pour les apprenants qui ne lisent pas l'arabe — et disparaît avec son mot arabe.
+ */
+function RepeatVerse({ verse, ratio, seed, arabicSize }: { verse: Segment; ratio: number; seed: string; arabicSize: string }) {
+  const { words, masked } = useVerseMask(verse.ar, ratio, seed)
+  return (
+    <>
+      <p className={`mt-6 max-w-2xl ${arabicSize}`}>
+        <MaskedVerse text={verse.ar} ratio={ratio} seed={seed} className="text-ink" />
+      </p>
+      {verse.tr && (
+        <p className="mt-4 max-w-xl text-base italic leading-relaxed text-muted">
+          <MaskedTransliteration text={verse.tr} arabicWordCount={words.length} masked={masked} />
+        </p>
+      )}
+    </>
+  )
 }
 
 export function HifzSession({
@@ -137,10 +159,7 @@ export function HifzSession({
       {phase === 'repeat' && verse && (
         <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
           <p className="text-sm font-medium uppercase tracking-wide text-ochre">{labels.repeatPhase}</p>
-          <p className={`mt-6 max-w-2xl ${arabicSize}`}>
-            <MaskedVerse text={verse.ar} ratio={maskRatio(reps)} seed={seed} className="text-ink" />
-          </p>
-          {reps < 3 && verse.tr && <p className="mt-4 max-w-xl text-sm italic leading-relaxed text-muted">{verse.tr}</p>}
+          <RepeatVerse verse={verse} ratio={maskRatio(reps)} seed={seed} arabicSize={arabicSize} />
           <div className="mt-8 flex gap-1.5" aria-hidden>
             {Array.from({ length: REPS_TARGET }).map((_, i) => (
               <span key={i} className={`h-2 w-2 rounded-full transition-colors ${i < reps ? 'bg-ochre' : 'bg-line/60'}`} />
