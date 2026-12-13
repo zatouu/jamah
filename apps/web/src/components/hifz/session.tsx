@@ -173,7 +173,12 @@ export function HifzSession({
           <p className="mt-6 max-w-md text-xs leading-relaxed text-muted">{labels.methodNote}</p>
           <button
             type="button"
-            onClick={() => setPhase('repeat')}
+            onClick={() => {
+              // lecture déclenchée dans le geste du clic — requis par les navigateurs
+              // mobiles stricts pour débloquer l'audio (l'effet seul n'y suffit pas)
+              if (audioUrl) playVerse(audioUrl)
+              setPhase('repeat')
+            }}
             className="mt-6 rounded-full bg-forest-800 px-8 py-3 font-medium text-ivory shadow-soft transition-colors hover:bg-forest-900"
           >
             {labels.repeatPhase} →

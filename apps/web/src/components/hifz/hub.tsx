@@ -6,7 +6,7 @@ import type { HifzLabels } from '@/lib/hifz/labels'
 import type { Entry, Plan, Segment } from '@/lib/hifz/types'
 import { hifzStore } from '@/lib/hifz/db'
 import { isDueToday } from '@/lib/hifz/srs'
-import { RECITERS, globalAyahNumber, loadReciter, saveReciter, type ReciterId } from '@/lib/hifz/audio'
+import { RECITERS, globalAyahNumber, loadReciter, playVerse, saveReciter, verseAudioUrl, type ReciterId } from '@/lib/hifz/audio'
 import { HifzSession } from './session'
 
 /**
@@ -157,6 +157,12 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
       chain = segments.length > 1 ? segments : []
     }
     if (segments.length === 0) return
+    // amorce l'écoute dans le geste du clic quand la session s'ouvre sur une
+    // découverte (les révisions commencent en test, dans le silence) — sur mobile
+    // strict, ce premier play() dans un geste débloque l'élément pour toute la session
+    if (segments[0]?.audio && plan.position <= segments[0].n) {
+      playVerse(verseAudioUrl(reciter, segments[0].audio))
+    }
     setSessionData({ segments, chain })
     setView({ kind: 'session', plan })
   }

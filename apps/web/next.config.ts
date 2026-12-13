@@ -7,7 +7,10 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://i.ytimg.com",
   "font-src 'self'",
-  "connect-src 'self'",
+  // connect-src : le CDN de récitation est requis par le fetch() du service worker
+  // (mise en cache hors-ligne des versets écoutés) — sans lui, le SW contrôlant
+  // la page bloque silencieusement tout l'audio
+  "connect-src 'self' https://cdn.islamic.network",
   // récitations verset par verset (mémorisation) — CDN public Islamic Network
   "media-src 'self' https://cdn.islamic.network",
   'frame-src https://www.youtube-nocookie.com',
