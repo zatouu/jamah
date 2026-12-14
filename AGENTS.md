@@ -83,6 +83,11 @@ repli proportionnel : 1 — 37:130.
 
 ## Vocabulaire coranique (dans /memorisation)
 
+- Lecture par juz : `src/content/quran/juz.json` (30 ajza, régénéré par `node apps/web/scripts/build-juz.mjs`,
+  invariant 6236 versets) ; route `islam/coran/juz/[juz]`, lecteur multi-sourates (`surahHeadings`).
+  Récitateurs dans `audio.ts` : débit propre par récitateur (Sudais = 192 kbps, absent du 128 du CDN).
+  Le débordement horizontal à 1280–1400px vient de l'en-tête du site — préexistant, chantier séparé.
+
 - Deck = top 300 formes bare par fréquence (`src/content/quran/vocabulary.json`, ~51,5 % du texte), régénéré
   par `node apps/web/scripts/build-vocabulary.mjs`. Forme bare = lettres seules (désinences fusionnées,
   signes coraniques U+06D6–U+06ED retirés même attachés, alif wasla U+0671 normalisé) — la même normalisation
