@@ -197,6 +197,19 @@ export const fr = {
       ],
       note: 'Dates et programmes confirmés par la Jamah avant chaque édition.',
     },
+    memorize: {
+      eyebrow: 'Mémorisation',
+      title: 'Mémorisez le Coran, verset par verset',
+      lead: 'L’espace personnel de mémorisation suit la méthode des cercles traditionnels : écouter, répéter en regardant le texte s’effacer, puis réciter de mémoire — et les révisions reviennent d’elles-mêmes au bon moment.',
+      sampleCaption: 'Le texte s’efface peu à peu, l’arabe et la translittération ensemble',
+      features: [
+        'Écoute verset par verset, au choix entre trois récitateurs',
+        'Masquage progressif synchronisé avec la translittération',
+        'Révisions espacées planifiées automatiquement',
+        'Tout reste sur votre appareil, même hors connexion',
+      ],
+      cta: 'Commencer la mémorisation',
+    },
     progression: {
       eyebrow: 'Le parcours',
       title: 'Comprendre pas à pas',
@@ -349,6 +362,7 @@ export const fr = {
     openMenu: 'Ouvrir le menu',
     closeMenu: 'Fermer le menu',
     more: 'Voir la rubrique',
+    memorize: 'Mémorisation',
   },
   notFound: { title: 'Page introuvable', body: 'Cette adresse ne correspond à aucune page du site.' },
   pageContent: {

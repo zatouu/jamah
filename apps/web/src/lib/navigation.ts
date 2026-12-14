@@ -36,7 +36,7 @@ export const primaryNav: SectionSlug[] = [
 ]
 
 /** Pages hors rubriques (routes dédiées). */
-export const standalonePages = ['credits'] as const
+export const standalonePages = ['credits', 'memorisation'] as const
 
 export function isSection(slug: string): slug is SectionSlug {
   return Object.hasOwn(siteSections, slug)

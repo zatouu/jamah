@@ -12,6 +12,7 @@ import {
   KhayriSpotlight,
   LibraryPrinciple,
   Masters,
+  Memorize,
   MbowSpotlight,
   Progression,
   QuoteBand,
@@ -34,6 +35,7 @@ export default async function HomePage({ params }: Params) {
       <Hero {...props} />
       <QuoteBand {...props} />
       <Progression {...props} />
+      <Memorize {...props} />
       <Masters {...props} />
       <KhayriSpotlight {...props} />
       <MbowSpotlight {...props} videos={publicVideos(videos)} />

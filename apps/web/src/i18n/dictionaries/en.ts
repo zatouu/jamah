@@ -200,6 +200,19 @@ export const en: Dictionary = {
       ],
       note: 'Dates and programmes are confirmed by the Jamah before each edition.',
     },
+    memorize: {
+      eyebrow: 'Memorization',
+      title: 'Memorize the Quran, verse by verse',
+      lead: 'The personal memorization space follows the method of traditional circles: listen, repeat as the text gradually fades, then recite from memory — and reviews come back on their own at the right time.',
+      sampleCaption: 'The text fades little by little, Arabic and transliteration together',
+      features: [
+        'Verse-by-verse listening, with a choice of three reciters',
+        'Progressive masking synchronized with the transliteration',
+        'Spaced reviews scheduled automatically',
+        'Everything stays on your device, even offline',
+      ],
+      cta: 'Start memorizing',
+    },
     progression: {
       eyebrow: 'The journey',
       title: 'Understanding step by step',
@@ -352,6 +365,7 @@ export const en: Dictionary = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     more: 'View section',
+    memorize: 'Memorize',
   },
   notFound: { title: 'Page not found', body: 'This address does not match any page on the site.' },
   pageContent: {

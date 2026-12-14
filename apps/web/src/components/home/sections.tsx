@@ -196,6 +196,70 @@ export function Progression({ locale, dict }: SectionProps) {
   )
 }
 
+/* ---------- 4b. Mémorisation du Coran ---------- */
+
+/** Aperçu statique du masquage synchronisé — le premier verset de la Fatiha,
+ * troisième mot masqué dans les deux couches, comme pendant une session. */
+function MaskingSample() {
+  const words: { ar: string | null; tr: string | null }[] = [
+    { ar: 'بِسْمِ', tr: 'bis’mi' },
+    { ar: 'ٱللَّهِ', tr: 'l-lahi' },
+    { ar: null, tr: null },
+    { ar: 'ٱلرَّحِيمِ', tr: 'r-raḥīm' },
+  ]
+  return (
+    <div dir="rtl" className="grid grid-cols-4 gap-x-2 rounded-card border border-ivory/15 bg-ivory/[0.07] px-4 py-6 backdrop-blur-sm sm:gap-x-3 sm:px-6">
+      {words.map((w, i) => (
+        <div key={i} className="flex flex-col items-center gap-2.5 text-center">
+          {w.ar ? (
+            <span className="font-quran text-2xl leading-[1.9] text-ivory sm:text-3xl">{w.ar}</span>
+          ) : (
+            <span aria-hidden className="mt-1 inline-block h-8 w-14 rounded-md bg-ochre/80 sm:w-16" />
+          )}
+          {w.tr ? (
+            <span dir="ltr" className="text-[0.7rem] italic text-ivory/60 sm:text-xs">{w.tr}</span>
+          ) : (
+            <span aria-hidden className="inline-block h-3.5 w-10 rounded bg-ivory/30" />
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Memorize({ locale, dict }: SectionProps) {
+  const t = dict.homePage.memorize
+  return (
+    <Section id="memorisation" tone="dark" eyebrow={t.eyebrow} title={t.title} lead={t.lead}>
+      <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+        <div>
+          <ul className="space-y-3">
+            {t.features.map((feature) => (
+              <li key={feature} className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-ivory/85">
+                <svg viewBox="0 0 24 24" className="mt-1 size-4 shrink-0 text-ochre-soft" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m5 13 4 4L19 7" />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={localePath(locale, 'memorisation')}
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-ivory px-6 py-3 text-[0.95rem] font-medium text-forest-900 shadow-sm transition-all hover:bg-ochre-soft hover:shadow-md"
+          >
+            {t.cta}
+            <span className="rtl:-scale-x-100"><ArrowIcon /></span>
+          </Link>
+        </div>
+        <figure>
+          <MaskingSample />
+          <figcaption className="mt-3 text-center text-xs italic text-ivory/55">{t.sampleCaption}</figcaption>
+        </figure>
+      </div>
+    </Section>
+  )
+}
+
 /* ---------- 5. Cheikh Ould Khayri : pilier de la transmission ---------- */
 
 export function KhayriSpotlight({ locale, dict, content }: SectionProps) {
