@@ -49,6 +49,10 @@ export const HIFZ_LABELS = {
     verseWord: 'Verset',
         listen: 'Écouter',
     reciter: 'Récitateur :',
+    loop: 'Répéter en boucle',
+    speed: 'Vitesse de lecture',
+    listenChain: 'Écouter la chaîne',
+    listenSurah: 'Écouter la sourate',
 methodNote: 'La méthode : comprendre, répéter en regardant, puis réciter de mémoire avec le texte masqué — comme dans les cercles de mémorisation.',
   },
   ar: {
@@ -98,6 +102,10 @@ methodNote: 'La méthode : comprendre, répéter en regardant, puis réciter de 
     verseWord: 'الآية',
         listen: 'استمع',
     reciter: 'القارئ:',
+    loop: 'التكرار المتواصل',
+    speed: 'سرعة القراءة',
+    listenChain: 'استمع إلى السلسلة',
+    listenSurah: 'استمع إلى السورة',
 methodNote: 'الطريقة: افهم، ثم ردد وأنت تنظر، ثم اقرأ عن ظهر قلب والنص مخفي — كما في حلقات التحفيظ.',
   },
   en: {
@@ -147,6 +155,10 @@ methodNote: 'الطريقة: افهم، ثم ردد وأنت تنظر، ثم ا�
     verseWord: 'Verse',
         listen: 'Listen',
     reciter: 'Reciter:',
+    loop: 'Loop playback',
+    speed: 'Playback speed',
+    listenChain: 'Listen to the chain',
+    listenSurah: 'Listen to the surah',
 methodNote: 'The method: understand, repeat while looking, then recite from memory with the text masked — as in memorization circles.',
   },
 } as const

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_RECITER, RECITERS, globalAyahNumber, verseAudioUrl } from './audio'
+import { DEFAULT_RECITER, PLAYBACK_RATES, RECITERS, globalAyahNumber, nextQueueIndex, nextRate, verseAudioUrl } from './audio'
 import surahIndex from '@/content/quran/index.json'
 
 describe('numérotation globale des versets', () => {
@@ -40,5 +40,43 @@ describe('URL audio', () => {
     const urls = RECITERS.map((r) => verseAudioUrl(r.id, 1))
     expect(new Set(urls).size).toBe(RECITERS.length)
     expect(RECITERS.some((r) => r.id === DEFAULT_RECITER)).toBe(true)
+  })
+})
+
+describe('file d’écoute continue', () => {
+  it('avance au verset suivant dans la file', () => {
+    expect(nextQueueIndex(7, 0, false)).toBe(1)
+    expect(nextQueueIndex(7, 5, false)).toBe(6)
+  })
+
+  it('s’arrête en fin de file sans boucle', () => {
+    expect(nextQueueIndex(7, 6, false)).toBeNull()
+    expect(nextQueueIndex(1, 0, false)).toBeNull()
+  })
+
+  it('repart au début en fin de file avec boucle', () => {
+    expect(nextQueueIndex(7, 6, true)).toBe(0)
+    expect(nextQueueIndex(1, 0, true)).toBe(0)
+  })
+
+  it('ne boucle jamais une file vide', () => {
+    expect(nextQueueIndex(0, 0, true)).toBeNull()
+  })
+})
+
+describe('vitesse de lecture', () => {
+  it('cycle dans l’ordre des vitesses proposées', () => {
+    expect(nextRate(1)).toBe(1.25)
+    expect(nextRate(1.25)).toBe(1.5)
+    expect(nextRate(1.5)).toBe(0.75)
+    expect(nextRate(0.75)).toBe(1)
+  })
+
+  it('retombe au début du cycle pour une valeur inconnue', () => {
+    expect(nextRate(2)).toBe(PLAYBACK_RATES[0])
+  })
+
+  it('la vitesse normale est proposée', () => {
+    expect(PLAYBACK_RATES).toContain(1)
   })
 })

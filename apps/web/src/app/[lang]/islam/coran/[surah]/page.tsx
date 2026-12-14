@@ -74,6 +74,7 @@ export default async function SurahPage({ params }: Params) {
       </div>
       <QuranReader
         surah={data.surah}
+        hifz={hifzLabels(lang as 'fr')}
         nameFr={data.nameFr}
         nameAr={data.nameAr}
         nameMeaning={nameMeaning}

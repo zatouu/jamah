@@ -7,6 +7,7 @@ import { entryKey, hifzStore } from '@/lib/hifz/db'
 import { gradeStep, nextReview, statusFor } from '@/lib/hifz/srs'
 import { pauseVerse, playVerse, verseAudioUrl, type ReciterId } from '@/lib/hifz/audio'
 import { ListenButton } from './listen-button'
+import { ListenQueueButton, LoopToggle, RateCycler } from './player-controls'
 import { MaskedTransliteration, MaskedTransliterationApprox, MaskedVerse, useVerseMask } from './verse-mask'
 
 /**
@@ -77,6 +78,11 @@ export function HifzSession({
   const [reps, setReps] = useState(0)
   const [revealed, setRevealed] = useState(false)
   const [chainMasked, setChainMasked] = useState(true)
+
+  const chainUrls = useMemo(
+    () => chain.filter((seg) => seg.audio).map((seg) => verseAudioUrl(reciter, seg.audio!)),
+    [chain, reciter]
+  )
 
   const verse = segments[index]
   const seed = useMemo(() => `${plan.kind}:${plan.ref}:${verse?.n}`, [plan, verse])
@@ -192,8 +198,10 @@ export function HifzSession({
           <p className="text-sm font-medium uppercase tracking-wide text-ochre">{labels.repeatPhase}</p>
           <RepeatVerse verse={verse} ratio={maskRatio(reps)} seed={seed} arabicSize={arabicSize} />
           {audioUrl && (
-            <div className="mt-5">
+            <div className="mt-5 flex items-center justify-center gap-2">
               <ListenButton url={audioUrl} label={labels.listen} />
+              <LoopToggle label={labels.loop} />
+              <RateCycler label={labels.speed} />
             </div>
           )}
           <div className="mt-8 flex gap-1.5" aria-hidden>
@@ -263,7 +271,8 @@ export function HifzSession({
         <div className="flex flex-1 flex-col py-8">
           <p className="text-center text-sm font-medium uppercase tracking-wide text-ochre">{labels.chainPhase}</p>
           <p className="mx-auto mt-2 max-w-md text-center text-xs leading-relaxed text-muted">{labels.chainHint}</p>
-          <div className="mt-3 text-center">
+          <div className="mt-3 flex items-center justify-center gap-2">
+            {chainUrls.length > 1 && <ListenQueueButton urls={chainUrls} label={labels.listenChain} />}
             <button type="button" onClick={() => setChainMasked((v) => !v)} className="rounded-full border border-line px-4 py-1.5 text-xs text-muted transition-colors hover:text-ink">
               {chainMasked ? labels.showAll : labels.maskAll}
             </button>

@@ -2,11 +2,16 @@
 
 import { ReadingProgress } from '@/components/reading-progress'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { ListenQueueButton, LoopToggle, RateCycler } from '@/components/hifz/player-controls'
+import { globalAyahNumber, loadReciter, queueState, subscribeAudio, verseAudioUrl, type ReciterId } from '@/lib/hifz/audio'
+import type { HifzLabels } from '@/lib/hifz/labels'
+import indexData from '@/content/quran/index.json'
 
 type Verse = { n: number; ar: string; fr: string; en: string; tr: string; juz: number }
 type Props = {
   surah: number
+  hifz: HifzLabels
   nameFr: string
   nameAr: string
   nameMeaning?: string
@@ -21,7 +26,7 @@ type Props = {
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const toArabicDigits = (n: number) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d])
 
-export function QuranReader({ nameFr, nameAr, nameMeaning, revelation, verseCount, bismillah, verses, translationLang, labels }: Props) {
+export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelation, verseCount, bismillah, verses, translationLang, labels }: Props) {
   // La traduction suit la langue d'interface : anglais en /en/, français sinon ;
   // repli sur le français pour un verset sans anglais (ne devrait pas arriver).
   const trans = (v: Verse) => (translationLang === 'en' && v.en ? v.en : v.fr)
@@ -29,6 +34,30 @@ export function QuranReader({ nameFr, nameAr, nameMeaning, revelation, verseCoun
   const [showFr, setShowFr] = useState(true)
   const [showTr, setShowTr] = useState(false)
   const [highlight, setHighlight] = useState<[number, number] | null>(null)
+
+  // recitateur : preference persistante — initialiseur paresseux, les url audio
+  // ne touchent jamais le DOM, le rendu serveur et client restent identiques
+  const [reciter] = useState<ReciterId>(() => loadReciter())
+
+  const audioUrls = useMemo(
+    () => verses.map((v) => verseAudioUrl(reciter, globalAyahNumber(indexData, surah, v.n)!)),
+    [reciter, verses, surah]
+  )
+
+  // suivi visuel de l'ecoute continue : le verset en cours est mis en valeur
+  // et ramene a l'ecran quand il en sort — la lecture suit la recitation
+  const queue = useSyncExternalStore(subscribeAudio, queueState, queueState)
+  const activeVerse = queue.active && queue.url ? audioUrls.indexOf(queue.url) + 1 || null : null
+  useEffect(() => {
+    if (!activeVerse) return
+    const target = document.getElementById(`v${activeVerse}`)
+    if (!target) return
+    const r = target.getBoundingClientRect()
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }, [activeVerse])
+  const playing = (n: number) => activeVerse === n
 
   // Arrivée depuis la recherche (#v42, éventuellement ?passage=42-44) : on surligne
   // le passage visé dans les trois rendus et on corrige le défilement une fois les
@@ -74,7 +103,12 @@ export function QuranReader({ nameFr, nameAr, nameMeaning, revelation, verseCoun
       active ? 'border-forest-700 bg-forest-800 text-ivory' : 'border-line bg-paper/70 text-ink/70 hover:border-forest-600'
     }`
   const inHighlight = (n: number) => highlight !== null && n >= highlight[0] && n <= highlight[1]
-  const hl = (n: number) => (inHighlight(n) ? ' rounded bg-ochre/25 box-decoration-clone transition-colors' : '')
+  const hl = (n: number) =>
+    inHighlight(n)
+      ? ' rounded bg-ochre/25 box-decoration-clone transition-colors'
+      : playing(n)
+        ? ' rounded bg-forest-700/15 box-decoration-clone transition-colors'
+        : ''
 
   return (
     <div>
@@ -90,6 +124,13 @@ export function QuranReader({ nameFr, nameAr, nameMeaning, revelation, verseCoun
           <button type="button" onClick={() => toggle('tr')} className={pill(showTr)} aria-pressed={showTr}>
             {labels.transliteration}
           </button>
+          {audioUrls.length > 0 && (
+            <span className="ms-1 flex items-center gap-1.5 border-s border-line/70 ps-2.5">
+              <ListenQueueButton urls={audioUrls} label={hifz.listenSurah} />
+              <LoopToggle label={hifz.loop} />
+              <RateCycler label={hifz.speed} />
+            </span>
+          )}
         </div>
       </div>
 
@@ -116,7 +157,7 @@ export function QuranReader({ nameFr, nameAr, nameMeaning, revelation, verseCoun
       {showTr ? (
         <ol className="mt-8 space-y-7">
           {verses.map((v) => (
-            <li key={v.n} id={`v${v.n}`} className={`scroll-mt-32 rounded-xl px-3 py-3 -mx-3${inHighlight(v.n) ? ' bg-ochre/15 ring-1 ring-ochre/30' : ''}`}>
+            <li key={v.n} id={`v${v.n}`} className={`scroll-mt-32 rounded-xl px-3 py-3 -mx-3${inHighlight(v.n) ? ' bg-ochre/15 ring-1 ring-ochre/30' : playing(v.n) ? ' bg-forest-50 ring-1 ring-forest-700/25' : ''}`}>
               <div className="mb-2 flex items-center gap-2">
                 <span className="inline-grid size-7 place-items-center rounded-full border border-ochre/50 text-[0.85rem] text-ochre">
                   {toArabicDigits(v.n)}

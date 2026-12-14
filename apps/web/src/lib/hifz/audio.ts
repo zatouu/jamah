@@ -3,6 +3,9 @@
  * Source : CDN Islamic Network (répartiteur public des récitations, usage libre non commercial),
  * numérotation globale du verset (1 à 6236). Un seul élément audio partagé : deux versets
  * ne se recouvrent jamais.
+ *
+ * Trois modes d'écoute : le verset seul, la file continue (sourate ou chaîne mémorisée,
+ * avancement automatique), et la boucle — du verset isolé comme de la file entière.
  */
 
 export type ReciterId = 'ar.husary' | 'ar.alafasy' | 'ar.minshawi'
@@ -17,6 +20,7 @@ export const RECITERS: Array<{ id: ReciterId; name: string }> = [
 export const DEFAULT_RECITER: ReciterId = 'ar.husary'
 
 const RECITER_KEY = 'jamah-hifz-reciter'
+const RATE_KEY = 'jamah-hifz-rate'
 
 export function loadReciter(): ReciterId {
   if (typeof window === 'undefined') return DEFAULT_RECITER
@@ -44,16 +48,92 @@ export function verseAudioUrl(reciter: string, globalAyah: number): string {
   return `https://cdn.islamic.network/quran/audio/128/${reciter}/${globalAyah}.mp3`
 }
 
+/* ---------- vitesse de lecture ---------- */
+
+/** Vitesses proposées — 0,75 pour la répétition difficile, 1,25 et 1,5 pour la révision. */
+export const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5] as const
+
+/** Vitesse suivante dans le cycle (repli sur 1 si la valeur est inconnue). */
+export function nextRate(current: number): number {
+  const i = (PLAYBACK_RATES as readonly number[]).indexOf(current)
+  return PLAYBACK_RATES[(i + 1) % PLAYBACK_RATES.length] ?? 1
+}
+
+export function loadRate(): number {
+  if (typeof window === 'undefined') return 1
+  const saved = Number(window.localStorage.getItem(RATE_KEY))
+  return (PLAYBACK_RATES as readonly number[]).includes(saved) ? saved : 1
+}
+
+/* ---------- file d'attente : logique pure ---------- */
+
+/**
+ * Verset suivant dans une file continue : index+1, 0 si la boucle est active
+ * en fin de file, null quand la file est terminée.
+ */
+export function nextQueueIndex(length: number, index: number, loop: boolean): number | null {
+  if (index + 1 < length) return index + 1
+  return loop && length > 0 ? 0 : null
+}
+
 /* ---------- lecteur partagé, observable ---------- */
 
 type Listener = () => void
 
 let el: HTMLAudioElement | null = null
 let currentUrl: string | null = null
+let queue: string[] | null = null
+let queueIndex = 0
+let loop = false
+let rate = 1
 const listeners = new Set<Listener>()
 
+let snapshot = { active: false, index: 0, length: 0, url: null as string | null, playing: false }
+
+function refreshSnapshot() {
+  const playing = !!el && !el.paused && !el.ended
+  if (
+    snapshot.active !== (queue !== null) ||
+    snapshot.index !== queueIndex ||
+    snapshot.length !== (queue?.length ?? 0) ||
+    snapshot.url !== (queue ? currentUrl : null) ||
+    snapshot.playing !== playing
+  ) {
+    snapshot = {
+      active: queue !== null,
+      index: queueIndex,
+      length: queue?.length ?? 0,
+      url: queue ? currentUrl : null,
+      playing,
+    }
+  }
+}
+
 function emit() {
+  refreshSnapshot()
   for (const fn of listeners) fn()
+}
+
+function applyRate() {
+  if (el) el.playbackRate = rate
+}
+
+/** Pré-charge les versets qui suivent dans la file pour une écoute sans à-coups. */
+function prefetchAhead() {
+  if (!queue) return
+  for (const url of queue.slice(queueIndex + 1, queueIndex + 3)) cacheVerseOffline(url)
+}
+
+function playCurrent() {
+  const a = shared()
+  if (!a || !currentUrl) return
+  if (a.src !== currentUrl) a.src = currentUrl
+  a.loop = loop && !queue
+  applyRate()
+  void a.play().catch(() => {})
+  cacheVerseOffline(currentUrl)
+  prefetchAhead()
+  emit()
 }
 
 function shared(): HTMLAudioElement | null {
@@ -64,6 +144,20 @@ function shared(): HTMLAudioElement | null {
     for (const ev of ['play', 'playing', 'pause', 'ended', 'error', 'waiting']) {
       el.addEventListener(ev, emit)
     }
+    // fin de verset : la file avance toute seule — la lecture en chaîne est permise
+    // car l'élément a déjà été débloqué par un geste de l'utilisateur
+    el.addEventListener('ended', () => {
+      if (!queue) return
+      const next = nextQueueIndex(queue.length, queueIndex, loop)
+      if (next === null) {
+        queue = null
+        emit()
+        return
+      }
+      queueIndex = next
+      currentUrl = queue[queueIndex]
+      playCurrent()
+    })
   }
   return el
 }
@@ -77,6 +171,19 @@ export function subscribeAudio(fn: Listener): () => void {
 
 export function isPlayingVerse(url: string): boolean {
   return currentUrl === url && !!el && !el.paused && !el.ended
+}
+
+export function isLooping(): boolean {
+  return loop
+}
+
+export function getRate(): number {
+  return rate
+}
+
+/** État de la file continue — instantané stable, partagé entre abonnés React. */
+export function queueState(): { active: boolean; index: number; length: number; url: string | null; playing: boolean } {
+  return snapshot
 }
 
 /** Cap des versets gardés hors-ligne (une longue sourate et plus). */
@@ -106,19 +213,39 @@ export function cacheVerseOffline(url: string): void {
   })()
 }
 
-/** Lit un verset (remplace toute écoute en cours). Le refus d'autoplay est ignoré :
+/** Lit un verset seul (sort de toute file en cours). Le refus d'autoplay est ignoré :
  *  l'utilisateur tapera le bouton d'écoute, toujours visible. */
 export function playVerse(url: string): void {
-  const a = shared()
-  if (!a) return
+  if (!shared()) return
+  queue = null
   currentUrl = url
-  if (a.src !== url) a.src = url
-  void a.play().catch(() => {})
-  cacheVerseOffline(url)
-  emit()
+  playCurrent()
+}
+
+/** Lance une écoute continue — sourate entière ou chaîne mémorisée. */
+export function playQueue(urls: string[], startIndex = 0): void {
+  if (!shared() || urls.length === 0) return
+  queue = urls
+  queueIndex = Math.min(Math.max(startIndex, 0), urls.length - 1)
+  currentUrl = queue[queueIndex]
+  playCurrent()
 }
 
 export function pauseVerse(): void {
+  el?.pause()
+  emit()
+}
+
+/** Reprend la lecture en pause, fichier ou file inchangés. */
+export function resumePlayback(): void {
+  if (!el || !currentUrl) return
+  void el.play().catch(() => {})
+  emit()
+}
+
+/** Arrêt complet : la file est abandonnée, pas seulement mise en pause. */
+export function stopPlayback(): void {
+  queue = null
   el?.pause()
   emit()
 }
@@ -127,7 +254,37 @@ export function pauseVerse(): void {
 export function toggleVerse(url: string): void {
   if (isPlayingVerse(url)) {
     pauseVerse()
+  } else if (currentUrl === url && el && el.paused) {
+    resumePlayback()
   } else {
     playVerse(url)
   }
+}
+
+/** Active ou coupe la boucle — verset isolé comme file entière. */
+export function setLoop(value: boolean): void {
+  loop = value
+  if (el) el.loop = loop && !queue
+  emit()
+}
+
+export function toggleLoop(): void {
+  setLoop(!loop)
+}
+
+/** Change la vitesse de lecture, appliquée immédiatement et persistée. */
+export function setRate(value: number): void {
+  rate = value
+  if (typeof window !== 'undefined') window.localStorage.setItem(RATE_KEY, String(value))
+  applyRate()
+  emit()
+}
+
+export function cycleRate(): void {
+  setRate(nextRate(rate))
+}
+
+/** À l'ouverture de l'application : restaure la vitesse persistée. */
+export function initAudioPreferences(): void {
+  rate = loadRate()
 }
