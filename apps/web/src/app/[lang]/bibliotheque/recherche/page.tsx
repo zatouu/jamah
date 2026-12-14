@@ -36,7 +36,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
   const query = (Array.isArray(raw) ? raw[0] : raw)?.trim().slice(0, 200) ?? ''
   const rawKind = (await searchParams).kind
   const kindParam = String(Array.isArray(rawKind) ? rawKind[0] : rawKind ?? '')
-  const kindFilter = ['quran', 'hadith'].includes(kindParam) ? kindParam : ''
+  const kindFilter = ['quran', 'hadith', 'passage'].includes(kindParam) ? kindParam : ''
   const result = await searchLibrary(query, 20, kindFilter || undefined, lang)
 
   return (
@@ -56,7 +56,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
 
       {result && (
         <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Corpus">
-          {(['quran', 'hadith'] as const).map((kind) => {
+          {(['quran', 'hadith', 'passage'] as const).map((kind) => {
             const active = !kindFilter || kindFilter === kind
             const solo = kindFilter === kind
             const href = `?q=${encodeURIComponent(query)}${solo ? '' : `&kind=${kind}`}`
@@ -184,9 +184,10 @@ function ResultCard({ hit, dict, lang }: { hit: SearchHit; dict: Dictionary; lan
   )
 }
 
-const CORPUS_LABELS: Record<'quran' | 'hadith', Record<'fr' | 'ar' | 'en', string>> = {
+const CORPUS_LABELS: Record<'quran' | 'hadith' | 'passage', Record<'fr' | 'ar' | 'en', string>> = {
   quran: { fr: 'Coran', ar: 'القرآن', en: 'Quran' },
   hadith: { fr: 'Hadiths', ar: 'الحديث', en: 'Hadiths' },
+  passage: { fr: 'Ouvrages', ar: 'المؤلفات', en: 'Works' },
 }
 
 const WORK_LABELS: Record<string, Record<'fr' | 'ar' | 'en', string>> = {

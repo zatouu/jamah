@@ -3,12 +3,16 @@
 import { ReadingProgress } from '@/components/reading-progress'
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { ListenQueueButton, LoopToggle, RateCycler } from '@/components/hifz/player-controls'
-import { globalAyahNumber, loadReciter, queueState, subscribeAudio, verseAudioUrl, type ReciterId } from '@/lib/hifz/audio'
+import { ListenQueueButton, LoopToggle, RateCycler, ReciterSelect } from '@/components/hifz/player-controls'
+import { globalAyahNumber, loadReciter, queueState, saveReciter, stopPlayback, subscribeAudio, verseAudioUrl, type ReciterId } from '@/lib/hifz/audio'
 import type { HifzLabels } from '@/lib/hifz/labels'
 import indexData from '@/content/quran/index.json'
 
-type Verse = { n: number; ar: string; fr: string; en: string; tr: string; juz: number }
+type Verse = { n: number; ar: string; fr: string; en: string; tr: string; juz: number; surah?: number }
+
+/** En-tete de sourate affichee a la frontiere dans la lecture multi-sourates (juz). */
+export type SurahHeading = { fr: string; ar: string; verseCount: number; revelation: string; bismillah: string | null }
+
 type Props = {
   surah: number
   hifz: HifzLabels
@@ -21,12 +25,18 @@ type Props = {
   verses: Verse[]
   translationLang: 'fr' | 'en'
   labels: { arabic: string; french: string; transliteration: string; verses: string; tr: string; fr: string; en: string }
+  /** Lecture multi-sourates (juz) : noms par numero de sourate, en-tetes aux frontieres. */
+  surahHeadings?: Record<number, SurahHeading>
+  /** Le titre de sourate en tete est rendu par la page appelante (juz) — ne pas le dupliquer. */
+  hideHeader?: boolean
+  /** Libelle du bouton d'ecoute continue — « Écouter la sourate » par defaut, « Écouter le juz » sinon. */
+  listenLabel?: string
 }
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const toArabicDigits = (n: number) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d])
 
-export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelation, verseCount, bismillah, verses, translationLang, labels }: Props) {
+export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelation, verseCount, bismillah, verses, translationLang, labels, surahHeadings, hideHeader, listenLabel }: Props) {
   // La traduction suit la langue d'interface : anglais en /en/, français sinon ;
   // repli sur le français pour un verset sans anglais (ne devrait pas arriver).
   const trans = (v: Verse) => (translationLang === 'en' && v.en ? v.en : v.fr)
@@ -37,27 +47,52 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
 
   // recitateur : preference persistante — initialiseur paresseux, les url audio
   // ne touchent jamais le DOM, le rendu serveur et client restent identiques
-  const [reciter] = useState<ReciterId>(() => loadReciter())
+  const [reciter, setReciter] = useState<ReciterId>(() => loadReciter())
+  // changement de recitateur en cours d'ecoute : on arrete net — la file en cours
+  // garde les url de l'ancienne voix, l'utilisateur relance avec la nouvelle
+  const chooseReciter = (id: ReciterId) => {
+    saveReciter(id)
+    setReciter(id)
+    stopPlayback()
+  }
 
+  // multi-sourates (juz) : chaque verset porte sa sourate, sinon celle du lecteur
+  const verseSurah = (v: Verse) => v.surah ?? surah
   const audioUrls = useMemo(
-    () => verses.map((v) => verseAudioUrl(reciter, globalAyahNumber(indexData, surah, v.n)!)),
+    () => verses.map((v) => verseAudioUrl(reciter, globalAyahNumber(indexData, verseSurah(v), v.n)!)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [reciter, verses, surah]
   )
+  // groupes consecutifs par sourate : les en-tetes de frontiere et les blocs
+  // continus coupent proprement a chaque changement de sourate
+  const groups = useMemo(() => {
+    const out: { surah: number; verses: { v: Verse; index: number }[] }[] = []
+    verses.forEach((v, index) => {
+      const sn = verseSurah(v)
+      if (!out.length || out[out.length - 1].surah !== sn) out.push({ surah: sn, verses: [] })
+      out[out.length - 1].verses.push({ v, index })
+    })
+    return out
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [verses, surah])
+  const multi = surahHeadings !== undefined
+  const vid = (v: Verse) => (multi ? `s${verseSurah(v)}v${v.n}` : `v${v.n}`)
 
   // suivi visuel de l'ecoute continue : le verset en cours est mis en valeur
   // et ramene a l'ecran quand il en sort — la lecture suit la recitation
   const queue = useSyncExternalStore(subscribeAudio, queueState, queueState)
-  const activeVerse = queue.active && queue.url ? audioUrls.indexOf(queue.url) + 1 || null : null
+  const activeIdx = queue.active && queue.url ? audioUrls.indexOf(queue.url) : -1
   useEffect(() => {
-    if (!activeVerse) return
-    const target = document.getElementById(`v${activeVerse}`)
+    if (activeIdx < 0) return
+    const target = document.getElementById(vid(verses[activeIdx]))
     if (!target) return
     const r = target.getBoundingClientRect()
     if (r.top < 0 || r.bottom > window.innerHeight) {
       target.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }
-  }, [activeVerse])
-  const playing = (n: number) => activeVerse === n
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeIdx])
+  const playingAt = (index: number) => activeIdx === index
 
   // Arrivée depuis la recherche (#v42, éventuellement ?passage=42-44) : on surligne
   // le passage visé dans les trois rendus et on corrige le défilement une fois les
@@ -103,12 +138,35 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
       active ? 'border-forest-700 bg-forest-800 text-ivory' : 'border-line bg-paper/70 text-ink/70 hover:border-forest-600'
     }`
   const inHighlight = (n: number) => highlight !== null && n >= highlight[0] && n <= highlight[1]
-  const hl = (n: number) =>
+  const hl = (n: number, index: number) =>
     inHighlight(n)
       ? ' rounded bg-ochre/25 box-decoration-clone transition-colors'
-      : playing(n)
+      : playingAt(index)
         ? ' rounded bg-forest-700/15 box-decoration-clone transition-colors'
         : ''
+
+  // en-tete de frontiere de sourate (lecture par juz) : nom, contexte, et la
+  // bismillah quand la sourate commence dans ce passage — jamais pour une reprise en cours
+  const heading = (sn: number, firstVerse: number) => {
+    if (!multi) return null
+    const h = surahHeadings?.[sn]
+    if (!h) return null
+    return (
+      <div className="mt-12 text-center">
+        <p lang="ar" dir="rtl" className="font-display text-2xl text-forest-900 md:text-3xl">
+          {h.ar}
+        </p>
+        <p className="mt-1 text-xs text-muted">
+          {h.fr} · {h.verseCount} {labels.verses} · {h.revelation === 'Meccan' ? 'Mecquoise' : 'Médinoise'}
+        </p>
+        {firstVerse === 1 && h.bismillah && (
+          <p lang="ar" dir="rtl" className="mt-4 font-display text-xl leading-relaxed text-forest-800">
+            {h.bismillah}
+          </p>
+        )}
+      </div>
+    )
+  }
 
   return (
     <div>
@@ -126,7 +184,8 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
           </button>
           {audioUrls.length > 0 && (
             <span className="ms-1 flex items-center gap-1.5 border-s border-line/70 ps-2.5">
-              <ListenQueueButton urls={audioUrls} label={hifz.listenSurah} continueBeyond />
+              <ReciterSelect label={hifz.reciter} reciter={reciter} onChange={chooseReciter} />
+              <ListenQueueButton urls={audioUrls} label={listenLabel ?? hifz.listenSurah} continueBeyond={!multi} />
               <LoopToggle label={hifz.loop} />
               <RateCycler label={hifz.speed} />
             </span>
@@ -134,6 +193,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
         </div>
       </div>
 
+      {!hideHeader && (
       <header className="mt-8 text-center">
         <p className="font-display text-3xl text-forest-900 md:text-4xl" lang="ar" dir="rtl">
           {nameAr}
@@ -143,8 +203,9 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
           {nameMeaning ? <span className="italic"> — {nameMeaning}</span> : null} · {verseCount} {labels.verses} · {revelation === 'Meccan' ? 'Mecquoise' : 'Médinoise'}
         </p>
       </header>
+      )}
 
-      {bismillah && (
+      {!hideHeader && bismillah && (
         <div className="mt-8 text-center">
           <p className="font-display text-2xl leading-relaxed text-forest-900" lang="ar" dir="rtl">
             {bismillah}
@@ -154,58 +215,73 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
         </div>
       )}
 
-      {showTr ? (
-        <ol className="mt-8 space-y-7">
-          {verses.map((v) => (
-            <li key={v.n} id={`v${v.n}`} className={`scroll-mt-32 rounded-xl px-3 py-3 -mx-3${inHighlight(v.n) ? ' bg-ochre/15 ring-1 ring-ochre/30' : playing(v.n) ? ' bg-forest-700/10 ring-1 ring-forest-700/40' : ''}`}>
-              <div className="mb-2 flex items-center gap-2">
-                <span className="inline-grid size-7 place-items-center rounded-full border border-ochre/50 text-[0.85rem] text-ochre">
-                  {toArabicDigits(v.n)}
-                </span>
-                <span className="text-xs tabular-nums text-muted">[{v.n}]</span>
-              </div>
-              {showAr && (
-                <p lang="ar" dir="rtl" className="text-right font-display text-[1.45rem] leading-[2.2] text-ink md:text-[1.65rem]">
-                  {v.ar}
-                </p>
-              )}
-              <p className={`text-[0.98rem] italic leading-relaxed text-ink/75${showAr ? ' mt-2' : ''}`}>{v.tr}</p>
-              {showFr && <p className="mt-1.5 text-[1.02rem] leading-relaxed text-ink/90">{trans(v)}</p>}
-            </li>
-          ))}
-        </ol>
-      ) : null}
+      {showTr
+        ? groups.map((g) => (
+            <div key={`tr-${g.surah}-${g.verses[0].v.n}`}>
+              {heading(g.surah, g.verses[0].v.n)}
+              <ol className="mt-8 space-y-7">
+                {g.verses.map(({ v, index }) => (
+                  <li key={vid(v)} id={vid(v)} className={`scroll-mt-32 rounded-xl px-3 py-3 -mx-3${inHighlight(v.n) ? ' bg-ochre/15 ring-1 ring-ochre/30' : playingAt(index) ? ' bg-forest-700/10 ring-1 ring-forest-700/40' : ''}`}>
+                    <div className="mb-2 flex items-center gap-2">
+                      <span className="inline-grid size-7 place-items-center rounded-full border border-ochre/50 text-[0.85rem] text-ochre">
+                        {toArabicDigits(v.n)}
+                      </span>
+                      <span className="text-xs tabular-nums text-muted">[{v.n}]</span>
+                    </div>
+                    {showAr && (
+                      <p lang="ar" dir="rtl" className="text-right font-display text-[1.45rem] leading-[2.2] text-ink md:text-[1.65rem]">
+                        {v.ar}
+                      </p>
+                    )}
+                    <p className={`text-[0.98rem] italic leading-relaxed text-ink/75${showAr ? ' mt-2' : ''}`}>{v.tr}</p>
+                    {showFr && <p className="mt-1.5 text-[1.02rem] leading-relaxed text-ink/90">{trans(v)}</p>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        : null}
 
-      {!showTr && showAr && (
-        <section aria-label={labels.arabic} className="mt-8">
-          <p lang="ar" dir="rtl" className="text-justify font-display text-[1.55rem] leading-[2.6] text-ink md:text-[1.8rem]">
-            {verses.map((v) => (
-              <span key={v.n} id={`v${v.n}`} className={`scroll-mt-32${hl(v.n)}`}>
-                {v.ar}{' '}
-                <span className="inline-grid size-7 translate-y-1 place-items-center rounded-full border border-ochre/50 align-middle text-[0.85rem] text-ochre">
-                  {toArabicDigits(v.n)}
-                </span>{' '}
-              </span>
-            ))}
-          </p>
-        </section>
-      )}
+      {!showTr &&
+        showAr &&
+        groups.map((g) => (
+          <div key={`ar-${g.surah}-${g.verses[0].v.n}`}>
+            {heading(g.surah, g.verses[0].v.n)}
+            <section aria-label={labels.arabic} className="mt-8">
+              <p lang="ar" dir="rtl" className="text-justify font-display text-[1.55rem] leading-[2.6] text-ink md:text-[1.8rem]">
+                {g.verses.map(({ v, index }) => (
+                  <span key={vid(v)} id={vid(v)} className={`scroll-mt-32${hl(v.n, index)}`}>
+                    {v.ar}{' '}
+                    <span className="inline-grid size-7 translate-y-1 place-items-center rounded-full border border-ochre/50 align-middle text-[0.85rem] text-ochre">
+                      {toArabicDigits(v.n)}
+                    </span>{' '}
+                  </span>
+                ))}
+              </p>
+            </section>
+          </div>
+        ))}
 
 
-      {!showTr && showFr && (
-        <section aria-label={labels.french} className="mt-8">
-          <p className="text-[1.05rem] leading-[2] text-ink/90">
-            {verses.map((v) => (
-              <span key={v.n} className={hl(v.n)}>
-                <a href={`#v${v.n}`} className="font-display text-[0.8rem] text-ochre">
-                  [{v.n}]
-                </a>{' '}
-                {trans(v)}{' '}
-              </span>
-            ))}
-          </p>
-        </section>
-      )}
+      {!showTr &&
+        showFr &&
+        groups.map((g) => (
+          <div key={`fr-${g.surah}-${g.verses[0].v.n}`}>
+            {heading(g.surah, g.verses[0].v.n)}
+            <section aria-label={labels.french} className="mt-8">
+              <p className="text-[1.05rem] leading-[2] text-ink/90">
+                {g.verses.map(({ v, index }) => (
+                  <span key={`t${vid(v)}`} className={hl(v.n, index)}>
+                    <a href={`#${vid(v)}`} className="font-display text-[0.8rem] text-ochre">
+                      [{v.n}]
+                    </a>{' '}
+                    {trans(v)}{' '}
+                  </span>
+                ))}
+              </p>
+            </section>
+          </div>
+        ))}
     </div>
   )
 }

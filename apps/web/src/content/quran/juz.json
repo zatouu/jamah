@@ -1,0 +1,467 @@
+[
+  {
+    "juz": 1,
+    "nameAr": "بِسْمِ اللَّهِ",
+    "startSurah": 1,
+    "startVerse": 1,
+    "endSurah": 2,
+    "endVerse": 141,
+    "verseCount": 148,
+    "surahs": [
+      1,
+      2
+    ]
+  },
+  {
+    "juz": 2,
+    "nameAr": "سَيَقُولُ السُّفَهَآءُ",
+    "startSurah": 2,
+    "startVerse": 142,
+    "endSurah": 2,
+    "endVerse": 252,
+    "verseCount": 111,
+    "surahs": [
+      2
+    ]
+  },
+  {
+    "juz": 3,
+    "nameAr": "تِلْكَ الرُّسُلُ",
+    "startSurah": 2,
+    "startVerse": 253,
+    "endSurah": 3,
+    "endVerse": 92,
+    "verseCount": 126,
+    "surahs": [
+      2,
+      3
+    ]
+  },
+  {
+    "juz": 4,
+    "nameAr": "كُلُّ الطَّعَامِ",
+    "startSurah": 3,
+    "startVerse": 93,
+    "endSurah": 4,
+    "endVerse": 23,
+    "verseCount": 131,
+    "surahs": [
+      3,
+      4
+    ]
+  },
+  {
+    "juz": 5,
+    "nameAr": "وَالْمُحْصَنَٰتُ مِنَ",
+    "startSurah": 4,
+    "startVerse": 24,
+    "endSurah": 4,
+    "endVerse": 147,
+    "verseCount": 124,
+    "surahs": [
+      4
+    ]
+  },
+  {
+    "juz": 6,
+    "nameAr": "لَّا يُحِبُّ",
+    "startSurah": 4,
+    "startVerse": 148,
+    "endSurah": 5,
+    "endVerse": 81,
+    "verseCount": 110,
+    "surahs": [
+      4,
+      5
+    ]
+  },
+  {
+    "juz": 7,
+    "nameAr": "لَتَجِدَنَّ أَشَدَّ",
+    "startSurah": 5,
+    "startVerse": 82,
+    "endSurah": 6,
+    "endVerse": 110,
+    "verseCount": 149,
+    "surahs": [
+      5,
+      6
+    ]
+  },
+  {
+    "juz": 8,
+    "nameAr": "وَلَوْ أَنَّنَا",
+    "startSurah": 6,
+    "startVerse": 111,
+    "endSurah": 7,
+    "endVerse": 87,
+    "verseCount": 142,
+    "surahs": [
+      6,
+      7
+    ]
+  },
+  {
+    "juz": 9,
+    "nameAr": "قَالَ الْمَلَأُ",
+    "startSurah": 7,
+    "startVerse": 88,
+    "endSurah": 8,
+    "endVerse": 40,
+    "verseCount": 159,
+    "surahs": [
+      7,
+      8
+    ]
+  },
+  {
+    "juz": 10,
+    "nameAr": "وَاعْلَمُوٓا۟ أَنَّمَا",
+    "startSurah": 8,
+    "startVerse": 41,
+    "endSurah": 9,
+    "endVerse": 92,
+    "verseCount": 127,
+    "surahs": [
+      8,
+      9
+    ]
+  },
+  {
+    "juz": 11,
+    "nameAr": "إِنَّمَا السَّبِيلُ",
+    "startSurah": 9,
+    "startVerse": 93,
+    "endSurah": 11,
+    "endVerse": 5,
+    "verseCount": 151,
+    "surahs": [
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "juz": 12,
+    "nameAr": "وَمَا مِن",
+    "startSurah": 11,
+    "startVerse": 6,
+    "endSurah": 12,
+    "endVerse": 52,
+    "verseCount": 170,
+    "surahs": [
+      11,
+      12
+    ]
+  },
+  {
+    "juz": 13,
+    "nameAr": "وَمَآ أُبَرِّئُ",
+    "startSurah": 12,
+    "startVerse": 53,
+    "endSurah": 14,
+    "endVerse": 52,
+    "verseCount": 154,
+    "surahs": [
+      12,
+      13,
+      14
+    ]
+  },
+  {
+    "juz": 14,
+    "nameAr": "الٓر ۚ",
+    "startSurah": 15,
+    "startVerse": 1,
+    "endSurah": 16,
+    "endVerse": 128,
+    "verseCount": 227,
+    "surahs": [
+      15,
+      16
+    ]
+  },
+  {
+    "juz": 15,
+    "nameAr": "سُبْحَٰنَ الَّذِىٓ",
+    "startSurah": 17,
+    "startVerse": 1,
+    "endSurah": 18,
+    "endVerse": 74,
+    "verseCount": 185,
+    "surahs": [
+      17,
+      18
+    ]
+  },
+  {
+    "juz": 16,
+    "nameAr": "قَالَ أَلَمْ",
+    "startSurah": 18,
+    "startVerse": 75,
+    "endSurah": 20,
+    "endVerse": 135,
+    "verseCount": 269,
+    "surahs": [
+      18,
+      19,
+      20
+    ]
+  },
+  {
+    "juz": 17,
+    "nameAr": "اقْتَرَبَ لِلنَّاسِ",
+    "startSurah": 21,
+    "startVerse": 1,
+    "endSurah": 22,
+    "endVerse": 78,
+    "verseCount": 190,
+    "surahs": [
+      21,
+      22
+    ]
+  },
+  {
+    "juz": 18,
+    "nameAr": "قَدْ أَفْلَحَ",
+    "startSurah": 23,
+    "startVerse": 1,
+    "endSurah": 25,
+    "endVerse": 20,
+    "verseCount": 202,
+    "surahs": [
+      23,
+      24,
+      25
+    ]
+  },
+  {
+    "juz": 19,
+    "nameAr": "وَقَالَ الَّذِينَ",
+    "startSurah": 25,
+    "startVerse": 21,
+    "endSurah": 27,
+    "endVerse": 55,
+    "verseCount": 339,
+    "surahs": [
+      25,
+      26,
+      27
+    ]
+  },
+  {
+    "juz": 20,
+    "nameAr": "فَمَا كَانَ",
+    "startSurah": 27,
+    "startVerse": 56,
+    "endSurah": 29,
+    "endVerse": 45,
+    "verseCount": 171,
+    "surahs": [
+      27,
+      28,
+      29
+    ]
+  },
+  {
+    "juz": 21,
+    "nameAr": "وَلَا تُجَٰدِلُوٓا۟",
+    "startSurah": 29,
+    "startVerse": 46,
+    "endSurah": 33,
+    "endVerse": 30,
+    "verseCount": 178,
+    "surahs": [
+      29,
+      30,
+      31,
+      32,
+      33
+    ]
+  },
+  {
+    "juz": 22,
+    "nameAr": "وَمَن يَقْنُتْ",
+    "startSurah": 33,
+    "startVerse": 31,
+    "endSurah": 36,
+    "endVerse": 27,
+    "verseCount": 169,
+    "surahs": [
+      33,
+      34,
+      35,
+      36
+    ]
+  },
+  {
+    "juz": 23,
+    "nameAr": "وَمَآ أَنزَلْنَا",
+    "startSurah": 36,
+    "startVerse": 28,
+    "endSurah": 39,
+    "endVerse": 31,
+    "verseCount": 357,
+    "surahs": [
+      36,
+      37,
+      38,
+      39
+    ]
+  },
+  {
+    "juz": 24,
+    "nameAr": "فَمَنْ أَظْلَمُ",
+    "startSurah": 39,
+    "startVerse": 32,
+    "endSurah": 41,
+    "endVerse": 46,
+    "verseCount": 175,
+    "surahs": [
+      39,
+      40,
+      41
+    ]
+  },
+  {
+    "juz": 25,
+    "nameAr": "إِلَيْهِ يُرَدُّ",
+    "startSurah": 41,
+    "startVerse": 47,
+    "endSurah": 45,
+    "endVerse": 37,
+    "verseCount": 246,
+    "surahs": [
+      41,
+      42,
+      43,
+      44,
+      45
+    ]
+  },
+  {
+    "juz": 26,
+    "nameAr": "حمٓ",
+    "startSurah": 46,
+    "startVerse": 1,
+    "endSurah": 51,
+    "endVerse": 30,
+    "verseCount": 195,
+    "surahs": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  {
+    "juz": 27,
+    "nameAr": "قَالَ فَمَا",
+    "startSurah": 51,
+    "startVerse": 31,
+    "endSurah": 57,
+    "endVerse": 29,
+    "verseCount": 399,
+    "surahs": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57
+    ]
+  },
+  {
+    "juz": 28,
+    "nameAr": "قَدْ سَمِعَ",
+    "startSurah": 58,
+    "startVerse": 1,
+    "endSurah": 66,
+    "endVerse": 12,
+    "verseCount": 137,
+    "surahs": [
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66
+    ]
+  },
+  {
+    "juz": 29,
+    "nameAr": "تَبَٰرَكَ الَّذِى",
+    "startSurah": 67,
+    "startVerse": 1,
+    "endSurah": 77,
+    "endVerse": 50,
+    "verseCount": 431,
+    "surahs": [
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+    ]
+  },
+  {
+    "juz": 30,
+    "nameAr": "عَمَّ يَتَسَآءَلُونَ",
+    "startSurah": 78,
+    "startVerse": 1,
+    "endSurah": 114,
+    "endVerse": 6,
+    "verseCount": 564,
+    "surahs": [
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114
+    ]
+  }
+]

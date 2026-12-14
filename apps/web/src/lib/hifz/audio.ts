@@ -10,12 +10,15 @@
 
 import indexData from '@/content/quran/index.json'
 
-export type ReciterId = 'ar.husary' | 'ar.alafasy' | 'ar.minshawi'
+export type ReciterId = 'ar.husary' | 'ar.alafasy' | 'ar.minshawi' | 'ar.abdurrahmaansudais'
 
-export const RECITERS: Array<{ id: ReciterId; name: string }> = [
-  { id: 'ar.husary', name: 'Mahmoud Khalil al-Husary' },
-  { id: 'ar.alafasy', name: 'Mishary Rashid Alafasy' },
-  { id: 'ar.minshawi', name: 'Mohamed Siddiq al-Minshawi' },
+// debit par recitateur : le CDN ne publie pas les memes encodages pour tous —
+// Sudais n'existe pas en 128 kbps (403 mesure), il est servi en 192.
+export const RECITERS: Array<{ id: ReciterId; name: string; bitrate: 64 | 128 | 192 }> = [
+  { id: 'ar.husary', name: 'Mahmoud Khalil al-Husary', bitrate: 128 },
+  { id: 'ar.alafasy', name: 'Mishary Rashid Alafasy', bitrate: 128 },
+  { id: 'ar.minshawi', name: 'Mohamed Siddiq al-Minshawi', bitrate: 128 },
+  { id: 'ar.abdurrahmaansudais', name: 'Abdurrahman as-Sudais', bitrate: 192 },
 ]
 
 /** Husary : récitation mesurée et précise — la référence pédagogique pour le ḥifẓ. */
@@ -47,7 +50,8 @@ export function globalAyahNumber(
 }
 
 export function verseAudioUrl(reciter: string, globalAyah: number): string {
-  return `https://cdn.islamic.network/quran/audio/128/${reciter}/${globalAyah}.mp3`
+  const bitrate = RECITERS.find((r) => r.id === reciter)?.bitrate ?? 128
+  return `https://cdn.islamic.network/quran/audio/${bitrate}/${reciter}/${globalAyah}.mp3`
 }
 
 /** Retrouve la sourate et le verset d'un numero global (1–6236) — inverse de globalAyahNumber. */

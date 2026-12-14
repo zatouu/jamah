@@ -34,9 +34,13 @@ describe('numérotation globale des versets', () => {
 describe('URL audio', () => {
   it('pointe le CDN islamic.network au format bitrade/édition/verset', () => {
     expect(verseAudioUrl('ar.husary', 1)).toBe('https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3')
+    // Sudais n'est pas publie en 128 kbps sur le CDN — son debit propre est applique
+    expect(verseAudioUrl('ar.abdurrahmaansudais', 1)).toBe('https://cdn.islamic.network/quran/audio/192/ar.abdurrahmaansudais/1.mp3')
+    // recitateur inconnu : repli sur 128, le debit le plus repandu
+    expect(verseAudioUrl('ar.inconnu', 1)).toBe('https://cdn.islamic.network/quran/audio/128/ar.inconnu/1.mp3')
   })
 
-  it('les trois récitateurs proposés sont des éditions distinctes', () => {
+  it('les récitateurs proposés sont des éditions distinctes', () => {
     const urls = RECITERS.map((r) => verseAudioUrl(r.id, 1))
     expect(new Set(urls).size).toBe(RECITERS.length)
     expect(RECITERS.some((r) => r.id === DEFAULT_RECITER)).toBe(true)

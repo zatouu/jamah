@@ -1,7 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { cycleRate, getRate, isLooping, pauseVerse, playQueue, queueState, resumePlayback, subscribeAudio, toggleLoop } from '@/lib/hifz/audio'
+import { RECITERS, cycleRate, getRate, isLooping, pauseVerse, playQueue, queueState, resumePlayback, subscribeAudio, toggleLoop, type ReciterId } from '@/lib/hifz/audio'
 
 /** Icône de boucle — deux flèches en cercle. */
 function LoopIcon({ className = 'size-4' }: { className?: string }) {
@@ -84,5 +84,24 @@ export function ListenQueueButton({ urls, label, continueBeyond = false }: { url
       )}
       {mine ? `${state.index + 1}/${state.length}` : label}
     </button>
+  )
+}
+
+/** Choix du recitateur — la preference est partagee entre lecture et memorisation. */
+export function ReciterSelect({ label, reciter, onChange }: { label: string; reciter: ReciterId; onChange: (id: ReciterId) => void }) {
+  return (
+    <select
+      value={reciter}
+      onChange={(e) => onChange(e.target.value as ReciterId)}
+      aria-label={label}
+      title={label}
+      className="h-9 max-w-36 truncate rounded-full border border-line bg-paper px-2 text-xs text-ink transition-colors hover:border-forest-600 sm:max-w-48"
+    >
+      {RECITERS.map((r) => (
+        <option key={r.id} value={r.id}>
+          {r.name}
+        </option>
+      ))}
+    </select>
   )
 }
