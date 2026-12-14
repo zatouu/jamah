@@ -156,6 +156,11 @@ jobs:
           cd /opt/jamah
           compose() { docker compose -f deploy/compose.prod.yml --env-file .env "$@"; }
           trap 'docker logout ghcr.io >/dev/null' EXIT
+          # Purge AVANT le pull : l'extraction de la nouvelle image exige de la place,
+          # et les images actives (en cours d'execution) ne sont jamais touchees par prune.
+          # La purge apres succes en fin de sequence reste utile pour les residus de transition.
+          docker image prune -af >/dev/null 2>&1 || true
+          docker builder prune -af >/dev/null 2>&1 || true
           compose pull web
           compose up -d
           # Les images search/elasticsearch sont construites sur la VM : sans reconstruction explicite,
