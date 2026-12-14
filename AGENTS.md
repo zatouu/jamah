@@ -101,6 +101,20 @@ repli proportionnel : 1 — 37:130.
 - Heredocs Windows : les antislashs et l'arabe littéral sont mangés par git-bash — écrire les fichiers avec
   l'outil write ou des scripts Python en échappements unicode.
 
+## Progression de lecture (khatma)
+
+Distincte de la memorisation : marque-page automatique au defilement + hizbs marques lus,
+localStorage `jamah-quran-reading` (`src/lib/quran/reading-progress.ts`, store useSyncExternalStore
+avec instantane serveur vide — les composants n'affichent l'etat qu'apres hydratation).
+`src/lib/quran/hizb.ts` + `src/content/quran/hizb.json` : les 60 hizbs, bornes validees croisees
+avec le corpus local (metadonnees hizbQuarter d'alquran.cloud). Un juz est lu quand ses deux hizbs
+le sont. Le medaillon de hizb du lecteur suit la meme convention que le signe U+06DE du texte :
+le verset qui porte la marque clot le quart, le hizb suivant commence au verset d'apres.
+Composants : `quran-reading-status.tsx` (reprise + progression, index Coran), `juz-grid.tsx`
+(badges), `juz-completion.tsx` (puces hizb 1/2 de la page juz). Le suivi de position du lecteur
+(`bookmarkContext`) mesure les positions une fois puis dichotomie — jamais de getBoundingClientRect
+en boucle au scroll.
+
 ## Style calligraphique coranique
 
 Selecteur dans la barre d'ecoute du lecteur Coran (naskh par defaut / amiri / maghribi), persistant
