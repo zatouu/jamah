@@ -157,7 +157,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
       {showTr ? (
         <ol className="mt-8 space-y-7">
           {verses.map((v) => (
-            <li key={v.n} id={`v${v.n}`} className={`scroll-mt-32 rounded-xl px-3 py-3 -mx-3${inHighlight(v.n) ? ' bg-ochre/15 ring-1 ring-ochre/30' : playing(v.n) ? ' bg-forest-50 ring-1 ring-forest-700/25' : ''}`}>
+            <li key={v.n} id={`v${v.n}`} className={`scroll-mt-32 rounded-xl px-3 py-3 -mx-3${inHighlight(v.n) ? ' bg-ochre/15 ring-1 ring-ochre/30' : playing(v.n) ? ' bg-forest-700/10 ring-1 ring-forest-700/40' : ''}`}>
               <div className="mb-2 flex items-center gap-2">
                 <span className="inline-grid size-7 place-items-center rounded-full border border-ochre/50 text-[0.85rem] text-ochre">
                   {toArabicDigits(v.n)}
