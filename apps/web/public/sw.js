@@ -2,12 +2,11 @@
    Stratégies : statique (_next, icônes) cache-first ; pages network-first
    avec repli cache (les textes lus restent consultables hors-ligne) ;
    API de recherche : réseau seul. */
-const VERSION = 'jamah-v3'
+const VERSION = 'jamah-v4'
 const STATIC_CACHE = `${VERSION}-static`
 const PAGES_CACHE = `${VERSION}-pages`
 const AUDIO_CACHE = 'jamah-audio'
 const MAX_PAGES = 120
-const MAX_AUDIO = 300
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -33,18 +32,15 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   const url = new URL(request.url)
 
-  // audio des versets (CDN de récitation) : cache-first — un verset écouté reste
-  // disponible hors-ligne, essentiel pour la mémorisation en zone mal couverte
+  // audio des versets (CDN de récitation) : sert le cache s'il existe, sinon passe
+  // au réseau SANS toucher la réponse. Les navigateurs mobiles chargent le média
+  // par requêtes Range — les réponses partielles 206 ne sont ni stockables (la
+  // Cache API les refuse) ni recomposables, et toute copie/interception d'écriture
+  // coince le chargement. Le cache est alimenté en fichiers complets par la page
+  // (fetch no-cors à la première écoute) et servi ici tel quel — y compris hors-ligne.
   if (url.hostname === 'cdn.islamic.network' && url.pathname.includes('/audio/')) {
     event.respondWith(
-      caches.match(request).then((hit) => hit || fetch(request).then((response) => {
-        const copy = response.clone()
-        caches.open(AUDIO_CACHE).then((cache) => {
-          cache.put(request, copy)
-          trimCache(cache, MAX_AUDIO)
-        })
-        return response
-      }))
+      caches.open(AUDIO_CACHE).then((cache) => cache.match(request).then((hit) => hit || fetch(request)))
     )
     return
   }

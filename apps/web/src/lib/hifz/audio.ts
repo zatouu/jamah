@@ -79,6 +79,33 @@ export function isPlayingVerse(url: string): boolean {
   return currentUrl === url && !!el && !el.paused && !el.ended
 }
 
+/** Cap des versets gardés hors-ligne (une longue sourate et plus). */
+const MAX_OFFLINE_AUDIO = 300
+
+/**
+ * Met le fichier complet en cache hors-ligne — depuis la page, en no-cors.
+ * C'est volontairement ici et non dans le service worker : les éléments média
+ * mobiles chargent par requêtes Range (réponses 206 partielles), que la Cache API
+ * refuse de stocker. Un fetch simple récupère le fichier entier, stockable et
+ * servi tel quel par le SW ensuite — y compris hors-ligne.
+ */
+export function cacheVerseOffline(url: string): void {
+  if (typeof window === 'undefined' || !('caches' in window)) return
+  void (async () => {
+    try {
+      const cache = await caches.open('jamah-audio')
+      if (await cache.match(url)) return
+      const response = await fetch(url, { mode: 'no-cors' })
+      if (!response.ok && response.type !== 'opaque') return
+      await cache.put(url, response)
+      const keys = await cache.keys()
+      for (let i = 0; i < keys.length - MAX_OFFLINE_AUDIO; i++) await cache.delete(keys[i])
+    } catch {
+      // hors-ligne ou refus réseau : silencieux — l'écoute en ligne prime
+    }
+  })()
+}
+
 /** Lit un verset (remplace toute écoute en cours). Le refus d'autoplay est ignoré :
  *  l'utilisateur tapera le bouton d'écoute, toujours visible. */
 export function playVerse(url: string): void {
@@ -87,6 +114,7 @@ export function playVerse(url: string): void {
   currentUrl = url
   if (a.src !== url) a.src = url
   void a.play().catch(() => {})
+  cacheVerseOffline(url)
   emit()
 }
 
