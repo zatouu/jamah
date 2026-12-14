@@ -106,3 +106,17 @@
     navigation: none;
   }
 }
+
+/* Style calligraphique du texte coranique — choix du lecteur, persistant.
+   Bouazzi Maghribi (OFL, licence dans public/fonts/OFL-bouazzi.txt) ne couvre pas
+   les signes coraniques (waqf, petites lettres) : ils replient sur Amiri Quran —
+   annonces visuelles acceptables puisque ce sont des annotations, pas des lettres. */
+@font-face {
+  font-family: 'Bouazzi Maghribi';
+  src: url('/fonts/bouazzi-maghribi.woff2') format('woff2');
+  font-display: swap;
+}
+
+.quran-ar {
+  font-family: var(--quran-active-font, var(--font-naskh)) !important;
+}

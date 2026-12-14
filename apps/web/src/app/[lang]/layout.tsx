@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
-import { Amiri, Inter, Noto_Naskh_Arabic, Source_Serif_4 } from 'next/font/google'
+import { Amiri, Amiri_Quran, Inter, Noto_Naskh_Arabic, Source_Serif_4 } from 'next/font/google'
 import { getDirection, isLocale, locales, ogLocales } from '@/i18n/config'
 import { getSiteContent } from '@/content/site-content'
 import { SiteHeader } from '@/components/site-header'
@@ -16,6 +16,9 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const sourceSerif = Source_Serif_4({ subsets: ['latin'], variable: '--font-source-serif', display: 'swap' })
 const naskh = Noto_Naskh_Arabic({ subsets: ['arabic'], variable: '--font-naskh', display: 'swap' })
 const amiri = Amiri({ subsets: ['arabic'], weight: ['400', '700'], variable: '--font-amiri', display: 'swap' })
+// variante coranique d'Amiri : positionnement des signes vocaliques optimise pour le texte coranique —
+// non prechargee, le navigateur ne la telecharge que si le lecteur choisit ce style
+const amiriQuran = Amiri_Quran({ subsets: ['arabic'], weight: '400', variable: '--font-amiri-quran', display: 'swap', preload: false })
 
 type Params = { params: Promise<{ lang: string }> }
 
@@ -58,7 +61,7 @@ export default async function LocaleLayout({ children, params }: Params & { chil
     <html
       lang={lang}
       dir={getDirection(lang)}
-      className={`${inter.variable} ${sourceSerif.variable} ${naskh.variable} ${amiri.variable} antialiased`}
+      className={`${inter.variable} ${sourceSerif.variable} ${naskh.variable} ${amiri.variable} ${amiriQuran.variable} antialiased`}
     >
       <body className="min-h-dvh">
         <a

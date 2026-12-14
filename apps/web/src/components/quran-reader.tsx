@@ -33,6 +33,19 @@ type Props = {
   listenLabel?: string
 }
 
+type QuranFont = 'naskh' | 'amiri' | 'maghribi'
+const QURAN_FONT_KEY = 'jamah-quran-font'
+const QURAN_FONT_FAMILY: Record<QuranFont, string> = {
+  naskh: 'var(--font-naskh)',
+  amiri: 'var(--font-amiri-quran), var(--font-amiri)',
+  maghribi: "'Bouazzi Maghribi', var(--font-amiri-quran), var(--font-amiri)",
+}
+const loadQuranFont = (): QuranFont => {
+  if (typeof window === 'undefined') return 'naskh'
+  const saved = window.localStorage.getItem(QURAN_FONT_KEY)
+  return saved === 'amiri' || saved === 'maghribi' ? saved : 'naskh'
+}
+
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const toArabicDigits = (n: number) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d])
 
@@ -48,6 +61,12 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
   // recitateur : preference persistante — initialiseur paresseux, les url audio
   // ne touchent jamais le DOM, le rendu serveur et client restent identiques
   const [reciter, setReciter] = useState<ReciterId>(() => loadReciter())
+  // style calligraphique coranique : preference persistante, appliquee en variable css
+  const [quranFont, setQuranFont] = useState<QuranFont>(() => loadQuranFont())
+  const chooseQuranFont = (id: QuranFont) => {
+    window.localStorage.setItem(QURAN_FONT_KEY, id)
+    setQuranFont(id)
+  }
   // changement de recitateur en cours d'ecoute : on arrete net — la file en cours
   // garde les url de l'ancienne voix, l'utilisateur relance avec la nouvelle
   const chooseReciter = (id: ReciterId) => {
@@ -153,14 +172,14 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
     if (!h) return null
     return (
       <div className="mt-12 text-center">
-        <p lang="ar" dir="rtl" className="font-display text-2xl text-forest-900 md:text-3xl">
+        <p lang="ar" dir="rtl" className="quran-ar font-display text-2xl text-forest-900 md:text-3xl">
           {h.ar}
         </p>
         <p className="mt-1 text-xs text-muted">
           {h.fr} · {h.verseCount} {labels.verses} · {h.revelation === 'Meccan' ? 'Mecquoise' : 'Médinoise'}
         </p>
         {firstVerse === 1 && h.bismillah && (
-          <p lang="ar" dir="rtl" className="mt-4 font-display text-xl leading-relaxed text-forest-800">
+          <p lang="ar" dir="rtl" className="quran-ar mt-4 font-display text-xl leading-relaxed text-forest-800">
             {h.bismillah}
           </p>
         )}
@@ -169,7 +188,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
   }
 
   return (
-    <div>
+    <div style={{ ['--quran-active-font' as never]: QURAN_FONT_FAMILY[quranFont] }}>
       <ReadingProgress />
       <div className="sticky top-16 z-30 -mx-4 border-b border-line/60 bg-ivory/95 px-4 py-2.5 backdrop-blur-md">
         <div className="flex flex-wrap items-center justify-center gap-2">
@@ -184,6 +203,17 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
           </button>
           {audioUrls.length > 0 && (
             <span className="ms-1 flex items-center gap-1.5 border-s border-line/70 ps-2.5">
+              <select
+                value={quranFont}
+                onChange={(e) => chooseQuranFont(e.target.value as QuranFont)}
+                aria-label={hifz.scriptStyle}
+                title={hifz.scriptStyle}
+                className="h-9 rounded-full border border-line bg-paper px-2 text-xs text-ink transition-colors hover:border-forest-600"
+              >
+                <option value="naskh">Naskh — نسخ</option>
+                <option value="amiri">Amiri — أميري</option>
+                <option value="maghribi">Maghribi — مغربي</option>
+              </select>
               <ReciterSelect label={hifz.reciter} reciter={reciter} onChange={chooseReciter} />
               <ListenQueueButton urls={audioUrls} label={listenLabel ?? hifz.listenSurah} continueBeyond={!multi} />
               <LoopToggle label={hifz.loop} />
@@ -195,7 +225,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
 
       {!hideHeader && (
       <header className="mt-8 text-center">
-        <p className="font-display text-3xl text-forest-900 md:text-4xl" lang="ar" dir="rtl">
+        <p className="quran-ar font-display text-3xl text-forest-900 md:text-4xl" lang="ar" dir="rtl">
           {nameAr}
         </p>
         <p className="mt-2 text-sm text-muted">
@@ -207,7 +237,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
 
       {!hideHeader && bismillah && (
         <div className="mt-8 text-center">
-          <p className="font-display text-2xl leading-relaxed text-forest-900" lang="ar" dir="rtl">
+          <p className="quran-ar font-display text-2xl leading-relaxed text-forest-900" lang="ar" dir="rtl">
             {bismillah}
           </p>
           {showTr && <p className="mt-1 text-sm italic text-ink/70">{labels.tr}</p>}
@@ -229,7 +259,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
                       <span className="text-xs tabular-nums text-muted">[{v.n}]</span>
                     </div>
                     {showAr && (
-                      <p lang="ar" dir="rtl" className="text-right font-display text-[1.45rem] leading-[2.2] text-ink md:text-[1.65rem]">
+                      <p lang="ar" dir="rtl" className="quran-ar text-right font-display text-[1.45rem] leading-[2.2] text-ink md:text-[1.65rem]">
                         {v.ar}
                       </p>
                     )}
@@ -248,7 +278,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
           <div key={`ar-${g.surah}-${g.verses[0].v.n}`}>
             {heading(g.surah, g.verses[0].v.n)}
             <section aria-label={labels.arabic} className="mt-8">
-              <p lang="ar" dir="rtl" className="text-justify font-display text-[1.55rem] leading-[2.6] text-ink md:text-[1.8rem]">
+              <p lang="ar" dir="rtl" className="quran-ar text-justify font-display text-[1.55rem] leading-[2.6] text-ink md:text-[1.8rem]">
                 {g.verses.map(({ v, index }) => (
                   <span key={vid(v)} id={vid(v)} className={`scroll-mt-32${hl(v.n, index)}`}>
                     {v.ar}{' '}
