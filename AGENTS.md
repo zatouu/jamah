@@ -63,6 +63,24 @@ repli proportionnel : 1 — 37:130.
   (`cacheVerseOffline`, fichier complet en no-cors) et le SW ne fait que le servir. CSP : `media-src` et
   `connect-src` incluent le CDN. `useSyncExternalStore` exige des instantanés stables (`queueState`).
 
+## Recherche en production (14/12/2026)
+
+- Service live : elasticsearch + search (profil `search` du compose) tournent sur la VM ; `SEARCH_API_URL=http://search:8000`
+  est câblé, `SEARCH_EMBEDDING_MODEL=intfloat/multilingual-e5-large`. L'API n'est pas exposée publiquement — le site
+  l'appelle en interne côté serveur ; l'indexation se fait **dans le conteneur** (`docker cp` du script + docs,
+  `docker compose exec -e SEARCH_API_URL=http://localhost:8000 -e SEARCH_INDEX_TOKEN=$TOKEN search python ...`).
+- Corpus indexé : Coran 1 594 passages (unité = rukūʿ subdivisé à 1600 car., pas verset isolé — 1 594 couvre tout
+  le Coran), hadiths 14 896 (Bukhari+Muslim), Jawāhir al-Maʿānī 155 passages bilingues (OCR arabe + français natif,
+  indexés le 14/12 — OCR brut non relu, trouvable mais **pas affichable comme référence**).
+- Batterie de régression : `py tests/regression_queries.py --api http://localhost:8001` avec tunnel
+  `ssh -L 8001:<ip conteneur search>:8000` — 10/10 exigé.
+- **Mémoire** : le modèle e5-large coûte ~1,5 Go au repos (limite 2 Go) ; l'indexation par lots fait monter la
+  pression — surveiller `docker stats`, redémarrer `search` après une grosse indexation pour repartir d'une base saine.
+  Si OOM récurrents : envisager e5-small ou lexical seul. VM 4 Go : disponible total ~500 Mo en régime de croisière.
+- Pipeline OCR réutilisable dans `data/yawahir-al-maani/` (hors git) : PDF bilingue → pdftotext (français natif)
+  + Tesseract ara ligne par ligne (arabe, l'embarqué PDF est inutilisable) → fusion page par page → POST /v1/documents.
+  Le manifest (`out/manifest.json`) documente qualité et validation de chaque corpus traité.
+
 ## Vocabulaire coranique (dans /memorisation)
 
 - Deck = top 300 formes bare par fréquence (`src/content/quran/vocabulary.json`, ~51,5 % du texte), régénéré
