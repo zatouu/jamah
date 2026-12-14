@@ -101,6 +101,16 @@ repli proportionnel : 1 — 37:130.
 - Heredocs Windows : les antislashs et l'arabe littéral sont mangés par git-bash — écrire les fichiers avec
   l'outil write ou des scripts Python en échappements unicode.
 
+## Style calligraphique coranique
+
+Selecteur dans la barre d'ecoute du lecteur Coran (naskh par defaut / amiri / maghribi), persistant
+(`jamah-quran-font` dans localStorage). `quran-reader.tsx` pose la variable `--quran-active-font` sur sa
+racine ; `.quran-ar` dans globals.css l'applique en `!important` aux textes arabes (versets, bismillah,
+noms de sourates). Maghribi = Bouazzi Maghribi (OFL, `public/fonts/` avec sa licence, @font-face manuel) :
+il ne couvre pas les signes coraniques d'annotation U+06D6-U+06ED — repli voulu sur Amiri Quran dans la
+cascade de la variable. Amiri Quran charge a part (`next/font/google`, layout) — les deux variantes Amiri
+coexistent sans conflit.
+
 ## Guide des rédacteurs
 - `apps/web/src/content/guide-redaction.md` (non technique), publié tel quel sur `/fr/guide-redaction` (hors menu,
   `noindex`, rendu par `src/lib/markdown.ts` : tableaux, code, ancres GitHub). Toute évolution visible dans Directus ou sur le site (collection, champ,
