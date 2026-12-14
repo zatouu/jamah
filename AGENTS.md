@@ -56,6 +56,12 @@ repli proportionnel : 1 — 37:130.
   de versets doit le faire passer.
 - Plan terminé + rien de dû = session de consolidation (versets les plus fragiles + enfilage) : le bouton « Continuer »
   ne doit jamais être mort.
+- Audio verset par verset (CDN islamic.network, numérotation globale 1–6236) : lecteur singleton dans
+  `apps/web/src/lib/hifz/audio.ts` — verset seul, file continue (`playQueue`), boucle, vitesse persistée.
+  Ne jamais intercepter les réponses média dans le service worker : les navigateurs mobiles chargent par
+  requêtes Range (206), que la Cache API refuse de stocker — le cache hors-ligne se remplit depuis la page
+  (`cacheVerseOffline`, fichier complet en no-cors) et le SW ne fait que le servir. CSP : `media-src` et
+  `connect-src` incluent le CDN. `useSyncExternalStore` exige des instantanés stables (`queueState`).
 
 ## Guide des rédacteurs
 - `apps/web/src/content/guide-redaction.md` (non technique), publié tel quel sur `/fr/guide-redaction` (hors menu,
