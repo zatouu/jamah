@@ -39,3 +39,4 @@ services/search/data/models/
 
 # artefacts régénérables (export ES avec vecteurs, volumineux)
 services/search/data/*-es-bulk*.jsonl*
+.tmp-shots/
