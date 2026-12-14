@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MARK_END, MARK_START, safeHitHref, splitHighlights } from './search'
+import { deriveReadingTarget, MARK_END, MARK_START, safeHitHref, splitHighlights } from './search'
 
 describe('splitHighlights', () => {
   it('isole les mots trouvés', () => {
@@ -25,5 +25,9 @@ describe('safeHitHref', () => {
     expect(safeHitHref('javascript:alert(1)')).toBeNull()
     expect(safeHitHref('//evil.example')).toBeNull()
     expect(safeHitHref(null)).toBeNull()
+  })
+  it('les passages Jawahir mènent au lecteur bilingue', () => {
+    expect(deriveReadingTarget({ id: 'yawahir-maani:p005' })).toEqual({ path: 'bibliotheque/ouvrages/jawahir-al-maani/5', anchor: null })
+    expect(deriveReadingTarget({ id: 'yawahir-maani:p072' })).toEqual({ path: 'bibliotheque/ouvrages/jawahir-al-maani/72', anchor: null })
   })
 })

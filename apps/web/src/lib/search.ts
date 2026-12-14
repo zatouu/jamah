@@ -90,5 +90,9 @@ export function deriveReadingTarget(hit: { id: string }): { path: string; anchor
       ?? [...sections].reverse().find((s) => s.last < number)
     if (home) return { path: `islam/hadiths/${hadith[1]}/${home.n}`, anchor: `h${number}` }
   }
+  const jawahir = hit.id.match(/^yawahir-maani:p(\d+)$/)
+  if (jawahir) {
+    return { path: `bibliotheque/ouvrages/jawahir-al-maani/${Number(jawahir[1])}`, anchor: null }
+  }
   return null
 }
