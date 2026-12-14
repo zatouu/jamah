@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_RECITER, PLAYBACK_RATES, RECITERS, globalAyahFromUrl, globalAyahNumber, nextQueueIndex, nextRate, verseAudioUrl, verseForGlobalAyah } from './audio'
+import { DEFAULT_RECITER, PLAYBACK_RATES, RECITERS, continuationUrls, globalAyahFromUrl, globalAyahNumber, nextQueueIndex, nextRate, verseAudioUrl, verseForGlobalAyah } from './audio'
 import surahIndex from '@/content/quran/index.json'
 
 describe('numérotation globale des versets', () => {
@@ -112,5 +112,31 @@ describe('lookup inverse du numero global', () => {
     expect(globalAyahFromUrl('https://cdn.islamic.network/quran/audio/128/ar.husary/6222.mp3')).toBe(6222)
     expect(globalAyahFromUrl('https://example.com/x.mp3?y=1')).toBeNull()
     expect(globalAyahFromUrl('sans-chiffres')).toBeNull()
+  })
+})
+
+describe('continuation inter-sourates (playlist)', () => {
+  it('la fin de la Fatiha ouvre toute la sourate 2', () => {
+    const urls = continuationUrls(surahIndex, 'ar.husary', 7)!
+    expect(urls).not.toBeNull()
+    expect(urls.length).toBe(286)
+    expect(urls[0]).toBe(verseAudioUrl('ar.husary', 8))
+    expect(urls[285]).toBe(verseAudioUrl('ar.husary', 293))
+  })
+
+  it('la fin de la sourate 113 ouvre la sourate 114', () => {
+    const urls = continuationUrls(surahIndex, 'ar.husary', 6230)!
+    expect(urls!.length).toBe(6)
+    expect(urls![0]).toBe(verseAudioUrl('ar.husary', 6231))
+    expect(urls![5]).toBe(verseAudioUrl('ar.husary', 6236))
+  })
+
+  it('rien apres la derniere sourate', () => {
+    expect(continuationUrls(surahIndex, 'ar.husary', 6236)).toBeNull()
+  })
+
+  it('pas de continuation en milieu de sourate', () => {
+    expect(continuationUrls(surahIndex, 'ar.husary', 5)).toBeNull()
+    expect(continuationUrls(surahIndex, 'ar.husary', 100)).toBeNull()
   })
 })

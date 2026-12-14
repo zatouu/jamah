@@ -126,7 +126,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
           </button>
           {audioUrls.length > 0 && (
             <span className="ms-1 flex items-center gap-1.5 border-s border-line/70 ps-2.5">
-              <ListenQueueButton urls={audioUrls} label={hifz.listenSurah} />
+              <ListenQueueButton urls={audioUrls} label={hifz.listenSurah} continueBeyond />
               <LoopToggle label={hifz.loop} />
               <RateCycler label={hifz.speed} />
             </span>

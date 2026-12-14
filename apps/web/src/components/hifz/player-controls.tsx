@@ -54,9 +54,9 @@ export function RateCycler({ label }: { label: string }) {
  * Écoute continue d'une suite de versets — sourate entière ou chaîne mémorisée.
  * Affiche la progression « 3/7 » pendant la lecture ; le tap bascule lecture/pause.
  */
-export function ListenQueueButton({ urls, label }: { urls: string[]; label: string }) {
+export function ListenQueueButton({ urls, label, continueBeyond = false }: { urls: string[]; label: string; continueBeyond?: boolean }) {
   const state = useSyncExternalStore(subscribeAudio, queueState, queueState)
-  const mine = state.active && state.length === urls.length && state.url !== null && urls.includes(state.url)
+  const mine = state.active && state.url !== null && urls.includes(state.url)
   const playing = mine && state.playing
 
   return (
@@ -65,7 +65,7 @@ export function ListenQueueButton({ urls, label }: { urls: string[]; label: stri
       onClick={() => {
         if (playing) pauseVerse()
         else if (mine) resumePlayback()
-        else playQueue(urls)
+        else playQueue(urls, 0, continueBeyond)
       }}
       aria-label={label}
       className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${

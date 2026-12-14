@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useSyncExternalStore } from 'react'
 import { LoopToggle, RateCycler } from '@/components/hifz/player-controls'
@@ -15,6 +16,7 @@ import {
 } from '@/lib/hifz/audio'
 import type { HifzLabels } from '@/lib/hifz/labels'
 import indexData from '@/content/quran/index.json'
+import { localePath } from '@/lib/paths'
 
 function PlayIcon() {
   return (
@@ -62,7 +64,7 @@ export function AudioMiniPlayer({ labels, locale }: { labels: HifzLabels; locale
   const title = info && surahName ? `${surahName} · ${info.verse}` : ''
 
   const skipBtn = (direction: 1 | -1, label: string) => {
-    const disabled = !state.active || (direction === 1 ? state.index >= state.length - 1 : state.index <= 0)
+    const disabled = !state.active || (direction === 1 ? state.index >= state.length - 1 && !state.continuation : state.index <= 0)
     return (
       <button
         type="button"
@@ -90,10 +92,20 @@ export function AudioMiniPlayer({ labels, locale }: { labels: HifzLabels; locale
             {state.playing ? <PauseIcon /> : <PlayIcon />}
           </button>
           {state.active && skipBtn(1, labels.nextVerse)}
-          <span className="mx-1.5 max-w-40 truncate text-xs font-medium sm:max-w-56 sm:text-[0.8rem]" lang={locale === 'ar' ? 'ar' : undefined}>
-            {title}
-            {state.active && state.length > 0 && <span className="text-ivory/60"> · {state.index + 1}/{state.length}</span>}
-          </span>
+          {info ? (
+            <Link
+              href={`${localePath(locale as 'fr', `islam/coran/${info.surah}`)}#v${info.verse}`}
+              className="mx-1.5 max-w-40 truncate rounded-md px-1 py-0.5 text-xs font-medium transition-colors hover:bg-ivory/10 hover:text-ochre-soft sm:max-w-56 sm:text-[0.8rem]"
+              lang={locale === 'ar' ? 'ar' : undefined}
+            >
+              {title}
+              {state.active && state.length > 0 && <span className="text-ivory/60"> · {state.index + 1}/{state.length}</span>}
+            </Link>
+          ) : (
+            <span className="mx-1.5 max-w-40 truncate text-xs font-medium sm:max-w-56 sm:text-[0.8rem]">
+              {title}
+            </span>
+          )}
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}

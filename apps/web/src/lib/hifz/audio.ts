@@ -8,6 +8,8 @@
  * avancement automatique), et la boucle — du verset isolé comme de la file entière.
  */
 
+import indexData from '@/content/quran/index.json'
+
 export type ReciterId = 'ar.husary' | 'ar.alafasy' | 'ar.minshawi'
 
 export const RECITERS: Array<{ id: ReciterId; name: string }> = [
@@ -68,6 +70,28 @@ export function globalAyahFromUrl(url: string): number | null {
   return m ? Number(m[1]) : null
 }
 
+/**
+ * La sourate qui suit, sous forme d'url audio : si `afterGlobal` est le dernier verset
+ * de sa sourate et qu'une sourate suivante existe, retourne toutes les url de celle-ci —
+ * la base de la lecture en continu (playlist). Null sinon : fin de chaine memorisee,
+ * milieu de sourate ou fin du Coran.
+ */
+export function continuationUrls(
+  surahIndex: Array<{ surah: number; verseCount: number }>,
+  reciter: string,
+  afterGlobal: number
+): string[] | null {
+  const info = verseForGlobalAyah(surahIndex, afterGlobal)
+  if (!info) return null
+  const meta = surahIndex.find((x) => x.surah === info.surah)
+  if (!meta || info.verse < meta.verseCount || info.surah >= 114) return null
+  const nextMeta = surahIndex.find((x) => x.surah === info.surah + 1)
+  if (!nextMeta) return null
+  const base = globalAyahNumber(surahIndex, nextMeta.surah, 1)
+  if (!base) return null
+  return Array.from({ length: nextMeta.verseCount }, (_, i) => verseAudioUrl(reciter, base + i))
+}
+
 /* ---------- vitesse de lecture ---------- */
 
 /** Vitesses proposées — 0,75 pour la répétition difficile, 1,25 et 1,5 pour la révision. */
@@ -104,9 +128,31 @@ let el: HTMLAudioElement | null = null
 let currentUrl: string | null = null
 let queue: string[] | null = null
 let queueIndex = 0
+let continuation = false
 let loop = false
 let rate = 1
 const listeners = new Set<Listener>()
+
+/** Recuperateur et sourate a partir d'une url audio. */
+function parseAudioUrl(url: string): { reciter: string; global: number } | null {
+  const m = url.match(/audio\/128\/([^/]+)\/(\d+)\.mp3$/)
+  return m ? { reciter: m[1], global: Number(m[2]) } : null
+}
+
+/**
+ * Prolonge la file avec la sourate suivante quand elle se termine en fin de sourate —
+ * la lecture continue d'ensemble. Sans effet pour les chaines de memorisation
+ * (continuation non demandee) ni en fin de Coran.
+ */
+function extendQueue(): boolean {
+  if (!queue || !continuation) return false
+  const last = parseAudioUrl(queue[queue.length - 1])
+  if (!last) return false
+  const more = continuationUrls(indexData, last.reciter, last.global)
+  if (!more) return false
+  queue = [...queue, ...more]
+  return true
+}
 
 export type AudioSnapshot = {
   active: boolean
@@ -118,9 +164,10 @@ export type AudioSnapshot = {
   current: string | null
   loop: boolean
   rate: number
+  continuation: boolean
 }
 
-let snapshot: AudioSnapshot = { active: false, index: 0, length: 0, url: null, playing: false, current: null, loop: false, rate: 1 }
+let snapshot: AudioSnapshot = { active: false, index: 0, length: 0, url: null, playing: false, current: null, loop: false, rate: 1, continuation: false }
 
 function refreshSnapshot() {
   const playing = !!el && !el.paused && !el.ended
@@ -133,6 +180,7 @@ function refreshSnapshot() {
     current: currentUrl,
     loop,
     rate,
+    continuation: queue !== null && continuation,
   }
   if (
     snapshot.active !== next.active ||
@@ -187,7 +235,8 @@ function shared(): HTMLAudioElement | null {
     // car l'élément a déjà été débloqué par un geste de l'utilisateur
     el.addEventListener('ended', () => {
       if (!queue) return
-      const next = nextQueueIndex(queue.length, queueIndex, loop)
+      let next = nextQueueIndex(queue.length, queueIndex, loop)
+      if (next === null && extendQueue()) next = queueIndex + 1
       if (next === null) {
         queue = null
         emit()
@@ -225,9 +274,11 @@ export function queueState(): AudioSnapshot {
   return snapshot
 }
 
-/** Saute au verset precedent ou suivant de la file en cours. */
+/** Saute au verset precedent ou suivant de la file en cours — en fin de sourate,
+ *  le suivant ouvre la sourate suivante quand la continuation est active. */
 export function skipInQueue(direction: 1 | -1): void {
   if (!queue) return
+  if (direction === 1 && queueIndex + 1 >= queue.length) extendQueue()
   const target = queueIndex + direction
   if (target < 0 || target >= queue.length) return
   queueIndex = target
@@ -271,10 +322,15 @@ export function playVerse(url: string): void {
   playCurrent()
 }
 
-/** Lance une écoute continue — sourate entière ou chaîne mémorisée. */
-export function playQueue(urls: string[], startIndex = 0): void {
+/**
+ * Lance une écoute continue — sourate entière ou chaîne mémorisée.
+ * `continueBeyond` prolonge en sourate suivante en fin de file (playlist) :
+ * pour la lecture du Coran, jamais pour les chaînes de mémorisation.
+ */
+export function playQueue(urls: string[], startIndex = 0, continueBeyond = false): void {
   if (!shared() || urls.length === 0) return
   queue = urls
+  continuation = continueBeyond
   queueIndex = Math.min(Math.max(startIndex, 0), urls.length - 1)
   currentUrl = queue[queueIndex]
   playCurrent()
