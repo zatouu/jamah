@@ -84,6 +84,7 @@ export default async function SurahPage({ params }: Params) {
         verses={data.verses}
         translationLang={translationLang}
         labels={labels}
+        bookmarkContext={{ kind: 'surah', id: data.surah }}
       />
     </div>
   )

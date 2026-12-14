@@ -7,6 +7,8 @@ import { ListenQueueButton, LoopToggle, RateCycler, ReciterSelect } from '@/comp
 import { globalAyahNumber, loadReciter, queueState, saveReciter, stopPlayback, subscribeAudio, verseAudioUrl, type ReciterId } from '@/lib/hifz/audio'
 import type { HifzLabels } from '@/lib/hifz/labels'
 import indexData from '@/content/quran/index.json'
+import { hizbOfVerse } from '@/lib/quran/hizb'
+import { saveBookmark } from '@/lib/quran/reading-progress'
 
 type Verse = { n: number; ar: string; fr: string; en: string; tr: string; juz: number; surah?: number }
 
@@ -31,6 +33,8 @@ type Props = {
   hideHeader?: boolean
   /** Libelle du bouton d'ecoute continue — « Écouter la sourate » par defaut, « Écouter le juz » sinon. */
   listenLabel?: string
+  /** Suivi de lecture : la position est enregistree au fil du defilement pour « Reprendre ». */
+  bookmarkContext?: { kind: 'surah' | 'juz'; id: number }
 }
 
 type QuranFont = 'naskh' | 'amiri' | 'maghribi'
@@ -49,7 +53,7 @@ const loadQuranFont = (): QuranFont => {
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const toArabicDigits = (n: number) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d])
 
-export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelation, verseCount, bismillah, verses, translationLang, labels, surahHeadings, hideHeader, listenLabel }: Props) {
+export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelation, verseCount, bismillah, verses, translationLang, labels, surahHeadings, hideHeader, listenLabel, bookmarkContext }: Props) {
   // La traduction suit la langue d'interface : anglais en /en/, français sinon ;
   // repli sur le français pour un verset sans anglais (ne devrait pas arriver).
   const trans = (v: Verse) => (translationLang === 'en' && v.en ? v.en : v.fr)
@@ -147,6 +151,83 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
     }
   }, [])
 
+  // debuts de hizb dans ce passage : le verset dont le hizb differe du precedent
+  // (sauf le tout premier verset — la borne y est deja visible en en-tete de section)
+  const hizbStartAt = useMemo(() => {
+    const marks = new Map<number, number>()
+    verses.forEach((v, index) => {
+      if (index === 0) return
+      const cur = hizbOfVerse(verseSurah(v), v.n)
+      const prev = hizbOfVerse(verseSurah(verses[index - 1]), verses[index - 1].n)
+      if (cur !== null && cur !== prev) marks.set(index, cur)
+    })
+    return marks
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [verses, surah])
+
+  // marque-page automatique : la position de lecture est enregistree au fil du
+  // defilement (debounce) — la page du Coran propose alors « Reprendre la lecture ».
+  // positions mesurees une fois les polices chargees et aux changements de mise en page,
+  // la recherche au defilement est une simple dichotomie.
+  useEffect(() => {
+    if (!bookmarkContext) return
+    const ctx = bookmarkContext
+    let positions: { top: number; surah: number; n: number }[] = []
+    const measure = () => {
+      positions = []
+      for (const v of verses) {
+        const el = document.getElementById(vid(v))
+        if (el) positions.push({ top: el.getBoundingClientRect().top + window.scrollY, surah: verseSurah(v), n: v.n })
+      }
+    }
+    let measured = false
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const onScroll = () => {
+      if (timer) clearTimeout(timer)
+      timer = setTimeout(() => {
+        if (!measured) {
+          measure()
+          measured = true
+        }
+        if (!positions.length) return
+        const line = window.scrollY + 180
+        let cur = positions[0]
+        for (const p of positions) {
+          if (p.top <= line) cur = p
+          else break
+        }
+        saveBookmark({ kind: ctx.kind, id: ctx.id, surah: cur.surah, verse: cur.n })
+      }, 500)
+    }
+    const remeasure = () => {
+      measured = false
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', remeasure)
+    document.fonts?.ready.then(() => remeasure()).catch(() => {})
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', remeasure)
+      if (timer) clearTimeout(timer)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bookmarkContext?.kind, bookmarkContext?.id, verses, showAr, showFr, showTr])
+
+  // medaillon de debut de hizb — inspire des marges du mushaf
+  const hizbMark = (index: number) => {
+    const hizb = hizbStartAt.get(index)
+    if (!hizb) return null
+    return (
+      <span
+        key={`hizb-${index}`}
+        className="mx-1.5 inline-grid size-8 translate-y-1 place-items-center rounded-full border border-ochre/70 bg-ivory align-middle text-[0.62rem] font-semibold leading-none text-ochre"
+        title={`${hifz.hizb} ${hizb}`}
+      >
+        {toArabicDigits(hizb)}
+      </span>
+    )
+  }
+
   const toggle = (key: 'ar' | 'fr' | 'tr') => {
     if (key === 'ar') setShowAr((v) => !v)
     if (key === 'fr') setShowFr((v) => !v)
@@ -202,13 +283,13 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
             {labels.transliteration}
           </button>
           {audioUrls.length > 0 && (
-            <span className="ms-1 flex items-center gap-1.5 border-s border-line/70 ps-2.5">
+            <span className="ms-1 flex flex-wrap items-center justify-center gap-1.5 border-s border-line/70 ps-2.5">
               <select
                 value={quranFont}
                 onChange={(e) => chooseQuranFont(e.target.value as QuranFont)}
                 aria-label={hifz.scriptStyle}
                 title={hifz.scriptStyle}
-                className="h-9 rounded-full border border-line bg-paper px-2 text-xs text-ink transition-colors hover:border-forest-600"
+                className="h-9 max-w-[6.5rem] rounded-full border border-line bg-paper px-2 text-xs text-ink transition-colors hover:border-forest-600"
               >
                 <option value="naskh">Naskh — نسخ</option>
                 <option value="amiri">Amiri — أميري</option>
@@ -257,6 +338,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
                         {toArabicDigits(v.n)}
                       </span>
                       <span className="text-xs tabular-nums text-muted">[{v.n}]</span>
+                      {hizbMark(index) ? <span className="ms-auto">{hizbMark(index)}</span> : null}
                     </div>
                     {showAr && (
                       <p lang="ar" dir="rtl" className="quran-ar text-right font-display text-[1.45rem] leading-[2.2] text-ink md:text-[1.65rem]">
@@ -281,6 +363,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
               <p lang="ar" dir="rtl" className="quran-ar text-justify font-display text-[1.55rem] leading-[2.6] text-ink md:text-[1.8rem]">
                 {g.verses.map(({ v, index }) => (
                   <span key={vid(v)} id={vid(v)} className={`scroll-mt-32${hl(v.n, index)}`}>
+                    {hizbMark(index)}
                     {v.ar}{' '}
                     <span className="inline-grid size-7 translate-y-1 place-items-center rounded-full border border-ochre/50 align-middle text-[0.85rem] text-ochre">
                       {toArabicDigits(v.n)}

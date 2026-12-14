@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { localePath } from '@/lib/paths'
 import indexData from '@/content/quran/index.json'
-import juzData from '@/content/quran/juz.json'
 import { SURAH_NAME_MEANINGS_FR } from '@/content/surah-names-fr'
 import { Breadcrumb } from '@/components/breadcrumb'
+import { QuranReadingStatus } from '@/components/quran-reading-status'
+import { JuzGrid } from '@/components/juz-grid'
 
 type Params = { params: Promise<{ lang: string }> }
 
@@ -22,9 +23,6 @@ const LABELS = {
   en: { home: 'Home', crumb: 'Breadcrumb', title: 'The Quran', subtitle: '114 surahs — read in Arabic, French and transliteration', verses: 'verses', meccan: 'Meccan', medinan: 'Medinan', byJuz: 'Read by juz', byJuzSub: 'the 30 ajza in continuous reading — one goal a day' },
 }
 
-const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
-const toArabicDigits = (n: number) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d])
-
 export default async function CoranIndexPage({ params }: Params) {
   const { lang } = await params
   const labels = LABELS[lang as keyof typeof LABELS] ?? LABELS.fr
@@ -41,26 +39,12 @@ export default async function CoranIndexPage({ params }: Params) {
         <p className="mt-2 text-sm text-muted">{labels.subtitle}</p>
       </header>
 
+      <QuranReadingStatus lang={lang as 'fr' | 'ar' | 'en'} />
+
       <section id="ajza" className="mt-10 scroll-mt-24">
         <h2 className="text-center font-serif text-xl font-semibold text-ink">{labels.byJuz}</h2>
         <p className="mt-1 text-center text-sm text-muted">{labels.byJuzSub}</p>
-        <ol className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-6">
-          {juzData.map((j) => (
-            <li key={j.juz}>
-              <Link
-                href={localePath(lang as 'fr', `islam/coran/juz/${j.juz}`)}
-                className="group flex h-full flex-col items-center rounded-panel border border-line/50 bg-paper/60 px-2 py-3 text-center transition-colors hover:border-forest-600 hover:bg-forest-50"
-              >
-                <span className="flex size-8 items-center justify-center rounded-full bg-forest-800 text-xs font-semibold text-ivory">
-                  {lang === 'ar' ? toArabicDigits(j.juz) : j.juz}
-                </span>
-                <span lang="ar" dir="rtl" className="mt-1.5 line-clamp-1 font-arabic text-sm leading-snug text-ink/80">
-                  {j.nameAr}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <JuzGrid lang={lang as 'fr' | 'ar' | 'en'} />
       </section>
 
       <ol className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

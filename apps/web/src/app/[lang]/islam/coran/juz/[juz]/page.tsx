@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { QuranReader, type SurahHeading } from '@/components/quran-reader'
+import { JuzCompletion } from '@/components/juz-completion'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { hifzLabels } from '@/lib/hifz/labels'
 import { localePath } from '@/lib/paths'
@@ -112,6 +113,9 @@ export default async function JuzPage({ params }: Params) {
         <p className="mt-1 text-sm text-muted">
           {entry.verseCount} {labels.verses}
         </p>
+        <div className="mt-4">
+          <JuzCompletion juz={n} lang={lang as 'fr' | 'ar' | 'en'} />
+        </div>
       </header>
 
       <QuranReader
@@ -127,6 +131,7 @@ export default async function JuzPage({ params }: Params) {
         labels={labels}
         surahHeadings={headings}
         hideHeader
+        bookmarkContext={{ kind: 'juz', id: n }}
         listenLabel={(labels as { listenJuz?: string }).listenJuz}
       />
 
