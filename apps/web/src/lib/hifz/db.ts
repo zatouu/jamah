@@ -1,13 +1,14 @@
 /**
  * Stockage local de la mémorisation — IndexedDB, sans dépendance.
- * Deux magasins : plans (un par sourate/poème entrepris) et entries (un par verset).
+ * Magasins : plans (un par sourate/poème entrepris), entries (un par verset)
+ * et vocab (un par mot du vocabulaire en rotation, version 2).
  * Toutes les fonctions sont no-op en dehors du navigateur (rendu serveur).
  */
 
-import type { Entry, Plan } from './types'
+import type { Entry, Plan, VocabEntry } from './types'
 
 const DB_NAME = 'jamah-hifz'
-const DB_VERSION = 1
+const DB_VERSION = 2
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -16,13 +17,14 @@ function openDb(): Promise<IDBDatabase> {
       const db = req.result
       if (!db.objectStoreNames.contains('plans')) db.createObjectStore('plans', { keyPath: 'id' })
       if (!db.objectStoreNames.contains('entries')) db.createObjectStore('entries', { keyPath: 'key' })
+      if (!db.objectStoreNames.contains('vocab')) db.createObjectStore('vocab', { keyPath: 'key' })
     }
     req.onsuccess = () => resolve(req.result)
     req.onerror = () => reject(req.error)
   })
 }
 
-function tx<T>(store: 'plans' | 'entries', mode: IDBTransactionMode, run: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+function tx<T>(store: 'plans' | 'entries' | 'vocab', mode: IDBTransactionMode, run: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   return openDb().then(
     (db) =>
       new Promise<T>((resolve, reject) => {
@@ -35,7 +37,7 @@ function tx<T>(store: 'plans' | 'entries', mode: IDBTransactionMode, run: (s: ID
   )
 }
 
-function txAll<T>(store: 'plans' | 'entries', run: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+function txAll<T>(store: 'plans' | 'entries' | 'vocab', run: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   return tx(store, 'readwrite', run)
 }
 
@@ -64,5 +66,13 @@ export const hifzStore = {
   },
   async putEntry(entry: Entry): Promise<void> {
     await txAll('entries', (s) => s.put(entry))
+  },
+  /** Rotation du vocabulaire — un objet par mot introduit, clé = forme bare. */
+  async vocabEntries(): Promise<VocabEntry[]> {
+    if (typeof indexedDB === 'undefined') return []
+    return (await txAll('vocab', (s) => s.getAll())) ?? []
+  },
+  async putVocabEntry(entry: VocabEntry): Promise<void> {
+    await txAll('vocab', (s) => s.put(entry))
   },
 }

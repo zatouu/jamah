@@ -63,6 +63,21 @@ repli proportionnel : 1 — 37:130.
   (`cacheVerseOffline`, fichier complet en no-cors) et le SW ne fait que le servir. CSP : `media-src` et
   `connect-src` incluent le CDN. `useSyncExternalStore` exige des instantanés stables (`queueState`).
 
+## Vocabulaire coranique (dans /memorisation)
+
+- Deck = top 300 formes bare par fréquence (`src/content/quran/vocabulary.json`, ~51,5 % du texte), régénéré
+  par `node apps/web/scripts/build-vocabulary.mjs`. Forme bare = lettres seules (désinences fusionnées,
+  signes coraniques U+06D6–U+06ED retirés même attachés, alif wasla U+0671 normalisé) — la même normalisation
+  vit dans `src/lib/hifz/vocabulary.ts` (`bareForm`) et l'invariant est testé sur tout le deck.
+- Gloses fr/en : couche éditoriale validable `src/content/vocabulary-glossary.ts` (rédaction arabe → français,
+  pas de machine ; la traduction mot à mot du corpus Quran.com n'existe qu'en anglais). Toute entrée manquante
+  casse le test — ne jamais retirer de clé.
+- Rotation SRS : magasin `vocab` d'IndexedDB (DB version 2), même calendrier INTERVALS que les versets.
+  Introduction par ordre de fréquence, sauf les mots croisés dans les versets mémorisés qui passent devant ;
+  ancre = premier verset connu contenant le mot, sinon première occurrence du Coran.
+- Heredocs Windows : les antislashs et l'arabe littéral sont mangés par git-bash — écrire les fichiers avec
+  l'outil write ou des scripts Python en échappements unicode.
+
 ## Guide des rédacteurs
 - `apps/web/src/content/guide-redaction.md` (non technique), publié tel quel sur `/fr/guide-redaction` (hors menu,
   `noindex`, rendu par `src/lib/markdown.ts` : tableaux, code, ancres GitHub). Toute évolution visible dans Directus ou sur le site (collection, champ,

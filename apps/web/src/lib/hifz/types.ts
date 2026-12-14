@@ -40,6 +40,20 @@ export type Entry = {
   updatedAt: number
 }
 
+/**
+ * Rotation d'un mot de vocabulaire. Clé : forme bare du mot.
+ * Même calendrier de répétition espacée que les versets.
+ */
+export type VocabEntry = {
+  key: string
+  /** étape de répétition espacée (index dans INTERVALS) */
+  step: number
+  /** date de prochaine révision, ms epoch */
+  due: number
+  introducedAt: number
+  updatedAt: number
+}
+
 /** Un verset tel que le moteur de session le consomme (indépendant de la source). */
 export type Segment = {
   n: number

@@ -8,6 +8,7 @@ import { hifzStore } from '@/lib/hifz/db'
 import { isDueToday } from '@/lib/hifz/srs'
 import { RECITERS, globalAyahNumber, loadReciter, playVerse, saveReciter, verseAudioUrl, type ReciterId } from '@/lib/hifz/audio'
 import { HifzSession } from './session'
+import { VocabSection } from './vocab-section'
 
 /**
  * Espace personnel de mémorisation — tableau de bord, création de plan, session.
@@ -443,6 +444,9 @@ export function HifzHub({ locale, labels, surahIndex }: { locale: Locale; labels
           </ul>
         </section>
       )}
+
+      {/* vocabulaire coranique — les mots fréquents en révision espacée */}
+      <VocabSection locale={locale} labels={labels} reciter={reciter} verseEntries={entries} surahIndex={surahIndex} />
     </div>
   )
 }

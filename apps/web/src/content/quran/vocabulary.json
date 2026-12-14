@@ -1,0 +1,3308 @@
+{
+  "generated": "2026-12-14",
+  "totalTokens": 77430,
+  "distinctForms": 14811,
+  "coverage": 51.5,
+  "words": [
+    {
+      "bare": "من",
+      "citation": "مِن",
+      "rank": 1,
+      "count": 2763,
+      "first": {
+        "s": 2,
+        "v": 4,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "الله",
+      "citation": "ٱللَّهِ",
+      "rank": 2,
+      "count": 2153,
+      "first": {
+        "s": 1,
+        "v": 1,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "فى",
+      "citation": "فِى",
+      "rank": 3,
+      "count": 1185,
+      "first": {
+        "s": 2,
+        "v": 10,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "ما",
+      "citation": "مَا",
+      "rank": 4,
+      "count": 1010,
+      "first": {
+        "s": 2,
+        "v": 17,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "إن",
+      "citation": "إِنَّ",
+      "rank": 5,
+      "count": 966,
+      "first": {
+        "s": 2,
+        "v": 6,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "لا",
+      "citation": "لَا",
+      "rank": 6,
+      "count": 812,
+      "first": {
+        "s": 2,
+        "v": 2,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "الذين",
+      "citation": "ٱلَّذِينَ",
+      "rank": 7,
+      "count": 811,
+      "first": {
+        "s": 1,
+        "v": 7,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "على",
+      "citation": "عَلَىٰ",
+      "rank": 8,
+      "count": 686,
+      "first": {
+        "s": 2,
+        "v": 5,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "إلا",
+      "citation": "إِلَّا",
+      "rank": 9,
+      "count": 664,
+      "first": {
+        "s": 2,
+        "v": 9,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "ولا",
+      "citation": "وَلَا",
+      "rank": 10,
+      "count": 658,
+      "first": {
+        "s": 1,
+        "v": 7,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "وما",
+      "citation": "وَمَا",
+      "rank": 11,
+      "count": 646,
+      "first": {
+        "s": 2,
+        "v": 4,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "أن",
+      "citation": "أَن",
+      "rank": 12,
+      "count": 638,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "إلى",
+      "citation": "إِلَىٰ",
+      "rank": 13,
+      "count": 430,
+      "first": {
+        "s": 2,
+        "v": 14,
+        "pos": 9
+      }
+    },
+    {
+      "bare": "قال",
+      "citation": "قَالَ",
+      "rank": 14,
+      "count": 412,
+      "first": {
+        "s": 2,
+        "v": 30,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "لهم",
+      "citation": "لَهُمْ",
+      "rank": 15,
+      "count": 373,
+      "first": {
+        "s": 2,
+        "v": 11,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "ومن",
+      "citation": "وَمَن",
+      "rank": 16,
+      "count": 342,
+      "first": {
+        "s": 2,
+        "v": 8,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "ثم",
+      "citation": "ثُمَّ",
+      "rank": 17,
+      "count": 340,
+      "first": {
+        "s": 2,
+        "v": 28,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "لكم",
+      "citation": "لَكُمْ",
+      "rank": 18,
+      "count": 337,
+      "first": {
+        "s": 2,
+        "v": 22,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "به",
+      "citation": "بِهِ",
+      "rank": 19,
+      "count": 327,
+      "first": {
+        "s": 2,
+        "v": 22,
+        "pos": 13
+      }
+    },
+    {
+      "bare": "كان",
+      "citation": "كَانَ",
+      "rank": 20,
+      "count": 323,
+      "first": {
+        "s": 2,
+        "v": 75,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "قل",
+      "citation": "قُلْ",
+      "rank": 21,
+      "count": 298,
+      "first": {
+        "s": 2,
+        "v": 80,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "بما",
+      "citation": "بِمَا",
+      "rank": 22,
+      "count": 296,
+      "first": {
+        "s": 2,
+        "v": 4,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "الأرض",
+      "citation": "ٱلْأَرْضِ",
+      "rank": 23,
+      "count": 287,
+      "first": {
+        "s": 2,
+        "v": 11,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "أو",
+      "citation": "أَوْ",
+      "rank": 24,
+      "count": 280,
+      "first": {
+        "s": 2,
+        "v": 19,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "ذلك",
+      "citation": "ذَٰلِكَ",
+      "rank": 25,
+      "count": 280,
+      "first": {
+        "s": 2,
+        "v": 2,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "له",
+      "citation": "لَهُ",
+      "rank": 26,
+      "count": 275,
+      "first": {
+        "s": 2,
+        "v": 102,
+        "pos": 62
+      }
+    },
+    {
+      "bare": "الذى",
+      "citation": "ٱلَّذِى",
+      "rank": 27,
+      "count": 268,
+      "first": {
+        "s": 2,
+        "v": 17,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "هو",
+      "citation": "هُوَ",
+      "rank": 28,
+      "count": 265,
+      "first": {
+        "s": 2,
+        "v": 29,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "ءامنوا",
+      "citation": "ءَامَنُوا",
+      "rank": 29,
+      "count": 263,
+      "first": {
+        "s": 2,
+        "v": 9,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "هم",
+      "citation": "هُمْ",
+      "rank": 30,
+      "count": 261,
+      "first": {
+        "s": 2,
+        "v": 4,
+        "pos": 11
+      }
+    },
+    {
+      "bare": "وإن",
+      "citation": "وَإِن",
+      "rank": 31,
+      "count": 254,
+      "first": {
+        "s": 2,
+        "v": 23,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "قالوا",
+      "citation": "قَالُوا",
+      "rank": 32,
+      "count": 250,
+      "first": {
+        "s": 2,
+        "v": 11,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "كل",
+      "citation": "كُلِّ",
+      "rank": 33,
+      "count": 245,
+      "first": {
+        "s": 2,
+        "v": 20,
+        "pos": 23
+      }
+    },
+    {
+      "bare": "فيها",
+      "citation": "فِيهَا",
+      "rank": 34,
+      "count": 241,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 29
+      }
+    },
+    {
+      "bare": "والله",
+      "citation": "وَٱللَّهُ",
+      "rank": 35,
+      "count": 240,
+      "first": {
+        "s": 2,
+        "v": 19,
+        "pos": 17
+      }
+    },
+    {
+      "bare": "كانوا",
+      "citation": "كَانُوا",
+      "rank": 36,
+      "count": 229,
+      "first": {
+        "s": 2,
+        "v": 10,
+        "pos": 11
+      }
+    },
+    {
+      "bare": "عن",
+      "citation": "عَن",
+      "rank": 37,
+      "count": 223,
+      "first": {
+        "s": 2,
+        "v": 48,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "إذا",
+      "citation": "إِذَا",
+      "rank": 38,
+      "count": 221,
+      "first": {
+        "s": 2,
+        "v": 145,
+        "pos": 30
+      }
+    },
+    {
+      "bare": "ربك",
+      "citation": "رَبِّكَ",
+      "rank": 39,
+      "count": 220,
+      "first": {
+        "s": 2,
+        "v": 30,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "يوم",
+      "citation": "يَوْمَ",
+      "rank": 40,
+      "count": 217,
+      "first": {
+        "s": 1,
+        "v": 4,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "عليهم",
+      "citation": "عَلَيْهِمْ",
+      "rank": 41,
+      "count": 215,
+      "first": {
+        "s": 1,
+        "v": 7,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "شىء",
+      "citation": "شَىْءٍ",
+      "rank": 42,
+      "count": 190,
+      "first": {
+        "s": 2,
+        "v": 20,
+        "pos": 24
+      }
+    },
+    {
+      "bare": "هذا",
+      "citation": "هَٰذَا",
+      "rank": 43,
+      "count": 190,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 20
+      }
+    },
+    {
+      "bare": "كفروا",
+      "citation": "كَفَرُوا",
+      "rank": 44,
+      "count": 189,
+      "first": {
+        "s": 2,
+        "v": 6,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "كنتم",
+      "citation": "كُنتُمْ",
+      "rank": 45,
+      "count": 188,
+      "first": {
+        "s": 2,
+        "v": 23,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "السموت",
+      "citation": "ٱلسَّمَٰوَٰتِ",
+      "rank": 46,
+      "count": 182,
+      "first": {
+        "s": 2,
+        "v": 33,
+        "pos": 15
+      }
+    },
+    {
+      "bare": "الناس",
+      "citation": "ٱلنَّاسِ",
+      "rank": 47,
+      "count": 182,
+      "first": {
+        "s": 2,
+        "v": 8,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "لم",
+      "citation": "لَمْ",
+      "rank": 48,
+      "count": 178,
+      "first": {
+        "s": 2,
+        "v": 6,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "وهو",
+      "citation": "وَهُوَ",
+      "rank": 49,
+      "count": 171,
+      "first": {
+        "s": 2,
+        "v": 29,
+        "pos": 16
+      }
+    },
+    {
+      "bare": "فإن",
+      "citation": "فَإِنَّ",
+      "rank": 50,
+      "count": 168,
+      "first": {
+        "s": 2,
+        "v": 24,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "إذ",
+      "citation": "إِذْ",
+      "rank": 51,
+      "count": 165,
+      "first": {
+        "s": 2,
+        "v": 131,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "عليكم",
+      "citation": "عَلَيْكُمْ",
+      "rank": 52,
+      "count": 164,
+      "first": {
+        "s": 2,
+        "v": 40,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "والذين",
+      "citation": "وَٱلَّذِينَ",
+      "rank": 53,
+      "count": 164,
+      "first": {
+        "s": 2,
+        "v": 4,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "الكتب",
+      "citation": "ٱلْكِتَٰبَ",
+      "rank": 54,
+      "count": 163,
+      "first": {
+        "s": 2,
+        "v": 2,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "والأرض",
+      "citation": "وَٱلْأَرْضِ",
+      "rank": 55,
+      "count": 157,
+      "first": {
+        "s": 2,
+        "v": 33,
+        "pos": 16
+      }
+    },
+    {
+      "bare": "إنا",
+      "citation": "إِنَّا",
+      "rank": 56,
+      "count": 156,
+      "first": {
+        "s": 2,
+        "v": 14,
+        "pos": 12
+      }
+    },
+    {
+      "bare": "فلا",
+      "citation": "فَلَا",
+      "rank": 57,
+      "count": 156,
+      "first": {
+        "s": 2,
+        "v": 22,
+        "pos": 18
+      }
+    },
+    {
+      "bare": "منهم",
+      "citation": "مِنْهُمْ",
+      "rank": 58,
+      "count": 153,
+      "first": {
+        "s": 2,
+        "v": 75,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "عذاب",
+      "citation": "عَذَابٌ",
+      "rank": 59,
+      "count": 150,
+      "first": {
+        "s": 2,
+        "v": 7,
+        "pos": 11
+      }
+    },
+    {
+      "bare": "إنه",
+      "citation": "إِنَّهُ",
+      "rank": 60,
+      "count": 147,
+      "first": {
+        "s": 2,
+        "v": 37,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "بعد",
+      "citation": "بَعْدِ",
+      "rank": 61,
+      "count": 147,
+      "first": {
+        "s": 2,
+        "v": 27,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "عليه",
+      "citation": "عَلَيْهِ",
+      "rank": 62,
+      "count": 146,
+      "first": {
+        "s": 2,
+        "v": 37,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "حتى",
+      "citation": "حَتَّىٰ",
+      "rank": 63,
+      "count": 142,
+      "first": {
+        "s": 2,
+        "v": 55,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "يأيها",
+      "citation": "يَٰٓأَيُّهَا",
+      "rank": 64,
+      "count": 142,
+      "first": {
+        "s": 2,
+        "v": 21,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "بالله",
+      "citation": "بِٱللَّهِ",
+      "rank": 65,
+      "count": 139,
+      "first": {
+        "s": 2,
+        "v": 8,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "وهم",
+      "citation": "وَهُمْ",
+      "rank": 66,
+      "count": 137,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 32
+      }
+    },
+    {
+      "bare": "وإذا",
+      "citation": "وَإِذَا",
+      "rank": 67,
+      "count": 134,
+      "first": {
+        "s": 2,
+        "v": 11,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "أولئك",
+      "citation": "أُولَٰٓئِكَ",
+      "rank": 68,
+      "count": 133,
+      "first": {
+        "s": 2,
+        "v": 5,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "إنى",
+      "citation": "إِنِّى",
+      "rank": 69,
+      "count": 131,
+      "first": {
+        "s": 2,
+        "v": 30,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "أم",
+      "citation": "أَمْ",
+      "rank": 70,
+      "count": 130,
+      "first": {
+        "s": 2,
+        "v": 6,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "ولقد",
+      "citation": "وَلَقَدْ",
+      "rank": 71,
+      "count": 129,
+      "first": {
+        "s": 2,
+        "v": 65,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "رب",
+      "citation": "رَبِّ",
+      "rank": 72,
+      "count": 128,
+      "first": {
+        "s": 1,
+        "v": 2,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "بل",
+      "citation": "بَلْ",
+      "rank": 73,
+      "count": 127,
+      "first": {
+        "s": 2,
+        "v": 88,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "فيه",
+      "citation": "فِيهِ",
+      "rank": 74,
+      "count": 127,
+      "first": {
+        "s": 2,
+        "v": 2,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "قد",
+      "citation": "قَدْ",
+      "rank": 75,
+      "count": 126,
+      "first": {
+        "s": 2,
+        "v": 60,
+        "pos": 14
+      }
+    },
+    {
+      "bare": "عند",
+      "citation": "عِندَ",
+      "rank": 76,
+      "count": 119,
+      "first": {
+        "s": 2,
+        "v": 54,
+        "pos": 19
+      }
+    },
+    {
+      "bare": "قبل",
+      "citation": "قَبْلُ",
+      "rank": 77,
+      "count": 118,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 24
+      }
+    },
+    {
+      "bare": "خير",
+      "citation": "خَيْرٌ",
+      "rank": 78,
+      "count": 116,
+      "first": {
+        "s": 2,
+        "v": 54,
+        "pos": 17
+      }
+    },
+    {
+      "bare": "لله",
+      "citation": "لِلَّهِ",
+      "rank": 79,
+      "count": 116,
+      "first": {
+        "s": 1,
+        "v": 2,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "يشاء",
+      "citation": "يَشَآءُ",
+      "rank": 80,
+      "count": 116,
+      "first": {
+        "s": 2,
+        "v": 90,
+        "pos": 18
+      }
+    },
+    {
+      "bare": "الدنيا",
+      "citation": "ٱلدُّنْيَا",
+      "rank": 81,
+      "count": 115,
+      "first": {
+        "s": 2,
+        "v": 85,
+        "pos": 38
+      }
+    },
+    {
+      "bare": "إنما",
+      "citation": "إِنَّمَا",
+      "rank": 82,
+      "count": 113,
+      "first": {
+        "s": 2,
+        "v": 11,
+        "pos": 9
+      }
+    },
+    {
+      "bare": "ولكن",
+      "citation": "وَلَٰكِنَّ",
+      "rank": 83,
+      "count": 112,
+      "first": {
+        "s": 2,
+        "v": 12,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "ربهم",
+      "citation": "رَبِّهِمْ",
+      "rank": 84,
+      "count": 111,
+      "first": {
+        "s": 2,
+        "v": 5,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "مما",
+      "citation": "مِمَّا",
+      "rank": 85,
+      "count": 111,
+      "first": {
+        "s": 2,
+        "v": 23,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "ولو",
+      "citation": "وَلَوْ",
+      "rank": 86,
+      "count": 111,
+      "first": {
+        "s": 2,
+        "v": 20,
+        "pos": 14
+      }
+    },
+    {
+      "bare": "الحق",
+      "citation": "ٱلْحَقُّ",
+      "rank": 87,
+      "count": 109,
+      "first": {
+        "s": 2,
+        "v": 26,
+        "pos": 17
+      }
+    },
+    {
+      "bare": "السماء",
+      "citation": "ٱلسَّمَآءِ",
+      "rank": 88,
+      "count": 109,
+      "first": {
+        "s": 2,
+        "v": 19,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "منكم",
+      "citation": "مِنكُمْ",
+      "rank": 89,
+      "count": 107,
+      "first": {
+        "s": 2,
+        "v": 65,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "ربنا",
+      "citation": "رَبَّنَا",
+      "rank": 90,
+      "count": 106,
+      "first": {
+        "s": 2,
+        "v": 127,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "عليم",
+      "citation": "عَلِيمٌ",
+      "rank": 91,
+      "count": 106,
+      "first": {
+        "s": 2,
+        "v": 29,
+        "pos": 19
+      }
+    },
+    {
+      "bare": "موسى",
+      "citation": "مُوسَىٰ",
+      "rank": 92,
+      "count": 105,
+      "first": {
+        "s": 2,
+        "v": 51,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "النار",
+      "citation": "ٱلنَّارِ",
+      "rank": 93,
+      "count": 102,
+      "first": {
+        "s": 2,
+        "v": 24,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "ربكم",
+      "citation": "رَّبِّكُمْ",
+      "rank": 94,
+      "count": 102,
+      "first": {
+        "s": 2,
+        "v": 21,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "فلما",
+      "citation": "فَلَمَّا",
+      "rank": 95,
+      "count": 101,
+      "first": {
+        "s": 2,
+        "v": 17,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "ألا",
+      "citation": "أَلَّا",
+      "rank": 96,
+      "count": 99,
+      "first": {
+        "s": 2,
+        "v": 12,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "أنزل",
+      "citation": "أُنزِلَ",
+      "rank": 97,
+      "count": 95,
+      "first": {
+        "s": 2,
+        "v": 4,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "ربى",
+      "citation": "رَبِّى",
+      "rank": 98,
+      "count": 94,
+      "first": {
+        "s": 2,
+        "v": 258,
+        "pos": 16
+      }
+    },
+    {
+      "bare": "لمن",
+      "citation": "لِمَن",
+      "rank": 99,
+      "count": 94,
+      "first": {
+        "s": 2,
+        "v": 102,
+        "pos": 59
+      }
+    },
+    {
+      "bare": "خلق",
+      "citation": "خَلَقَ",
+      "rank": 100,
+      "count": 93,
+      "first": {
+        "s": 2,
+        "v": 29,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "دون",
+      "citation": "دُونِ",
+      "rank": 101,
+      "count": 91,
+      "first": {
+        "s": 2,
+        "v": 23,
+        "pos": 16
+      }
+    },
+    {
+      "bare": "فمن",
+      "citation": "فَمَن",
+      "rank": 102,
+      "count": 90,
+      "first": {
+        "s": 2,
+        "v": 38,
+        "pos": 9
+      }
+    },
+    {
+      "bare": "منه",
+      "citation": "مِنْهُ",
+      "rank": 103,
+      "count": 88,
+      "first": {
+        "s": 2,
+        "v": 60,
+        "pos": 10
+      }
+    },
+    {
+      "bare": "سبيل",
+      "citation": "سَبِيلِ",
+      "rank": 104,
+      "count": 87,
+      "first": {
+        "s": 2,
+        "v": 154,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "فإذا",
+      "citation": "فَإِذَا",
+      "rank": 105,
+      "count": 87,
+      "first": {
+        "s": 2,
+        "v": 196,
+        "pos": 34
+      }
+    },
+    {
+      "bare": "فما",
+      "citation": "فَمَا",
+      "rank": 106,
+      "count": 86,
+      "first": {
+        "s": 2,
+        "v": 16,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "كذلك",
+      "citation": "كَذَٰلِكَ",
+      "rank": 107,
+      "count": 86,
+      "first": {
+        "s": 2,
+        "v": 73,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "منها",
+      "citation": "مِنْهَا",
+      "rank": 108,
+      "count": 86,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 15
+      }
+    },
+    {
+      "bare": "يؤمنون",
+      "citation": "يُؤْمِنُونَ",
+      "rank": 109,
+      "count": 86,
+      "first": {
+        "s": 2,
+        "v": 3,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "العذاب",
+      "citation": "ٱلْعَذَابِ",
+      "rank": 110,
+      "count": 85,
+      "first": {
+        "s": 2,
+        "v": 49,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "وقال",
+      "citation": "وَقَالَ",
+      "rank": 111,
+      "count": 85,
+      "first": {
+        "s": 2,
+        "v": 118,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "مبين",
+      "citation": "مُّبِينٌ",
+      "rank": 112,
+      "count": 84,
+      "first": {
+        "s": 2,
+        "v": 168,
+        "pos": 16
+      }
+    },
+    {
+      "bare": "وكان",
+      "citation": "وَكَانَ",
+      "rank": 113,
+      "count": 84,
+      "first": {
+        "s": 2,
+        "v": 34,
+        "pos": 11
+      }
+    },
+    {
+      "bare": "تعملون",
+      "citation": "تَعْمَلُونَ",
+      "rank": 114,
+      "count": 83,
+      "first": {
+        "s": 2,
+        "v": 74,
+        "pos": 37
+      }
+    },
+    {
+      "bare": "لنا",
+      "citation": "لَنَا",
+      "rank": 115,
+      "count": 83,
+      "first": {
+        "s": 2,
+        "v": 32,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "يعلمون",
+      "citation": "يَعْلَمُونَ",
+      "rank": 116,
+      "count": 82,
+      "first": {
+        "s": 2,
+        "v": 13,
+        "pos": 19
+      }
+    },
+    {
+      "bare": "بين",
+      "citation": "بَيْنَ",
+      "rank": 117,
+      "count": 80,
+      "first": {
+        "s": 2,
+        "v": 66,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "للذين",
+      "citation": "لِلَّذِينَ",
+      "rank": 118,
+      "count": 80,
+      "first": {
+        "s": 2,
+        "v": 79,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "بها",
+      "citation": "بِهَا",
+      "rank": 119,
+      "count": 79,
+      "first": {
+        "s": 2,
+        "v": 99,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "قوم",
+      "citation": "قَوْمٌ",
+      "rank": 120,
+      "count": 79,
+      "first": {
+        "s": 3,
+        "v": 117,
+        "pos": 14
+      }
+    },
+    {
+      "bare": "لو",
+      "citation": "لَوْ",
+      "rank": 121,
+      "count": 79,
+      "first": {
+        "s": 2,
+        "v": 96,
+        "pos": 11
+      }
+    },
+    {
+      "bare": "ألم",
+      "citation": "أَلَمْ",
+      "rank": 122,
+      "count": 78,
+      "first": {
+        "s": 2,
+        "v": 33,
+        "pos": 9
+      }
+    },
+    {
+      "bare": "المؤمنين",
+      "citation": "ٱلْمُؤْمِنِينَ",
+      "rank": 123,
+      "count": 78,
+      "first": {
+        "s": 2,
+        "v": 223,
+        "pos": 16
+      }
+    },
+    {
+      "bare": "إليك",
+      "citation": "إِلَيْكَ",
+      "rank": 124,
+      "count": 77,
+      "first": {
+        "s": 2,
+        "v": 4,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "شيا",
+      "citation": "شَيْـًٔا",
+      "rank": 125,
+      "count": 77,
+      "first": {
+        "s": 2,
+        "v": 48,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "علم",
+      "citation": "عِلْمٍ",
+      "rank": 126,
+      "count": 77,
+      "first": {
+        "s": 2,
+        "v": 32,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "إليه",
+      "citation": "إِلَيْهِ",
+      "rank": 127,
+      "count": 76,
+      "first": {
+        "s": 2,
+        "v": 28,
+        "pos": 12
+      }
+    },
+    {
+      "bare": "أنتم",
+      "citation": "أَنتُمْ",
+      "rank": 128,
+      "count": 76,
+      "first": {
+        "s": 2,
+        "v": 85,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "عنهم",
+      "citation": "عَنْهُمْ",
+      "rank": 129,
+      "count": 75,
+      "first": {
+        "s": 2,
+        "v": 86,
+        "pos": 9
+      }
+    },
+    {
+      "bare": "بالحق",
+      "citation": "بِٱلْحَقِّ",
+      "rank": 130,
+      "count": 74,
+      "first": {
+        "s": 2,
+        "v": 71,
+        "pos": 20
+      }
+    },
+    {
+      "bare": "لما",
+      "citation": "لَمَّا",
+      "rank": 131,
+      "count": 74,
+      "first": {
+        "s": 2,
+        "v": 41,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "إله",
+      "citation": "إِلَٰهَ",
+      "rank": 132,
+      "count": 73,
+      "first": {
+        "s": 2,
+        "v": 163,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "ربه",
+      "citation": "رَبِّهِ",
+      "rank": 133,
+      "count": 73,
+      "first": {
+        "s": 2,
+        "v": 37,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "أنفسهم",
+      "citation": "أَنفُسَهُمْ",
+      "rank": 134,
+      "count": 72,
+      "first": {
+        "s": 2,
+        "v": 9,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "جهنم",
+      "citation": "جَهَنَّمَ",
+      "rank": 135,
+      "count": 72,
+      "first": {
+        "s": 2,
+        "v": 206,
+        "pos": 10
+      }
+    },
+    {
+      "bare": "وإذ",
+      "citation": "وَإِذْ",
+      "rank": 136,
+      "count": 72,
+      "first": {
+        "s": 2,
+        "v": 30,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "الءاخرة",
+      "citation": "ٱلْءَاخِرَةِ",
+      "rank": 137,
+      "count": 71,
+      "first": {
+        "s": 2,
+        "v": 94,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "القيمة",
+      "citation": "ٱلْقِيَٰمَةِ",
+      "rank": 138,
+      "count": 71,
+      "first": {
+        "s": 2,
+        "v": 85,
+        "pos": 40
+      }
+    },
+    {
+      "bare": "لك",
+      "citation": "لَكَ",
+      "rank": 139,
+      "count": 71,
+      "first": {
+        "s": 2,
+        "v": 30,
+        "pos": 22
+      }
+    },
+    {
+      "bare": "يعلم",
+      "citation": "يَعْلَمُ",
+      "rank": 140,
+      "count": 71,
+      "first": {
+        "s": 2,
+        "v": 77,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "غير",
+      "citation": "غَيْرَ",
+      "rank": 141,
+      "count": 69,
+      "first": {
+        "s": 1,
+        "v": 7,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "وأن",
+      "citation": "وَأَنَّ",
+      "rank": 142,
+      "count": 68,
+      "first": {
+        "s": 2,
+        "v": 165,
+        "pos": 28
+      }
+    },
+    {
+      "bare": "كتب",
+      "citation": "كُتِبَ",
+      "rank": 143,
+      "count": 67,
+      "first": {
+        "s": 2,
+        "v": 89,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "هل",
+      "citation": "هَلْ",
+      "rank": 144,
+      "count": 67,
+      "first": {
+        "s": 2,
+        "v": 210,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "أنا",
+      "citation": "أَنَا",
+      "rank": 145,
+      "count": 66,
+      "first": {
+        "s": 2,
+        "v": 258,
+        "pos": 21
+      }
+    },
+    {
+      "bare": "ورسوله",
+      "citation": "وَرَسُولَهُ",
+      "rank": 146,
+      "count": 66,
+      "first": {
+        "s": 2,
+        "v": 279,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "التى",
+      "citation": "ٱلَّتِى",
+      "rank": 147,
+      "count": 65,
+      "first": {
+        "s": 2,
+        "v": 24,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "فرعون",
+      "citation": "فِرْعَوْنَ",
+      "rank": 148,
+      "count": 65,
+      "first": {
+        "s": 2,
+        "v": 49,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "قلوبهم",
+      "citation": "قُلُوبِهِمْ",
+      "rank": 149,
+      "count": 65,
+      "first": {
+        "s": 2,
+        "v": 7,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "نحن",
+      "citation": "نَحْنُ",
+      "rank": 150,
+      "count": 65,
+      "first": {
+        "s": 2,
+        "v": 11,
+        "pos": 10
+      }
+    },
+    {
+      "bare": "يومئذ",
+      "citation": "يَوْمَئِذٍ",
+      "rank": 151,
+      "count": 65,
+      "first": {
+        "s": 3,
+        "v": 167,
+        "pos": 20
+      }
+    },
+    {
+      "bare": "الظلمين",
+      "citation": "ٱلظَّٰلِمِينَ",
+      "rank": 152,
+      "count": 64,
+      "first": {
+        "s": 2,
+        "v": 35,
+        "pos": 18
+      }
+    },
+    {
+      "bare": "العزيز",
+      "citation": "ٱلْعَزِيزُ",
+      "rank": 153,
+      "count": 64,
+      "first": {
+        "s": 2,
+        "v": 129,
+        "pos": 15
+      }
+    },
+    {
+      "bare": "الحيوة",
+      "citation": "ٱلْحَيَوٰةِ",
+      "rank": 154,
+      "count": 63,
+      "first": {
+        "s": 2,
+        "v": 85,
+        "pos": 37
+      }
+    },
+    {
+      "bare": "الشيطن",
+      "citation": "ٱلشَّيْطَٰنُ",
+      "rank": 155,
+      "count": 63,
+      "first": {
+        "s": 2,
+        "v": 36,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "إنهم",
+      "citation": "إِنَّهُمْ",
+      "rank": 156,
+      "count": 63,
+      "first": {
+        "s": 2,
+        "v": 12,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "كنا",
+      "citation": "كُنَّا",
+      "rank": 157,
+      "count": 63,
+      "first": {
+        "s": 4,
+        "v": 97,
+        "pos": 11
+      }
+    },
+    {
+      "bare": "لى",
+      "citation": "لِى",
+      "rank": 158,
+      "count": 63,
+      "first": {
+        "s": 2,
+        "v": 152,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "أصحب",
+      "citation": "أَصْحَٰبُ",
+      "rank": 159,
+      "count": 62,
+      "first": {
+        "s": 2,
+        "v": 39,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "القوم",
+      "citation": "ٱلْقَوْمِ",
+      "rank": 160,
+      "count": 62,
+      "first": {
+        "s": 2,
+        "v": 250,
+        "pos": 14
+      }
+    },
+    {
+      "bare": "جنت",
+      "citation": "جَنَّٰتٍ",
+      "rank": 161,
+      "count": 62,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "كيف",
+      "citation": "كَيْفَ",
+      "rank": 162,
+      "count": 62,
+      "first": {
+        "s": 2,
+        "v": 28,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "الصلحت",
+      "citation": "ٱلصَّٰلِحَٰتِ",
+      "rank": 163,
+      "count": 61,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "العلمين",
+      "citation": "ٱلْعَٰلَمِينَ",
+      "rank": 164,
+      "count": 61,
+      "first": {
+        "s": 1,
+        "v": 2,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "بعض",
+      "citation": "بَعْضٍ",
+      "rank": 165,
+      "count": 61,
+      "first": {
+        "s": 2,
+        "v": 76,
+        "pos": 11
+      }
+    },
+    {
+      "bare": "رحيم",
+      "citation": "رَّحِيمٌ",
+      "rank": 166,
+      "count": 61,
+      "first": {
+        "s": 2,
+        "v": 143,
+        "pos": 45
+      }
+    },
+    {
+      "bare": "وقالوا",
+      "citation": "وَقَالُوا",
+      "rank": 167,
+      "count": 61,
+      "first": {
+        "s": 2,
+        "v": 80,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "اليل",
+      "citation": "ٱلَّيْلِ",
+      "rank": 168,
+      "count": 59,
+      "first": {
+        "s": 2,
+        "v": 164,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "كما",
+      "citation": "كَمَا",
+      "rank": 169,
+      "count": 59,
+      "first": {
+        "s": 2,
+        "v": 13,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "لعلكم",
+      "citation": "لَعَلَّكُمْ",
+      "rank": 170,
+      "count": 59,
+      "first": {
+        "s": 2,
+        "v": 21,
+        "pos": 10
+      }
+    },
+    {
+      "bare": "لن",
+      "citation": "لَن",
+      "rank": 171,
+      "count": 59,
+      "first": {
+        "s": 2,
+        "v": 55,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "الإنسن",
+      "citation": "ٱلْإِنسَٰنُ",
+      "rank": 172,
+      "count": 58,
+      "first": {
+        "s": 4,
+        "v": 28,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "الصلوة",
+      "citation": "ٱلصَّلَوٰةَ",
+      "rank": 173,
+      "count": 58,
+      "first": {
+        "s": 2,
+        "v": 3,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "بينهم",
+      "citation": "بَيْنَهُمْ",
+      "rank": 174,
+      "count": 58,
+      "first": {
+        "s": 2,
+        "v": 113,
+        "pos": 25
+      }
+    },
+    {
+      "bare": "مع",
+      "citation": "مَعَ",
+      "rank": 175,
+      "count": 58,
+      "first": {
+        "s": 2,
+        "v": 43,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "بايتنا",
+      "citation": "بِـَٔايَٰتِنَا",
+      "rank": 176,
+      "count": 57,
+      "first": {
+        "s": 2,
+        "v": 39,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "جاء",
+      "citation": "جَآءَ",
+      "rank": 177,
+      "count": 57,
+      "first": {
+        "s": 4,
+        "v": 43,
+        "pos": 27
+      }
+    },
+    {
+      "bare": "عليك",
+      "citation": "عَلَيْكَ",
+      "rank": 178,
+      "count": 57,
+      "first": {
+        "s": 2,
+        "v": 252,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "فقد",
+      "citation": "فَقَدْ",
+      "rank": 179,
+      "count": 57,
+      "first": {
+        "s": 2,
+        "v": 108,
+        "pos": 15
+      }
+    },
+    {
+      "bare": "الجنة",
+      "citation": "ٱلْجَنَّةِ",
+      "rank": 180,
+      "count": 56,
+      "first": {
+        "s": 2,
+        "v": 35,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "تعلمون",
+      "citation": "تَعْلَمُونَ",
+      "rank": 181,
+      "count": 56,
+      "first": {
+        "s": 2,
+        "v": 22,
+        "pos": 23
+      }
+    },
+    {
+      "bare": "شاء",
+      "citation": "شَآءَ",
+      "rank": 182,
+      "count": 56,
+      "first": {
+        "s": 2,
+        "v": 20,
+        "pos": 15
+      }
+    },
+    {
+      "bare": "يعملون",
+      "citation": "يَعْمَلُونَ",
+      "rank": 183,
+      "count": 56,
+      "first": {
+        "s": 2,
+        "v": 96,
+        "pos": 25
+      }
+    },
+    {
+      "bare": "أعلم",
+      "citation": "أَعْلَمُ",
+      "rank": 184,
+      "count": 55,
+      "first": {
+        "s": 2,
+        "v": 30,
+        "pos": 25
+      }
+    },
+    {
+      "bare": "أنت",
+      "citation": "أَنتَ",
+      "rank": 185,
+      "count": 55,
+      "first": {
+        "s": 2,
+        "v": 32,
+        "pos": 10
+      }
+    },
+    {
+      "bare": "قليلا",
+      "citation": "قَلِيلًا",
+      "rank": 186,
+      "count": 55,
+      "first": {
+        "s": 2,
+        "v": 41,
+        "pos": 16
+      }
+    },
+    {
+      "bare": "لقد",
+      "citation": "لَقَدْ",
+      "rank": 187,
+      "count": 54,
+      "first": {
+        "s": 3,
+        "v": 164,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "وعملوا",
+      "citation": "وَعَمِلُوا",
+      "rank": 188,
+      "count": 53,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "ءايت",
+      "citation": "ءَايَٰتِ",
+      "rank": 189,
+      "count": 52,
+      "first": {
+        "s": 2,
+        "v": 99,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "الكفرين",
+      "citation": "ٱلْكَٰفِرِينَ",
+      "rank": 190,
+      "count": 52,
+      "first": {
+        "s": 2,
+        "v": 34,
+        "pos": 13
+      }
+    },
+    {
+      "bare": "أليم",
+      "citation": "أَلِيمٌ",
+      "rank": 191,
+      "count": 52,
+      "first": {
+        "s": 2,
+        "v": 10,
+        "pos": 9
+      }
+    },
+    {
+      "bare": "رسول",
+      "citation": "رَسُولٌ",
+      "rank": 192,
+      "count": 52,
+      "first": {
+        "s": 2,
+        "v": 87,
+        "pos": 19
+      }
+    },
+    {
+      "bare": "غفور",
+      "citation": "غَفُورٌ",
+      "rank": 193,
+      "count": 52,
+      "first": {
+        "s": 2,
+        "v": 173,
+        "pos": 24
+      }
+    },
+    {
+      "bare": "قبلهم",
+      "citation": "قَبْلِهِمْ",
+      "rank": 194,
+      "count": 52,
+      "first": {
+        "s": 2,
+        "v": 118,
+        "pos": 15
+      }
+    },
+    {
+      "bare": "أرسلنا",
+      "citation": "أَرْسَلْنَا",
+      "rank": 195,
+      "count": 51,
+      "first": {
+        "s": 2,
+        "v": 151,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "علينا",
+      "citation": "عَلَيْنَا",
+      "rank": 196,
+      "count": 51,
+      "first": {
+        "s": 2,
+        "v": 70,
+        "pos": 12
+      }
+    },
+    {
+      "bare": "كنت",
+      "citation": "كُنتَ",
+      "rank": 197,
+      "count": 51,
+      "first": {
+        "s": 2,
+        "v": 143,
+        "pos": 17
+      }
+    },
+    {
+      "bare": "لقوم",
+      "citation": "لِّقَوْمٍ",
+      "rank": 198,
+      "count": 51,
+      "first": {
+        "s": 2,
+        "v": 118,
+        "pos": 23
+      }
+    },
+    {
+      "bare": "للناس",
+      "citation": "لِلنَّاسِ",
+      "rank": 199,
+      "count": 51,
+      "first": {
+        "s": 2,
+        "v": 83,
+        "pos": 17
+      }
+    },
+    {
+      "bare": "يقولون",
+      "citation": "يَقُولُونَ",
+      "rank": 200,
+      "count": 51,
+      "first": {
+        "s": 2,
+        "v": 79,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "إنك",
+      "citation": "إِنَّكَ",
+      "rank": 201,
+      "count": 50,
+      "first": {
+        "s": 2,
+        "v": 32,
+        "pos": 9
+      }
+    },
+    {
+      "bare": "أمة",
+      "citation": "أُمَّةً",
+      "rank": 202,
+      "count": 49,
+      "first": {
+        "s": 2,
+        "v": 128,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "جميعا",
+      "citation": "جَمِيعًا",
+      "rank": 203,
+      "count": 49,
+      "first": {
+        "s": 2,
+        "v": 29,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "عظيم",
+      "citation": "عَظِيمٌ",
+      "rank": 204,
+      "count": 49,
+      "first": {
+        "s": 2,
+        "v": 7,
+        "pos": 12
+      }
+    },
+    {
+      "bare": "تجرى",
+      "citation": "تَجْرِى",
+      "rank": 205,
+      "count": 48,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 9
+      }
+    },
+    {
+      "bare": "عليها",
+      "citation": "عَلَيْهَا",
+      "rank": 206,
+      "count": 48,
+      "first": {
+        "s": 2,
+        "v": 142,
+        "pos": 11
+      }
+    },
+    {
+      "bare": "ءاية",
+      "citation": "ءَايَةً",
+      "rank": 207,
+      "count": 47,
+      "first": {
+        "s": 2,
+        "v": 106,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "الدين",
+      "citation": "ٱلدِّينِ",
+      "rank": 208,
+      "count": 47,
+      "first": {
+        "s": 1,
+        "v": 4,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "عما",
+      "citation": "عَمَّا",
+      "rank": 209,
+      "count": 47,
+      "first": {
+        "s": 2,
+        "v": 74,
+        "pos": 36
+      }
+    },
+    {
+      "bare": "ليس",
+      "citation": "لَيْسَ",
+      "rank": 210,
+      "count": 47,
+      "first": {
+        "s": 2,
+        "v": 177,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "مثل",
+      "citation": "مِثْلَ",
+      "rank": 211,
+      "count": 47,
+      "first": {
+        "s": 2,
+        "v": 113,
+        "pos": 21
+      }
+    },
+    {
+      "bare": "نفس",
+      "citation": "نَفْسٍ",
+      "rank": 212,
+      "count": 47,
+      "first": {
+        "s": 2,
+        "v": 48,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "هى",
+      "citation": "هِىَ",
+      "rank": 213,
+      "count": 47,
+      "first": {
+        "s": 2,
+        "v": 68,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "ولم",
+      "citation": "وَلَمْ",
+      "rank": 214,
+      "count": 47,
+      "first": {
+        "s": 2,
+        "v": 247,
+        "pos": 21
+      }
+    },
+    {
+      "bare": "فأولئك",
+      "citation": "فَأُولَٰٓئِكَ",
+      "rank": 215,
+      "count": 46,
+      "first": {
+        "s": 2,
+        "v": 81,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "كثيرا",
+      "citation": "كَثِيرًا",
+      "rank": 216,
+      "count": 46,
+      "first": {
+        "s": 2,
+        "v": 26,
+        "pos": 31
+      }
+    },
+    {
+      "bare": "هذه",
+      "citation": "هَٰذِهِ",
+      "rank": 217,
+      "count": 46,
+      "first": {
+        "s": 2,
+        "v": 35,
+        "pos": 14
+      }
+    },
+    {
+      "bare": "أفلا",
+      "citation": "أَفَلَا",
+      "rank": 218,
+      "count": 45,
+      "first": {
+        "s": 2,
+        "v": 44,
+        "pos": 9
+      }
+    },
+    {
+      "bare": "الرحمن",
+      "citation": "ٱلرَّحْمَٰنِ",
+      "rank": 219,
+      "count": 45,
+      "first": {
+        "s": 1,
+        "v": 1,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "الرسول",
+      "citation": "ٱلرَّسُولَ",
+      "rank": 220,
+      "count": 45,
+      "first": {
+        "s": 2,
+        "v": 143,
+        "pos": 10
+      }
+    },
+    {
+      "bare": "جعل",
+      "citation": "جَعَلَ",
+      "rank": 221,
+      "count": 45,
+      "first": {
+        "s": 2,
+        "v": 22,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "وأنتم",
+      "citation": "وَأَنتُمْ",
+      "rank": 222,
+      "count": 45,
+      "first": {
+        "s": 2,
+        "v": 22,
+        "pos": 22
+      }
+    },
+    {
+      "bare": "خلدين",
+      "citation": "خَٰلِدِينَ",
+      "rank": 223,
+      "count": 44,
+      "first": {
+        "s": 2,
+        "v": 162,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "ذلكم",
+      "citation": "ذَٰلِكُمْ",
+      "rank": 224,
+      "count": 44,
+      "first": {
+        "s": 2,
+        "v": 49,
+        "pos": 14
+      }
+    },
+    {
+      "bare": "ويوم",
+      "citation": "وَيَوْمَ",
+      "rank": 225,
+      "count": 44,
+      "first": {
+        "s": 2,
+        "v": 85,
+        "pos": 39
+      }
+    },
+    {
+      "bare": "يهدى",
+      "citation": "يَهْدِى",
+      "rank": 226,
+      "count": 44,
+      "first": {
+        "s": 2,
+        "v": 142,
+        "pos": 16
+      }
+    },
+    {
+      "bare": "إبرهيم",
+      "citation": "إِبْرَٰهِيمَ",
+      "rank": 227,
+      "count": 43,
+      "first": {
+        "s": 3,
+        "v": 33,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "الأنهر",
+      "citation": "ٱلْأَنْهَٰرُ",
+      "rank": 228,
+      "count": 43,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 12
+      }
+    },
+    {
+      "bare": "القرءان",
+      "citation": "ٱلْقُرْءَانَ",
+      "rank": 229,
+      "count": 43,
+      "first": {
+        "s": 2,
+        "v": 185,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "أهل",
+      "citation": "أَهْلِ",
+      "rank": 230,
+      "count": 43,
+      "first": {
+        "s": 2,
+        "v": 105,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "كذبوا",
+      "citation": "كَذَّبُوا",
+      "rank": 231,
+      "count": 43,
+      "first": {
+        "s": 3,
+        "v": 11,
+        "pos": 7
+      }
+    },
+    {
+      "bare": "وقد",
+      "citation": "وَقَدْ",
+      "rank": 232,
+      "count": 43,
+      "first": {
+        "s": 2,
+        "v": 75,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "ولهم",
+      "citation": "وَلَهُمْ",
+      "rank": 233,
+      "count": 43,
+      "first": {
+        "s": 2,
+        "v": 7,
+        "pos": 10
+      }
+    },
+    {
+      "bare": "يقوم",
+      "citation": "يَٰقَوْمِ",
+      "rank": 234,
+      "count": 43,
+      "first": {
+        "s": 2,
+        "v": 54,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "إسرءيل",
+      "citation": "إِسْرَٰٓءِيلَ",
+      "rank": 235,
+      "count": 42,
+      "first": {
+        "s": 2,
+        "v": 40,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "الحكيم",
+      "citation": "ٱلْحَكِيمُ",
+      "rank": 236,
+      "count": 42,
+      "first": {
+        "s": 2,
+        "v": 32,
+        "pos": 12
+      }
+    },
+    {
+      "bare": "ظلموا",
+      "citation": "ظَلَمُوا",
+      "rank": 237,
+      "count": 42,
+      "first": {
+        "s": 2,
+        "v": 59,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "واتقوا",
+      "citation": "وَٱتَّقُوا",
+      "rank": 238,
+      "count": 42,
+      "first": {
+        "s": 2,
+        "v": 48,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "اليوم",
+      "citation": "ٱلْيَوْمَ",
+      "rank": 239,
+      "count": 41,
+      "first": {
+        "s": 2,
+        "v": 249,
+        "pos": 40
+      }
+    },
+    {
+      "bare": "أمر",
+      "citation": "أَمْرُ",
+      "rank": 240,
+      "count": 41,
+      "first": {
+        "s": 2,
+        "v": 27,
+        "pos": 10
+      }
+    },
+    {
+      "bare": "أنهم",
+      "citation": "أَنَّهُمْ",
+      "rank": 241,
+      "count": 41,
+      "first": {
+        "s": 2,
+        "v": 46,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "بغير",
+      "citation": "بِغَيْرِ",
+      "rank": 242,
+      "count": 41,
+      "first": {
+        "s": 2,
+        "v": 61,
+        "pos": 53
+      }
+    },
+    {
+      "bare": "بهم",
+      "citation": "بِهِمْ",
+      "rank": 243,
+      "count": 41,
+      "first": {
+        "s": 2,
+        "v": 15,
+        "pos": 3
+      }
+    },
+    {
+      "bare": "جاءهم",
+      "citation": "جَآءَهُمْ",
+      "rank": 244,
+      "count": 41,
+      "first": {
+        "s": 2,
+        "v": 89,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "فهم",
+      "citation": "فَهُمْ",
+      "rank": 245,
+      "count": 41,
+      "first": {
+        "s": 2,
+        "v": 18,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "لعلهم",
+      "citation": "لَعَلَّهُمْ",
+      "rank": 246,
+      "count": 41,
+      "first": {
+        "s": 2,
+        "v": 186,
+        "pos": 16
+      }
+    },
+    {
+      "bare": "لها",
+      "citation": "لَهَا",
+      "rank": 247,
+      "count": 41,
+      "first": {
+        "s": 2,
+        "v": 134,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "هؤلاء",
+      "citation": "هَٰٓؤُلَآءِ",
+      "rank": 248,
+      "count": 41,
+      "first": {
+        "s": 2,
+        "v": 31,
+        "pos": 12
+      }
+    },
+    {
+      "bare": "إليهم",
+      "citation": "إِلَيْهِمْ",
+      "rank": 249,
+      "count": 40,
+      "first": {
+        "s": 3,
+        "v": 77,
+        "pos": 20
+      }
+    },
+    {
+      "bare": "قوما",
+      "citation": "قَوْمًا",
+      "rank": 250,
+      "count": 40,
+      "first": {
+        "s": 3,
+        "v": 86,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "حكيم",
+      "citation": "حَكِيمٌ",
+      "rank": 251,
+      "count": 39,
+      "first": {
+        "s": 2,
+        "v": 209,
+        "pos": 12
+      }
+    },
+    {
+      "bare": "هدى",
+      "citation": "هُدًى",
+      "rank": 252,
+      "count": 39,
+      "first": {
+        "s": 2,
+        "v": 2,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "وعلى",
+      "citation": "وَعَلَى",
+      "rank": 253,
+      "count": 39,
+      "first": {
+        "s": 2,
+        "v": 7,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "يحب",
+      "citation": "يُحِبُّ",
+      "rank": 254,
+      "count": 39,
+      "first": {
+        "s": 2,
+        "v": 190,
+        "pos": 12
+      }
+    },
+    {
+      "bare": "يقول",
+      "citation": "يَقُولُ",
+      "rank": 255,
+      "count": 39,
+      "first": {
+        "s": 2,
+        "v": 8,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "أكثرهم",
+      "citation": "أَكْثَرَهُمْ",
+      "rank": 256,
+      "count": 38,
+      "first": {
+        "s": 2,
+        "v": 100,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "الملئكة",
+      "citation": "ٱلْمَلَٰٓئِكَةُ",
+      "rank": 257,
+      "count": 38,
+      "first": {
+        "s": 2,
+        "v": 31,
+        "pos": 8
+      }
+    },
+    {
+      "bare": "أنفسكم",
+      "citation": "أَنفُسَكُمْ",
+      "rank": 258,
+      "count": 38,
+      "first": {
+        "s": 2,
+        "v": 44,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "دونه",
+      "citation": "دُونِهِ",
+      "rank": 259,
+      "count": 38,
+      "first": {
+        "s": 4,
+        "v": 117,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "ذكر",
+      "citation": "ذِكْرِ",
+      "rank": 260,
+      "count": 38,
+      "first": {
+        "s": 3,
+        "v": 195,
+        "pos": 11
+      }
+    },
+    {
+      "bare": "عذابا",
+      "citation": "عَذَابًا",
+      "rank": 261,
+      "count": 38,
+      "first": {
+        "s": 3,
+        "v": 56,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "كلا",
+      "citation": "كَلَّا",
+      "rank": 262,
+      "count": 38,
+      "first": {
+        "s": 4,
+        "v": 130,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "لولا",
+      "citation": "لَوْلَآ",
+      "rank": 263,
+      "count": 38,
+      "first": {
+        "s": 2,
+        "v": 118,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "وعد",
+      "citation": "وَعْدَ",
+      "rank": 264,
+      "count": 38,
+      "first": {
+        "s": 4,
+        "v": 95,
+        "pos": 24
+      }
+    },
+    {
+      "bare": "وكذلك",
+      "citation": "وَكَذَٰلِكَ",
+      "rank": 265,
+      "count": 38,
+      "first": {
+        "s": 2,
+        "v": 143,
+        "pos": 1
+      }
+    },
+    {
+      "bare": "يريد",
+      "citation": "يُرِيدُ",
+      "rank": 266,
+      "count": 38,
+      "first": {
+        "s": 2,
+        "v": 185,
+        "pos": 28
+      }
+    },
+    {
+      "bare": "ءامنا",
+      "citation": "ءَامَنَّا",
+      "rank": 267,
+      "count": 37,
+      "first": {
+        "s": 2,
+        "v": 8,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "بكم",
+      "citation": "بِكُمْ",
+      "rank": 268,
+      "count": 37,
+      "first": {
+        "s": 2,
+        "v": 18,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "خيرا",
+      "citation": "خَيْرًا",
+      "rank": 269,
+      "count": 37,
+      "first": {
+        "s": 2,
+        "v": 158,
+        "pos": 20
+      }
+    },
+    {
+      "bare": "صلحا",
+      "citation": "صَٰلِحًا",
+      "rank": 270,
+      "count": 37,
+      "first": {
+        "s": 2,
+        "v": 62,
+        "pos": 14
+      }
+    },
+    {
+      "bare": "عنه",
+      "citation": "عَنْهُ",
+      "rank": 271,
+      "count": 37,
+      "first": {
+        "s": 4,
+        "v": 31,
+        "pos": 6
+      }
+    },
+    {
+      "bare": "قدير",
+      "citation": "قَدِيرٌ",
+      "rank": 272,
+      "count": 37,
+      "first": {
+        "s": 2,
+        "v": 20,
+        "pos": 25
+      }
+    },
+    {
+      "bare": "وجعلنا",
+      "citation": "وَجَعَلْنَا",
+      "rank": 273,
+      "count": 37,
+      "first": {
+        "s": 5,
+        "v": 13,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "العظيم",
+      "citation": "ٱلْعَظِيمِ",
+      "rank": 274,
+      "count": 36,
+      "first": {
+        "s": 2,
+        "v": 105,
+        "pos": 25
+      }
+    },
+    {
+      "bare": "تحتها",
+      "citation": "تَحْتِهَا",
+      "rank": 275,
+      "count": 36,
+      "first": {
+        "s": 2,
+        "v": 25,
+        "pos": 11
+      }
+    },
+    {
+      "bare": "قومه",
+      "citation": "قَوْمِهِ",
+      "rank": 276,
+      "count": 36,
+      "first": {
+        "s": 6,
+        "v": 80,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "الساعة",
+      "citation": "ٱلسَّاعَةُ",
+      "rank": 277,
+      "count": 35,
+      "first": {
+        "s": 6,
+        "v": 31,
+        "pos": 10
+      }
+    },
+    {
+      "bare": "الموت",
+      "citation": "ٱلْمَوْتِ",
+      "rank": 278,
+      "count": 35,
+      "first": {
+        "s": 2,
+        "v": 19,
+        "pos": 16
+      }
+    },
+    {
+      "bare": "أولم",
+      "citation": "أَوَلَمْ",
+      "rank": 279,
+      "count": 35,
+      "first": {
+        "s": 2,
+        "v": 260,
+        "pos": 10
+      }
+    },
+    {
+      "bare": "شديد",
+      "citation": "شَدِيدُ",
+      "rank": 280,
+      "count": 35,
+      "first": {
+        "s": 2,
+        "v": 165,
+        "pos": 30
+      }
+    },
+    {
+      "bare": "فبأى",
+      "citation": "فَبِأَىِّ",
+      "rank": 281,
+      "count": 35,
+      "first": {
+        "s": 7,
+        "v": 185,
+        "pos": 19
+      }
+    },
+    {
+      "bare": "ماء",
+      "citation": "مَآءً",
+      "rank": 282,
+      "count": 35,
+      "first": {
+        "s": 2,
+        "v": 22,
+        "pos": 11
+      }
+    },
+    {
+      "bare": "منا",
+      "citation": "مِّنَّا",
+      "rank": 283,
+      "count": 35,
+      "first": {
+        "s": 2,
+        "v": 127,
+        "pos": 10
+      }
+    },
+    {
+      "bare": "وكانوا",
+      "citation": "وَكَانُوا",
+      "rank": 284,
+      "count": 35,
+      "first": {
+        "s": 2,
+        "v": 61,
+        "pos": 58
+      }
+    },
+    {
+      "bare": "يكون",
+      "citation": "يَكُونُ",
+      "rank": 285,
+      "count": 35,
+      "first": {
+        "s": 2,
+        "v": 150,
+        "pos": 16
+      }
+    },
+    {
+      "bare": "ءالاء",
+      "citation": "ءَالَآءِ",
+      "rank": 286,
+      "count": 34,
+      "first": {
+        "s": 7,
+        "v": 69,
+        "pos": 24
+      }
+    },
+    {
+      "bare": "الرحيم",
+      "citation": "ٱلرَّحِيمُ",
+      "rank": 287,
+      "count": 34,
+      "first": {
+        "s": 1,
+        "v": 1,
+        "pos": 4
+      }
+    },
+    {
+      "bare": "أولياء",
+      "citation": "أَوْلِيَآءَ",
+      "rank": 288,
+      "count": 34,
+      "first": {
+        "s": 3,
+        "v": 28,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "بايت",
+      "citation": "بِـَٔايَٰتِ",
+      "rank": 289,
+      "count": 34,
+      "first": {
+        "s": 2,
+        "v": 61,
+        "pos": 49
+      }
+    },
+    {
+      "bare": "بكل",
+      "citation": "بِكُلِّ",
+      "rank": 290,
+      "count": 34,
+      "first": {
+        "s": 2,
+        "v": 29,
+        "pos": 17
+      }
+    },
+    {
+      "bare": "حق",
+      "citation": "حَقَّ",
+      "rank": 291,
+      "count": 34,
+      "first": {
+        "s": 2,
+        "v": 121,
+        "pos": 5
+      }
+    },
+    {
+      "bare": "رحمة",
+      "citation": "رَحْمَةً",
+      "rank": 292,
+      "count": 34,
+      "first": {
+        "s": 3,
+        "v": 8,
+        "pos": 12
+      }
+    },
+    {
+      "bare": "قيل",
+      "citation": "قِيلَ",
+      "rank": 293,
+      "count": 34,
+      "first": {
+        "s": 2,
+        "v": 11,
+        "pos": 2
+      }
+    },
+    {
+      "bare": "مؤمنين",
+      "citation": "مُّؤْمِنِينَ",
+      "rank": 294,
+      "count": 34,
+      "first": {
+        "s": 2,
+        "v": 91,
+        "pos": 30
+      }
+    },
+    {
+      "bare": "معه",
+      "citation": "مَعَهُ",
+      "rank": 295,
+      "count": 34,
+      "first": {
+        "s": 2,
+        "v": 214,
+        "pos": 22
+      }
+    },
+    {
+      "bare": "وفى",
+      "citation": "وَفِى",
+      "rank": 296,
+      "count": 34,
+      "first": {
+        "s": 2,
+        "v": 49,
+        "pos": 13
+      }
+    },
+    {
+      "bare": "أيديهم",
+      "citation": "أَيْدِيهِمْ",
+      "rank": 297,
+      "count": 33,
+      "first": {
+        "s": 2,
+        "v": 79,
+        "pos": 20
+      }
+    },
+    {
+      "bare": "بعضهم",
+      "citation": "بَعْضُهُمْ",
+      "rank": 298,
+      "count": 33,
+      "first": {
+        "s": 2,
+        "v": 76,
+        "pos": 9
+      }
+    },
+    {
+      "bare": "ربكما",
+      "citation": "رَبِّكُمَا",
+      "rank": 299,
+      "count": 33,
+      "first": {
+        "s": 7,
+        "v": 20,
+        "pos": 14
+      }
+    },
+    {
+      "bare": "قبلك",
+      "citation": "قَبْلِكَ",
+      "rank": 300,
+      "count": 33,
+      "first": {
+        "s": 2,
+        "v": 4,
+        "pos": 9
+      }
+    }
+  ]
+}
