@@ -92,6 +92,26 @@ export function continuationUrls(
   return Array.from({ length: nextMeta.verseCount }, (_, i) => verseAudioUrl(reciter, base + i))
 }
 
+/**
+ * La sourate voisine sous forme d'url audio — la base du saut direct (double-tap) :
+ * toutes les url de la sourate `direction` apres celle qui contient `fromGlobal`.
+ * Null aux bornes du Coran ou pour un numero invalide.
+ */
+export function surahJumpUrls(
+  surahIndex: Array<{ surah: number; verseCount: number }>,
+  reciter: string,
+  fromGlobal: number,
+  direction: 1 | -1
+): string[] | null {
+  const info = verseForGlobalAyah(surahIndex, fromGlobal)
+  if (!info) return null
+  const meta = surahIndex.find((x) => x.surah === info.surah + direction)
+  if (!meta) return null
+  const base = globalAyahNumber(surahIndex, meta.surah, 1)
+  if (!base) return null
+  return Array.from({ length: meta.verseCount }, (_, i) => verseAudioUrl(reciter, base + i))
+}
+
 /* ---------- vitesse de lecture ---------- */
 
 /** Vitesses proposées — 0,75 pour la répétition difficile, 1,25 et 1,5 pour la révision. */
@@ -280,10 +300,37 @@ export function skipInQueue(direction: 1 | -1): void {
   if (!queue) return
   if (direction === 1 && queueIndex + 1 >= queue.length) extendQueue()
   const target = queueIndex + direction
-  if (target < 0 || target >= queue.length) return
+  if (target < 0) {
+    // lecture continue du Coran : le precedent en tout debut de file ouvre la fin
+    // de la sourate precedente — la playlist est ouverte dans les deux sens
+    if (continuation && currentUrl) {
+      const parsed = parseAudioUrl(currentUrl)
+      const urls = parsed && surahJumpUrls(indexData, parsed.reciter, parsed.global, -1)
+      if (urls) playQueue(urls, urls.length - 1, true)
+    }
+    return
+  }
+  if (target >= queue.length) return
   queueIndex = target
   currentUrl = queue[queueIndex]
   playCurrent()
+}
+
+/**
+ * Saute directement a la sourate precedente ou suivante — le double-tap du bouton
+ * de navigation. Reserve a l'ecoute du Coran (continuation active) : les chaines
+ * de memorisation n'ont pas de frontiere de sourate. La file est reconstruite sur
+ * la sourate cible avec continuation — elle se prolonge ensuite toute seule.
+ * Retourne vrai si le saut a eu lieu.
+ */
+export function skipSurah(direction: 1 | -1): boolean {
+  if (!queue || !continuation || !currentUrl) return false
+  const parsed = parseAudioUrl(currentUrl)
+  if (!parsed) return false
+  const urls = surahJumpUrls(indexData, parsed.reciter, parsed.global, direction)
+  if (!urls) return false
+  playQueue(urls, 0, true)
+  return true
 }
 
 /** Cap des versets gardés hors-ligne (une longue sourate et plus). */

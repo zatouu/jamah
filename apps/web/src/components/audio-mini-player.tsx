@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { LoopToggle, RateCycler } from '@/components/hifz/player-controls'
 import {
   globalAyahFromUrl,
@@ -10,6 +10,7 @@ import {
   queueState,
   resumePlayback,
   skipInQueue,
+  skipSurah,
   stopPlayback,
   subscribeAudio,
   verseForGlobalAyah,
@@ -55,6 +56,38 @@ export function AudioMiniPlayer({ labels, locale }: { labels: HifzLabels; locale
   const [expanded, setExpanded] = useState(false)
   const pathname = usePathname() ?? ''
 
+  // simple tap = verset voisin ; double-tap (moins de 280 ms) = sourate voisine.
+  // Le delai du simple tap est imperceptible a l'echelle d'une recitation, et la
+  // discrimination se fait sur les clics — double-tap tactile compris.
+  const skipTimer = useRef<{ direction: 1 | -1; id: ReturnType<typeof setTimeout> } | null>(null)
+  useEffect(
+    () => () => {
+      if (skipTimer.current) clearTimeout(skipTimer.current.id)
+    },
+    []
+  )
+  const onSkip = (direction: 1 | -1) => {
+    if (!state.continuation) {
+      skipInQueue(direction)
+      return
+    }
+    const pending = skipTimer.current
+    skipTimer.current = null
+    if (pending) {
+      clearTimeout(pending.id)
+      if (pending.direction === direction) {
+        skipSurah(direction)
+        return
+      }
+      skipInQueue(pending.direction)
+    }
+    const id = setTimeout(() => {
+      skipTimer.current = null
+      skipInQueue(direction)
+    }, 280)
+    skipTimer.current = { direction, id }
+  }
+
   if (!state.current || pathname.includes('/memorisation')) return null
 
   const global = globalAyahFromUrl(state.current)
@@ -64,13 +97,19 @@ export function AudioMiniPlayer({ labels, locale }: { labels: HifzLabels; locale
   const title = info && surahName ? `${surahName} · ${info.verse}` : ''
 
   const skipBtn = (direction: 1 | -1, label: string) => {
-    const disabled = !state.active || (direction === 1 ? state.index >= state.length - 1 && !state.continuation : state.index <= 0)
+    // en lecture continue, la file est ouverte aux deux bouts — sauf aux bornes du Coran
+    const atQuranEdge = direction === 1 ? info?.surah === 114 : info?.surah === 1
+    const disabled =
+      !state.active ||
+      (direction === 1 ? state.index >= state.length - 1 : state.index <= 0) &&
+        (!state.continuation || atQuranEdge)
     return (
       <button
         type="button"
-        onClick={() => skipInQueue(direction)}
+        onClick={() => onSkip(direction)}
         disabled={disabled}
         aria-label={label}
+        title={`${label} — ${labels.skipSurahHint}`}
         className="grid size-8 place-items-center rounded-full text-ivory/85 transition-colors hover:bg-ivory/10 disabled:opacity-30"
       >
         <SkipIcon forward={direction === 1} />

@@ -367,6 +367,7 @@ export const ar: Dictionary = {
     closeMenu: 'إغلاق القائمة',
     more: 'عرض القسم',
     memorize: 'الحفظ',
+    quran: 'القرآن',
   },
   notFound: { title: 'الصفحة غير موجودة', body: 'هذا العنوان لا يطابق أي صفحة في الموقع.' },
   pageContent: {

@@ -36,6 +36,17 @@ export function MenuIcon({ className = 'size-5' }: IconProps) {
   )
 }
 
+/** Livre fermé à signet — le Coran, distinct du livre ouvert de la mémorisation. */
+export function QuranIcon({ className = 'size-5' }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15.5H6.5A1.5 1.5 0 0 0 5 20Z" />
+      <path d="M5 20a1.5 1.5 0 0 0 1.5 1.5H19v-3" />
+      <path d="M9 3v5l1.75-1.3L12.5 8V3" />
+    </svg>
+  )
+}
+
 /** Livre ouvert — mémorisation et lecture du Coran. */
 export function BookIcon({ className = 'size-5' }: IconProps) {
   return (

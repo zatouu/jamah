@@ -363,6 +363,7 @@ export const fr = {
     closeMenu: 'Fermer le menu',
     more: 'Voir la rubrique',
     memorize: 'Mémorisation',
+    quran: 'Coran',
   },
   notFound: { title: 'Page introuvable', body: 'Cette adresse ne correspond à aucune page du site.' },
   pageContent: {

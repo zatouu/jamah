@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BookIcon, MenuIcon } from './icons'
+import { BookIcon, MenuIcon, QuranIcon } from './icons'
 
 export type NavItem = { href: string; label: string; children: { href: string; label: string }[] }
 
@@ -13,6 +13,7 @@ type Props = {
   labels: { mainNav: string; openMenu: string; closeMenu: string; overview: string }
   /** Accès direct à l’espace de mémorisation, mis en avant dans le tiroir mobile. */
   memorize?: { href: string; label: string }
+  quran?: { href: string; label: string }
 }
 
 function useIsActive() {
@@ -62,7 +63,7 @@ export function DesktopNav({ items, labels }: Props) {
   )
 }
 
-export function MobileNav({ items, labels, memorize }: Props) {
+export function MobileNav({ items, labels, memorize, quran }: Props) {
   const pathname = usePathname()
   const isActive = useIsActive()
   const [open, setOpen] = useState(false)
@@ -113,16 +114,28 @@ export function MobileNav({ items, labels, memorize }: Props) {
             className="ms-auto h-full w-full max-w-sm overflow-y-auto border-s border-line bg-paper p-3 shadow-xl"
           >
             <ul className="space-y-1">
-              {memorize && (
-                <li className="mb-3">
-                  <Link
-                    href={memorize.href}
-                    aria-current={isActive(memorize.href) ? 'page' : undefined}
-                    className="flex items-center gap-3 rounded-card bg-forest-800 px-4 py-3.5 text-ivory shadow-sm transition-colors hover:bg-forest-900"
-                  >
-                    <BookIcon className="size-5" />
-                    <span className="text-[0.95rem] font-medium">{memorize.label}</span>
-                  </Link>
+              {(memorize || quran) && (
+                <li className="mb-3 grid grid-cols-2 gap-2">
+                  {quran && (
+                    <Link
+                      href={quran.href}
+                      aria-current={isActive(quran.href) ? 'page' : undefined}
+                      className="flex items-center gap-2.5 rounded-card border border-forest-700/50 px-3.5 py-3 text-forest-800 transition-colors hover:bg-forest-50"
+                    >
+                      <QuranIcon className="size-5" />
+                      <span className="text-[0.95rem] font-medium">{quran.label}</span>
+                    </Link>
+                  )}
+                  {memorize && (
+                    <Link
+                      href={memorize.href}
+                      aria-current={isActive(memorize.href) ? 'page' : undefined}
+                      className="flex items-center gap-2.5 rounded-card bg-forest-800 px-3.5 py-3 text-ivory shadow-sm transition-colors hover:bg-forest-900"
+                    >
+                      <BookIcon className="size-5" />
+                      <span className="text-[0.95rem] font-medium">{memorize.label}</span>
+                    </Link>
+                  )}
                 </li>
               )}
               {items.map((item) => (

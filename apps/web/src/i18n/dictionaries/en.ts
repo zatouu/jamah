@@ -366,6 +366,7 @@ export const en: Dictionary = {
     closeMenu: 'Close menu',
     more: 'View section',
     memorize: 'Memorize',
+    quran: 'Quran',
   },
   notFound: { title: 'Page not found', body: 'This address does not match any page on the site.' },
   pageContent: {

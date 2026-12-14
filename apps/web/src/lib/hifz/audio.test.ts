@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_RECITER, PLAYBACK_RATES, RECITERS, continuationUrls, globalAyahFromUrl, globalAyahNumber, nextQueueIndex, nextRate, verseAudioUrl, verseForGlobalAyah } from './audio'
+import { DEFAULT_RECITER, PLAYBACK_RATES, RECITERS, continuationUrls, globalAyahFromUrl, globalAyahNumber, nextQueueIndex, nextRate, surahJumpUrls, verseAudioUrl, verseForGlobalAyah } from './audio'
 import surahIndex from '@/content/quran/index.json'
 
 describe('numérotation globale des versets', () => {
@@ -138,5 +138,28 @@ describe('continuation inter-sourates (playlist)', () => {
   it('pas de continuation en milieu de sourate', () => {
     expect(continuationUrls(surahIndex, 'ar.husary', 5)).toBeNull()
     expect(continuationUrls(surahIndex, 'ar.husary', 100)).toBeNull()
+  })
+})
+describe('saut direct de sourate (double-tap)', () => {
+  it('depuis n importe quel verset de la Fatiha, le saut avant ouvre la sourate 2 au verset 1', () => {
+    const urls = surahJumpUrls(surahIndex, 'ar.husary', 4, 1)!
+    expect(urls.length).toBe(286)
+    expect(urls[0]).toBe(verseAudioUrl('ar.husary', 8))
+  })
+
+  it('le saut arriere depuis la Baqara ouvre la Fatiha au verset 1', () => {
+    const urls = surahJumpUrls(surahIndex, 'ar.husary', 100, -1)!
+    expect(urls.length).toBe(7)
+    expect(urls[0]).toBe(verseAudioUrl('ar.husary', 1))
+  })
+
+  it('rien avant la Fatiha ni apres la sourate 114', () => {
+    expect(surahJumpUrls(surahIndex, 'ar.husary', 1, -1)).toBeNull()
+    expect(surahJumpUrls(surahIndex, 'ar.husary', 6236, 1)).toBeNull()
+  })
+
+  it('le recitateur de la file est conserve', () => {
+    const urls = surahJumpUrls(surahIndex, 'ar.alafasy', 4, 1)!
+    expect(urls[0]).toBe(verseAudioUrl('ar.alafasy', 8))
   })
 })
