@@ -5,6 +5,8 @@ import { getDirection, isLocale, locales, ogLocales } from '@/i18n/config'
 import { getSiteContent } from '@/content/site-content'
 import { SiteHeader } from '@/components/site-header'
 import { PwaRegister } from '@/components/pwa-register'
+import { AudioMiniPlayer } from '@/components/audio-mini-player'
+import { hifzLabels } from '@/lib/hifz/labels'
 import { SiteFooter } from '@/components/site-footer'
 import { localizedAlternates, siteUrl } from '@/lib/site'
 import { jsonLdScript, siteJsonLd } from '@/lib/structured-data'
@@ -68,6 +70,7 @@ export default async function LocaleLayout({ children, params }: Params & { chil
         <SiteHeader locale={lang} dict={dict} />
         <main id="main">{children}</main>
         <SiteFooter locale={lang} dict={dict} contact={content.contact} />
+        <AudioMiniPlayer labels={hifzLabels(lang)} locale={lang} />
         <PwaRegister />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(siteJsonLd(lang, dict)) }} />
       </body>

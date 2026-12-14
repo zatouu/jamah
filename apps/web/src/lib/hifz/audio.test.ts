@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_RECITER, PLAYBACK_RATES, RECITERS, globalAyahNumber, nextQueueIndex, nextRate, verseAudioUrl } from './audio'
+import { DEFAULT_RECITER, PLAYBACK_RATES, RECITERS, globalAyahFromUrl, globalAyahNumber, nextQueueIndex, nextRate, verseAudioUrl, verseForGlobalAyah } from './audio'
 import surahIndex from '@/content/quran/index.json'
 
 describe('numérotation globale des versets', () => {
@@ -78,5 +78,39 @@ describe('vitesse de lecture', () => {
 
   it('la vitesse normale est proposée', () => {
     expect(PLAYBACK_RATES).toContain(1)
+  })
+})
+
+describe('lookup inverse du numero global', () => {
+  it('retrouve la Fatiha et ses versets', () => {
+    expect(verseForGlobalAyah(surahIndex, 1)).toEqual({ surah: 1, verse: 1 })
+    expect(verseForGlobalAyah(surahIndex, 7)).toEqual({ surah: 1, verse: 7 })
+  })
+
+  it('retrouve le debut et la fin des sourates', () => {
+    expect(verseForGlobalAyah(surahIndex, 8)).toEqual({ surah: 2, verse: 1 })
+    expect(verseForGlobalAyah(surahIndex, 6222)).toEqual({ surah: 112, verse: 1 })
+    expect(verseForGlobalAyah(surahIndex, 6236)).toEqual({ surah: 114, verse: 6 })
+  })
+
+  it('rejette les numeros hors limites', () => {
+    expect(verseForGlobalAyah(surahIndex, 0)).toBeNull()
+    expect(verseForGlobalAyah(surahIndex, 6237)).toBeNull()
+    expect(verseForGlobalAyah(surahIndex, 1.5)).toBeNull()
+  })
+
+  it('est exactement inverse de globalAyahNumber sur toutes les sourates', () => {
+    for (const meta of surahIndex) {
+      for (const v of [1, meta.verseCount]) {
+        const g = globalAyahNumber(surahIndex, meta.surah, v)!
+        expect(verseForGlobalAyah(surahIndex, g)).toEqual({ surah: meta.surah, verse: v })
+      }
+    }
+  })
+
+  it('extrait le numero global d une url audio', () => {
+    expect(globalAyahFromUrl('https://cdn.islamic.network/quran/audio/128/ar.husary/6222.mp3')).toBe(6222)
+    expect(globalAyahFromUrl('https://example.com/x.mp3?y=1')).toBeNull()
+    expect(globalAyahFromUrl('sans-chiffres')).toBeNull()
   })
 })

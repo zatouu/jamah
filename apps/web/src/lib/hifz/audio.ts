@@ -48,6 +48,26 @@ export function verseAudioUrl(reciter: string, globalAyah: number): string {
   return `https://cdn.islamic.network/quran/audio/128/${reciter}/${globalAyah}.mp3`
 }
 
+/** Retrouve la sourate et le verset d'un numero global (1–6236) — inverse de globalAyahNumber. */
+export function verseForGlobalAyah(
+  surahIndex: Array<{ surah: number; verseCount: number }>,
+  globalAyah: number
+): { surah: number; verse: number } | null {
+  if (!Number.isInteger(globalAyah) || globalAyah < 1) return null
+  let before = 0
+  for (const meta of [...surahIndex].sort((a, b) => a.surah - b.surah)) {
+    if (globalAyah <= before + meta.verseCount) return { surah: meta.surah, verse: globalAyah - before }
+    before += meta.verseCount
+  }
+  return null
+}
+
+/** Numero global extrait d'une url audio du CDN, ou null. */
+export function globalAyahFromUrl(url: string): number | null {
+  const m = url.match(/\/(\d+)\.mp3$/)
+  return m ? Number(m[1]) : null
+}
+
 /* ---------- vitesse de lecture ---------- */
 
 /** Vitesses proposées — 0,75 pour la répétition difficile, 1,25 et 1,5 pour la révision. */
@@ -88,24 +108,43 @@ let loop = false
 let rate = 1
 const listeners = new Set<Listener>()
 
-let snapshot = { active: false, index: 0, length: 0, url: null as string | null, playing: false }
+export type AudioSnapshot = {
+  active: boolean
+  index: number
+  length: number
+  url: string | null
+  playing: boolean
+  /** piste courante dans tous les modes — verset seul compris ; null si rien n'a ete lance */
+  current: string | null
+  loop: boolean
+  rate: number
+}
+
+let snapshot: AudioSnapshot = { active: false, index: 0, length: 0, url: null, playing: false, current: null, loop: false, rate: 1 }
 
 function refreshSnapshot() {
   const playing = !!el && !el.paused && !el.ended
+  const next: AudioSnapshot = {
+    active: queue !== null,
+    index: queueIndex,
+    length: queue?.length ?? 0,
+    url: queue ? currentUrl : null,
+    playing,
+    current: currentUrl,
+    loop,
+    rate,
+  }
   if (
-    snapshot.active !== (queue !== null) ||
-    snapshot.index !== queueIndex ||
-    snapshot.length !== (queue?.length ?? 0) ||
-    snapshot.url !== (queue ? currentUrl : null) ||
-    snapshot.playing !== playing
+    snapshot.active !== next.active ||
+    snapshot.index !== next.index ||
+    snapshot.length !== next.length ||
+    snapshot.url !== next.url ||
+    snapshot.playing !== next.playing ||
+    snapshot.current !== next.current ||
+    snapshot.loop !== next.loop ||
+    snapshot.rate !== next.rate
   ) {
-    snapshot = {
-      active: queue !== null,
-      index: queueIndex,
-      length: queue?.length ?? 0,
-      url: queue ? currentUrl : null,
-      playing,
-    }
+    snapshot = next
   }
 }
 
@@ -181,9 +220,19 @@ export function getRate(): number {
   return rate
 }
 
-/** État de la file continue — instantané stable, partagé entre abonnés React. */
-export function queueState(): { active: boolean; index: number; length: number; url: string | null; playing: boolean } {
+/** État du lecteur — instantané stable, partagé entre abonnés React. */
+export function queueState(): AudioSnapshot {
   return snapshot
+}
+
+/** Saute au verset precedent ou suivant de la file en cours. */
+export function skipInQueue(direction: 1 | -1): void {
+  if (!queue) return
+  const target = queueIndex + direction
+  if (target < 0 || target >= queue.length) return
+  queueIndex = target
+  currentUrl = queue[queueIndex]
+  playCurrent()
 }
 
 /** Cap des versets gardés hors-ligne (une longue sourate et plus). */
@@ -243,10 +292,15 @@ export function resumePlayback(): void {
   emit()
 }
 
-/** Arrêt complet : la file est abandonnée, pas seulement mise en pause. */
+/** Arrêt complet : la file est abandonnée et la piste oubliée — plus rien a reprendre. */
 export function stopPlayback(): void {
   queue = null
-  el?.pause()
+  currentUrl = null
+  if (el) {
+    el.pause()
+    el.removeAttribute('src')
+    el.load()
+  }
   emit()
 }
 
