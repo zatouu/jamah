@@ -111,9 +111,20 @@ def process(model, vid):
     audio_path = os.path.join(WORK, f'aud-{vid}.webm')
     os.makedirs(WORK, exist_ok=True)
     if not os.path.exists(audio_path):
-        subprocess.run([sys.executable, '-m', 'yt_dlp', '-f', 'bestaudio', '--no-progress',
-            '-o', os.path.join(WORK, f'aud-{vid}.%(ext)s'),
-            f'https://www.youtube.com/watch?v={vid}'], check=True, capture_output=True)
+        clients = os.environ.get('YTDLP_CLIENTS', 'tv_embedded,android,web').split(',')
+        err = None
+        for client in clients:
+            r = subprocess.run([sys.executable, '-m', 'yt_dlp', '-f', 'bestaudio', '--no-progress',
+                '--extractor-args', f'youtube:player_client={client.strip()}',
+                '-o', os.path.join(WORK, f'aud-{vid}.%(ext)s'),
+                f'https://www.youtube.com/watch?v={vid}'], capture_output=True, text=True)
+            if r.returncode == 0:
+                err = None
+                break
+            err = r.stderr[-400:] if r.stderr else 'echec inconnu'
+            print(f'    client {client.strip()} refuse: {err[:120]}', flush=True)
+        if err is not None:
+            raise RuntimeError(f'yt-dlp echoue sur tous les clients: {err}')
     audio = decode(audio_path)
     t0 = time.time()
     segs = transcribe(model, audio)
