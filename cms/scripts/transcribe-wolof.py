@@ -65,6 +65,24 @@ def decode(path):
             parts.append(rframe.to_ndarray().reshape(-1).astype(np.float32) / 32768.0)
     return np.concatenate(parts)
 
+def charger_lexique():
+    """Lexique de corrections validees (machine -> forme correcte), recolte des relectures.
+    Fichier cms/scripts/wolof-lexicon.json : {"forme erronee": "forme correcte", ...}.
+    Applique mot a mot (frontieres), jamais en sous-chaine."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wolof-lexicon.json')
+    if not os.path.exists(path):
+        return {}
+    import re
+    lex = json.load(open(path, encoding='utf-8'))
+    return {re.compile(r'(?<![\wàâéèëîñŋû])' + re.escape(k) + r'(?![\wàâéèëîñŋû])', re.IGNORECASE): v for k, v in lex.items()}
+
+def appliquer_lexique(texte, lexique):
+    for motif, correction in lexique.items():
+        def rempl(m, c=correction):
+            return c if m.group(0).islower() else (c.upper() if m.group(0).isupper() else c.capitalize())
+        texte = motif.sub(rempl, texte)
+    return texte
+
 def transcribe(model, audio):
     segments, _info = model.transcribe(audio, vad_filter=True, beam_size=1, word_timestamps=True,
         no_repeat_ngram_size=3, repetition_penalty=1.2, task='transcribe')
@@ -87,6 +105,10 @@ def transcribe(model, audio):
         last_end = we
     if cur_words:
         segs.append({'start': round(cur_start, 1), 'end': round(last_end, 1), 'original': ''.join(cur_words).strip()})
+    lexique = charger_lexique()
+    if lexique:
+        for s in segs:
+            s['original'] = appliquer_lexique(s['original'], lexique)
     for s in segs:
         s.update({'fr': '', 'ar': '', 'en': '', 'note': ''})
     return segs
