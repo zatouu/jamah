@@ -128,6 +128,7 @@ export const ar: Dictionary = {
       children: {
         recherche: 'البحث',
         documents: 'الكتب والوثائق',
+        ouvrages: 'المؤلفات',
         auteurs: 'المؤلفون',
         videos: 'المرئيات',
         'coran-hadith': 'القرآن وكتب الحديث',

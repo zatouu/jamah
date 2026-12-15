@@ -14,7 +14,7 @@ export const siteSections = {
   ],
   awliya: ['presentation', 'compagnons-ahl-al-bayt', 'figures-tijaniyya', 'afrique-ouest', 'autres-voies', 'ecrits-poemes'],
   jamah: ['presentation', 'histoire', 'mission', 'organisation', 'implantations', 'rencontres', 'vie-communautaire', 'galerie', 'contact'],
-  bibliotheque: ['recherche', 'documents', 'auteurs', 'videos', 'coran-hadith'],
+  bibliotheque: ['recherche', 'documents', 'ouvrages', 'auteurs', 'videos', 'coran-hadith'],
   actualites: ['articles', 'evenements', 'conferences', 'telechargements'],
 } as const
 

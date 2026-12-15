@@ -127,6 +127,7 @@ export const en: Dictionary = {
       children: {
         recherche: 'Search',
         documents: 'Books and documents',
+        ouvrages: 'Works',
         auteurs: 'Authors',
         videos: 'Video library',
         'coran-hadith': 'Qur’an and hadith collections',

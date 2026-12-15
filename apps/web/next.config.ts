@@ -53,7 +53,6 @@ const nextConfig: NextConfig = {
       { source: `/${lang}/jamah/histoire-mission`, destination: '/:lang/jamah/histoire', permanent: true },
       { source: `/${lang}/jamah/identite-spirituelle`, destination: '/:lang/jamah/presentation', permanent: true },
       { source: `/${lang}/jamah/activites`, destination: '/:lang/jamah/organisation', permanent: true },
-      { source: `/${lang}/bibliotheque/ouvrages`, destination: '/:lang/bibliotheque/documents', permanent: true },
     ]
   },
 }

@@ -50,3 +50,28 @@ Reste à faire / à fournir :
 - [ ] Texte arabe original de la citation du premier discours de Cheikh Ould Khayri (25/08/1978)
 - [ ] Coordonnées de contact
 - [x] Nom de domaine définitif : `sayroulabad.com` (16/11/2026)
+
+## Conception — la correspondance (validée comme idée directrice, 15/12/2026)
+
+L'idée de départ du site : **lire un vers de Baye Niass et avoir, en regard, le commentaire de Cheikh
+Ousmane Mbow (texte, audio ou vidéo) et le recoupement avec le Coran et les hadiths**. Architecture retenue :
+
+1. **Tout est passage ancré** — vers de poème, page d'ouvrage, verset coranique, segment de transcription
+   (horodaté, déjà en place pour le wolof). Ancres stables (portées de sufi-knowledge `citation.ts`) :
+   `poeme:<id>:<vers>`, `jawahir:<page>`, `quran:<sourate>:<verset>`, `video:<id>:<debut-fin>`.
+2. **La correspondance est une relation typée, validée éditorialement** — jamais algorithmique seule :
+   `commente`, `cite`, `explicite`, `illustre`. Collection Directus `passage_links` (source, cible, type,
+   validateur, statut). Le Coran/hadith côté « cible » n'est pas dupliqué : l'ancre suffit (texte immuable).
+3. **Le commentaire vit dans les vidéos** — les transcriptions wolof en cours fournissent les ancres
+   temporelles : un extrait horodaté (début/fin) d'une vidéo de Cheikh Ousmane EST le commentaire,
+   lisible/écoutable en regard du vers. Le concept existait dans sufi-knowledge (`MediaItem.linkedPassages`).
+4. **La liseuse affiche les correspondances en marge** — vers ou passage sélectionné : panneau latéral avec
+   commentaires (extrait vidéo horodaté lu dans la page, texte), renvois Coran/hadith ouvrant le lecteur
+   coranique au verset exact. Pas de mode multi-colonnes complexe : un passage, ses liens, un panneau.
+5. **La mémorisation reste dans /memorisation** — le moteur hifz connaît déjà `kind: 'poem'` ; les qasidas
+   validées y entrent comme plans chaînés vers par vers, sans rien changer à la machine SRS.
+6. **La recherche assiste l'éditeur** — suggérer des recoupements candidats (Coran/hadith) au moment de la
+   saisie du lien dans le CMS ; la validation reste humaine.
+
+Prérequis contenu (à obtenir de la Jamah) : les qasidas de Baye Niass choisies (texte validé + droits),
+et l'identification des passages vidéo qui les commentent.

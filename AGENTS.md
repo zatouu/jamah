@@ -269,3 +269,18 @@ Ousmane Mbow (Word d'origine + droits), choix des vidéos publiables.
   fine-tuning LoRA si plusieurs heures de segments corriges s accumulent (GPU requis).
 - yt-dlp : rotation de clients tv_embedded/android/web necessaire meme en residentiel (echecs intermittents
   du client par defaut) ; telechargement impossible depuis CI/VM (blocage bot YouTube datacenter).
+
+## Liseuse d'ouvrages (15/12/2026)
+
+- Registre `apps/web/src/content/works.ts` — un ouvrage = slug + meta + loadIndex/loadPage. Routes dynamiques
+  `/bibliotheque/ouvrages` (catalogue), `/[work]` (accueil ouvrage), `/[work]/[page]` (lecture). Jawahir est
+  la seule entrée ; tout futur texte structuré rejoint le registre (même contrat).
+- `src/components/work-reader.tsx` : sommaire latéral persistant desktop / tiroir mobile, barre de progression,
+  marque-page par page. `work-index-client.tsx` : reprise + marque-pages sur l'accueil de l'ouvrage.
+- `src/lib/works/progress.ts` : position auto, marque-pages, pages vues — localStorage `jamah-work-reading:<slug>`,
+  pattern useSyncExternalStore identique à la lecture coranique.
+- La redirection legacy `/bibliotheque/ouvrages → /documents` a été RETIRÉE de next.config.ts (elle masquait
+  le catalogue). Attention aux types générés `.next/types` obsolètes après suppression de routes : les effacer.
+- Correspondance (vers de Baye ↔ commentaires Cheikh Ousmane ↔ Coran/hadith) : conception dans
+  docs/feuille-de-route.md section « la correspondance » — passages ancrés, liens typés validés, commentaires
+  horodatés dans les vidéos transcrites, panneau de marge dans la liseuse, mémorisation via hifz `kind: 'poem'`.

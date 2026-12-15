@@ -124,6 +124,7 @@ export const fr = {
       children: {
         recherche: 'Recherche',
         documents: 'Livres et documents',
+        ouvrages: 'Ouvrages',
         auteurs: 'Auteurs',
         videos: 'Vidéothèque',
         'coran-hadith': 'Coran et recueils de hadith',
