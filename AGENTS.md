@@ -101,6 +101,19 @@ repli proportionnel : 1 — 37:130.
 - Heredocs Windows : les antislashs et l'arabe littéral sont mangés par git-bash — écrire les fichiers avec
   l'outil write ou des scripts Python en échappements unicode.
 
+## Lecteur Jawahir et import YouTube
+
+- `src/content/jawahir/` : les 155 pages bilingues (un JSON par page + index), extraites de
+  `data/yawahir-al-maani/out/documents-bilingual.json` — regenerer depuis la pipeline OCR si relecture.
+  Lecteur `/bibliotheque/ouvrages/jawahir-al-maani/[page]` : francais natif fidele, arabe OCR avec
+  mention visible « en cours de relecture » — ne jamais retirer la mention avant validation Jamah.
+  La recherche lie les passages `yawahir-maani:pNNN` a leur page (`deriveReadingTarget` dans search.ts).
+- `cms/scripts/import-youtube.mjs` : flux RSS de la chaine (15 dernieres) → videos en brouillon,
+  idempotent (cle youtube_id), decode les entites XML, resynchronise titre/description youtube a chaque
+  passage (champs youtube = synchronises, jamais editoriaux). Tourne chaque jour via
+  `.github/workflows/import-youtube.yml` (secret d'environnement `DIRECTUS_TOKEN` = jeton statique du
+  compte admin, cree par SQL sur la VM — rotation : meme procedure, mettre a jour le secret).
+
 ## Progression de lecture (khatma)
 
 Distincte de la memorisation : marque-page automatique au defilement + hizbs marques lus,

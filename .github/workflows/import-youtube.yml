@@ -1,0 +1,22 @@
+# Importe les nouvelles vidéos de la chaîne YouTube officielle dans Directus (brouillons).
+# Quotidien + manuel. Le flux RSS ne donne que les 15 dernières — suffisant en veille continue.
+name: Import YouTube
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node cms/scripts/import-youtube.mjs
+        env:
+          DIRECTUS_URL: https://cms.sayroulabad.com
+          DIRECTUS_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
