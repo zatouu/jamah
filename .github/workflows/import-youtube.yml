@@ -1,4 +1,6 @@
-# Importe les nouvelles vidéos de la chaîne YouTube officielle dans Directus (brouillons).
+# Importe les nouvelles vidéos de la chaîne YouTube officielle dans Directus (brouillons),
+# puis synchronise les contenus CMS publiés vers la recherche — une vidéo validée
+# dans Directus devient cherchable au passage suivant.
 # Quotidien + manuel. Le flux RSS ne donne que les 15 dernières — suffisant en veille continue.
 name: Import YouTube
 
@@ -20,3 +22,23 @@ jobs:
         env:
           DIRECTUS_URL: https://cms.sayroulabad.com
           DIRECTUS_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
+
+      - name: Accès SSH
+        env:
+          SSH_KEY: ${{ secrets.VM_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.VM_KNOWN_HOSTS || secrets.VM_KNOWN_HOSTS }}
+        run: |
+          test -n "$KNOWN_HOSTS" || { echo "::error::VM_KNOWN_HOSTS manquant"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf 'Host *\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n' > ~/.ssh/config
+      - name: Synchronise la recherche CMS
+        env:
+          DIRECTUS_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
+          SEARCH_INDEX_TOKEN: ${{ secrets.SEARCH_INDEX_TOKEN }}
+          VM_HOST: ${{ secrets.VM_HOST }}
+          VM_USER: ${{ secrets.VM_USER }}
+        run: |
+          ssh "$VM_USER@$VM_HOST" "docker cp /opt/jamah/services/search/indexing/sync_cms.py jamah-search-1:/tmp/sync_cms.py && docker exec -i -e DIRECTUS_URL=http://directus:8055 -e DIRECTUS_TOKEN='$DIRECTUS_TOKEN' -e SEARCH_API_URL=http://localhost:8000 -e SEARCH_INDEX_TOKEN='$SEARCH_INDEX_TOKEN' jamah-search-1 python /tmp/sync_cms.py"

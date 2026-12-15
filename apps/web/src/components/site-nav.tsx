@@ -34,7 +34,7 @@ export function DesktopNav({ items, labels }: Props) {
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`block rounded-lg px-3 py-2 text-[0.92rem] transition-colors hover:bg-forest-50 hover:text-forest-800 ${
+                className={`block rounded-lg px-2 py-2 text-[0.82rem] transition-colors hover:bg-forest-50 hover:text-forest-800 2xl:px-3 2xl:text-[0.92rem] ${
                   active ? 'text-forest-800 shadow-[inset_0_-2px_0_var(--color-ochre)]' : 'text-ink/80'
                 }`}
               >
