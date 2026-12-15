@@ -101,6 +101,15 @@ repli proportionnel : 1 — 37:130.
 - Heredocs Windows : les antislashs et l'arabe littéral sont mangés par git-bash — écrire les fichiers avec
   l'outil write ou des scripts Python en échappements unicode.
 
+## Synchronisation CMS -> recherche
+
+`services/search/indexing/sync_cms.py` (stdlib, autonome) : videos publiees + transcriptions publiees
+vers l'index, suppressions reconstruites sans etat par les kinds exclusifs au CMS (video/page/document/poem —
+le prefixe sur `_id` est refuse par ES). Tourne dans le conteneur search par SSH a la fin du workflow
+quotidien import-youtube ; le script est rsynche a chaque deploiement dans /opt/jamah. Execution manuelle :
+`docker cp` le script dans jamah-search-1 puis `docker exec -e DIRECTUS_URL=http://directus:8055 ...`.
+Une video validee dans Directus devient cherchable au passage suivant ; repassee brouillon, elle est retiree.
+
 ## Lecteur Jawahir et import YouTube
 
 - `src/content/jawahir/` : les 155 pages bilingues (un JSON par page + index), extraites de
