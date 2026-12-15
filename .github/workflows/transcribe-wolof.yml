@@ -1,0 +1,75 @@
+name: Transcription Wolof
+
+on:
+  workflow_dispatch:
+    inputs:
+      youtube_ids:
+        description: "IDs YouTube séparés par virgule (vide = toutes les vidéos sans transcription)"
+        required: false
+        default: ""
+  workflow_run:
+    workflows: ["Import YouTube"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  lister:
+    runs-on: ubuntu-latest
+    environment: production
+    outputs:
+      videos: ${{ steps.liste.outputs.videos }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Liste des vidéos à transcrire
+        id: liste
+        env:
+          DIRECTUS_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
+          IDS: ${{ inputs.youtube_ids }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, sys, urllib.request, urllib.parse
+          ids = [i.strip() for i in os.environ.get('IDS', '').split(',') if i.strip()]
+          if ids:
+              videos = ids
+          else:
+              def api(path):
+                  req = urllib.request.Request('https://cms.sayroulabad.com' + path,
+                      headers={'Authorization': f"Bearer {os.environ['DIRECTUS_TOKEN']}"})
+                  return json.load(urllib.request.urlopen(req, timeout=30))
+              vids = api('/items/videos?limit=-1&fields=id,youtube_id')['data']
+              trans = api('/items/transcriptions?limit=-1&fields=video')['data']
+              done = {t['video'] for t in trans}
+              videos = [v['youtube_id'] for v in vids if v['youtube_id'] and v['id'] not in done]
+          print(f'{len(videos)} videos a transcrire: {videos}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('videos=' + json.dumps(videos) + '\n')
+          PYEOF
+
+  transcrire:
+    needs: lister
+    if: needs.lister.outputs.videos != '[]'
+    runs-on: ubuntu-latest
+    environment: production
+    strategy:
+      fail-fast: false
+      matrix:
+        video: ${{ fromJSON(needs.lister.outputs.videos) }}
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dépendances
+        run: pip install faster-whisper yt-dlp av numpy
+      - name: Transcription ${{ matrix.video }}
+        env:
+          DIRECTUS_TOKEN: ${{ secrets.DIRECTUS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 cms/scripts/transcribe-wolof.py "${{ matrix.video }}"

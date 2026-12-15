@@ -242,3 +242,16 @@ Suite (dans l'ordre) — direction du site validée le 13/11/2026 ; la recherche
 À obtenir de la Jamah : graphie arabe du nom, présentation de la Jamah, contact, présentation validée de Cheikh Ousmane Mbow
 et portrait (avec accord), réponses au dossier biographique §5, photos (auteur, date, accord), premiers écrits de Cheikh
 Ousmane Mbow (Word d'origine + droits), choix des vidéos publiables.
+
+## Transcription wolof assistee (15/12/2026)
+
+- Modele ASR : utachicodes/dikkte-wolof-asr (whisper-small fine-tune wolof), converti ctranslate2 int8,
+  heberge en asset de la release GitHub wolof-asr-v1 (dikkte-ct2.tar.gz, 212 Mo) — HF instable sans compte.
+- Pipeline : cms/scripts/transcribe-wolof.py (faster-whisper + yt-dlp + av, pas de torch) — audio YouTube
+  bestaudio, decode PyAV (jamais decode_audio de faster-whisper : incompatible av>=15), VAD + word_timestamps,
+  resegmentation ~12s sur pauses > 0,6s, pousse en draft dans transcriptions (lie par youtube_id). Jamais de
+  remplacement d une transcription published. --missing traite toutes les videos sans transcription.
+- Workflow transcribe-wolof.yml : apres chaque import YouTube ou manuel, matrice une video par job. Runner
+  2 coeurs ~ 1x temps reel — preferer le lot initial en local pour economiser les minutes CI.
+- Pieges : /tmp MSYS non resolu par Python natif ; np.concatenate en boucle = quadratique ; HF xet bloque ->
+  curl -C - direct ; champ title (pas title_fr) sur videos — Directus 403 pour champ inexistant dans fields.
