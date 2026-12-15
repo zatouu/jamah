@@ -255,3 +255,17 @@ Ousmane Mbow (Word d'origine + droits), choix des vidéos publiables.
   2 coeurs ~ 1x temps reel — preferer le lot initial en local pour economiser les minutes CI.
 - Pieges : /tmp MSYS non resolu par Python natif ; np.concatenate en boucle = quadratique ; HF xet bloque ->
   curl -C - direct ; champ title (pas title_fr) sur videos — Directus 403 pour champ inexistant dans fields.
+
+## Boucle d apprentissage transcription wolof
+
+- Original machine preserve : chaque correction dans le CMS cree une revision Directus (verifie) —
+  la version machine reste retrouvable dans /revisions?filter[collection][_eq]=transcriptions.
+- Recolte (a construire quand les premieres corrections existeront) : pour chaque transcription relue,
+  diff segments machine vs corriges, alignment mot a mot, comptage des paires machine->correction recurrentes,
+  validation humaine puis ajout dans cms/scripts/wolof-lexicon.json. Ne jamais mettre dans le lexique un mot
+  courant valide (ex. lu, ci) — clefs = formes erronnees systematiques uniquement.
+- Application : deja en place dans transcribe-wolof.py (charger_lexique/appliquer_lexique, frontieres de mots,
+  casse preservee). Levier futur : initial_prompt whisper avec les formes correctes pour biaiser en amont ;
+  fine-tuning LoRA si plusieurs heures de segments corriges s accumulent (GPU requis).
+- yt-dlp : rotation de clients tv_embedded/android/web necessaire meme en residentiel (echecs intermittents
+  du client par defaut) ; telechargement impossible depuis CI/VM (blocage bot YouTube datacenter).
