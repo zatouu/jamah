@@ -8,7 +8,7 @@ import { globalAyahNumber, loadReciter, queueState, saveReciter, stopPlayback, s
 import type { HifzLabels } from '@/lib/hifz/labels'
 import indexData from '@/content/quran/index.json'
 import { hizbOfVerse } from '@/lib/quran/hizb'
-import { saveBookmark } from '@/lib/quran/reading-progress'
+import { bookmarkInPassage, readingSnapshot, saveBookmark } from '@/lib/quran/reading-progress'
 
 type Verse = { n: number; ar: string; fr: string; en: string; tr: string; juz: number; surah?: number }
 
@@ -52,6 +52,31 @@ const loadQuranFont = (): QuranFont => {
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const toArabicDigits = (n: number) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d])
+
+type ScrollTarget = { id: string; start: number; end: number; source: number | null; automatic: boolean }
+
+function explicitScrollTarget(): ScrollTarget | null {
+  const m = window.location.hash.match(/^#(?:s(\d+))?v(\d+)$/)
+  if (!m) return null
+  const start = Number(m[2])
+  const source = m[1] ? Number(m[1]) : null
+  const range = new URLSearchParams(window.location.search).get('passage')?.match(/^(\d+)-(\d+)$/)
+  const end = range && Number(range[1]) === start ? Math.max(start, Number(range[2])) : start
+  return { id: window.location.hash.slice(1), start, end, source, automatic: false }
+}
+
+function storedScrollTarget(verses: Verse[], fallbackSurah: number, multi: boolean): ScrollTarget | null {
+  if (window.location.hash || new URLSearchParams(window.location.search).has('passage')) return null
+  const bookmark = bookmarkInPassage(readingSnapshot().bookmark, verses, fallbackSurah)
+  if (!bookmark) return null
+  return {
+    id: multi ? `s${bookmark.surah}v${bookmark.verse}` : `v${bookmark.verse}`,
+    start: bookmark.verse,
+    end: bookmark.verse,
+    source: multi ? bookmark.surah : null,
+    automatic: true,
+  }
+}
 
 export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelation, verseCount, bismillah, verses, translationLang, labels, surahHeadings, hideHeader, listenLabel, bookmarkContext }: Props) {
   // La traduction suit la langue d'interface : anglais en /en/, français sinon ;
@@ -133,47 +158,47 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
   const playingAt = (index: number) => activeIdx === index
 
   // Arrivée depuis la recherche ou la reprise (#v42, éventuellement ?passage=42-44) :
-  // on surligne le passage et on corrige le défilement plusieurs fois. Le routeur peut
-  // appliquer le hash après l'effet initial, puis restaurer sa position par-dessus ;
-  // une correction unique arrive alors trop tôt, surtout dans la PWA mobile.
+  // on surligne le passage et on corrige le défilement plusieurs fois. Sans cible
+  // explicite, le lecteur restaure le marque-page local quand son verset appartient
+  // au passage affiché — la réouverture de la sourate ne repart alors pas en haut.
   useEffect(() => {
-    const parse = (): [number, number, number | null] | null => {
-      const m = window.location.hash.match(/^#(?:s(\d+))?v(\d+)$/)
-      if (!m) return null
-      const start = Number(m[2])
-      const source = m[1] ? Number(m[1]) : null
-      const range = new URLSearchParams(window.location.search).get('passage')?.match(/^(\d+)-(\d+)$/)
-      if (range && Number(range[1]) === start) return [start, Math.max(start, Number(range[2])), source]
-      return [start, start, source]
-    }
+    const storedTarget = storedScrollTarget(verses, surah, multi)
+    let activeTarget: ScrollTarget | null = null
     let interrupted = false
     const correctScroll = () => {
-      if (interrupted || !parse()) return false
-      const el = document.getElementById(window.location.hash.slice(1))
+      if (interrupted || !activeTarget) return false
+      const el = document.getElementById(activeTarget.id)
       if (!el) return false
       if (Math.abs(el.getBoundingClientRect().top - readingTop.current) > 2) {
         el.scrollIntoView({ block: 'start' })
       }
       return true
     }
-    const apply = () => {
-      setHighlight(parse())
+    const apply = (allowStored = false) => {
+      activeTarget = explicitScrollTarget() ?? (allowStored ? storedTarget : null)
+      setHighlight(activeTarget ? [activeTarget.start, activeTarget.end, activeTarget.source] : null)
       window.requestAnimationFrame(() => correctScroll())
     }
     const interrupt = () => { interrupted = true }
-    apply()
-    window.addEventListener('hashchange', apply)
+    const interruptKeys = (event: KeyboardEvent) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) interrupt()
+    }
+    apply(true)
+    const onHashChange = () => apply(false)
+    window.addEventListener('hashchange', onHashChange)
     window.addEventListener('wheel', interrupt, { passive: true })
-    window.addEventListener('touchstart', interrupt, { passive: true })
+    window.addEventListener('touchmove', interrupt, { passive: true })
+    window.addEventListener('keydown', interruptKeys)
     document.fonts?.ready.then(() => correctScroll()).catch(() => {})
     const retries = [250, 900, 1800].map((delay) => window.setTimeout(correctScroll, delay))
     return () => {
-      window.removeEventListener('hashchange', apply)
+      window.removeEventListener('hashchange', onHashChange)
       window.removeEventListener('wheel', interrupt)
-      window.removeEventListener('touchstart', interrupt)
+      window.removeEventListener('touchmove', interrupt)
+      window.removeEventListener('keydown', interruptKeys)
       retries.forEach((timer) => window.clearTimeout(timer))
     }
-  }, [])
+  }, [multi, surah, verses])
 
   // debuts de hizb dans ce passage : le verset dont le hizb differe du precedent
   // (sauf le tout premier verset — la borne y est deja visible en en-tete de section)

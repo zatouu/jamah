@@ -55,8 +55,8 @@ export function QuranReadingStatus({ lang }: { lang: 'fr' | 'ar' | 'en' }) {
   const surahName = bookmark ? indexData[bookmark.surah - 1]?.nameFr : null
   const href = bookmark
     ? bookmark.kind === 'juz'
-      ? `${localePath(lang, `islam/coran/juz/${bookmark.id}`)}#s${bookmark.surah}v${bookmark.verse}`
-      : `${localePath(lang, `islam/coran/${bookmark.id}`)}#v${bookmark.verse}`
+      ? `${localePath(lang, `islam/coran/juz/${bookmark.id}`)}?passage=${bookmark.verse}-${bookmark.verse}#s${bookmark.surah}v${bookmark.verse}`
+      : `${localePath(lang, `islam/coran/${bookmark.id}`)}?passage=${bookmark.verse}-${bookmark.verse}#v${bookmark.verse}`
     : null
 
   return (

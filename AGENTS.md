@@ -135,7 +135,9 @@ le verset qui porte la marque clot le quart, le hizb suivant commence au verset 
 Composants : `quran-reading-status.tsx` (reprise + progression, index Coran), `juz-grid.tsx`
 (badges), `juz-completion.tsx` (puces hizb 1/2 de la page juz). Le suivi de position du lecteur
 (`bookmarkContext`) mesure les positions une fois puis dichotomie — jamais de getBoundingClientRect
-en boucle au scroll.
+en boucle au scroll. À l'ouverture directe d'une sourate/juz sans hash ni `passage`, le lecteur
+restaure automatiquement le marque-page si son verset appartient au passage affiché
+(`bookmarkInPassage`) ; une cible explicite garde toujours la priorité.
 
 ## Style calligraphique coranique
 

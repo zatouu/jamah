@@ -39,7 +39,9 @@ disponible. Ce n’est pas une sauvegarde : les pages non visitées et l’audio
 
 Depuis **Menu › Installer Jamah**, suivez les instructions du téléphone. Sur iPhone, ouvrez le site dans
 Safari puis **Partager › Sur l’écran d’accueil**. L’accueil propose de reprendre les dernières lectures
-et le dernier plan de mémorisation sur cet appareil, dans des pastilles compactes du panneau de recherche. Dans la liseuse, **Aa** règle la taille, la langue
+et le dernier plan de mémorisation sur cet appareil, dans des pastilles compactes du panneau de recherche.
+Une sourate ou un juz déjà commencé s’ouvre aussi directement au verset enregistré sur cet appareil.
+Dans la liseuse, **Aa** règle la taille, la langue
 du texte, la calligraphie, l’interligne et le fond. Pour quitter la lecture immersive et retrouver
 la navigation, ouvrez de nouveau **Aa** et décochez **Lecture immersive**. Dans Jawāhir al-Maʿānī,
 le mode bilingue intercale désormais un court passage arabe et sa traduction française ; ce rapprochement
@@ -547,6 +549,7 @@ Documentation technique : `cms/README.md` (installation de Directus), `AGENTS.md
 
 | Date | Changement |
 |---|---|
+| 16/12/2026 | Reprise automatique au verset enregistré à l’ouverture d’une sourate ou d’un juz (§ 1) |
 | 16/12/2026 | Reprise d’accueil compacte dans le panneau de recherche et retour au verset exact du Coran (§ 1) |
 | 15/12/2026 | Lecture bilingue intercalée de Jawāhir al-Maʿānī et affichage mobile du catalogue (§ 1) |
 | 15/12/2026 | Installation guidée, reprise depuis l’accueil et réglages de la liseuse (§ 1) |

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { hizbOfVerse, hizbsOfJuz, HIZBS } from './hizb'
-import { isJuzDone, juzDoneCount, type ReadingState } from './reading-progress'
+import { bookmarkInPassage, isJuzDone, juzDoneCount, type Bookmark, type ReadingState } from './reading-progress'
 
 describe('donnees hizb', () => {
   it('couvre exactement 60 hizbs, 2 par juz dans l ordre', () => {
@@ -25,6 +25,25 @@ describe('donnees hizb', () => {
       expect(hizbOfVerse(h.startSurah, h.startVerse)).toBe(h.hizb)
       expect(hizbOfVerse(h.endSurah, h.endVerse)).toBe(h.hizb)
     }
+  })
+})
+
+describe('reprise automatique — verset visible', () => {
+  const bookmark: Bookmark = { kind: 'surah', id: 2, surah: 2, verse: 74, ts: 1 }
+
+  it('retrouve le verset dans une sourate simple', () => {
+    expect(bookmarkInPassage(bookmark, [{ n: 73 }, { n: 74 }, { n: 75 }], 2)).toEqual(bookmark)
+  })
+
+  it('refuse un verset absent ou une autre sourate', () => {
+    expect(bookmarkInPassage(bookmark, [{ n: 73 }, { n: 75 }], 2)).toBeNull()
+    expect(bookmarkInPassage(bookmark, [{ n: 74 }], 3)).toBeNull()
+    expect(bookmarkInPassage(null, [{ n: 74 }], 2)).toBeNull()
+  })
+
+  it('retrouve le verset dans une lecture multi-sourates', () => {
+    expect(bookmarkInPassage(bookmark, [{ n: 286, surah: 2 }, { n: 74, surah: 2 }, { n: 1, surah: 3 }], 3)).toEqual(bookmark)
+    expect(bookmarkInPassage(bookmark, [{ n: 74, surah: 3 }], 3)).toBeNull()
   })
 })
 

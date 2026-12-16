@@ -67,6 +67,16 @@ export function saveBookmark(bookmark: Omit<Bookmark, 'ts'>) {
   persist({ ...load(), bookmark: { ...bookmark, ts: Date.now() } })
 }
 
+/** Vrai quand le marque-page désigne un verset effectivement présent dans le passage affiché. */
+export function bookmarkInPassage(
+  bookmark: Bookmark | null | undefined,
+  verses: { n: number; surah?: number }[],
+  fallbackSurah: number,
+): Bookmark | null {
+  if (!bookmark) return null
+  return verses.some((v) => (v.surah ?? fallbackSurah) === bookmark.surah && v.n === bookmark.verse) ? bookmark : null
+}
+
 export function isHizbDone(s: ReadingState, hizb: number): boolean {
   return s.hizbDone.includes(hizb)
 }
