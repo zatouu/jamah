@@ -6,8 +6,10 @@
   "passages": [
     {
       "ar": "وكثيرا ما نستحضر كلام السادات لديه تجدني كأني عربي يستمع لعجمي اللسان لا يفقه مما لديه » فإذا سمعته من خطابه فتح الباب وزال عن معناه الحجاب؛ فعدت أفهم كلامهم بكلامه ومقامهم بمقامه بلغت المقابلة على حضرة شيخنا ...أبي العباس مولانا أحمد بن محمد التجاني في 28 من شعبان سنة 7274 ه وذلك بمسجد الديوان من فاس صانها الله من كل باس",
-      "fr": "arabe entendant une langue étrangère sans rien y comprend re ; mais en entendant les mêmes propos émis par Sidna Ech-Cheikh, le voile qui en occulte le sens est levé, ce qui me permet de bien saisir leurs dires et de bien concevoir leur stade, grâce à l’expression propre du Cheikh et à la haute valeur de son stade. Le collationnement de l’ouvrage avec Sidna Ech-Cheikh Abi-Al-Abbass Ahmed ben Mahammed At-Tijani, a pris fin le 28 chaabâne de l’année 1214H, au sein de la mosquée Ad-Diwane à Fès, qu’Allah la préserve de tout méfait."
+      "fr": "arabe entendant une langue étrangère sans rien y comprend re ; mais en entendant les mêmes propos émis par Sidna Ech-Cheikh, le voile qui en occulte le sens est levé, ce qui me permet de bien saisir leurs dires et de bien concevoir leur stade, grâce à l’expression propre du Cheikh et à la haute valeur de son stade. Le collationnement de l’ouvrage avec Sidna Ech-Cheikh Abi-Al-Abbass Ahmed ben Mahammed At-Tijani, a pris fin le 28 chaabâne de l’année 1214H, au sein de la mosquée Ad-Diwane à Fès, qu’Allah la préserve de tout méfait.",
+      "tr": "wakatheeran maa nastahdiru kalaama as-saadaati ladayhi tajidunee ka'annee 'arabiyyun yastami'u li'ajamiyyi al-lisaani laa yafqahu mimmaa ladayhi » fa'idhaa sami'tuhu min khitaabihi fataha al-baabi wazaala 'an ma'naahu al-hijaabu; fa'udtu afhama kalaamahum bikalaamihi wamaqaamihum bimaqaamihi balaghati al-muqaabalatu 'alaa hadrati shaykhinaa ...abee al-'abbaasi mawlaanaa ahmada bni muhammadin at-tajaaniyyi fee 28 min sha'baana sanata 7274 ha wadhalika bimasjidi ad-deewaani min faasa saanahaa al-lahu min kulli baasin"
     }
   ],
-  "passagesMethod": "minilm-dtw-v1"
+  "passagesMethod": "minilm-dtw-v1",
+  "translitMethod": "ichkil-v0.3+simple-latin-v1"
 }

@@ -116,6 +116,11 @@ Une video validee dans Directus devient cherchable au passage suivant ; repassee
   `data/yawahir-al-maani/out/documents-bilingual.json` — regenerer depuis la pipeline OCR si relecture.
   Lecteur `/bibliotheque/ouvrages/jawahir-al-maani/[page]` : francais natif fidele, arabe OCR avec
   mention visible « en cours de relecture » — ne jamais retirer la mention avant validation Jamah.
+  Les passages intercales portent aussi `tr` : translitteration latine simplifiee generee hors ligne
+  (Ichkil v0.3 vocalise l'OCR, puis `indexing/arabic_transliteration.py`). C'est une aide automatique
+  signalee « a verifier », pas une edition validee ; ne jamais l'appliquer au Coran deja vocalise.
+  Regeneration : installer `services/search/requirements-transliteration.txt` dans un venv de corpus,
+  puis `PYTHONPATH=services/search python services/search/indexing/add_jawahir_transliteration.py --check`.
   La recherche lie les passages `yawahir-maani:pNNN` a leur page (`deriveReadingTarget` dans search.ts).
 - `cms/scripts/import-youtube.mjs` : flux RSS de la chaine (15 dernieres) → videos en brouillon,
   idempotent (cle youtube_id), decode les entites XML, resynchronise titre/description youtube a chaque

@@ -45,7 +45,9 @@ Dans la liseuse, **Aa** règle la taille, la langue
 du texte, la calligraphie, l’interligne et le fond. Pour quitter la lecture immersive et retrouver
 la navigation, ouvrez de nouveau **Aa** et décochez **Lecture immersive**. Dans Jawāhir al-Maʿānī,
 le mode bilingue intercale désormais un court passage arabe et sa traduction française ; ce rapprochement
-automatique facilite le vocabulaire mais reste en cours de validation éditoriale.
+automatique facilite le vocabulaire mais reste en cours de validation éditoriale. Une translittération
+latine automatique peut être affichée ou masquée depuis **Aa › Translittération** ; elle sert d’aide de
+lecture et doit elle aussi être vérifiée avant tout usage comme référence.
 
 Le site est en deux parties :
 
@@ -549,6 +551,7 @@ Documentation technique : `cms/README.md` (installation de Directus), `AGENTS.md
 
 | Date | Changement |
 |---|---|
+| 16/12/2026 | Translittération latine automatique des passages intercalés de Jawāhir al-Maʿānī (§ 1) |
 | 16/12/2026 | Reprise automatique au verset enregistré à l’ouverture d’une sourate ou d’un juz (§ 1) |
 | 16/12/2026 | Reprise d’accueil compacte dans le panneau de recherche et retour au verset exact du Coran (§ 1) |
 | 15/12/2026 | Lecture bilingue intercalée de Jawāhir al-Maʿānī et affichage mobile du catalogue (§ 1) |

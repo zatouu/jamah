@@ -152,7 +152,7 @@ body:has(.work-reader[data-focus=true]) {
   }
   &[data-font=amiri] { --work-font: var(--font-amiri); }
   &[data-font=maghribi] { --work-font: 'Bouazzi Maghribi', var(--font-amiri); }
-  &[data-language=ar] [data-text=fr], &[data-language=fr] [data-text=ar] { display: none; }
+  &[data-language=ar] [data-text=fr], &[data-language=fr] [data-text=ar], &[data-language=fr] [data-text=tr], &[data-latin=false] [data-text=tr] { display: none; }
   &[data-language=fr] [data-text=fr] { border: 0; padding-top: 0; }
   [data-text] > p:first-child {
     font-size: var(--fr-size);
@@ -167,6 +167,15 @@ body:has(.work-reader[data-focus=true]) {
     margin-top: 1.8rem;
     padding-inline-start: .85rem;
     border-inline-start: 2px solid color-mix(in srgb, var(--color-ochre) 45%, transparent);
+  }
+  .passage-pair [data-text=tr] {
+    margin-top: .15rem;
+  }
+  .passage-pair [data-text=tr] > p:first-child {
+    font-size: calc(var(--fr-size) * .82);
+    font-style: italic;
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--color-ink) 58%, var(--color-muted));
   }
   .passage-pair [data-text=fr] {
     margin-top: .65rem;

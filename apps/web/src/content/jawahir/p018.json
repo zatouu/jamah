@@ -6,16 +6,20 @@
   "passages": [
     {
       "ar": "في خوفه وصبره دخلت عليه مرارا لخلوته؛ فلم استطع أن أواجهه بالخطاب لهيبته تأبى همته أن تكون للخلق يد عليه لفساد الزمان وأهله وفساد أغراضهم..أتاه رجل فقال له : يا سيدي جعلت لك من مالي كذا كذا محبة فيك وهدية لك » فقبل منه ذلك وطرحه بين يديه » ثم اسر له في أذنه قال له:",
-      "fr": "« khalwa », sans oser lui adresser la parole, à cause de sa gravité imposante Sa haute dignité lui interdisait de devoir quoique ce soit à quiconque , en raison de la décadence de l’époque et des contemporains, ainsi que de la bassesse de leurs desseins... ; une personne est venu dire au Cheikh: Ô maître ! je vous fais offrande de telle somme de mon argent, par amour pour vous ; il accepta l’offre et la mit devant lui ; puis l’homme vint lui glisser à l’oreille :"
+      "fr": "« khalwa », sans oser lui adresser la parole, à cause de sa gravité imposante Sa haute dignité lui interdisait de devoir quoique ce soit à quiconque , en raison de la décadence de l’époque et des contemporains, ainsi que de la bassesse de leurs desseins... ; une personne est venu dire au Cheikh: Ô maître ! je vous fais offrande de telle somme de mon argent, par amour pour vous ; il accepta l’offre et la mit devant lui ; puis l’homme vint lui glisser à l’oreille :",
+      "tr": "fee khawfihi wasabrihi dakhaltu 'alayhi miraaran likhalwatihi; falima istati' an uwaajihahu bil-khitaabi lihaybatihi ta'baa himmatuhu an takoona lilkhalqi yadun 'alayhi lifasaadi az-zamaani wa'ahlihi wafasaadi aghraadihim..ataahu rajulun faqaala lahu : yaa sayyidee ja'altu laka min maalee kadhaa kadhaa mahabbatan feeka wahadiyyatan laka » faqabila minhu dhalika watarahahu bayna yadayhi » thumma isrra lahu fee udhunihi qaala lahu:"
     },
     {
       "ar": "ياسيدي اطلب منك أن تفعل لي ما هو كيت وكيت فقال له سيدنا رلع ارفع متاعك ..حال الناس في زماننا ..لا يعطون شيئا بقصد المحبة والمودة والإخاء في الدين» وإنما يعطون لتحصيل أغراضهم الفاسدة..حتى ولائمهم من هذا المعنى مفاسد؛ إن أصل الورع اتقاء الشبهات والمداومة على أكل",
-      "fr": "Ô maître ! je vous demande de faire telle chose pour moi , et sidna Ech-Cheikh de lui répondre : reprends ton bien .. ; sachant que le cas des gens de notre époque...est qu’ils ne donnent rien par affection, amour, ou fraternité en Islam, et seulement pour assurer leurs objectifs malintentionnés... ; leurs propres festins en sont de même... La nature de toute piété restrictive est de se prémunir contre toute chose suspecte, ne consommer que du licite « halal »,"
+      "fr": "Ô maître ! je vous demande de faire telle chose pour moi , et sidna Ech-Cheikh de lui répondre : reprends ton bien .. ; sachant que le cas des gens de notre époque...est qu’ils ne donnent rien par affection, amour, ou fraternité en Islam, et seulement pour assurer leurs objectifs malintentionnés... ; leurs propres festins en sont de même... La nature de toute piété restrictive est de se prémunir contre toute chose suspecte, ne consommer que du licite « halal »,",
+      "tr": "yaaseedee itlub minka an taf'ala lee maa huwa kayta wakayta faqaala lahu sayyidunaa ril'un irfa' mataa'aka ..haala an-naasi fee zamaaninaa ..laa yu'toona shay'an biqasdi al-mahabbati wal-mawaddati wal-'ikhaa'i fee ad-deeni» wa'innamaa yu'tawna litahseeli aghraadihimu al-faasidati..hattaa walaa'imihim min hadhaa al-ma'naa mafaasida; inna asla al-wara'i attiqaa'u ash-shubuhaati wal-mudaawamati 'alaa akli"
     },
     {
       "ar": "الحلال مع الصدق مع الله في ذلك...ويفر من ملاقاة ذوي الوجاهة والرياسة ويحذر من ملاقاتهم ويقول: إنها فتنة في الدين ١",
-      "fr": "tout en s’attachant fermement à la sincérité envers Allah...il évitait constamment tout contact avec les gens de notabilité ou de pouvoir, prévenant toute rencontre avec eux, et considérant le fait, comme"
+      "fr": "tout en s’attachant fermement à la sincérité envers Allah...il évitait constamment tout contact avec les gens de notabilité ou de pouvoir, prévenant toute rencontre avec eux, et considérant le fait, comme",
+      "tr": "al-halaalu ma'a as-sidqi ma'a al-lahi fee dhalika...wayafirru min mulaaqaati dhawee al-wajaahati war-riyaasati wayuhadhdhiru min mulaaqaatihim wayaqoolu: innahaa fitnatun fee ad-deeni 1"
     }
   ],
-  "passagesMethod": "minilm-dtw-v1"
+  "passagesMethod": "minilm-dtw-v1",
+  "translitMethod": "ichkil-v0.3+simple-latin-v1"
 }

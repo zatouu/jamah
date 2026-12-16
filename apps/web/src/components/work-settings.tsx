@@ -3,12 +3,12 @@
 import { useRef, useState, useSyncExternalStore } from 'react'
 
 const copy = {
-  fr: ['Réglages de lecture', 'Papier', 'Sépia', 'Nuit', 'Bilingue', 'Arabe', 'Français', 'Lecture immersive', 'Interligne', 'Fermer', 'Affichage', 'Calligraphie'],
-  ar: ['إعدادات القراءة', 'ورق', 'بني فاتح', 'ليلي', 'اللغتان', 'العربية', 'الفرنسية', 'قراءة بلا تشتيت', 'تباعد الأسطر', 'إغلاق', 'العرض', 'الخط'],
-  en: ['Reading settings', 'Paper', 'Sepia', 'Night', 'Bilingual', 'Arabic', 'French', 'Focus mode', 'Line spacing', 'Close', 'Display', 'Arabic font'],
+  fr: ['Réglages de lecture', 'Papier', 'Sépia', 'Nuit', 'Bilingue', 'Arabe', 'Français', 'Lecture immersive', 'Interligne', 'Fermer', 'Affichage', 'Calligraphie', 'Translittération'],
+  ar: ['إعدادات القراءة', 'ورق', 'بني فاتح', 'ليلي', 'اللغتان', 'العربية', 'الفرنسية', 'قراءة بلا تشتيت', 'تباعد الأسطر', 'إغلاق', 'العرض', 'الخط', 'النطق بالحروف اللاتينية'],
+  en: ['Reading settings', 'Paper', 'Sepia', 'Night', 'Bilingual', 'Arabic', 'French', 'Focus mode', 'Line spacing', 'Close', 'Display', 'Arabic font', 'Transliteration'],
 }
 const key = 'jamah-work-settings'
-const defaults = { theme: 'paper', language: 'both', font: 'naskh', arabic: 24, french: 18, spacing: 2, focus: false }
+const defaults = { theme: 'paper', language: 'both', font: 'naskh', arabic: 24, french: 18, spacing: 2, focus: false, latin: true }
 
 function load() {
   try {
@@ -74,6 +74,10 @@ export function useWorkSettings(lang: string, hasArabic: boolean) {
                   value={prefs[field]} onChange={(event) => change({ [field]: event.target.valueAsNumber })} />
               </label>
             ))}
+            <label className="flex min-h-11 items-center gap-3 rounded-xl bg-forest-50 px-3 font-medium">
+              <input className="size-5 accent-forest-800" type="checkbox" checked={prefs.latin} onChange={(e) => change({ latin: e.target.checked })} />
+              {l[12]}
+            </label>
             <label className="flex min-h-11 items-center gap-3 rounded-xl bg-forest-50 px-3 font-medium">
               <input className="size-5 accent-forest-800" type="checkbox" checked={prefs.focus} onChange={(e) => change({ focus: e.target.checked })} />
               {l[7]}

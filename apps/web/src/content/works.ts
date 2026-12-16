@@ -5,6 +5,7 @@
 export type WorkPassage = {
   ar: string
   fr: string
+  tr?: string
 }
 
 export type WorkPage = {
@@ -14,6 +15,7 @@ export type WorkPage = {
   ar: string
   passages?: WorkPassage[]
   passagesMethod?: string
+  translitMethod?: string
 }
 
 export type WorkIndexEntry = {

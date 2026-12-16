@@ -29,6 +29,8 @@ export type ReaderLabels = {
   backToWork: string
   arabic: string
   french: string
+  transliteration: string
+  translitNote: string
   ocrNote: string
   alignmentNote: string
 }
@@ -139,7 +141,7 @@ export function WorkReaderShell({
 
   return (
     <div className="container-page work-reader pb-16" data-theme={prefs.theme} data-focus={prefs.focus}
-      data-language={hasArabic ? prefs.language : 'fr'} data-font={prefs.font}
+      data-language={hasArabic ? prefs.language : 'fr'} data-font={prefs.font} data-latin={prefs.latin}
       style={{ '--ar-size': `${prefs.arabic}px`, '--fr-size': `${prefs.french}px`, '--leading-text': prefs.spacing } as React.CSSProperties}>
       {/* barre de progression */}
       <div className="sticky top-16 z-10 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur">

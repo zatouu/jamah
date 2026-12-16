@@ -6,12 +6,15 @@
   "passages": [
     {
       "ar": "فاتحة الكتاب إذا اعتذر الجاني محا العذر ذنبه وكل امرئ لا يقبل العذر مذنب مقدمة فالتصوف إنما هو زبدة عمل العبد بأحكام الشريعة إذا خلا من عمله العلل وحظوظ النفس وليس إيجاب مجتهد باجتهاده شيئا لم تصرح الشريعة بوجوبه أولى من إيجاب ولي الله تعالى حكما في الطريق لم",
-      "fr": "Prélude Si le coupable demande pardon, l’excuse efface sa faute Et quiconque refuse l’excuse est en faute Le soufisme n’est que la quintessence de l’application des règles de la charia par le serviteur, à condition que son œuvre soit exempte de faille et d’intérêts personnels Introduction L’obligation, déterminée par l’effort d’un érudit et non déclarée en tant que telle par la charia, n’est pas plus valable que celle entrevue par un Elu d’Allah le Très Haut, émanant d’une"
+      "fr": "Prélude Si le coupable demande pardon, l’excuse efface sa faute Et quiconque refuse l’excuse est en faute Le soufisme n’est que la quintessence de l’application des règles de la charia par le serviteur, à condition que son œuvre soit exempte de faille et d’intérêts personnels Introduction L’obligation, déterminée par l’effort d’un érudit et non déclarée en tant que telle par la charia, n’est pas plus valable que celle entrevue par un Elu d’Allah le Très Haut, émanant d’une",
+      "tr": "faatihatu al-kitaabi idhaa i'tadhara al-jaanee mahaa al-'udhra dhanbahu wakullu imri'in laa yaqbalu al-'udhra mudhnibun muqaddamatun fat-tasawwufu innamaa huwa zubdatu 'amali al-'abdi bi'ahkaami ash-sharee'ati idhaa khalaa min 'amalihi al-'ilala wahuzoozu an-nafsi walaysa eejaabu mujtahidin bijtihaadihi shay'an lam tusarrih ash-sharee'atu biwujoobihi awlaa min eejaabi waliyyi al-lahi ta'aalaa hukman fee at-tareeqi lam"
     },
     {
       "ar": "تصرح الشريعة بوجوبه؛ فكل صوفي فقيه ولا عكس الإمام احمد كان يحث ولده على الاجتماع بصوفية زمانه ويقول: إنهم بلغوا في الإخلاص مقاما لم نبلغه قول موسى عليه السلام للخضر: \"هل اتبعك على أن تعلمني مما علمت رثشدا\" وهذا أعظم دليل على وجوب طلب علم الحقيقة كما يجب طلب علم الشريعة وكل عن مقامه يتكلم",
-      "fr": "règle dans la Voie, non déclarée en tant que telle par la charia ; Tout soufi est un docte et non l’inverse L’Imam Ahmad exhortait son fils à rencontrer les soufis de son époque, démontrant ainsi qu’ils ont accédé à un degré de sincérité que nous n’avons pas atteint. Les propos de Moïse salut d’Allah sur lui, à Khadir : « Puis-je te suivre, à la condition que tu m'apprennes de ce qu'on t'a appris concernant une bonne direction » sont la meilleure preuve de la nécessité de la quête de la science de la \"haqiqa\", à"
+      "fr": "règle dans la Voie, non déclarée en tant que telle par la charia ; Tout soufi est un docte et non l’inverse L’Imam Ahmad exhortait son fils à rencontrer les soufis de son époque, démontrant ainsi qu’ils ont accédé à un degré de sincérité que nous n’avons pas atteint. Les propos de Moïse salut d’Allah sur lui, à Khadir : « Puis-je te suivre, à la condition que tu m'apprennes de ce qu'on t'a appris concernant une bonne direction » sont la meilleure preuve de la nécessité de la quête de la science de la \"haqiqa\", à",
+      "tr": "tusarrihu ash-sharee'atu biwujoobihi; fakullu soofiyyin faqeehun walaa 'aksu al-'imaami ihmad kaana yahuththu waladahu 'alaa al-jtimaa'i bisoofiyyati zamaanihi wayaqoolu: innahum balaghoo fee al-'ikhlaasi maqaaman lam nubllighhu qawlu moosaa 'alayhi as-salaamu lilkhadiri: \"hali attaba'aka 'alaa an tu'allimanee mimmaa 'alimta ruthshudan\" wahadhaa a'zamu daleelin 'alaa wujoobi talabi 'ilmi al-haqeeqati kamaa yajibu talabu 'ilmi ash-sharee'ati wakullun 'an maqaamihi yatakallamu"
     }
   ],
-  "passagesMethod": "minilm-dtw-v1"
+  "passagesMethod": "minilm-dtw-v1",
+  "translitMethod": "ichkil-v0.3+simple-latin-v1"
 }
