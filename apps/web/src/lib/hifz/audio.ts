@@ -133,6 +133,62 @@ export function loadRate(): number {
   return (PLAYBACK_RATES as readonly number[]).includes(saved) ? saved : 1
 }
 
+
+/* ---------- reprise de la file audio ---------- */
+
+const SESSION_KEY = 'jamah-audio-session'
+type StoredSession = { urls: string[]; index: number; continuation: boolean; time: number; closed: boolean; ts: number }
+let sessionRestored = false
+let pendingTime = 0
+let lastTimeSave = 0
+
+function readSession(): StoredSession | null {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(SESSION_KEY) ?? 'null') as StoredSession | null
+    if (!raw || !Array.isArray(raw.urls) || !raw.urls.length) return null
+    if (!Number.isInteger(raw.index) || raw.index < 0 || raw.index >= raw.urls.length) return null
+    return raw
+  } catch { return null }
+}
+
+function persistSession(closed = false): void {
+  if (typeof window === 'undefined' || !queue || currentUrl === null) return
+  try {
+    const session: StoredSession = {
+      urls: queue,
+      index: queueIndex,
+      continuation,
+      time: Math.max(0, Math.min(el?.currentTime ?? 0, 24 * 3600)),
+      closed,
+      ts: Date.now(),
+    }
+    window.localStorage.setItem(SESSION_KEY, JSON.stringify(session))
+  } catch { /* stockage plein ou prive : la lecture continue simplement sans reprise */ }
+}
+
+function restoreSession(): void {
+  if (sessionRestored || typeof window === 'undefined') return
+  sessionRestored = true
+  const saved = readSession()
+  if (!saved || saved.closed) return
+  queue = saved.urls
+  queueIndex = saved.index
+  continuation = saved.continuation
+  currentUrl = queue[queueIndex]
+  pendingTime = saved.time
+  refreshSnapshot()
+}
+
+function applyPendingTime(a: HTMLAudioElement): void {
+  if (!pendingTime) return
+  const time = pendingTime
+  pendingTime = 0
+  const seek = () => { if (!Number.isNaN(a.duration) && time < a.duration) a.currentTime = time }
+  if (a.readyState >= 1) seek()
+  else a.addEventListener('loadedmetadata', seek, { once: true })
+}
+
 /* ---------- file d'attente : logique pure ---------- */
 
 /**
@@ -159,7 +215,7 @@ const listeners = new Set<Listener>()
 
 /** Recuperateur et sourate a partir d'une url audio. */
 function parseAudioUrl(url: string): { reciter: string; global: number } | null {
-  const m = url.match(/audio\/128\/([^/]+)\/(\d+)\.mp3$/)
+  const m = url.match(/audio\/(?:64|128|192)\/([^/]+)\/(\d+)\.mp3$/)
   return m ? { reciter: m[1], global: Number(m[2]) } : null
 }
 
@@ -221,6 +277,7 @@ function refreshSnapshot() {
 }
 
 function emit() {
+  persistSession()
   refreshSnapshot()
   for (const fn of listeners) fn()
 }
@@ -239,11 +296,13 @@ function playCurrent() {
   const a = shared()
   if (!a || !currentUrl) return
   if (a.src !== currentUrl) a.src = currentUrl
+  applyPendingTime(a)
   a.loop = loop && !queue
   applyRate()
   void a.play().catch(() => {})
   cacheVerseOffline(currentUrl)
   prefetchAhead()
+  persistSession()
   emit()
 }
 
@@ -255,6 +314,13 @@ function shared(): HTMLAudioElement | null {
     for (const ev of ['play', 'playing', 'pause', 'ended', 'error', 'waiting']) {
       el.addEventListener(ev, emit)
     }
+    el.addEventListener('timeupdate', () => {
+      const now = Date.now()
+      if (now - lastTimeSave > 5000) {
+        lastTimeSave = now
+        persistSession()
+      }
+    })
     // fin de verset : la file avance toute seule — la lecture en chaîne est permise
     // car l'élément a déjà été débloqué par un geste de l'utilisateur
     el.addEventListener('ended', () => {
@@ -275,6 +341,7 @@ function shared(): HTMLAudioElement | null {
 }
 
 export function subscribeAudio(fn: Listener): () => void {
+  restoreSession()
   listeners.add(fn)
   return () => {
     listeners.delete(fn)
@@ -383,6 +450,15 @@ export function playQueue(urls: string[], startIndex = 0, continueBeyond = false
   queue = urls
   continuation = continueBeyond
   queueIndex = Math.min(Math.max(startIndex, 0), urls.length - 1)
+  const saved = startIndex === 0 ? readSession() : null
+  if (saved) {
+    const savedUrl = saved.urls[saved.index]
+    const resumeIndex = urls.indexOf(savedUrl)
+    if (resumeIndex >= 0) {
+      queueIndex = resumeIndex
+      pendingTime = saved.time
+    }
+  }
   currentUrl = queue[queueIndex]
   playCurrent()
 }
@@ -394,13 +470,19 @@ export function pauseVerse(): void {
 
 /** Reprend la lecture en pause, fichier ou file inchangés. */
 export function resumePlayback(): void {
-  if (!el || !currentUrl) return
-  void el.play().catch(() => {})
+  const a = shared()
+  if (!a || !currentUrl) return
+  if (a.src !== currentUrl) a.src = currentUrl
+  applyPendingTime(a)
+  applyRate()
+  void a.play().catch(() => {})
+  persistSession()
   emit()
 }
 
 /** Arrêt complet : la file est abandonnée et la piste oubliée — plus rien a reprendre. */
 export function stopPlayback(): void {
+  persistSession(true)
   queue = null
   currentUrl = null
   if (el) {

@@ -59,9 +59,10 @@ repli proportionnel : 1 — 37:130.
 - Audio verset par verset (CDN islamic.network, numérotation globale 1–6236) : lecteur singleton dans
   `apps/web/src/lib/hifz/audio.ts` — verset seul, file continue (`playQueue`), boucle, vitesse persistée.
   Ne jamais intercepter les réponses média dans le service worker : les navigateurs mobiles chargent par
-  requêtes Range (206), que la Cache API refuse de stocker — le cache hors-ligne se remplit depuis la page
-  (`cacheVerseOffline`, fichier complet en no-cors) et le SW ne fait que le servir. CSP : `media-src` et
-  `connect-src` incluent le CDN. `useSyncExternalStore` exige des instantanés stables (`queueState`).
+  requêtes Range (206). Pour préserver la fluidité, le service worker ne intercepte plus le flux audio :
+  le CDN est lu directement et le téléchargement hors connexion volontaire reste un chantier séparé.
+  La file d'écoute et la position sont persistées localement (`jamah-audio-session`) puis reprises en pause.
+  CSP : `media-src` et `connect-src` incluent le CDN. `useSyncExternalStore` exige des instantanés stables (`queueState`).
 
 ## Recherche en production (14/12/2026)
 
