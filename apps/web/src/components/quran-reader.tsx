@@ -132,10 +132,10 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
   }, [activeIdx])
   const playingAt = (index: number) => activeIdx === index
 
-  // Arrivée depuis la recherche (#v42, éventuellement ?passage=42-44) : on surligne
-  // le passage visé dans les trois rendus et on corrige le défilement une fois les
-  // polices chargées — l'ancre native du navigateur se calcule avant elles, sur une
-  // hauteur de lignes provisoire, et tombe à côté.
+  // Arrivée depuis la recherche ou la reprise (#v42, éventuellement ?passage=42-44) :
+  // on surligne le passage et on corrige le défilement plusieurs fois. Le routeur peut
+  // appliquer le hash après l'effet initial, puis restaurer sa position par-dessus ;
+  // une correction unique arrive alors trop tôt, surtout dans la PWA mobile.
   useEffect(() => {
     const parse = (): [number, number, number | null] | null => {
       const m = window.location.hash.match(/^#(?:s(\d+))?v(\d+)$/)
@@ -146,24 +146,32 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
       if (range && Number(range[1]) === start) return [start, Math.max(start, Number(range[2])), source]
       return [start, start, source]
     }
-    const apply = () => setHighlight(parse())
-    apply()
-    window.addEventListener('hashchange', apply)
-    let corrected = false
+    let interrupted = false
     const correctScroll = () => {
-      if (corrected) return
-      corrected = true
-      const el = parse() && document.getElementById(window.location.hash.slice(1))
-      if (el && Math.abs(el.getBoundingClientRect().top - readingTop.current) > 2) {
+      if (interrupted || !parse()) return false
+      const el = document.getElementById(window.location.hash.slice(1))
+      if (!el) return false
+      if (Math.abs(el.getBoundingClientRect().top - readingTop.current) > 2) {
         el.scrollIntoView({ block: 'start' })
       }
+      return true
     }
+    const apply = () => {
+      setHighlight(parse())
+      window.requestAnimationFrame(() => correctScroll())
+    }
+    const interrupt = () => { interrupted = true }
+    apply()
+    window.addEventListener('hashchange', apply)
+    window.addEventListener('wheel', interrupt, { passive: true })
+    window.addEventListener('touchstart', interrupt, { passive: true })
     document.fonts?.ready.then(() => correctScroll()).catch(() => {})
-    const fallback = window.setTimeout(correctScroll, 1500)
+    const retries = [250, 900, 1800].map((delay) => window.setTimeout(correctScroll, delay))
     return () => {
-      corrected = true
       window.removeEventListener('hashchange', apply)
-      window.clearTimeout(fallback)
+      window.removeEventListener('wheel', interrupt)
+      window.removeEventListener('touchstart', interrupt)
+      retries.forEach((timer) => window.clearTimeout(timer))
     }
   }, [])
 

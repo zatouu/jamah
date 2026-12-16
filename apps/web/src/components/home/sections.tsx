@@ -68,7 +68,7 @@ const cardLink = 'group block h-full rounded-card bg-paper shadow-soft ring-1 ri
 
 /* ---------- 1. Accueil ---------- */
 
-export function Hero({ locale, dict, content }: SectionProps) {
+export function Hero({ locale, dict, content, resume }: SectionProps & { resume?: ReactNode }) {
   const t = dict.homePage
   return (
     <section id="accueil" className="relative">
@@ -92,6 +92,7 @@ export function Hero({ locale, dict, content }: SectionProps) {
       </div>
       <div className="container-page relative -mt-14">
         <div className="rounded-[1.25rem] border border-line bg-paper p-5 shadow-[0_24px_50px_-28px_rgb(15_61_46/0.45)] md:p-6">
+          {resume}
           <p className="mb-3 font-display text-lg text-forest-900">{t.searchTitle}</p>
           <SearchForm locale={locale} dict={dict} withSuggestions />
         </div>

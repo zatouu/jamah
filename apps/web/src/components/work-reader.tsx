@@ -30,6 +30,7 @@ export type ReaderLabels = {
   arabic: string
   french: string
   ocrNote: string
+  alignmentNote: string
 }
 
 type Section = { title: string; entries: WorkIndexEntry[] }

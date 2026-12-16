@@ -163,6 +163,17 @@ body:has(.work-reader[data-focus=true]) {
     font: var(--ar-size)/var(--leading-text) var(--work-font);
     letter-spacing: normal;
   }
+  .passage-pair {
+    margin-top: 1.8rem;
+    padding-inline-start: .85rem;
+    border-inline-start: 2px solid color-mix(in srgb, var(--color-ochre) 45%, transparent);
+  }
+  .passage-pair [data-text=fr] {
+    margin-top: .65rem;
+  }
+  .passage-pair [data-text=fr] > p:first-child {
+    color: color-mix(in srgb, var(--color-ink) 78%, var(--color-muted));
+  }
 }
 
 @utility container-page {

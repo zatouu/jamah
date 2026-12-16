@@ -69,9 +69,9 @@ export default async function OuvragesCatalogPage({ params }: Params) {
           <li key={w.slug}>
             <Link
               href={localePath(lang as 'fr', `bibliotheque/ouvrages/${w.slug}`)}
-              className="group flex items-start gap-5 rounded-panel border border-line/60 bg-paper/70 p-5 transition-colors hover:border-forest-600"
+              className="group grid gap-4 rounded-panel border border-line/60 bg-paper/70 p-5 transition-colors hover:border-forest-600 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5"
             >
-              <div className="grid size-16 shrink-0 place-items-center rounded-xl bg-forest-700/10 text-forest-800" aria-hidden="true">
+              <div className="grid size-16 place-items-center rounded-xl bg-forest-700/10 text-forest-800" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-8">
                   <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z" strokeLinejoin="round" />
                   <path d="M4 19a2 2 0 0 1 2-2h13" strokeLinejoin="round" />
@@ -90,7 +90,7 @@ export default async function OuvragesCatalogPage({ params }: Params) {
                   {digits(lang, w.meta.pages)} {l.pages} — {l.excerpts}
                 </p>
               </div>
-              <span className="mt-1 shrink-0 rounded-full border border-line px-4 py-1.5 text-sm font-medium text-ink/80 transition-colors group-hover:border-forest-600 group-hover:text-forest-800">
+              <span className="inline-flex min-h-11 items-center justify-self-start rounded-full border border-line px-4 py-1.5 text-sm font-medium text-ink/80 transition-colors group-hover:border-forest-600 group-hover:text-forest-800 sm:justify-self-end">
                 {l.read}
               </span>
             </Link>

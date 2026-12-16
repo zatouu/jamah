@@ -35,10 +35,10 @@ export default async function HomePage({ params }: Params) {
 
   return (
     <>
-      <Resume locale={lang}
-        names={surahs.map((s) => lang === 'ar' ? s.nameAr : s.nameFr)}
-        books={Object.values(works).map(({ slug, meta }) => ({ slug, title: lang === 'ar' ? meta.workAr : meta.work }))} />
-      <Hero {...props} />
+      <Hero {...props}
+        resume={<Resume locale={lang}
+          names={surahs.map((s) => lang === 'ar' ? s.nameAr : s.nameFr)}
+          books={Object.values(works).map(({ slug, meta }) => ({ slug, title: lang === 'ar' ? meta.workAr : meta.work }))} />} />
       <QuoteBand {...props} />
       <Progression {...props} />
       <Memorize {...props} />

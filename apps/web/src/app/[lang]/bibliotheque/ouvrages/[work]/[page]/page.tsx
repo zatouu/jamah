@@ -35,18 +35,21 @@ const LABELS = {
     bookmarkAdd: 'Marque-page', bookmarkRemove: 'Retirer le marque-page', progressOf: 'de l’ouvrage',
     page: 'page', prev: 'Page précédente', next: 'Page suivante', backToWork: 'Sommaire de l’ouvrage',
     arabic: 'Texte arabe', french: 'Traduction française', ocrNote: 'texte issu de reconnaissance optique, en cours de relecture',
+    alignmentNote: 'rapprochement arabe/français automatique, en cours de validation',
   },
   ar: {
     sections: 'الفهرس', close: 'أغلق', openToc: 'افتح الفهرس',
     bookmarkAdd: 'علامة مرجعية', bookmarkRemove: 'إزالة العلامة', progressOf: 'من الكتاب',
     page: 'صفحة', prev: 'الصفحة السابقة', next: 'الصفحة التالية', backToWork: 'فهرس الكتاب',
     arabic: 'النص العربي', french: 'الترجمة الفرنسية', ocrNote: 'نص مستخرج ضوئياً، قيد المراجعة',
+    alignmentNote: 'المطابقة بين العربية والفرنسية آلية، قيد التحقق',
   },
   en: {
     sections: 'Contents', close: 'Close', openToc: 'Open contents',
     bookmarkAdd: 'Bookmark', bookmarkRemove: 'Remove bookmark', progressOf: 'of the work',
     page: 'page', prev: 'Previous page', next: 'Next page', backToWork: 'Table of contents',
     arabic: 'Arabic text', french: 'French translation', ocrNote: 'machine-read text, review in progress',
+    alignmentNote: 'automatic Arabic/French pairing, review in progress',
   },
 } satisfies Record<string, ReaderLabels>
 
@@ -64,6 +67,7 @@ export default async function WorkPageView({ params }: Params) {
   const index = await w.loadIndex()
 
   const workUrl = localePath(lang as 'fr', `bibliotheque/ouvrages/${work}`)
+  const passages = data.passages?.filter((passage) => passage.ar && passage.fr)
 
   return (
     <WorkReaderShell
@@ -82,24 +86,49 @@ export default async function WorkPageView({ params }: Params) {
         </h1>
       </header>
 
-      {data.ar && (
-        <section data-text="ar" aria-label={l.arabic} className="mt-8">
-          <p lang="ar" dir="rtl" className="whitespace-pre-line text-justify font-display text-[1.35rem] leading-[2.2] text-ink">
-            {data.ar}
-          </p>
-          <p className="mt-2 flex items-center gap-1.5 text-xs text-ochre">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5" aria-hidden="true">
+      {passages?.length ? (
+        <div className="mt-8">
+          {passages.map((passage, index) => (
+            <div className="passage-pair" key={index}>
+              <section data-text="ar" aria-label={l.arabic}>
+                <p lang="ar" dir="rtl" className="text-justify font-display text-[1.35rem] leading-[2.2] text-ink">
+                  {passage.ar}
+                </p>
+              </section>
+              <section data-text="fr" lang="fr" dir="ltr" aria-label={l.french}>
+                <p className="text-[1.05rem] leading-[1.9] text-ink/90">{passage.fr}</p>
+              </section>
+            </div>
+          ))}
+          <p data-text="ar" className="mt-5 flex items-center gap-1.5 text-xs text-ochre">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5 shrink-0" aria-hidden="true">
               <path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            {l.ocrNote}
+            <span>{l.ocrNote} · {l.alignmentNote}</span>
           </p>
-        </section>
-      )}
+        </div>
+      ) : (
+        <>
+          {data.ar && (
+            <section data-text="ar" aria-label={l.arabic} className="mt-8">
+              <p lang="ar" dir="rtl" className="whitespace-pre-line text-justify font-display text-[1.35rem] leading-[2.2] text-ink">
+                {data.ar}
+              </p>
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-ochre">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5" aria-hidden="true">
+                  <path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {l.ocrNote}
+              </p>
+            </section>
+          )}
 
-      {data.fr && (
-        <section data-text="fr" lang="fr" dir="ltr" aria-label={l.french} className="mt-8 border-t border-line/50 pt-8">
-          <p className="whitespace-pre-line text-[1.05rem] leading-[1.9] text-ink/90">{data.fr}</p>
-        </section>
+          {data.fr && (
+            <section data-text="fr" lang="fr" dir="ltr" aria-label={l.french} className="mt-8 border-t border-line/50 pt-8">
+              <p className="whitespace-pre-line text-[1.05rem] leading-[1.9] text-ink/90">{data.fr}</p>
+            </section>
+          )}
+        </>
       )}
 
       <nav className="mt-12 flex items-center justify-between gap-3 border-t border-line/60 pt-6 text-sm">

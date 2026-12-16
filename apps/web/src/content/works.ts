@@ -2,11 +2,18 @@
 // pages numérotées, groupées en sections. Jawāhir al-Maʿānī est le premier ; tout texte
 // validé (poésie, manuscrits numérisés) rejoindra ce registre avec le même contrat.
 
+export type WorkPassage = {
+  ar: string
+  fr: string
+}
+
 export type WorkPage = {
   page: number
   section: string
   fr: string
   ar: string
+  passages?: WorkPassage[]
+  passagesMethod?: string
 }
 
 export type WorkIndexEntry = {

@@ -279,6 +279,11 @@ Ousmane Mbow (Word d'origine + droits), choix des vidéos publiables.
   marque-page par page. `work-index-client.tsx` : reprise + marque-pages sur l'accueil de l'ouvrage.
 - `src/lib/works/progress.ts` : position auto, marque-pages, pages vues — localStorage `jamah-work-reading:<slug>`,
   pattern useSyncExternalStore identique à la lecture coranique.
+- Passages bilingues intercalés : couche optionnelle `passages`/`passagesMethod` de chaque JSON Jawahir,
+  générée par `services/search/indexing/align_jawahir_interleaving.py` (MiniLM ONNX + alignement monotone DTW,
+  corpus parallèle à partir de la page 5). C'est une aide à la lecture automatisée, signalée comme en cours
+  de validation ; ne pas la présenter comme une correspondance éditoriale. Les pages 1–4 et tout corpus sans
+  cette couche retombent sur les deux blocs arabe/français. Invariants dans `src/content/jawahir.test.ts`.
 - La redirection legacy `/bibliotheque/ouvrages → /documents` a été RETIRÉE de next.config.ts (elle masquait
   le catalogue). Attention aux types générés `.next/types` obsolètes après suppression de routes : les effacer.
 - Correspondance (vers de Baye ↔ commentaires Cheikh Ousmane ↔ Coran/hadith) : conception dans
