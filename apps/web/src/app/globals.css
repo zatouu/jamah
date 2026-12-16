@@ -118,6 +118,53 @@
 
 .quran-reader [id] { scroll-margin-top: var(--verse-top, 14rem); }
 
+body:has(.work-reader[data-focus=true]) {
+  --tabs: 0px;
+  padding-bottom: 0;
+  & > header, & > .mobile-tabs, & > footer { display: none; }
+  .work-reader > .sticky { top: 0; }
+  .work-reader aside { display: none; }
+  .work-reader [data-toc] { display: inline-flex; }
+  .work-text { margin-inline: auto; }
+}
+.work-reader {
+  --work-font: var(--font-naskh);
+  min-height: 100dvh;
+  background: var(--color-ivory);
+  box-shadow: 0 0 0 100vmax var(--color-ivory);
+  clip-path: inset(0 -100vmax);
+  &[data-theme=sepia] {
+    --color-ivory: #f3e5c8;
+    --color-paper: #fbf1db;
+    --color-ink: #3f2b18;
+    --color-line: #c6b391;
+  }
+  &[data-theme=night] {
+    --color-ivory: #162422;
+    --color-paper: #20332f;
+    --color-ink: #f3ecd9;
+    --color-muted: #bed1c7;
+    --color-line: #576d64;
+    --color-ochre: #efc57e;
+    --color-forest-800: #b8e7cc;
+    --color-forest-50: #30483f;
+    color-scheme: dark;
+  }
+  &[data-font=amiri] { --work-font: var(--font-amiri); }
+  &[data-font=maghribi] { --work-font: 'Bouazzi Maghribi', var(--font-amiri); }
+  &[data-language=ar] [data-text=fr], &[data-language=fr] [data-text=ar] { display: none; }
+  &[data-language=fr] [data-text=fr] { border: 0; padding-top: 0; }
+  [data-text] > p:first-child {
+    font-size: var(--fr-size);
+    line-height: var(--leading-text);
+    overflow-wrap: anywhere;
+  }
+  [data-text=ar] > p:first-child {
+    font: var(--ar-size)/var(--leading-text) var(--work-font);
+    letter-spacing: normal;
+  }
+}
+
 @utility container-page {
   margin-inline: auto;
   width: 100%;

@@ -37,6 +37,12 @@ ouvertes, pas les pages relues ou validées. La langue se choisit en haut de l�
 Le navigateur conserve des pages consultées pour les rouvrir sans réseau, dans la limite du stockage
 disponible. Ce n’est pas une sauvegarde : les pages non visitées et l’audio ne sont pas garantis.
 
+Depuis **Menu › Installer Jamah**, suivez les instructions du téléphone. Sur iPhone, ouvrez le site dans
+Safari puis **Partager › Sur l’écran d’accueil**. L’accueil propose de reprendre les dernières lectures
+et le dernier plan de mémorisation sur cet appareil. Dans la liseuse, **Aa** règle la taille, la langue
+du texte, la calligraphie, l’interligne et le fond. Pour quitter la lecture immersive et retrouver
+la navigation, ouvrez de nouveau **Aa** et décochez **Lecture immersive**.
+
 Le site est en deux parties :
 
 - **Directus** est l'espace de rédaction. On y écrit les textes, on y dépose les images et on y prépare les
@@ -460,6 +466,7 @@ traductions** (voir § 10).
 ## 10. Fonctionnalités à venir
 
 Le téléchargement volontaire d’un ouvrage entier reste à venir, à distinguer du cache des pages ouvertes.
+Les réglages et la reprise sont locaux ; leur transfert vers un autre téléphone reste à venir.
 
 Ordre prévu (susceptible d'évoluer). Ce guide sera complété à chaque mise en service.
 
@@ -538,6 +545,7 @@ Documentation technique : `cms/README.md` (installation de Directus), `AGENTS.md
 
 | Date | Changement |
 |---|---|
+| 15/12/2026 | Installation guidée, reprise depuis l’accueil et réglages de la liseuse (§ 1) |
 | 15/12/2026 | Navigation mobile, lecture des ouvrages et accès aux pages conservées hors connexion (§ 1) |
 | 16/11/2026 | Nom de domaine : site sur sayroulabad.com, Directus sur cms.sayroulabad.com (les anciennes adresses redirigent) |
 | 16/11/2026 | Tableaux de bord Insights : « À traiter », « Avancement du site », « Droits et images » (§ 3.5) |

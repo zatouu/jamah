@@ -14,6 +14,7 @@ import {
   toggleWorkBookmark,
 } from '@/lib/works/progress'
 import type { WorkIndexEntry } from '@/content/works'
+import { useWorkSettings } from './work-settings'
 
 export type ReaderLabels = {
   sections: string
@@ -122,6 +123,8 @@ export function WorkReaderShell({
     workReadingServerSnapshot,
   )
   const drawer = useRef<HTMLDialogElement>(null)
+  const hasArabic = !!indexEntries.find((entry) => entry.page === page)?.hasAr
+  const { prefs, controls } = useWorkSettings(lang, hasArabic)
 
   useEffect(() => {
     markWorkPage(work, page)
@@ -134,12 +137,15 @@ export function WorkReaderShell({
   const opened = { fr: 'pages ouvertes', ar: 'صفحات مفتوحة', en: 'pages opened' }[lang]
 
   return (
-    <div className="container-page pb-16">
+    <div className="container-page work-reader pb-16" data-theme={prefs.theme} data-focus={prefs.focus}
+      data-language={hasArabic ? prefs.language : 'fr'} data-font={prefs.font}
+      style={{ '--ar-size': `${prefs.arabic}px`, '--fr-size': `${prefs.french}px`, '--leading-text': prefs.spacing } as React.CSSProperties}>
       {/* barre de progression */}
       <div className="sticky top-16 z-10 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur">
         <div className="flex items-center gap-2 text-xs text-muted">
           <button
             type="button"
+            data-toc
             onClick={() => {
               drawer.current?.showModal()
               drawer.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' })
@@ -156,6 +162,7 @@ export function WorkReaderShell({
             <span className="max-sm:sr-only">{labels.page} </span>{digits(lang, page)}/{digits(lang, total)}
             <span className="hidden sm:inline"> · {digits(lang, seen.length)} {opened}</span>
           </span>
+          {controls}
           <button
             type="button"
             onClick={() => toggleWorkBookmark(work, page)}
@@ -199,7 +206,7 @@ export function WorkReaderShell({
         </dialog>
 
         {/* panneau de lecture */}
-        <div className="min-w-0 max-w-3xl flex-1">{children}</div>
+        <div className="work-text min-w-0 max-w-3xl flex-1">{children}</div>
       </div>
     </div>
   )

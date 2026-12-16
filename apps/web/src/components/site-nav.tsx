@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { InstallApp } from './install-app'
 import type { Locale } from '@/i18n/config'
 import { localePath } from '@/lib/paths'
 import { BookIcon, HomeIcon, LibraryIcon, MenuIcon, QuranIcon } from './icons'
@@ -125,8 +125,7 @@ export function MobileNav({ items, labels, locale }: Props & { locale: Locale })
         {{ fr: 'Menu', ar: 'القائمة', en: 'Menu' }[locale]}
       </button>
 
-      {open && createPortal(
-        <div className="fixed inset-x-0 bottom-[var(--tabs)] top-16 z-40 bg-ink/30 xl:hidden" onClick={() => setOpen(false)}>
+        <div hidden={!open} className="fixed inset-x-0 bottom-[var(--tabs)] top-16 z-40 bg-ink/30 xl:hidden" onClick={() => setOpen(false)}>
           <nav
             id="mobile-nav"
             aria-label={labels.mainNav}
@@ -135,7 +134,8 @@ export function MobileNav({ items, labels, locale }: Props & { locale: Locale })
             }}
             className="ms-auto h-full w-full max-w-sm overflow-y-auto border-s border-line bg-paper p-3 shadow-xl"
           >
-            <ul className="space-y-1">
+            <InstallApp locale={locale} open={open} />
+            {open && <ul className="space-y-1">
               {items.map((item) => (
                 <li key={item.href}>
                   <details open={isActive(item.href)} className="group rounded-lg">
@@ -166,11 +166,9 @@ export function MobileNav({ items, labels, locale }: Props & { locale: Locale })
                   </details>
                 </li>
               ))}
-            </ul>
+            </ul>}
           </nav>
-        </div>,
-        document.body
-      )}
+        </div>
     </nav>
   )
 }

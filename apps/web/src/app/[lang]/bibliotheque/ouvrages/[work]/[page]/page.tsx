@@ -83,7 +83,7 @@ export default async function WorkPageView({ params }: Params) {
       </header>
 
       {data.ar && (
-        <section aria-label={l.arabic} className="mt-8">
+        <section data-text="ar" aria-label={l.arabic} className="mt-8">
           <p lang="ar" dir="rtl" className="whitespace-pre-line text-justify font-display text-[1.35rem] leading-[2.2] text-ink">
             {data.ar}
           </p>
@@ -97,7 +97,7 @@ export default async function WorkPageView({ params }: Params) {
       )}
 
       {data.fr && (
-        <section aria-label={l.french} className="mt-8 border-t border-line/50 pt-8">
+        <section data-text="fr" lang="fr" dir="ltr" aria-label={l.french} className="mt-8 border-t border-line/50 pt-8">
           <p className="whitespace-pre-line text-[1.05rem] leading-[1.9] text-ink/90">{data.fr}</p>
         </section>
       )}

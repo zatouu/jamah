@@ -3,6 +3,9 @@ import { isLocale } from '@/i18n/config'
 import { getSiteContent } from '@/content/site-content'
 import { getVideos } from '@/content/cms-pages'
 import { publicVideos } from '@/content/videos'
+import { works } from '@/content/works'
+import surahs from '@/content/quran/index.json'
+import { Resume } from '@/components/home/resume'
 import {
   CommunityLife,
   Gallery,
@@ -32,6 +35,9 @@ export default async function HomePage({ params }: Params) {
 
   return (
     <>
+      <Resume locale={lang}
+        names={surahs.map((s) => lang === 'ar' ? s.nameAr : s.nameFr)}
+        books={Object.values(works).map(({ slug, meta }) => ({ slug, title: lang === 'ar' ? meta.workAr : meta.work }))} />
       <Hero {...props} />
       <QuoteBand {...props} />
       <Progression {...props} />
