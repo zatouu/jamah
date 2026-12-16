@@ -38,7 +38,7 @@ export function Resume({ locale, books, names }: { locale: Locale; books: Book[]
   if (bookmark) {
     const { kind, surah, verse: n, id, ts } = bookmark
     rows.push({
-      title: quran, detail: `${names[surah - 1]} · ${locale === 'ar' ? verse : 'v.'} ${number.format(n)}`, time: ts, icon: QuranIcon,
+      title: quran, detail: `${locale === 'ar' ? verse : 'v.'} ${number.format(n)} · ${names[surah - 1]}`, time: ts, icon: QuranIcon,
       path: kind === 'juz' ? `islam/coran/juz/${id}?passage=${n}-${n}#s${surah}v${n}` : `islam/coran/${id}?passage=${n}-${n}#v${n}`,
     })
   }
