@@ -2,7 +2,7 @@
 
 import { ReadingProgress } from '@/components/reading-progress'
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { ListenQueueButton, LoopToggle, RateCycler, ReciterSelect } from '@/components/hifz/player-controls'
 import { globalAyahNumber, loadReciter, queueState, saveReciter, stopPlayback, subscribeAudio, verseAudioUrl, type ReciterId } from '@/lib/hifz/audio'
 import type { HifzLabels } from '@/lib/hifz/labels'
@@ -60,7 +60,22 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
   const [showAr, setShowAr] = useState(true)
   const [showFr, setShowFr] = useState(true)
   const [showTr, setShowTr] = useState(false)
-  const [highlight, setHighlight] = useState<[number, number] | null>(null)
+  const [highlight, setHighlight] = useState<[number, number, number | null] | null>(null)
+  const toolbar = useRef<HTMLDivElement>(null)
+  const readingTop = useRef(128)
+
+  useEffect(() => {
+    const bar = toolbar.current
+    if (!bar) return
+    const measure = () => {
+      readingTop.current = parseFloat(getComputedStyle(bar).top) + bar.offsetHeight + 12
+      bar.parentElement?.style.setProperty('--verse-top', `${readingTop.current}px`)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(bar)
+    return () => observer.disconnect()
+  }, [])
 
   // recitateur : preference persistante — initialiseur paresseux, les url audio
   // ne touchent jamais le DOM, le rendu serveur et client restent identiques
@@ -110,8 +125,8 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
     const target = document.getElementById(vid(verses[activeIdx]))
     if (!target) return
     const r = target.getBoundingClientRect()
-    if (r.top < 0 || r.bottom > window.innerHeight) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    if (r.top < readingTop.current || r.bottom > window.innerHeight - 150) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeIdx])
@@ -122,13 +137,14 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
   // polices chargées — l'ancre native du navigateur se calcule avant elles, sur une
   // hauteur de lignes provisoire, et tombe à côté.
   useEffect(() => {
-    const parse = (): [number, number] | null => {
-      const m = window.location.hash.match(/^#v(\d+)$/)
+    const parse = (): [number, number, number | null] | null => {
+      const m = window.location.hash.match(/^#(?:s(\d+))?v(\d+)$/)
       if (!m) return null
-      const start = Number(m[1])
+      const start = Number(m[2])
+      const source = m[1] ? Number(m[1]) : null
       const range = new URLSearchParams(window.location.search).get('passage')?.match(/^(\d+)-(\d+)$/)
-      if (range && Number(range[1]) === start) return [start, Math.max(start, Number(range[2]))]
-      return [start, start]
+      if (range && Number(range[1]) === start) return [start, Math.max(start, Number(range[2])), source]
+      return [start, start, source]
     }
     const apply = () => setHighlight(parse())
     apply()
@@ -137,15 +153,15 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
     const correctScroll = () => {
       if (corrected) return
       corrected = true
-      const m = window.location.hash.match(/^#v(\d+)$/)
-      const el = m && document.getElementById(`v${m[1]}`)
-      if (el && Math.abs(el.getBoundingClientRect().top - 128) > 90) {
+      const el = parse() && document.getElementById(window.location.hash.slice(1))
+      if (el && Math.abs(el.getBoundingClientRect().top - readingTop.current) > 2) {
         el.scrollIntoView({ block: 'start' })
       }
     }
     document.fonts?.ready.then(() => correctScroll()).catch(() => {})
     const fallback = window.setTimeout(correctScroll, 1500)
     return () => {
+      corrected = true
       window.removeEventListener('hashchange', apply)
       window.clearTimeout(fallback)
     }
@@ -190,7 +206,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
           measured = true
         }
         if (!positions.length) return
-        const line = window.scrollY + 180
+        const line = window.scrollY + readingTop.current + 2
         let cur = positions[0]
         for (const p of positions) {
           if (p.top <= line) cur = p
@@ -211,7 +227,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
       if (timer) clearTimeout(timer)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bookmarkContext?.kind, bookmarkContext?.id, verses, showAr, showFr, showTr])
+  }, [bookmarkContext?.kind, bookmarkContext?.id, verses, showAr, showFr, showTr, quranFont])
 
   // medaillon de debut de hizb — inspire des marges du mushaf
   const hizbMark = (index: number) => {
@@ -229,6 +245,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
   }
 
   const toggle = (key: 'ar' | 'fr' | 'tr') => {
+    if ((key === 'ar' ? !showFr && !showTr : key === 'fr' ? !showAr && !showTr : !showAr && !showFr)) return
     if (key === 'ar') setShowAr((v) => !v)
     if (key === 'fr') setShowFr((v) => !v)
     if (key === 'tr') setShowTr((v) => !v)
@@ -237,9 +254,10 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
     `rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
       active ? 'border-forest-700 bg-forest-800 text-ivory' : 'border-line bg-paper/70 text-ink/70 hover:border-forest-600'
     }`
-  const inHighlight = (n: number) => highlight !== null && n >= highlight[0] && n <= highlight[1]
+  const inHighlight = (n: number, index: number) => highlight !== null && n >= highlight[0] && n <= highlight[1]
+    && (highlight[2] === null || highlight[2] === verseSurah(verses[index]))
   const hl = (n: number, index: number) =>
-    inHighlight(n)
+    inHighlight(n, index)
       ? ' rounded bg-ochre/25 box-decoration-clone transition-colors'
       : playingAt(index)
         ? ' rounded bg-forest-700/15 box-decoration-clone transition-colors'
@@ -269,9 +287,9 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
   }
 
   return (
-    <div style={{ ['--quran-active-font' as never]: QURAN_FONT_FAMILY[quranFont] }}>
+    <div className="quran-reader" style={{ ['--quran-active-font' as never]: QURAN_FONT_FAMILY[quranFont] }}>
       <ReadingProgress />
-      <div className="sticky top-16 z-30 -mx-4 border-b border-line/60 bg-ivory/95 px-4 py-2.5 backdrop-blur-md">
+      <div ref={toolbar} className="sticky top-16 z-30 -mx-4 border-b border-line/60 bg-ivory/95 px-4 py-2.5 backdrop-blur-md">
         <div className="flex flex-wrap items-center justify-center gap-2">
           <button type="button" onClick={() => toggle('ar')} className={pill(showAr)} aria-pressed={showAr}>
             {labels.arabic}
@@ -332,7 +350,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
               {heading(g.surah, g.verses[0].v.n)}
               <ol className="mt-8 space-y-7">
                 {g.verses.map(({ v, index }) => (
-                  <li key={vid(v)} id={vid(v)} className={`scroll-mt-32 rounded-xl px-3 py-3 -mx-3${inHighlight(v.n) ? ' bg-ochre/15 ring-1 ring-ochre/30' : playingAt(index) ? ' bg-forest-700/10 ring-1 ring-forest-700/40' : ''}`}>
+                  <li key={vid(v)} id={vid(v)} className={`rounded-xl px-3 py-3 -mx-3${inHighlight(v.n, index) ? ' bg-ochre/15 ring-1 ring-ochre/30' : playingAt(index) ? ' bg-forest-700/10 ring-1 ring-forest-700/40' : ''}`}>
                     <div className="mb-2 flex items-center gap-2">
                       <span className="inline-grid size-7 place-items-center rounded-full border border-ochre/50 text-[0.85rem] text-ochre">
                         {toArabicDigits(v.n)}
@@ -362,7 +380,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
             <section aria-label={labels.arabic} className="mt-8">
               <p lang="ar" dir="rtl" className="quran-ar text-justify font-display text-[1.55rem] leading-[2.6] text-ink md:text-[1.8rem]">
                 {g.verses.map(({ v, index }) => (
-                  <span key={vid(v)} id={vid(v)} className={`scroll-mt-32${hl(v.n, index)}`}>
+                  <span key={vid(v)} id={vid(v)} className={hl(v.n, index)}>
                     {hizbMark(index)}
                     {v.ar}{' '}
                     <span className="inline-grid size-7 translate-y-1 place-items-center rounded-full border border-ochre/50 align-middle text-[0.85rem] text-ochre">
@@ -384,7 +402,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
             <section aria-label={labels.french} className="mt-8">
               <p className="text-[1.05rem] leading-[2] text-ink/90">
                 {g.verses.map(({ v, index }) => (
-                  <span key={`t${vid(v)}`} className={hl(v.n, index)}>
+                  <span key={`t${vid(v)}`} id={showAr ? undefined : vid(v)} className={hl(v.n, index)}>
                     <a href={`#${vid(v)}`} className="font-display text-[0.8rem] text-ochre">
                       [{v.n}]
                     </a>{' '}

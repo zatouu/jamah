@@ -6,11 +6,12 @@ const VERSION = 'jamah-v4'
 const STATIC_CACHE = `${VERSION}-static`
 const PAGES_CACHE = `${VERSION}-pages`
 const AUDIO_CACHE = 'jamah-audio'
-const MAX_PAGES = 120
+const MAX_PAGES = 220
+const LAUNCH = '/fr?app=1'
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(['/offline.html', '/icons/icon-192.png', '/icons/icon-512.png'])).then(() => self.skipWaiting())
+    caches.open(STATIC_CACHE).then((cache) => cache.addAll(['/offline.html', '/offline.js', '/icons/icon-192.png', '/icons/icon-512.png'])).then(() => self.skipWaiting())
   )
 })
 
@@ -26,6 +27,37 @@ function trimCache(cache, max) {
     return cache.delete(keys[0]).then(() => trimCache(cache, max))
   })
 }
+
+async function storePage(url, response) {
+  if (!response.ok || response.redirected || !response.headers.get('content-type')?.includes('text/html')) return
+  const cache = await caches.open(PAGES_CACHE)
+  await cache.put(url, response)
+  await trimCache(cache, MAX_PAGES)
+}
+
+const local = (path) => new URL(path, self.location.origin).origin === self.location.origin
+const warmed = new Set()
+async function remember({ path, locale, assets }) {
+  const cache = await caches.open(STATIC_CACHE)
+  if (/^(fr|ar|en)$/.test(locale)) await cache.put(LAUNCH, new Response(locale))
+  // La première visite précède l'installation du worker.
+  const files = assets.filter((url) => local(url) && new URL(url).pathname.startsWith('/_next/static/') && !warmed.has(url))
+  const tasks = files.map(async (url) => {
+    warmed.add(url)
+    if (!(await cache.match(url))) await cache.add(url)
+  })
+  if (path && local(path) && /^\/(fr|ar|en)(\/|$)/.test(path)) {
+    const pages = await caches.open(PAGES_CACHE)
+    if (!(await pages.match(path, { ignoreVary: true }))) {
+      tasks.push(fetch(path, { headers: { Accept: 'text/html' } }).then((response) => storePage(path, response)))
+    }
+  }
+  await Promise.allSettled(tasks)
+}
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'visited') event.waitUntil(remember(event.data))
+})
 
 self.addEventListener('fetch', (event) => {
   const { request } = event
@@ -51,12 +83,12 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/')) return
 
   // assets statiques fingerprintés : cache-first
-  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/cms-assets/')) {
+  if (url.pathname === '/offline.js' || url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/cms-assets/')) {
     event.respondWith(
-      caches.match(request).then((hit) => hit || fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone()
-          caches.open(STATIC_CACHE).then((cache) => cache.put(request, copy))
+      caches.match(request).then((hit) => hit || fetch(request).then(async (response) => {
+        if (response.ok && response.status !== 206) {
+          const cache = await caches.open(STATIC_CACHE)
+          await cache.put(request, response.clone()).catch(() => {})
         }
         return response
       }))
@@ -66,19 +98,18 @@ self.addEventListener('fetch', (event) => {
 
   // navigations : network-first, repli sur la version en cache si hors-ligne
   if (request.mode === 'navigate') {
+    if (url.pathname + url.search === LAUNCH) {
+      event.respondWith(caches.match(LAUNCH).then(async (hit) =>
+        Response.redirect(new URL(`/${hit ? await hit.text() : 'fr'}`, self.location.origin))))
+      return
+    }
+    const response = fetch(request)
+    event.waitUntil(response.then((res) => storePage(request.url, res.clone())).catch(() => {}))
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone()
-            caches.open(PAGES_CACHE).then((cache) => {
-              cache.put(request, copy)
-              trimCache(cache, MAX_PAGES)
-            })
-          }
-          return response
-        })
-        .catch(() => caches.match(request).then((hit) => hit || caches.match('/offline.html')))
+      response.catch(async () => {
+        const pages = await caches.open(PAGES_CACHE)
+        return (await pages.match(request, { ignoreVary: true })) || caches.match('/offline.html')
+      })
     )
   }
 })

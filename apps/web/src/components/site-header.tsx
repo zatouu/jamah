@@ -22,13 +22,14 @@ export function SiteHeader({ locale, dict }: Props) {
   const labels = { mainNav: dict.a11y.mainNav, openMenu: dict.nav.openMenu, closeMenu: dict.nav.closeMenu, overview: dict.placeholder.overview }
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-line/70 bg-ivory/90 backdrop-blur-md">
       <div className="container-page flex h-16 items-center gap-4">
         <Link href={localePath(locale)} className="flex shrink-0 items-center gap-3" aria-label={dict.meta.siteName}>
           <span aria-hidden className="grid size-9 place-items-center rounded-full bg-forest-800 font-display text-sm text-ivory">
             {dict.brand.mark}
           </span>
-          <span className="hidden min-[400px]:flex flex-col leading-tight">
+          <span className="flex flex-col leading-tight">
             <span className="text-[0.7rem] uppercase tracking-[0.18em] text-muted rtl:tracking-normal">{dict.brand.prefix}</span>
             <span className="font-display text-[1.05rem] text-forest-900">{dict.brand.name}</span>
           </span>
@@ -36,7 +37,7 @@ export function SiteHeader({ locale, dict }: Props) {
 
         <DesktopNav items={items} labels={labels} />
 
-        <div className="ms-auto flex items-center gap-2 xl:ms-2">
+        <div className="ms-auto flex items-center gap-2 max-xl:[&>a:not(:last-of-type)]:hidden xl:ms-2">
           <Link
             href={localePath(locale, 'islam/coran')}
             aria-label={dict.nav.quran}
@@ -56,14 +57,15 @@ export function SiteHeader({ locale, dict }: Props) {
           <Link
             href={localePath(locale, 'bibliotheque/recherche')}
             aria-label={dict.search.label}
-            className="grid size-9 place-items-center rounded-full text-ink/80 transition-colors hover:bg-forest-50 hover:text-forest-800"
+            className="grid size-11 place-items-center rounded-full text-ink/80 transition-colors hover:bg-forest-50 xl:size-9"
           >
             <SearchIcon />
           </Link>
           <LanguageSwitcher locale={locale} ariaLabel={dict.a11y.switchLanguage} />
-          <MobileNav items={items} labels={labels} memorize={{ href: localePath(locale, 'memorisation'), label: dict.nav.memorize }} quran={{ href: localePath(locale, 'islam/coran'), label: dict.nav.quran }} />
         </div>
       </div>
     </header>
+    <MobileNav locale={locale} items={items} labels={labels} />
+    </>
   )
 }

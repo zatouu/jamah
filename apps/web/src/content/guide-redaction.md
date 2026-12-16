@@ -31,6 +31,12 @@ Aucune connaissance technique n'est nécessaire.
 
 ## 1. Comment fonctionne le site
 
+Sur téléphone, la barre du bas donne accès à **Accueil, Coran, Apprendre, Livres et Menu**.
+Dans **Livres**, ouvrez un ouvrage pour retrouver vos marque-pages. La progression compte les pages
+ouvertes, pas les pages relues ou validées. La langue se choisit en haut de l’écran.
+Le navigateur conserve des pages consultées pour les rouvrir sans réseau, dans la limite du stockage
+disponible. Ce n’est pas une sauvegarde : les pages non visitées et l’audio ne sont pas garantis.
+
 Le site est en deux parties :
 
 - **Directus** est l'espace de rédaction. On y écrit les textes, on y dépose les images et on y prépare les
@@ -453,6 +459,8 @@ traductions** (voir § 10).
 
 ## 10. Fonctionnalités à venir
 
+Le téléchargement volontaire d’un ouvrage entier reste à venir, à distinguer du cache des pages ouvertes.
+
 Ordre prévu (susceptible d'évoluer). Ce guide sera complété à chaque mise en service.
 
 | Fonctionnalité | Ce que cela changera pour la rédaction | État |
@@ -530,6 +538,7 @@ Documentation technique : `cms/README.md` (installation de Directus), `AGENTS.md
 
 | Date | Changement |
 |---|---|
+| 15/12/2026 | Navigation mobile, lecture des ouvrages et accès aux pages conservées hors connexion (§ 1) |
 | 16/11/2026 | Nom de domaine : site sur sayroulabad.com, Directus sur cms.sayroulabad.com (les anciennes adresses redirigent) |
 | 16/11/2026 | Tableaux de bord Insights : « À traiter », « Avancement du site », « Droits et images » (§ 3.5) |
 | 16/11/2026 | Guide publié sur le site : `/fr/guide-redaction` (lien à partager, hors menu, non référencé) |

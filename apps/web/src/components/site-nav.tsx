@@ -4,16 +4,15 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BookIcon, MenuIcon, QuranIcon } from './icons'
+import type { Locale } from '@/i18n/config'
+import { localePath } from '@/lib/paths'
+import { BookIcon, HomeIcon, LibraryIcon, MenuIcon, QuranIcon } from './icons'
 
 export type NavItem = { href: string; label: string; children: { href: string; label: string }[] }
 
 type Props = {
   items: NavItem[]
   labels: { mainNav: string; openMenu: string; closeMenu: string; overview: string }
-  /** Accès direct à l’espace de mémorisation, mis en avant dans le tiroir mobile. */
-  memorize?: { href: string; label: string }
-  quran?: { href: string; label: string }
 }
 
 function useIsActive() {
@@ -63,7 +62,14 @@ export function DesktopNav({ items, labels }: Props) {
   )
 }
 
-export function MobileNav({ items, labels, memorize, quran }: Props) {
+const tabs = [
+  { path: '', icon: HomeIcon, fr: 'Accueil', ar: 'الرئيسية', en: 'Home' },
+  { path: 'islam/coran', icon: QuranIcon, fr: 'Coran', ar: 'القرآن', en: 'Quran' },
+  { path: 'memorisation', icon: BookIcon, fr: 'Apprendre', ar: 'الحفظ', en: 'Learn' },
+  { path: 'bibliotheque/ouvrages', icon: LibraryIcon, fr: 'Livres', ar: 'الكتب', en: 'Books' },
+]
+
+export function MobileNav({ items, labels, locale }: Props & { locale: Locale }) {
   const pathname = usePathname()
   const isActive = useIsActive()
   const [open, setOpen] = useState(false)
@@ -76,15 +82,29 @@ export function MobileNav({ items, labels, memorize, quran }: Props) {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     document.addEventListener('keydown', onKey)
+    const desktop = matchMedia('(min-width: 80rem)')
+    const close = () => setOpen(false)
+    desktop.addEventListener('change', close)
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', onKey)
+      desktop.removeEventListener('change', close)
       document.body.style.overflow = ''
     }
   }, [open])
 
   return (
-    <div className="xl:hidden">
+    <nav aria-label={labels.mainNav} className="mobile-tabs fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-paper text-ink/75 shadow-[0_-4px_24px_#102e2410] xl:hidden">
+      {tabs.map(({ icon: Icon, path, ...title }) => {
+        const href = localePath(locale, path)
+        const active = path ? isActive(href) : pathname === href
+        return (
+          <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={active && !open ? 'page' : undefined}>
+            <Icon />
+            {title[locale]}
+          </Link>
+        )
+      })}
       <button
         type="button"
         aria-expanded={open}
@@ -94,7 +114,6 @@ export function MobileNav({ items, labels, memorize, quran }: Props) {
           setOpenedFor(pathname)
           setOpen((v) => !v)
         }}
-        className="grid size-9 place-items-center rounded-full text-ink hover:bg-forest-50"
       >
         {open ? (
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden>
@@ -103,41 +122,20 @@ export function MobileNav({ items, labels, memorize, quran }: Props) {
         ) : (
           <MenuIcon />
         )}
+        {{ fr: 'Menu', ar: 'القائمة', en: 'Menu' }[locale]}
       </button>
 
       {open && createPortal(
-        <div className="fixed inset-x-0 bottom-0 top-16 z-40 bg-ink/30" onClick={() => setOpen(false)}>
+        <div className="fixed inset-x-0 bottom-[var(--tabs)] top-16 z-40 bg-ink/30 xl:hidden" onClick={() => setOpen(false)}>
           <nav
             id="mobile-nav"
             aria-label={labels.mainNav}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              if (!(e.target as Element).closest('a')) e.stopPropagation()
+            }}
             className="ms-auto h-full w-full max-w-sm overflow-y-auto border-s border-line bg-paper p-3 shadow-xl"
           >
             <ul className="space-y-1">
-              {(memorize || quran) && (
-                <li className="mb-3 grid grid-cols-2 gap-2">
-                  {quran && (
-                    <Link
-                      href={quran.href}
-                      aria-current={isActive(quran.href) ? 'page' : undefined}
-                      className="flex items-center gap-2.5 rounded-card border border-forest-700/50 px-3.5 py-3 text-forest-800 transition-colors hover:bg-forest-50"
-                    >
-                      <QuranIcon className="size-5" />
-                      <span className="text-[0.95rem] font-medium">{quran.label}</span>
-                    </Link>
-                  )}
-                  {memorize && (
-                    <Link
-                      href={memorize.href}
-                      aria-current={isActive(memorize.href) ? 'page' : undefined}
-                      className="flex items-center gap-2.5 rounded-card bg-forest-800 px-3.5 py-3 text-ivory shadow-sm transition-colors hover:bg-forest-900"
-                    >
-                      <BookIcon className="size-5" />
-                      <span className="text-[0.95rem] font-medium">{memorize.label}</span>
-                    </Link>
-                  )}
-                </li>
-              )}
               {items.map((item) => (
                 <li key={item.href}>
                   <details open={isActive(item.href)} className="group rounded-lg">
@@ -173,6 +171,6 @@ export function MobileNav({ items, labels, memorize, quran }: Props) {
         </div>,
         document.body
       )}
-    </div>
+    </nav>
   )
 }

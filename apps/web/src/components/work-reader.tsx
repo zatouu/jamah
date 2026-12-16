@@ -4,7 +4,7 @@
 // desktop, tiroir sur mobile, progression, position de reprise enregistrée automatiquement,
 // marque-pages. Générique : tout ouvrage du registre `src/content/works.ts`.
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import {
   workReadingSnapshot,
@@ -62,7 +62,7 @@ function TocList({
   onNavigate?: () => void
 }) {
   return (
-    <nav aria-label="Sommaire" className="space-y-5">
+    <nav aria-label={{ fr: 'Sommaire', ar: 'الفهرس', en: 'Contents' }[lang]} className="space-y-5">
       {sections.map((sec) => (
         <div key={sec.title}>
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">{sec.title}</p>
@@ -73,10 +73,11 @@ function TocList({
               return (
                 <li key={e.page}>
                   <Link
+                    prefetch={false}
                     href={`${workUrl}/${e.page}`}
                     onClick={onNavigate}
                     aria-current={isCurrent ? 'page' : undefined}
-                    className={`inline-grid min-w-9 place-items-center rounded-md border px-1.5 py-1 text-[11px] tabular-nums transition-colors ${
+                    className={`inline-grid min-h-11 min-w-11 place-items-center rounded-md border px-1.5 py-1 text-sm tabular-nums transition-colors lg:min-h-8 lg:min-w-9 ${
                       isCurrent
                         ? 'border-forest-700 bg-forest-700 font-semibold text-white'
                         : isSeen
@@ -120,7 +121,7 @@ export function WorkReaderShell({
     () => workReadingSnapshot(work),
     workReadingServerSnapshot,
   )
-  const [tocOpen, setTocOpen] = useState(false)
+  const drawer = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
     markWorkPage(work, page)
@@ -128,18 +129,22 @@ export function WorkReaderShell({
 
   const sections = useMemo(() => groupSections(indexEntries), [indexEntries])
   const bookmarked = state.bookmarks.some((b) => b.page === page)
-  const pct = Math.round((page / total) * 100)
   const seen = state.seen
+  const pct = Math.round((seen.length / total) * 100)
+  const opened = { fr: 'pages ouvertes', ar: 'صفحات مفتوحة', en: 'pages opened' }[lang]
 
   return (
     <div className="container-page pb-16">
       {/* barre de progression */}
-      <div className="sticky top-0 z-10 -mx-4 bg-paper/95 px-4 pb-2 pt-2 backdrop-blur sm:-mx-6 sm:px-6">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+      <div className="sticky top-16 z-10 -mx-4 bg-paper/95 px-4 py-2 backdrop-blur">
+        <div className="flex items-center gap-2 text-xs text-muted">
           <button
             type="button"
-            onClick={() => setTocOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-medium text-ink/80 lg:hidden"
+            onClick={() => {
+              drawer.current?.showModal()
+              drawer.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' })
+            }}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line px-3 py-1 font-medium text-ink/80 lg:hidden"
             aria-label={labels.openToc}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5" aria-hidden="true">
@@ -147,14 +152,16 @@ export function WorkReaderShell({
             </svg>
             {labels.sections}
           </button>
-          <span className="tabular-nums">
-            {labels.page} {digits(lang, page)}/{digits(lang, total)} — {pct}%
+          <span className="flex-1 text-center tabular-nums lg:text-start">
+            <span className="max-sm:sr-only">{labels.page} </span>{digits(lang, page)}/{digits(lang, total)}
+            <span className="hidden sm:inline"> · {digits(lang, seen.length)} {opened}</span>
           </span>
           <button
             type="button"
             onClick={() => toggleWorkBookmark(work, page)}
             aria-pressed={bookmarked}
-            className={`ms-auto inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-medium transition-colors ${
+            aria-label={bookmarked ? labels.bookmarkRemove : labels.bookmarkAdd}
+            className={`ms-auto inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border px-3 py-1 font-medium transition-colors ${
               bookmarked
                 ? 'border-ochre bg-ochre/20 text-ochre-deep'
                 : 'border-line text-ink/70 hover:border-ochre hover:text-ochre-deep'
@@ -163,35 +170,33 @@ export function WorkReaderShell({
             <svg viewBox="0 0 24 24" fill={bookmarked ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" className="size-3.5" aria-hidden="true">
               <path d="M6 3h12v18l-6-4-6 4V3Z" strokeLinejoin="round" />
             </svg>
-            {bookmarked ? labels.bookmarkRemove : labels.bookmarkAdd}
+            <span className="hidden sm:inline">{bookmarked ? labels.bookmarkRemove : labels.bookmarkAdd}</span>
           </button>
         </div>
-        <div className="mt-2 h-1 overflow-hidden rounded-full bg-line/50" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className="mt-2 h-1 overflow-hidden rounded-full bg-line/50" role="progressbar" aria-label={opened} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
           <div className="h-full rounded-full bg-forest-600 transition-all" style={{ width: `${pct}%` }} />
         </div>
       </div>
 
       <div className="mt-4 gap-8 lg:flex">
         {/* sommaire desktop */}
-        <aside className="sticky top-16 hidden max-h-[calc(100vh-6rem)] w-60 shrink-0 overflow-y-auto pe-2 lg:block">
+        <aside className="sticky top-36 hidden max-h-[calc(100dvh-10rem-var(--tabs))] w-60 shrink-0 overflow-y-auto pe-2 lg:block">
           <TocList sections={sections} workUrl={workUrl} current={page} seen={seen} lang={lang} />
         </aside>
 
         {/* tiroir mobile */}
-        {tocOpen && (
-          <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label={labels.sections}>
-            <button type="button" aria-label={labels.close} onClick={() => setTocOpen(false)} className="absolute inset-0 bg-ink/40" />
-            <div className="absolute inset-y-0 start-0 w-80 max-w-[85vw] overflow-y-auto bg-paper p-5 shadow-xl">
-              <div className="mb-4 flex items-center justify-between">
+        <dialog ref={drawer} className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-transparent backdrop:bg-ink/40" aria-label={labels.sections}
+          onClick={(event) => { if (event.target === event.currentTarget) drawer.current?.close() }}>
+            <div className="h-full w-80 max-w-[90vw] overflow-y-auto overscroll-contain bg-paper px-5 pb-8 shadow-xl">
+              <div className="sticky top-0 mb-4 flex items-center justify-between bg-paper py-2">
                 <p className="font-serif font-semibold text-ink">{labels.sections}</p>
-                <button type="button" onClick={() => setTocOpen(false)} className="rounded-full border border-line px-2.5 py-1 text-xs text-muted" aria-label={labels.close}>
+                <button type="button" onClick={() => drawer.current?.close()} className="size-11 rounded-full border border-line text-muted" aria-label={labels.close}>
                   ✕
                 </button>
               </div>
-              <TocList sections={sections} workUrl={workUrl} current={page} seen={seen} lang={lang} onNavigate={() => setTocOpen(false)} />
+              <TocList sections={sections} workUrl={workUrl} current={page} seen={seen} lang={lang} onNavigate={() => drawer.current?.close()} />
             </div>
-          </div>
-        )}
+        </dialog>
 
         {/* panneau de lecture */}
         <div className="min-w-0 max-w-3xl flex-1">{children}</div>

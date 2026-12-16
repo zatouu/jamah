@@ -10,6 +10,14 @@ const base = {
   'aria-hidden': true,
 }
 
+export function HomeIcon({ className = 'size-5' }: IconProps) {
+  return <svg {...base} className={className}><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z" /></svg>
+}
+
+export function LibraryIcon({ className = 'size-5' }: IconProps) {
+  return <svg {...base} className={className}><path d="M3 4h5v16H3zM8 6h5v14H8zM14 5l4-1 4 15-4 1zM3 8h5" /></svg>
+}
+
 export function SearchIcon({ className = 'size-5' }: IconProps) {
   return (
     <svg {...base} className={className}>

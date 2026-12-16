@@ -14,7 +14,20 @@ function Switcher({ locale, ariaLabel }: Props) {
   const query = searchParams.toString()
   return (
     <nav aria-label={ariaLabel}>
-      <ul className="flex items-center rounded-full border border-line p-0.5 text-sm">
+      <select
+        aria-label={ariaLabel}
+        value={locale}
+        onChange={(event) => {
+          const target = event.target.value as Locale
+          window.location.assign(switchLocalePath(pathname, target) + location.search + location.hash)
+        }}
+        className="h-11 rounded-full border border-line bg-paper px-2 text-sm font-semibold text-forest-800 xl:hidden"
+      >
+        {locales.map((target) => (
+          <option key={target} value={target} lang={target}>{localeShortNames[target]}</option>
+        ))}
+      </select>
+      <ul className="hidden items-center rounded-full border border-line p-0.5 text-sm xl:flex">
         {locales.map((target) => (
           <li key={target}>
             {target === locale ? (

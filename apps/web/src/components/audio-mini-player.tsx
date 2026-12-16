@@ -118,7 +118,7 @@ export function AudioMiniPlayer({ labels, locale }: { labels: HifzLabels; locale
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 z-30 flex justify-center px-4" style={{ bottom: 'max(0.9rem, env(safe-area-inset-bottom))' }}>
+    <div className="pointer-events-none fixed inset-x-0 z-30 flex justify-center px-4" style={{ bottom: 'max(calc(var(--tabs) + 0.9rem), env(safe-area-inset-bottom))' }}>
       <div className="pointer-events-auto rounded-2xl bg-forest-900/95 text-ivory shadow-[0_10px_30px_-8px_rgb(10_42_32/0.5)] ring-1 ring-ivory/10 backdrop-blur-md">
         <div className="flex items-center gap-1 py-1.5 pe-2 ps-1.5">
           {state.active && skipBtn(-1, labels.prevVerse)}
