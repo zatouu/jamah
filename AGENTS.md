@@ -127,6 +127,21 @@ Production : le vrai domaine est **sayroulabad.com** (les anciennes URL sslip.io
 déploiement (secrets VM_HOST/VM_USER) n'est PAS la VM itvision 52.47.120.35 accessible par ~/.ssh/utils.pem —
 cette dernière n'héberge aucun conteneur jamah.
 
+**Règle de segmentation (validée 17/12)** : passages COURTS — quelques lignes arabes maximum par
+passage — pour que l'intercalage arabe/translittération/traduction reste lisible (les longs passages
+du Du'a pilote, ex. la chaîne rabbana, sont la limite à ne plus dépasser ; re-segmenter le Du'a à
+l'occasion). Viser 2-5 lignes ou une unité de sens complète.
+
+**Interface de correction assistée (prochain chantier, prioritaire)** — décision validée : outil local
+avant de chercher les transcriptions communautaires. Besoin : charger un document OCR (results.json
+Surya par blocs + image par page), afficher l'image de la page à côté du texte de chaque bloc, éditer
+bloc par bloc, sauvegarder le texte corrigé en JSON par document avec statut de relecture, et servir de
+source aux générateurs de contenu (comme gen_dua_content.py). Emplacement naturel : outil local dans
+data/telegram-baye/ (hors git) ou petit serveur FastAPI à la manière de services/search ; les blocs
+Surya portent polygon/reading_order/confidence — les crops par bloc se déduisent des polygones.
+Questions ouvertes au démarrage : correction ligne par ligne vs bloc par bloc ; gestion de la segmentation
+en passages dès l'interface ; vocabulaire de statuts (brouillon OCR / relu image / validé Jamah).
+
 Règles éditoriales corpus : texte OCR jamais publié brut comme référence ; le brouillon peut être indexé pour
 la recherche (les vecteurs tolèrent le bruit) mais l'affichage exige la correction ; provenance traçable par
 document (source Telegram, date, sha256, statut droits, statut relecture).
