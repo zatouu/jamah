@@ -117,6 +117,16 @@ Setup OCR (à refaire si le venv est recréé) :
   (le modèle GGUF se télécharge tout seul au premier run ; sortie results.json par blocs avec reading_order,
   labels SectionHeader/Text/ListGroup…, HTML + confiance).
 
+**Pilote déployé (17/12/2026)** : le Duʿāʾ khatm al-Qurʾān est le premier document mené jusqu'en
+production (`/bibliotheque/ouvrages/dua-khatm-al-quran`) — OCR Surya des 2 pages, correction intégrale
+par relecture sur image haute résolution, segmentation en passages, translittération (simple-latin-v1
+directement sur le texte vocalisé source, sans Ichkil) et traduction française automatique marquée non
+relue. Les notices éditoriales de la liseuse sont personnalisables par ouvrage (`notices` dans works.ts :
+index/passage/translator, par langue). Régénération des JSON : `py data/telegram-baye/gen_dua_content.py`.
+Production : le vrai domaine est **sayroulabad.com** (les anciennes URL sslip.io redirigent) ; la VM de
+déploiement (secrets VM_HOST/VM_USER) n'est PAS la VM itvision 52.47.120.35 accessible par ~/.ssh/utils.pem —
+cette dernière n'héberge aucun conteneur jamah.
+
 Règles éditoriales corpus : texte OCR jamais publié brut comme référence ; le brouillon peut être indexé pour
 la recherche (les vecteurs tolèrent le bruit) mais l'affichage exige la correction ; provenance traçable par
 document (source Telegram, date, sha256, statut droits, statut relecture).
