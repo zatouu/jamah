@@ -82,6 +82,45 @@ repli proportionnel : 1 — 37:130.
   + Tesseract ara ligne par ligne (arabe, l'embarqué PDF est inutilisable) → fusion page par page → POST /v1/documents.
   Le manifest (`out/manifest.json`) documente qualité et validation de chaque corpus traité.
 
+## Corpus Telegram Baye (`data/telegram-baye/`, hors git) — 17/12/2026
+
+Livres et documents récupérés d'un canal Telegram, en cours d'ingestion. `inbox/` = PDF sources immuables
+(ne pas renommer), `out/inventory.json` = registre sha256/profil/stratégie par document. Validations de la
+Jamah obtenues pour diffusion ; décision validée : traduction automatique fr↔ar en couche optionnelle avec
+mention « automatique », remplaçable par correction humaine.
+
+**Stratégie par profil** (mesurée sur les documents réels) :
+
+- numérique français → extraction native directe, pas d'OCR ;
+- numérique arabe vocalisé propre → OCR Surya (~97-98 %) + correction légère ;
+- scan orné vocalisé coloré (rihlas, Sayr al-Qalb) → Surya en brouillon (~80-90 %) + correction humaine,
+  ou transcription numérique communautaire quand elle existe (la Rihla Kunâkiriya circule déjà tapée) ;
+- classiques de la bibliothèque arabe (Nawawi, Bûsîrî…) → **ne jamais OCRer** : sourcer le texte numérique
+  vérifié de Shamela (ex. شرح النووي على مسلم = shamela.ws book/1711, même édition que le scan reçu) ;
+- édition commerciale scannée → pas de republication du scan (droits), texte numérique seulement si compatible.
+- Piège : `HAMZIYA-1.pdf` = la Hamziyya **d'al-Bûsîrî** (éd. alalbait.ps), PAS de Cheikh Ibrâhîm Niass.
+
+**OCR — décision technique** : Tesseract ne sait pas lire l'arabe vocalisé (~30-50 %, inutilisable) ; correct
+uniquement sur prose moderne non vocalisée (~95 %). Kraken + modèles OpenITI/Mellon : insuffisant sur vocalisé
+(et les modèles OpenITI ignorent volontairement la vocalisation — acceptable pour recherche, pas pour ces textes).
+**Choisi : Surya 2.5** (VLM local via llama.cpp, GGUF ~1,4 Go, gratuit, hors ligne ; ~3-9 min/page sur CPU —
+traitement par lots nocturne). Qualité mesurée : 97-98 % sur vocalisé numérique propre, erreurs surtout
+systématiques (ج/ح, points, ؤ/و) donc post-correction par dictionnaire envisageable.
+
+Setup OCR (à refaire si le venv est recréé) :
+- venv `data/telegram-baye/ocr-venv` : `pip install kraken surya-ocr psutil` ;
+- binaire llama.cpp `data/telegram-baye/llama-bin/llama-server.exe` (release win-cpu-x64 de ggml-org/llama.cpp) ;
+- modèles OpenITI dans `data/telegram-baye/models/` (mellon_print_*.mlmodel, usage marginal) ;
+- **patch Windows obligatoire** dans `ocr-venv/.../surya/inference/backends/spawn.py` : `os.WNOHANG` n'existe
+  pas sous Windows — remplacer `_server_is_alive` par un test `psutil.pid_exists` (déjà patché en local) ;
+- lancement : `PYTHONUTF8=1 LLAMA_CPP_BINARY=<chemin>\llama-server.exe ocr-venv/Scripts/surya_ocr.exe <image|dossier> --output_dir <out>`
+  (le modèle GGUF se télécharge tout seul au premier run ; sortie results.json par blocs avec reading_order,
+  labels SectionHeader/Text/ListGroup…, HTML + confiance).
+
+Règles éditoriales corpus : texte OCR jamais publié brut comme référence ; le brouillon peut être indexé pour
+la recherche (les vecteurs tolèrent le bruit) mais l'affichage exige la correction ; provenance traçable par
+document (source Telegram, date, sha256, statut droits, statut relecture).
+
 ## Vocabulaire coranique (dans /memorisation)
 
 - Lecture par juz : `src/content/quran/juz.json` (30 ajza, régénéré par `node apps/web/scripts/build-juz.mjs`,
