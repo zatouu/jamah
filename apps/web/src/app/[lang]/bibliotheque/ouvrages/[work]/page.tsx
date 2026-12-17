@@ -87,13 +87,13 @@ export default async function WorkIndexPage({ params }: Params) {
         <p lang="ar" dir="rtl" className="font-display text-3xl text-forest-900 md:text-4xl">{meta.workAr}</p>
         <h1 className="mt-2 font-serif text-2xl font-semibold text-ink">{meta.work} — extraits</h1>
         <p className="mt-2 text-sm text-muted">
-          {l.by} {meta.author} · {l.translator} {meta.translator} · {digits(lang, meta.pages)} {l.pages}
+          {l.by} {meta.author} · {w.notices?.translator?.[lang as 'fr'] ?? l.translator} {meta.translator} · {digits(lang, meta.pages)} {l.pages}
         </p>
       </header>
 
       <div className="mt-6 rounded-panel border border-ochre/40 bg-ochre-soft/40 p-4">
         <p className="text-sm font-medium text-ink">{l.noticeTitle}</p>
-        <p className="mt-1 text-sm leading-relaxed text-ink/80">{l.notice}</p>
+        <p className="mt-1 text-sm leading-relaxed text-ink/80">{w.notices?.index?.[lang as 'fr'] ?? l.notice}</p>
       </div>
 
       <WorkIndexExtras work={work} workUrl={workUrl} total={meta.pages} lang={lang} labels={l} />

@@ -1,0 +1,26 @@
+{
+ "meta": {
+  "work": "Duʿāʾ khatm al-Qurʾān",
+  "workAr": "دعاء ختم القرآن",
+  "author": "Cheikh Ibrâhîm Niass",
+  "translator": "automatique (non relue)",
+  "pages": 2,
+  "sections": [
+   "Duʿāʾ khatm al-Qurʾān"
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "section": "Duʿāʾ khatm al-Qurʾān",
+   "chars": 3247,
+   "hasAr": true
+  },
+  {
+   "page": 2,
+   "section": "Duʿāʾ khatm al-Qurʾān",
+   "chars": 3884,
+   "hasAr": true
+  }
+ ]
+}
