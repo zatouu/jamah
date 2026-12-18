@@ -132,15 +132,26 @@ passage — pour que l'intercalage arabe/translittération/traduction reste lisi
 du Du'a pilote, ex. la chaîne rabbana, sont la limite à ne plus dépasser ; re-segmenter le Du'a à
 l'occasion). Viser 2-5 lignes ou une unité de sens complète.
 
-**Interface de correction assistée (prochain chantier, prioritaire)** — décision validée : outil local
-avant de chercher les transcriptions communautaires. Besoin : charger un document OCR (results.json
-Surya par blocs + image par page), afficher l'image de la page à côté du texte de chaque bloc, éditer
-bloc par bloc, sauvegarder le texte corrigé en JSON par document avec statut de relecture, et servir de
-source aux générateurs de contenu (comme gen_dua_content.py). Emplacement naturel : outil local dans
-data/telegram-baye/ (hors git) ou petit serveur FastAPI à la manière de services/search ; les blocs
-Surya portent polygon/reading_order/confidence — les crops par bloc se déduisent des polygones.
-Questions ouvertes au démarrage : correction ligne par ligne vs bloc par bloc ; gestion de la segmentation
-en passages dès l'interface ; vocabulaire de statuts (brouillon OCR / relu image / validé Jamah).
+**Interface de correction assistée — construite (18/12/2026)** : `data/telegram-baye/correction-studio.py`
+(stdlib seul, hors git). Trois commandes :
+- `py correction-studio.py prepare <docid> <results.json> [...]` : crée `out/correction/<docid>/workfile.json`
+  (pages, blocs avec bbox/label/confiance, brouillon). Refuse d'écraser un workfile existant (protection
+  des corrections). Les images sont retrouvées automatiquement dans `out/` par nom de clé Surya.
+- `py correction-studio.py serve [port]` (8730) : édition dans le navigateur, multi-documents.
+  Chaque bloc affiche son **crop d'image purement CSS** (pourcentages déduits du bbox Surya — aucun
+  traitement d'image, pas besoin de PIL) ; clic sur le crop = zoom ×2 (transform, la source haute
+  résolution reste nette). Statuts : brouillon / doute / relu — la validation Jamah reste externe
+  (`validated` posé hors outil, conservé). Cases par bloc : « nouveau passage », « exclure » (hors-texte ;
+  PageHeader/PageFooter pré-cochés). Ctrl+S ou « enregistrer » ; « enregistrer → page N+1 » enchaîne
+  les pages. Avertissement avant de quitter avec des modifications non enregistrées.
+- `py correction-studio.py export <docid>` : `export.json` = passages par page + stats + drapeau `ready`
+  (faux tant qu'il reste des brouillons/doutes). Segmentation : bloc « nouveau passage » OU ligne vide
+  dans le texte. Les blocs vides de `corrected` exportent le brouillon OCR. C'est la source des
+  générateurs de contenu (successeurs de gen_dua_content.py) ; la traduction reste hors du studio.
+Pièges : tester les POST arabes avec curl sous git-bash mangle l'UTF-8 (artefact terminal, le serveur
+est correct) — tester en Python. Entités HTML Surya (`&lt;`) décodées au prepare.
+Premier document préparé : **douawazifa** (2 pages, 9 blocs — erreurs systématiques ث/ت, ج/ح, hamza
+visibles, correction à faire).
 
 Règles éditoriales corpus : texte OCR jamais publié brut comme référence ; le brouillon peut être indexé pour
 la recherche (les vecteurs tolèrent le bruit) mais l'affichage exige la correction ; provenance traçable par
