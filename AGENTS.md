@@ -149,9 +149,20 @@ l'occasion). Viser 2-5 lignes ou une unité de sens complète.
   dans le texte. Les blocs vides de `corrected` exportent le brouillon OCR. C'est la source des
   générateurs de contenu (successeurs de gen_dua_content.py) ; la traduction reste hors du studio.
 Pièges : tester les POST arabes avec curl sous git-bash mangle l'UTF-8 (artefact terminal, le serveur
-est correct) — tester en Python. Entités HTML Surya (`&lt;`) décodées au prepare.
-Premier document préparé : **douawazifa** (2 pages, 9 blocs — erreurs systématiques ث/ت, ج/ح, hamza
-visibles, correction à faire).
+est correct) — tester en Python. Entités HTML Surya (`&lt;`) décodées au prepare. Un POST partiel
+(envoyé sans les cases cochées) décoche les cases absentes du formulaire — ne jamais tester un POST
+de sauvegarde sur un vrai document sans repasser derrière (le script de correction doit fixer
+`newPassage` explicitement).
+
+**Chaîne complète validée (18/12/2026)** : le Duʿāʾ al-waẓīfa est le deuxième document mené jusqu'à la
+liseuse (`/bibliotheque/ouvrages/dua-al-wazifa`) — et le premier passé par le studio. Chaîne :
+OCR Surya → prepare → **première passe de correction machine par relecture des images** (remplit
+`corrected`, statuts laissés à `draft` : le studio suit alors la validation HUMAINE, qui passe chaque
+bloc à « relu » ; le statut « doute » signale les points précis à vérifier — ex. désinences de rimes)
+→ export → `gen_wazifa_content.py` (lit export.json, table FR alignée sur la segmentation — le script
+refuse si le nombre de passages a changé) → JSON dans `apps/web/src/content/dua-al-wazifa/` → registre
+works.ts. Convention de transcription : fidèle à l'imprimé, pas de correction grammaticale ; ponctuation
+légère de l'imprimé non reprise (comme le Du'a pilote) ; vers séparés par ۞ comme le pilote.
 
 Règles éditoriales corpus : texte OCR jamais publié brut comme référence ; le brouillon peut être indexé pour
 la recherche (les vecteurs tolèrent le bruit) mais l'affichage exige la correction ; provenance traçable par
@@ -356,8 +367,8 @@ Ousmane Mbow (Word d'origine + droits), choix des vidéos publiables.
 ## Liseuse d'ouvrages (15/12/2026)
 
 - Registre `apps/web/src/content/works.ts` — un ouvrage = slug + meta + loadIndex/loadPage. Routes dynamiques
-  `/bibliotheque/ouvrages` (catalogue), `/[work]` (accueil ouvrage), `/[work]/[page]` (lecture). Jawahir est
-  la seule entrée ; tout futur texte structuré rejoint le registre (même contrat).
+  `/bibliotheque/ouvrages` (catalogue), `/[work]` (accueil ouvrage), `/[work]/[page]` (lecture). Trois entrées :
+  Jawahir, Du'a khatm al-Qur'an, Du'a al-wazifa ; tout futur texte structuré rejoint le registre (même contrat).
 - `src/components/work-reader.tsx` : sommaire latéral persistant desktop / tiroir mobile, barre de progression,
   marque-page par page. `work-index-client.tsx` : reprise + marque-pages sur l'accueil de l'ouvrage.
 - `src/lib/works/progress.ts` : position auto, marque-pages, pages vues — localStorage `jamah-work-reading:<slug>`,

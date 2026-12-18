@@ -1,0 +1,26 @@
+{
+ "meta": {
+  "work": "Duʿāʾ al-waẓīfa",
+  "workAr": "دعاء الوظيفة",
+  "author": "Cheikh Ibrâhîm Niass",
+  "translator": "automatique (non relue)",
+  "pages": 2,
+  "sections": [
+   "Duʿāʾ al-waẓīfa"
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "section": "Duʿāʾ al-waẓīfa",
+   "chars": 2204,
+   "hasAr": true
+  },
+  {
+   "page": 2,
+   "section": "Duʿāʾ al-waẓīfa",
+   "chars": 1182,
+   "hasAr": true
+  }
+ ]
+}
