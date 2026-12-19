@@ -91,8 +91,11 @@ mention « automatique », remplaçable par correction humaine.
 
 **Ingestion de l'export du canal (18/12/2026)** : le canal « Bibliothèque Cheikh Ibrahim Niass Baye » a été
 exporté dans `C:\Users\ASUS\Downloads\Telegram Desktop\ChatExport_2026-12-19` (files/ + result.json).
-**L'export est tronqué** (result.json s'arrête au message 205, déc. 2022) — re-export complet à faire pour
-la suite du canal et les légendes manquantes. `py data/telegram-baye/ingest_export.py` (`--report` = analyse
+**Export complet depuis le 19/12** (dossier `ChatExport_2026-12-19 (1)` : result.json valide, 298 messages,
+2021-10 → 2026-05, id 305) — l'ancien dossier était tronqué au message 205. Les métadonnées messages
+(légendes, dates) sont exploitables pour enrichir la provenance. `suite/` est aussi scanné ; 2 fichiers
+non-PDF en attente (FAHAZI(HI) SALAMOUN.doc, Lumiere-sur-la-Tijaniyya.docx). Trilogie Jawahir ar-Rasa'il
+complète et saine (vol. 1-2-3 = 79+95+161p). `py data/telegram-baye/ingest_export.py` (`--report` = analyse
 sans rien copier) : scanne export + PDFs racine, sha256 caché dans `out/hash-cache.json`, copie canonique
 vers inbox/, met à jour inventory.json — **idempotent**, clé = sha256 (anciennes entrées au hash tronqué
 16 hex : correspondance par préfixe, complétées au passage). État après ingestion : **181 documents** dont
