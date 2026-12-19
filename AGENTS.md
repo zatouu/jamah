@@ -191,6 +191,15 @@ Règles éditoriales corpus : texte OCR jamais publié brut comme référence ; 
 la recherche (les vecteurs tolèrent le bruit) mais l'affichage exige la correction ; provenance traçable par
 document (source Telegram, date, sha256, statut droits, statut relecture).
 
+**Queue OCR Surya (19/12)** : `ocr_chain_watcher.py` (arrière-plan) attend la fin du lot benabdallah puis
+enchaîne automatiquement : ruh-adab (8p) → diwan1 (= Taisirul Wusuli.pdf, le Diwaan 1 digital étant tronqué)
+→ diwan2..9 (numériques vocalisés, couche texte éclatée inutilisable) → jamiou1..6 (versions canoniques —
+couche texte corrompue type "mbeugél"). Images 300 dpi dans out/<nom>-img, résultats dans out/<nom>-ocr,
+tout est idempotent. ~450 pages à OCRer après benabdallah ≈ **plusieurs jours de calcul CPU** — normal.
+Les Diwans sont la priorité utilisateur (œuvres majeures) ; DAWAWINOU SITTI 1-2 (fr, extraction-native)
+permettront l'appariement bilingue des diwans 1-2 sans traduction machine. Étape suivante post-OCR :
+segmentation POÉTIQUE (vers, pas prose) — le pipeline digital actuel est prose-only.
+
 **Ruh al-Adab — découverte (19/12)** : c'est une **qasida** (~80 vers), pas de la prose. « Rouhoul Adab
 VF.pdf » (corpus) = traduction française communautaire. Original arabe : scan archive.org/details/ndrame
 (éd. sénégalaise, 8p) récupéré dans inbox/ruh-al-adab-archive.pdf, rendu dans out/ruh-adab-img — à OCRer
