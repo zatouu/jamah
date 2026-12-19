@@ -43,6 +43,8 @@ export type WorkNotices = {
 export type WorkDef = {
   slug: string
   meta: WorkMeta
+  // false = masque du site (catalogue et lecture) — contenu conserve, republier en repassant a true
+  published?: boolean
   notices?: WorkNotices
   loadIndex: () => Promise<{ meta: WorkMeta; pages: WorkIndexEntry[] }>
   loadPage: (n: number) => Promise<WorkPage | null>
@@ -217,5 +219,9 @@ export const works: Record<string, WorkDef> = {
 }
 
 export function getWork(slug: string): WorkDef | null {
-  return works[slug] ?? null
+  const w = works[slug] ?? null
+  if (!w || w.published === false) return null
+  return w
 }
+
+export const isWorkVisible = (w: WorkDef): boolean => w.published !== false

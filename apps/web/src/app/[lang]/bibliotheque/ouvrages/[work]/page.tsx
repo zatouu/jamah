@@ -9,7 +9,7 @@ import { WorkIndexExtras, type WorkIndexLabels } from '@/components/work-index-c
 type Params = { params: Promise<{ lang: string; work: string }> }
 
 export function generateStaticParams() {
-  return Object.keys(works).flatMap((work) => [{ lang: 'fr', work }, { lang: 'ar', work }, { lang: 'en', work }])
+  return Object.keys(works).filter((k) => works[k].published !== false).flatMap((work) => [{ lang: 'fr', work }, { lang: 'ar', work }, { lang: 'en', work }])
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

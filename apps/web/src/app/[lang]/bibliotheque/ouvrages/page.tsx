@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { localePath } from '@/lib/paths'
-import { works } from '@/content/works'
+import { isWorkVisible, works } from '@/content/works'
 
 type Params = { params: Promise<{ lang: string }> }
 
@@ -65,7 +65,7 @@ export default async function OuvragesCatalogPage({ params }: Params) {
       </header>
 
       <ol className="mt-8 space-y-4">
-        {Object.values(works).map((w) => (
+        {Object.values(works).filter(isWorkVisible).map((w) => (
           <li key={w.slug}>
             <Link
               href={localePath(lang as 'fr', `bibliotheque/ouvrages/${w.slug}`)}
