@@ -191,6 +191,15 @@ Règles éditoriales corpus : texte OCR jamais publié brut comme référence ; 
 la recherche (les vecteurs tolèrent le bruit) mais l'affichage exige la correction ; provenance traçable par
 document (source Telegram, date, sha256, statut droits, statut relecture).
 
+**Chantier Jawahir al-Ma'ani trad. Benabdallah (155p, en cours)** : extraits traduits par le Pr.
+Benabdallah — mention explicite : Cheikh Ibrâhîm Niass a fourni le manuscrit collationné. Extraction native :
+français PARFAIT mais **arabe embarqué corrompu** (glyphes mal mappés, inutilisable). Solution validée par
+test : **OCR Surya des pages** (lit l'arabe correctement) + extraction native pour le français, alignement à
+écrire. Lot nocturne : `py data/telegram-baye/ocr_batch.py out/benabdallah-img out/benabdallah-ocr` (rendu
+300 dpi dans benabdallah-img, idempotent — **le relancer jusqu'à 155 ok** car lancé pendant le rendu).
+Sortie : un sous-dossier par page avec results.json (blocks+html). Étape suivante : script d'alignement
+fr natif / ar OCR par positions de blocs → translations.json pré-rempli → gen liseuse.
+
 **Pipeline documents numériques natifs (19/12/2026)** : `data/telegram-baye/digital_pipeline.py` —
 `extract <docid> <pdf> [en-têtes à retirer]` (pdftotext page par page, flux aplati car les PDF communautaires
 justifiés cassent les lignes, segmentation aux fins de phrases ~350 car max) → `skeleton` (translations.json
