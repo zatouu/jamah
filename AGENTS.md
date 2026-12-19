@@ -89,6 +89,19 @@ Livres et documents récupérés d'un canal Telegram, en cours d'ingestion. `inb
 Jamah obtenues pour diffusion ; décision validée : traduction automatique fr↔ar en couche optionnelle avec
 mention « automatique », remplaçable par correction humaine.
 
+**Ingestion de l'export du canal (18/12/2026)** : le canal « Bibliothèque Cheikh Ibrahim Niass Baye » a été
+exporté dans `C:\Users\ASUS\Downloads\Telegram Desktop\ChatExport_2026-12-19` (files/ + result.json).
+**L'export est tronqué** (result.json s'arrête au message 205, déc. 2022) — re-export complet à faire pour
+la suite du canal et les légendes manquantes. `py data/telegram-baye/ingest_export.py` (`--report` = analyse
+sans rien copier) : scanne export + PDFs racine, sha256 caché dans `out/hash-cache.json`, copie canonique
+vers inbox/, met à jour inventory.json — **idempotent**, clé = sha256 (anciennes entrées au hash tronqué
+16 hex : correspondance par préfixe, complétées au passage). État après ingestion : **181 documents** dont
+57 groupes de doublons exacts fusionnés. Variantes comparées visuellement — `superseded_by` dans inventory
+(non destructif) : chants_du_zikr → garder **(2)** (couverture en plus) ; Jamiou 1/2/4 et SALWATU SHUJUNI
+→ garder la version sans « (1) » (même scan, meilleure couche texte). Rapport : `out/ingest-report.json`.
+Reste à faire : profiler les ~170 nouveaux documents (numérique vs scan, vocalisation, langue) et leur
+assigner une stratégie.
+
 **Stratégie par profil** (mesurée sur les documents réels) :
 
 - numérique français → extraction native directe, pas d'OCR ;
