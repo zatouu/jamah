@@ -99,8 +99,15 @@ vers inbox/, met à jour inventory.json — **idempotent**, clé = sha256 (ancie
 57 groupes de doublons exacts fusionnés. Variantes comparées visuellement — `superseded_by` dans inventory
 (non destructif) : chants_du_zikr → garder **(2)** (couverture en plus) ; Jamiou 1/2/4 et SALWATU SHUJUNI
 → garder la version sans « (1) » (même scan, meilleure couche texte). Rapport : `out/ingest-report.json`.
-Reste à faire : profiler les ~170 nouveaux documents (numérique vs scan, vocalisation, langue) et leur
-assigner une stratégie.
+**Profilage fait (18/12/2026)** : `py data/telegram-baye/profile_inventory.py` [--force/--limit] —
+pdfinfo + pdftotext sur échantillon + détection grandes images (pypdf) ; idempotent, n'écrase jamais les
+11 fiches manuelles (profile str). Chaque document reçoit profile{profil,pages,chars_par_page,scan_ratio,
+vocalisation} + strategy mécanique. Bilan : 73 scans sans texte (~11 130 pages à OCRer — gros chantier
+Surya nocturne), 29 numériques français (extraction directe), 26-27 mixtes, 21 scans avec couche texte à
+évaluer, 11 numériques arabes vocalisés (Surya + correction légère), 6 arabes non vocalisés.
+**2 téléchargements Telegram tronqués** (pas de EOF) : Diwaan 1 Tayssiroul woussoul et جواهر الرسائل 2 —
+à re-télécharger lors du re-export complet du canal. Corpus utile déjà riche : Jawahir al-Maani en 2
+versions (éd. Skiredj 557p + autre 961p), Jawahir ar-Rasa'il vol 1, Diwans, etc.
 
 **Stratégie par profil** (mesurée sur les documents réels) :
 
