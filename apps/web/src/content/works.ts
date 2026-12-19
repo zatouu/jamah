@@ -56,7 +56,7 @@ export const works: Record<string, WorkDef> = {
       workAr: 'جواهر المعاني',
       author: 'Sidi Ali Harazem Berrada',
       translator: 'Abdelaziz Benabdellah',
-      pages: 155,
+      pages: 97,
       sections: [],
     },
     loadIndex: async () => (await import('@/content/jawahir/index.json')).default as never,
@@ -135,6 +135,37 @@ export const works: Record<string, WorkDef> = {
     loadPage: async (n) => {
       try {
         return (await import(`@/content/dua-al-wazifa/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
+  'jawahir-al-maani-extraits': {
+    slug: 'jawahir-al-maani-extraits',
+    meta: {
+      work: 'Jawâhir al-Maʿânî — extraits',
+      workAr: 'جواهر المعاني',
+      author: 'Sidi Ali Harazem Berrada, trad. Pr. Abdelaziz Benabdallah',
+      translator: 'Pr. Abdelaziz Benabdallah (OCR en cours de relecture)',
+      pages: 155,
+      sections: ['Prélude'],
+    },
+    notices: {
+      index: {
+        fr: 'Extraits des Jawahir al-Maʿânî dans la traduction du Pr. Abdelaziz Benabdallah — édition établie sur le manuscrit collationné par Cheikh Ibrâhîm Niass. Texte issu de reconnaissance optique en cours de relecture : l’appariement arabe/français suit la mise en page et reste à valider.',
+        ar: 'مقتطفات من جواهر المعاني بترجمة الأستاذ عبد العزيز بن عبد الله — طبعة اعتمدت مخطوطاً قابله الشيخ إبراهيم نياس. النص مستخرج ضوئياً وقيد المراجعة: مطابقة العربية بالفرنسية تتبع تخطيط الصفحة وتحتاج إلى اعتماد.',
+        en: 'Extracts from Jawahir al-Maʿânî in Pr. Abdelaziz Benabdallah’s translation — edition based on the manuscript collated by Cheikh Ibrâhîm Niass. Machine-read text under review: the Arabic/French pairing follows the page layout and awaits validation.',
+      },
+      passage: {
+        fr: 'OCR bilingue en cours de relecture · appariement arabe/français par mise en page, à valider · translittération automatique',
+        ar: 'نص مستخرج ضوئياً قيد المراجعة · المطابقة حسب تخطيط الصفحة تحتاج اعتماداً · التحويل الصوتي آلي',
+        en: 'Bilingual OCR under review · layout-based pairing to validate · automatic transliteration',
+      },
+    },
+    loadIndex: async () => (await import('@/content/jawahir-al-maani-extraits/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/jawahir-al-maani-extraits/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
       } catch {
         return null
       }

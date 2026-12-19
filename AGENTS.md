@@ -197,8 +197,16 @@ français PARFAIT mais **arabe embarqué corrompu** (glyphes mal mappés, inutil
 test : **OCR Surya des pages** (lit l'arabe correctement) + extraction native pour le français, alignement à
 écrire. Lot nocturne : `py data/telegram-baye/ocr_batch.py out/benabdallah-img out/benabdallah-ocr` (rendu
 300 dpi dans benabdallah-img, idempotent — **le relancer jusqu'à 155 ok** car lancé pendant le rendu).
-Sortie : un sous-dossier par page avec results.json (blocks+html). Étape suivante : script d'alignement
-fr natif / ar OCR par positions de blocs → translations.json pré-rempli → gen liseuse.
+Sortie : un sous-dossier par page avec results.json (blocks+html).
+
+**Pipeline retenu et publié (19/12) — source unique Surya, pas d'alignement fr natif nécessaire** : Surya
+lit aussi bien le français que l'arabe, et l'ordre de lecture alterne naturellement citation arabe →
+traduction française : le document s'auto-traduit, aucune traduction machine requise. `gen_benabdallah.py`
+[--pages=A-B] : blocs triés par reading_order (PageFooter exclus), classement AR/FR par bloc, appariement
+par groupes consécutifs — les SectionHeader ne cassent PAS les paires (titres bilingues intercalés).
+**Liseuse patchée : les passages monolingues (fr ou ar seul) s'affichent** (pages 30+ : longs paragraphes
+français sans citation). Regénérer avec `--pages=1-155` quand l'OCR sera complet puis porter meta.pages de
+works.ts à 155. Publié en intermédiaire : 97 pages, ~292 passages, notices « OCR en cours de relecture ».
 
 **Pipeline documents numériques natifs (19/12/2026)** : `data/telegram-baye/digital_pipeline.py` —
 `extract <docid> <pdf> [en-têtes à retirer]` (pdftotext page par page, flux aplati car les PDF communautaires

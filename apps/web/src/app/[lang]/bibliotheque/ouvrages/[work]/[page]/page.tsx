@@ -70,7 +70,7 @@ export default async function WorkPageView({ params }: Params) {
   const index = await w.loadIndex()
 
   const workUrl = localePath(lang as 'fr', `bibliotheque/ouvrages/${work}`)
-  const passages = data.passages?.filter((passage) => passage.ar && passage.fr)
+  const passages = data.passages?.filter((passage) => passage.ar || passage.fr)
 
   return (
     <WorkReaderShell
@@ -93,19 +93,23 @@ export default async function WorkPageView({ params }: Params) {
         <div className="mt-8">
           {passages.map((passage, index) => (
             <div className="passage-pair" key={index}>
-              <section data-text="ar" aria-label={l.arabic}>
-                <p lang="ar" dir="rtl" className="text-justify font-display text-[1.35rem] leading-[2.2] text-ink">
-                  {passage.ar}
-                </p>
-              </section>
+              {passage.ar && (
+                <section data-text="ar" aria-label={l.arabic}>
+                  <p lang="ar" dir="rtl" className="text-justify font-display text-[1.35rem] leading-[2.2] text-ink">
+                    {passage.ar}
+                  </p>
+                </section>
+              )}
               {passage.tr && (
                 <section data-text="tr" lang="ar-Latn" dir="ltr" aria-label={l.transliteration}>
                   <p>{passage.tr}</p>
                 </section>
               )}
-              <section data-text="fr" lang="fr" dir="ltr" aria-label={l.french}>
-                <p className="text-[1.05rem] leading-[1.9] text-ink/90">{passage.fr}</p>
-              </section>
+              {passage.fr && (
+                <section data-text="fr" lang="fr" dir="ltr" aria-label={l.french}>
+                  <p className="text-[1.05rem] leading-[1.9] text-ink/90">{passage.fr}</p>
+                </section>
+              )}
             </div>
           ))}
           <p data-text="ar" className="mt-5 flex items-center gap-1.5 text-xs text-ochre">
