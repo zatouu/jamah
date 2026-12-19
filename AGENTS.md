@@ -191,6 +191,13 @@ Règles éditoriales corpus : texte OCR jamais publié brut comme référence ; 
 la recherche (les vecteurs tolèrent le bruit) mais l'affichage exige la correction ; provenance traçable par
 document (source Telegram, date, sha256, statut droits, statut relecture).
 
+**Ruh al-Adab — découverte (19/12)** : c'est une **qasida** (~80 vers), pas de la prose. « Rouhoul Adab
+VF.pdf » (corpus) = traduction française communautaire. Original arabe : scan archive.org/details/ndrame
+(éd. sénégalaise, 8p) récupéré dans inbox/ruh-al-adab-archive.pdf, rendu dans out/ruh-adab-img — à OCRer
+avec Surya (le djvu.txt d'archive est du mauvais OCR, inutilisable ; dudal.org a le texte tapé mais non
+scrappable, dans leur app mobile). Publication idéale : arabe original OCRé + traduction fr du corpus —
+pas de traduction machine. Provenance enrichie : inventory.telegram{msg,date,caption} pour les 184 docs.
+
 **Triage Shamela des scans (19/12)** : les 15 vol. de صحيح مسلم بشرح النووي (Shamela book/1711), les
 4 tomes fr de Bukhari (déjà sur le site), les ajza' coraniques (Coran déjà numérique), Hayat al-Hayawan,
 Risala/al-Akhdari/tajwid Hussary (numériques existants) = **NE PAS OCR — ~7 959 pages évitées** ; restent
