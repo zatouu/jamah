@@ -171,6 +171,37 @@ export const works: Record<string, WorkDef> = {
       }
     },
   },
+  'baye-afrique': {
+    slug: 'baye-afrique',
+    meta: {
+      work: 'L’Afrique aux Africains',
+      workAr: 'إفريقيا للأفريقيين',
+      author: 'Cheikh Ibrâhîm Niass',
+      translator: 'automatique (non relue)',
+      pages: 4,
+      sections: ['L’Afrique aux Africains'],
+    },
+    notices: {
+      index: {
+        fr: 'La lettre ouverte de Cheikh Ibrâhîm Niass à Mgr Lefebvre (1959), dans une version française diffusée par la communauté. La traduction arabe de la couche de lecture est automatique et non relue — le texte arabe original de la lettre sera publié séparément.',
+        ar: 'الرسالة المفتوحة للشيخ إبراهيم نياس إلى المونسنيور لوفيفر (1959) في صياغة فرنسية نشرتها الجماعة. الترجمة العربية لطبقة القراءة آلية غير مراجعة — وستُنشر العربية الأصلية للرسالة منفصلة.',
+        en: 'Cheikh Ibrâhîm Niass’s open letter to Bishop Lefebvre (1959), in a French version circulated by the community. The Arabic reading layer is automatic and unreviewed — the letter’s original Arabic will be published separately.',
+      },
+      passage: {
+        fr: 'Texte français source (extraction native) · traduction arabe automatique non relue',
+        ar: 'النص الفرنسي الأصلي · الترجمة العربية آلية غير مراجعة',
+        en: 'French source text (native extraction) · automatic unreviewed Arabic translation',
+      },
+    },
+    loadIndex: async () => (await import('@/content/baye-afrique/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/baye-afrique/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
   'laylatoul-katmiya': {
     slug: 'laylatoul-katmiya',
     meta: {

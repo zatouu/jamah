@@ -1,0 +1,38 @@
+{
+ "meta": {
+  "work": "L'Afrique aux Africains",
+  "workAr": "إفريقيا للأفريقيين",
+  "author": "Cheikh Ibrâhîm Niass",
+  "translator": "automatique (non relue)",
+  "pages": 4,
+  "sections": [
+   "L'Afrique aux Africains"
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "section": "L'Afrique aux Africains",
+   "chars": 3438,
+   "hasAr": true
+  },
+  {
+   "page": 2,
+   "section": "L'Afrique aux Africains",
+   "chars": 3531,
+   "hasAr": true
+  },
+  {
+   "page": 3,
+   "section": "L'Afrique aux Africains",
+   "chars": 2964,
+   "hasAr": true
+  },
+  {
+   "page": 4,
+   "section": "L'Afrique aux Africains",
+   "chars": 998,
+   "hasAr": true
+  }
+ ]
+}
