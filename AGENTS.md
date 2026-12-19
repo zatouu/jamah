@@ -191,6 +191,15 @@ Règles éditoriales corpus : texte OCR jamais publié brut comme référence ; 
 la recherche (les vecteurs tolèrent le bruit) mais l'affichage exige la correction ; provenance traçable par
 document (source Telegram, date, sha256, statut droits, statut relecture).
 
+**Triage Shamela des scans (19/12)** : les 15 vol. de صحيح مسلم بشرح النووي (Shamela book/1711), les
+4 tomes fr de Bukhari (déjà sur le site), les ajza' coraniques (Coran déjà numérique), Hayat al-Hayawan,
+Risala/al-Akhdari/tajwid Hussary (numériques existants) = **NE PAS OCR — ~7 959 pages évitées** ; restent
+~2 175 pages à OCRer, toutes à forte valeur propre à la voie (Diwans, Rihlat, مجموع رحلات الشيخ 172p,
+في رياض التفسير 378p, إفريقيا للإفريقيين…). À vérifier avant OCR : diwan ar-Riyahi, kashf-ul-hijab.
+Variante à trancher : آفاق الشعر existe en 2 copies (424p vs 393p).
+FAHAZI(HI) SALAMOUN.doc : OLE2 binaire, Word COM échoue (Open null) — conversion manuelle à demander.
+Lumiere-sur-la-Tijaniyya.docx extrait (284 paragraphes) → out/lumiere-sur-la-tijaniyya.txt.
+
 **Chantier Jawahir al-Ma'ani trad. Benabdallah (155p, en cours)** : extraits traduits par le Pr.
 Benabdallah — mention explicite : Cheikh Ibrâhîm Niass a fourni le manuscrit collationné. Extraction native :
 français PARFAIT mais **arabe embarqué corrompu** (glyphes mal mappés, inutilisable). Solution validée par
