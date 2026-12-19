@@ -140,6 +140,37 @@ export const works: Record<string, WorkDef> = {
       }
     },
   },
+  'laylatoul-katmiya': {
+    slug: 'laylatoul-katmiya',
+    meta: {
+      work: 'Laylatoul Katmiya',
+      workAr: 'ليلة الكتمية',
+      author: 'famille de Thierno Hassane Dème',
+      translator: 'automatique (non relue)',
+      pages: 5,
+      sections: ['Laylatoul Katmiya'],
+    },
+    notices: {
+      index: {
+        fr: 'Document français de la communauté (histoire de la nuit de la Katmiya et de Thierno Hassane Dème), extraction native du texte. La traduction arabe est automatique et non relue — simple aide de lecture, le français fait référence.',
+        ar: 'وثيقة فرنسية من الجماعة (قصة ليلة الكتمية وتيرنو حسان ديم)، نص مستخرج آلياً. الترجمة العربية آلية غير مراجعة — مجرد عون على القراءة، والفرنسية هي المرجع.',
+        en: 'French community document (story of the Katmiya night and Thierno Hassane Dème), natively extracted text. The Arabic translation is automatic and unreviewed — a reading aid only; the French is the reference.',
+      },
+      passage: {
+        fr: 'Texte français source (extraction native) · traduction arabe automatique non relue',
+        ar: 'النص الفرنسي الأصلي · الترجمة العربية آلية غير مراجعة',
+        en: 'French source text (native extraction) · automatic unreviewed Arabic translation',
+      },
+    },
+    loadIndex: async () => (await import('@/content/laylatoul-katmiya/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/laylatoul-katmiya/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
 }
 
 export function getWork(slug: string): WorkDef | null {

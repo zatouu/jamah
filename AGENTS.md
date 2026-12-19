@@ -188,6 +188,16 @@ Règles éditoriales corpus : texte OCR jamais publié brut comme référence ; 
 la recherche (les vecteurs tolèrent le bruit) mais l'affichage exige la correction ; provenance traçable par
 document (source Telegram, date, sha256, statut droits, statut relecture).
 
+**Pipeline documents numériques natifs (19/12/2026)** : `data/telegram-baye/digital_pipeline.py` —
+`extract <docid> <pdf> [en-têtes à retirer]` (pdftotext page par page, flux aplati car les PDF communautaires
+justifiés cassent les lignes, segmentation aux fins de phrases ~350 car max) → `skeleton` (translations.json
+aligné) → remplissage `tgt` dans la langue opposée → `gen` (JSON liseuse, même contrat que le wazifa ;
+passage fr→ar ou ar→fr selon la langue détectée, translittération auto de l'arabe). Les corruptions
+d'extraction (en-têtes éclatés mot à mot dans le flux) se corrigent dans le workfile — documenter dans le
+script de remplissage (ex. fill_katmiya.py). Pilote publié : **Laylatoul Katmiya** (5p, français → traduction
+arabe), premier document fr→ar de la chaîne. Reste à brancher une traduction automatique de masse
+(argostranslate ou autre) pour les gros volumes — les traductions pilotes sont rédigées, non relues.
+
 ## Vocabulaire coranique (dans /memorisation)
 
 - Lecture par juz : `src/content/quran/juz.json` (30 ajza, régénéré par `node apps/web/scripts/build-juz.mjs`,

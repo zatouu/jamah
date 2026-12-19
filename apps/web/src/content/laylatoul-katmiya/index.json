@@ -1,0 +1,44 @@
+{
+ "meta": {
+  "work": "Laylatoul Katmiya",
+  "workAr": "ليلة الكتمية",
+  "author": "famille de Thierno Hassane Dème",
+  "translator": "automatique (non relue)",
+  "pages": 5,
+  "sections": [
+   "Laylatoul Katmiya"
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "section": "Laylatoul Katmiya",
+   "chars": 2049,
+   "hasAr": true
+  },
+  {
+   "page": 2,
+   "section": "Laylatoul Katmiya",
+   "chars": 2586,
+   "hasAr": true
+  },
+  {
+   "page": 3,
+   "section": "Laylatoul Katmiya",
+   "chars": 2375,
+   "hasAr": true
+  },
+  {
+   "page": 4,
+   "section": "Laylatoul Katmiya",
+   "chars": 2210,
+   "hasAr": true
+  },
+  {
+   "page": 5,
+   "section": "Laylatoul Katmiya",
+   "chars": 1614,
+   "hasAr": true
+  }
+ ]
+}
