@@ -64,6 +64,16 @@ repli proportionnel : 1 — 37:130.
   La file d'écoute et la position sont persistées localement (`jamah-audio-session`) puis reprises en pause.
   CSP : `media-src` et `connect-src` incluent le CDN. `useSyncExternalStore` exige des instantanés stables (`queueState`).
 
+## Accès Elasticsearch production (19/12/2026)
+
+- VM : `ssh jamah-vm` (alias dans ~/.ssh/config — 35.180.202.239, user ubuntu, clé ~/.ssh/utils.pem).
+- ES n'expose **aucun port** publiquement (réseau docker interne, xpack.security désactivé — la sécurité
+  repose entièrement sur SSH). Ne jamais publier 9200 sur l'hôte.
+- **Tunnel** : `./deploy/es-tunnel.sh [port]` (défaut 9200) — résout l'IP interne du conteneur à chaque
+  lancement, Ctrl+C pour fermer. Puis `curl http://localhost:9200/_cat/indices?v`, elasticvue, ou Kibana
+  local pointé sur le tunnel. Index unique : `jamah-content` (~16 600 docs, analyseurs jamah_ar/fr/en/exact,
+  vecteurs e5-large — d'où les ~415 Mo).
+
 ## Recherche en production (14/12/2026)
 
 - Service live : elasticsearch + search (profil `search` du compose) tournent sur la VM ; `SEARCH_API_URL=http://search:8000`
