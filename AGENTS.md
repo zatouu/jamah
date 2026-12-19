@@ -191,6 +191,17 @@ Règles éditoriales corpus : texte OCR jamais publié brut comme référence ; 
 la recherche (les vecteurs tolèrent le bruit) mais l'affichage exige la correction ; provenance traçable par
 document (source Telegram, date, sha256, statut droits, statut relecture).
 
+**Fusion Jawahir (19/12)** : les deux numérisations des extraits Benabdallah sont fusionnées dans le slug
+canonique `jawahir-al-maani` — `jawahir-al-maani-extraits` supprimé (redirects permanents dans next.config.ts).
+`merge_jawahir.py` (idempotent) : pages 5-155, Surya où disponible, repli Tesseract relu sinon, sections
+curatées de l'ancien index ; pages 1-4 = front matter d'origine (pas de passages parallèles). **Relancer
+`py merge_jawahir.py` quand le lot OCR sera complet** pour remplacer les pages de repli. Chantier ouvert :
+alignement fin phrase par phrase (type minilm-dtw de l'ancien pipeline) — le pairage mise en page produit
+des passages parfois longs. L'index Elasticsearch contient encore l'ancien OCR Tesseract — réindexer après
+complétion. `ocr_batch.py`/`ocr_chain_watcher.py` protégés par verrous pidfile (double lancement = corruption) ;
+pages incomplètes (results.json sans blocs) auto-refaites. ATTENTION : ne jamais lancer un lot OCR manuellement
+en parallèle du watcher.
+
 **Queue OCR Surya (19/12)** : `ocr_chain_watcher.py` (arrière-plan) attend la fin du lot benabdallah puis
 enchaîne automatiquement : ruh-adab (8p) → diwan1 (= Taisirul Wusuli.pdf, le Diwaan 1 digital étant tronqué)
 → diwan2..9 (numériques vocalisés, couche texte éclatée inutilisable) → jamiou1..6 (versions canoniques —

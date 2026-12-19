@@ -53,6 +53,8 @@ const nextConfig: NextConfig = {
       { source: `/${lang}/jamah/histoire-mission`, destination: '/:lang/jamah/histoire', permanent: true },
       { source: `/${lang}/jamah/identite-spirituelle`, destination: '/:lang/jamah/presentation', permanent: true },
       { source: `/${lang}/jamah/activites`, destination: '/:lang/jamah/organisation', permanent: true },
+      { source: `/${lang}/bibliotheque/ouvrages/jawahir-al-maani-extraits`, destination: '/:lang/bibliotheque/ouvrages/jawahir-al-maani', permanent: true },
+      { source: `/${lang}/bibliotheque/ouvrages/jawahir-al-maani-extraits/:page`, destination: '/:lang/bibliotheque/ouvrages/jawahir-al-maani/:page', permanent: true },
     ]
   },
 }
