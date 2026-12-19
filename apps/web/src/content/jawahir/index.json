@@ -25,25 +25,25 @@
   {
    "page": 1,
    "section": "Couverture",
-   "chars": 216,
-   "hasAr": true
+   "chars": 0,
+   "hasAr": false
   },
   {
    "page": 2,
    "section": "Avant Propos",
-   "chars": 1452,
-   "hasAr": true
+   "chars": 0,
+   "hasAr": false
   },
   {
    "page": 3,
    "section": "Avant Propos",
-   "chars": 742,
+   "chars": 0,
    "hasAr": false
   },
   {
    "page": 4,
    "section": "Table des matières",
-   "chars": 470,
+   "chars": 0,
    "hasAr": false
   },
   {
@@ -607,7 +607,7 @@
   {
    "page": 98,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 1706,
+   "chars": 2564,
    "hasAr": true
   },
   {
@@ -625,7 +625,7 @@
   {
    "page": 101,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 3125,
+   "chars": 2537,
    "hasAr": true
   },
   {
@@ -643,7 +643,7 @@
   {
    "page": 104,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 3022,
+   "chars": 2468,
    "hasAr": true
   },
   {
@@ -655,7 +655,7 @@
   {
    "page": 106,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2693,
+   "chars": 1434,
    "hasAr": true
   },
   {
@@ -673,7 +673,7 @@
   {
    "page": 109,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2275,
+   "chars": 2508,
    "hasAr": true
   },
   {
@@ -697,7 +697,7 @@
   {
    "page": 113,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 3256,
+   "chars": 2560,
    "hasAr": true
   },
   {
@@ -715,7 +715,7 @@
   {
    "page": 116,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2539,
+   "chars": 1748,
    "hasAr": true
   },
   {
@@ -745,211 +745,211 @@
   {
    "page": 121,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2646,
+   "chars": 2643,
    "hasAr": true
   },
   {
    "page": 122,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2938,
+   "chars": 2783,
    "hasAr": true
   },
   {
    "page": 123,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2368,
+   "chars": 2941,
    "hasAr": true
   },
   {
    "page": 124,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2951,
+   "chars": 1639,
    "hasAr": true
   },
   {
    "page": 125,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 3086,
+   "chars": 2092,
    "hasAr": true
   },
   {
    "page": 126,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2526,
+   "chars": 2793,
    "hasAr": true
   },
   {
    "page": 127,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2436,
+   "chars": 2698,
    "hasAr": true
   },
   {
    "page": 128,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2515,
+   "chars": 2725,
    "hasAr": true
   },
   {
    "page": 129,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2622,
+   "chars": 2973,
    "hasAr": true
   },
   {
    "page": 130,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 3292,
+   "chars": 2410,
    "hasAr": true
   },
   {
    "page": 131,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2318,
+   "chars": 2818,
    "hasAr": true
   },
   {
    "page": 132,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2582,
+   "chars": 2678,
    "hasAr": true
   },
   {
    "page": 133,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2325,
+   "chars": 2664,
    "hasAr": true
   },
   {
    "page": 134,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2963,
+   "chars": 0,
    "hasAr": true
   },
   {
    "page": 135,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2789,
+   "chars": 2631,
    "hasAr": true
   },
   {
    "page": 136,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2452,
+   "chars": 2624,
    "hasAr": true
   },
   {
    "page": 137,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2624,
+   "chars": 2649,
    "hasAr": true
   },
   {
    "page": 138,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2755,
+   "chars": 2560,
    "hasAr": true
   },
   {
    "page": 139,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2878,
+   "chars": 2040,
    "hasAr": true
   },
   {
    "page": 140,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2542,
+   "chars": 2845,
    "hasAr": true
   },
   {
    "page": 141,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 3088,
+   "chars": 2270,
    "hasAr": true
   },
   {
    "page": 142,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 1936,
+   "chars": 2471,
    "hasAr": true
   },
   {
    "page": 143,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 3075,
+   "chars": 2503,
    "hasAr": true
   },
   {
    "page": 144,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2116,
+   "chars": 1930,
    "hasAr": true
   },
   {
    "page": 145,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2403,
+   "chars": 2508,
    "hasAr": true
   },
   {
    "page": 146,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2931,
+   "chars": 1940,
    "hasAr": true
   },
   {
    "page": 147,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2164,
+   "chars": 2763,
    "hasAr": true
   },
   {
    "page": 148,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2624,
+   "chars": 2626,
    "hasAr": true
   },
   {
    "page": 149,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2103,
+   "chars": 2736,
    "hasAr": true
   },
   {
    "page": 150,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2769,
+   "chars": 2808,
    "hasAr": true
   },
   {
    "page": 151,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 3348,
+   "chars": 2305,
    "hasAr": true
   },
   {
    "page": 152,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 2307,
+   "chars": 2976,
    "hasAr": true
   },
   {
    "page": 153,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 3757,
+   "chars": 1540,
    "hasAr": true
   },
   {
    "page": 154,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 1843,
+   "chars": 3107,
    "hasAr": true
   },
   {
    "page": 155,
    "section": "Ses réponses concernant les versets coraniques et les hadiths",
-   "chars": 534,
+   "chars": 938,
    "hasAr": true
   }
  ]
