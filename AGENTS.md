@@ -212,6 +212,14 @@ complétion. `ocr_batch.py`/`ocr_chain_watcher.py` protégés par verrous pidfil
 pages incomplètes (results.json sans blocs) auto-refaites. ATTENTION : ne jamais lancer un lot OCR manuellement
 en parallèle du watcher.
 
+**Pipeline poétique diwans (20/12)** : `gen_diwan.py <ocrdir> <contentdir>` — la mise en page des éditions
+numériques est uniforme : chaque bloc OCR de 2 lignes = exactement un vers (chatr1 + chatr2, rime finale) ;
+SectionHeader « حرف X » = début de poème. **Aucune traduction française des diwans n'existe** (les PDF
+taysir/iksir « DAWAWINOU SITTI » sont des éditions ARABES du Pr. Gane Samb sans couche texte extractible,
+pas des traductions — correction d'une erreur d'analyse antérieure). Publication donc arabe + translittération,
+français incrémental à venir. Diwan 2 (Iksir) publié : 286 vers/38p. diwan1 = scan ancien 1928, OCR ~70-80 %
+(mauvais) — qualité inférieure aux éditions numériques diwan2/3... privilégier ces dernières.
+
 **Queue OCR Surya (19/12)** : `ocr_chain_watcher.py` (arrière-plan) attend la fin du lot benabdallah puis
 enchaîne automatiquement : ruh-adab (8p) → diwan1 (= Taisirul Wusuli.pdf, le Diwaan 1 digital étant tronqué)
 → diwan2..9 (numériques vocalisés, couche texte éclatée inutilisable) → jamiou1..6 (versions canoniques —
