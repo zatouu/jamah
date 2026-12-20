@@ -247,6 +247,68 @@ export const works: Record<string, WorkDef> = {
       }
     },
   },
+  'diwan3-salwat': {
+    slug: 'diwan3-salwat',
+    meta: {
+      work: 'Salwat ash-Shujūn — Dîwân 3',
+      workAr: 'سلوة الشجون',
+      author: 'Cheikh Ibrâhîm Niass',
+      translator: 'pas de traduction — arabe seul',
+      pages: 33,
+      sections: [],
+    },
+    notices: {
+      index: {
+        fr: 'Troisième recueil des Dîwânîn as-Sitta — la consolation du chagrin. Texte arabe vocalisé issu de reconnaissance optique en cours de relecture, vers par vers ; traduction française à venir. Pour consultation et récitation, pas comme référence validée.',
+        ar: 'الديوان الثالث من دواوين الستة — سلوة الشجون. النص مستخرج ضوئياً وقيد المراجعة بيتاً بيتاً؛ الترجمة الفرنسية قادمة. للاطلاع والتلاوة لا كمرجع معتمد.',
+        en: 'The third diwan — the consolation of sorrow. OCR Arabic under review, verse by verse; French translation to come. For consultation and recitation, not as a validated reference.',
+      },
+      passage: {
+        fr: 'OCR en cours de relecture · pas de traduction française pour l’instant · translittération automatique',
+        ar: 'نص مستخرج ضوئياً قيد المراجعة · لا ترجمة فرنسية حالياً · التحويل الصوتي آلي',
+        en: 'OCR under review · no French translation yet · automatic transliteration',
+      },
+    },
+    loadIndex: async () => (await import('@/content/diwan3-salwat/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/diwan3-salwat/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
+  'diwan4-awthaq': {
+    slug: 'diwan4-awthaq',
+    meta: {
+      work: 'Awthaq al-ʿUrā — Dîwân 4',
+      workAr: 'أوثق العرى',
+      author: 'Cheikh Ibrâhîm Niass',
+      translator: 'pas de traduction — arabe seul',
+      pages: 29,
+      sections: [],
+    },
+    notices: {
+      index: {
+        fr: 'Quatrième recueil des Dîwânîn as-Sitta — la plus solide des attaches, dans la louange du maître. Texte arabe vocalisé issu de reconnaissance optique en cours de relecture, vers par vers ; traduction française à venir. Pour consultation et récitation, pas comme référence validée.',
+        ar: 'الديوان الرابع من دواوين الستة — أوثق العرى في مدح سيدي. النص مستخرج ضوئياً وقيد المراجعة بيتاً بيتاً؛ الترجمة الفرنسية قادمة. للاطلاع والتلاوة لا كمرجع معتمد.',
+        en: 'The fourth diwan — the firmest handhold, in praise of the master. OCR Arabic under review, verse by verse; French to come. For consultation and recitation, not validated.',
+      },
+      passage: {
+        fr: 'OCR en cours de relecture · pas de traduction française pour l’instant · translittération automatique',
+        ar: 'نص مستخرج ضوئياً قيد المراجعة · لا ترجمة فرنسية حالياً · التحويل الصوتي آلي',
+        en: 'OCR under review · no French translation yet · automatic transliteration',
+      },
+    },
+    loadIndex: async () => (await import('@/content/diwan4-awthaq/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/diwan4-awthaq/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
 }
 
 export function getWork(slug: string): WorkDef | null {

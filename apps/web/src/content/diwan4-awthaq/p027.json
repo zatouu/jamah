@@ -1,0 +1,75 @@
+{
+ "page": 27,
+ "section": "حرف الشين",
+ "fr": "",
+ "ar": "سلامٌ على قبر الأمين ورؤضة\nثريك ضياء يزدري كل بازغ\nسلامٌ على رؤض البقيع فإنني\nيودي سلامي كل آت وبالغ\nمحا حمها حب الفرى من خواطري\nفما لندنا ذات الشموع البوازغ\nوذلك من حب الحبيب فحبه\nمتى يفدقن في القلب أعظم دامغ\nعليه صلاة الله ثم سلامه\nويصبغ قلب العبد من خير صابغ\nعليه صلاة الله ثم سلامه\nو تستأصل الأعداء من كل زائغ\nعليه صلاة الله ثم سلامه\nو أكسى كسا الأنوار من كل سابغ\nعليه صلاة الله ثم سلامه\nو آل و صحب أندروا كل بالغ\nشهدت ولا ألقى لعهدي أنكت\nيأتي على حبي لأحمد أمكت\nأجبك حبها لا يكيف أمره\nو كل الذي يهواك أو من يحدث\nفأيتي ألقى المضطقى القرم ليته\nعلى عوجي دهري يروعي ينفت\nبحب رسول الله سادت عشيرتي\nو تسلي و من يرعى ذمامي و يمكت\nبحب رسول الله تعلمو مديبتي\nعلى المدن والأمصار والخير يحدث",
+ "passages": [
+  {
+   "ar": "سلامٌ على قبر الأمين ورؤضة\nثريك ضياء يزدري كل بازغ",
+   "fr": "",
+   "tr": "slmun 'laa qbr al-'myn wr'dh\nthryk dy' yzdry kl bzgh"
+  },
+  {
+   "ar": "سلامٌ على رؤض البقيع فإنني\nيودي سلامي كل آت وبالغ",
+   "fr": "",
+   "tr": "slmun 'laa r'd al-bqy' f'nny\nywdy slmy kl aat wblgh"
+  },
+  {
+   "ar": "محا حمها حب الفرى من خواطري\nفما لندنا ذات الشموع البوازغ",
+   "fr": "",
+   "tr": "mh hmh hb al-fraa mn khwtry\nfm lndn dht al-shmw' al-bwzgh"
+  },
+  {
+   "ar": "وذلك من حب الحبيب فحبه\nمتى يفدقن في القلب أعظم دامغ",
+   "fr": "",
+   "tr": "wdhlk mn hb al-hbyb fhbh\nmtaa yfdqn fy al-qlb a'zm dmgh"
+  },
+  {
+   "ar": "عليه صلاة الله ثم سلامه\nويصبغ قلب العبد من خير صابغ",
+   "fr": "",
+   "tr": "'lyh slh al-lh thm slmh\nwysbgh qlb al-'bd mn khyr sbgh"
+  },
+  {
+   "ar": "عليه صلاة الله ثم سلامه\nو تستأصل الأعداء من كل زائغ",
+   "fr": "",
+   "tr": "'lyh slh al-lh thm slmh\nw tst'sl al-''d' mn kl z'gh"
+  },
+  {
+   "ar": "عليه صلاة الله ثم سلامه\nو أكسى كسا الأنوار من كل سابغ",
+   "fr": "",
+   "tr": "'lyh slh al-lh thm slmh\nw aksaa ks al-'nwr mn kl sbgh"
+  },
+  {
+   "ar": "عليه صلاة الله ثم سلامه\nو آل و صحب أندروا كل بالغ",
+   "fr": "",
+   "tr": "'lyh slh al-lh thm slmh\nw aal w shb andrw kl blgh"
+  },
+  {
+   "ar": "شهدت ولا ألقى لعهدي أنكت\nيأتي على حبي لأحمد أمكت",
+   "fr": "",
+   "tr": "shhdt wl alqaa l'hdy ankt\ny'ty 'laa hby l'hmd amkt"
+  },
+  {
+   "ar": "أجبك حبها لا يكيف أمره\nو كل الذي يهواك أو من يحدث",
+   "fr": "",
+   "tr": "ajbk hbh l ykyf amrh\nw kl al-dhy yhwk aw mn yhdth"
+  },
+  {
+   "ar": "فأيتي ألقى المضطقى القرم ليته\nعلى عوجي دهري يروعي ينفت",
+   "fr": "",
+   "tr": "f'yty alqaa al-mdtqaa al-qrm lyth\n'laa 'wjy dhry yrw'y ynft"
+  },
+  {
+   "ar": "بحب رسول الله سادت عشيرتي\nو تسلي و من يرعى ذمامي و يمكت",
+   "fr": "",
+   "tr": "bhb rswl al-lh sdt 'shyrty\nw tsly w mn yr'aa dhmmy w ymkt"
+  },
+  {
+   "ar": "بحب رسول الله تعلمو مديبتي\nعلى المدن والأمصار والخير يحدث",
+   "fr": "",
+   "tr": "bhb rswl al-lh t'lmw mdybty\n'laa al-mdn wl'msr wlkhyr yhdth"
+  }
+ ],
+ "passagesMethod": "ocr-surya-poetique-vers-v1",
+ "translitMethod": "simple-latin-v1"
+}

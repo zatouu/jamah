@@ -1,0 +1,243 @@
+{
+ "meta": {
+  "pages": 33,
+  "sections": [
+   "اللَّاؤَفَنَ الْشَّاءُ",
+   "حرف الهمزة",
+   "حرف الباء",
+   "حرف التاء",
+   "حرف الثاء",
+   "حرف الجيم",
+   "حرف الحاء",
+   "حرف الخاء",
+   "حرف الدَّال",
+   "حرف الذّال",
+   "حرف الرّاء",
+   "حرف الراء أيضا",
+   "وله أيضا",
+   "حرف الشين",
+   "حرف الصَّاد",
+   "حرف الصَّاد أَيضا",
+   "حرف الضّاد",
+   "حرف الضّاد أيضا",
+   "حرف الطاء",
+   "حرف الظاء",
+   "حرف الغين",
+   "حرف الفاء",
+   "حرف الكاف",
+   "حرف اللام",
+   "حرف الميم",
+   "حرف الميم أيضا",
+   "حرف النون",
+   "حرف الهاء واللام",
+   "حرف الهاء والباء",
+   "حرف الهاء والميم",
+   "حرف الواو",
+   "حرف الياء"
+  ],
+  "work": "Salwat ash-Shujūn — Dîwân 3",
+  "workAr": "سلوة الشجون",
+  "author": "Cheikh Ibrâhîm Niass",
+  "translator": "pas de traduction — arabe seul"
+ },
+ "pages": [
+  {
+   "page": 2,
+   "section": "حرف الباء",
+   "chars": 656,
+   "hasAr": true
+  },
+  {
+   "page": 3,
+   "section": "حرف التاء",
+   "chars": 1128,
+   "hasAr": true
+  },
+  {
+   "page": 4,
+   "section": "حرف الحاء",
+   "chars": 1003,
+   "hasAr": true
+  },
+  {
+   "page": 5,
+   "section": "حرف الخاء",
+   "chars": 1096,
+   "hasAr": true
+  },
+  {
+   "page": 6,
+   "section": "حرف الدَّال",
+   "chars": 1113,
+   "hasAr": true
+  },
+  {
+   "page": 7,
+   "section": "حرف الرّاء",
+   "chars": 1100,
+   "hasAr": true
+  },
+  {
+   "page": 8,
+   "section": "حرف الرّاء",
+   "chars": 1133,
+   "hasAr": true
+  },
+  {
+   "page": 9,
+   "section": "حرف الرّاء",
+   "chars": 1171,
+   "hasAr": true
+  },
+  {
+   "page": 10,
+   "section": "حرف الرّاء",
+   "chars": 1148,
+   "hasAr": true
+  },
+  {
+   "page": 11,
+   "section": "حرف الراء أيضا",
+   "chars": 1139,
+   "hasAr": true
+  },
+  {
+   "page": 12,
+   "section": "حرف الراء أيضا",
+   "chars": 1279,
+   "hasAr": true
+  },
+  {
+   "page": 13,
+   "section": "حرف الراء أيضا",
+   "chars": 1286,
+   "hasAr": true
+  },
+  {
+   "page": 14,
+   "section": "وله أيضا",
+   "chars": 1160,
+   "hasAr": true
+  },
+  {
+   "page": 15,
+   "section": "وله أيضا",
+   "chars": 1117,
+   "hasAr": true
+  },
+  {
+   "page": 16,
+   "section": "حرف الشين",
+   "chars": 1143,
+   "hasAr": true
+  },
+  {
+   "page": 17,
+   "section": "حرف الصَّاد أَيضا",
+   "chars": 1184,
+   "hasAr": true
+  },
+  {
+   "page": 18,
+   "section": "حرف الضّاد أيضا",
+   "chars": 1166,
+   "hasAr": true
+  },
+  {
+   "page": 19,
+   "section": "حرف الظاء",
+   "chars": 1132,
+   "hasAr": true
+  },
+  {
+   "page": 20,
+   "section": "حرف الفاء",
+   "chars": 1050,
+   "hasAr": true
+  },
+  {
+   "page": 21,
+   "section": "حرف الفاء",
+   "chars": 1200,
+   "hasAr": true
+  },
+  {
+   "page": 22,
+   "section": "حرف الفاء",
+   "chars": 1138,
+   "hasAr": true
+  },
+  {
+   "page": 23,
+   "section": "حرف اللام",
+   "chars": 1168,
+   "hasAr": true
+  },
+  {
+   "page": 24,
+   "section": "حرف الميم",
+   "chars": 1183,
+   "hasAr": true
+  },
+  {
+   "page": 25,
+   "section": "حرف الميم",
+   "chars": 1231,
+   "hasAr": true
+  },
+  {
+   "page": 26,
+   "section": "حرف الميم أيضا",
+   "chars": 1156,
+   "hasAr": true
+  },
+  {
+   "page": 27,
+   "section": "وله أيضا",
+   "chars": 1123,
+   "hasAr": true
+  },
+  {
+   "page": 28,
+   "section": "وله أيضا",
+   "chars": 1252,
+   "hasAr": true
+  },
+  {
+   "page": 29,
+   "section": "حرف النون",
+   "chars": 1134,
+   "hasAr": true
+  },
+  {
+   "page": 30,
+   "section": "حرف الهاء واللام",
+   "chars": 1081,
+   "hasAr": true
+  },
+  {
+   "page": 31,
+   "section": "حرف الهاء والميم",
+   "chars": 1125,
+   "hasAr": true
+  },
+  {
+   "page": 32,
+   "section": "حرف الواو",
+   "chars": 1188,
+   "hasAr": true
+  },
+  {
+   "page": 33,
+   "section": "حرف الواو",
+   "chars": 1276,
+   "hasAr": true
+  },
+  {
+   "page": 34,
+   "section": "حرف الياء",
+   "chars": 960,
+   "hasAr": true
+  }
+ ]
+}
