@@ -1,0 +1,60 @@
+{
+ "page": 28,
+ "section": "حرف الشِين",
+ "fr": "Poeme en حرف الشِين — 10 vers.",
+ "ar": "قصيدة حرف الشِين — 10 بيتاً.",
+ "passages": [
+  {
+   "ar": "شِفَائِي لِأَمْرَاضِي وَطِيبُ مَعَاشِي\nبِذِكْرِ الْمُقَفَّى وَهْوَ ذَلِكَ فَاشِ",
+   "fr": "",
+   "tr": "Chifâ-î li amrâdî wa tîbu ma'âchî\nBi zikril Muqaffâ wahwa zâlika fâchi"
+  },
+  {
+   "ar": "فَمُسْتَنَدِي حَقًّا إِمَامِي مُحَمَّدٌ\nوَذَاكَ مِجَنِّي مَا وَشَى بِيَ وَاشِ",
+   "fr": "",
+   "tr": "Fa mustanadî haqqan Imâmî Muhammadun\nWa zâka mijannî mâ wachâ biya wâchi"
+  },
+  {
+   "ar": "سَعِدْتُ بِمَدْحِ الْهَاشِمِيِّ مُحَمَّدٍ\nوَذَلِكَ حَرْثِي الدَّهْرَ وَهْوَ مَوَاشِي",
+   "fr": "",
+   "tr": "Sa'idtu bi mad-hil Hâchimiyyi Muhammadin\nWa zâlika harthî d-dahra wahwa mawâchî"
+  },
+  {
+   "ar": "نَجَوْتُ مِنَ الْأَعْدَاءِ وَالشَّرِّ كُلِّهِ\nفَلَمْ أَرَ نَارًا خَالِدًا بِغَوَاشِ",
+   "fr": "",
+   "tr": "Najawtu minal a'dâ-i wa ch-charri kullihi\nFalam ara nâran khâlidan bi ghawâchi"
+  },
+  {
+   "ar": "حَصَنْتُ بِذِكْرِ الْمُصْطَفَى النَّفْسَ ثُمَّ مَنْ\nلَنَا يَنْتَمِي مِنْ سَاكِنِينَ وَمَاشِ",
+   "fr": "",
+   "tr": "Hasantu bi zikril Mustafâ n-nafsa thumma man\nLanâ yantamî min sâkinîna wa mâchi"
+  },
+  {
+   "ar": "حَصَنْتُ بِهِ دِينِي وَدُنْيَايَ ثُمَّ مَنْ\nتَفَرَّعَ مِنِّي فِي نَوًى وَفِرَاشِ",
+   "fr": "",
+   "tr": "Hasantu bihi Dînî wa dunyâya thumma man\nTafarra'a minnî fî nawan wa firâchi"
+  },
+  {
+   "ar": "حَصَنْتُ بِهِ بَيْتَ الْإِلَهِ وَمَا ثَوَى\nحَوَالَيْهِ مِنْ دُورٍ وَكُلِّ قُمَاشِ",
+   "fr": "",
+   "tr": "Hasantu bihi Baytal Ilâhi wa mâ thawâ\nHawâlayhi min dûrin wa kulli qumâchi"
+  },
+  {
+   "ar": "حَصَنْتُ بِهِ حِزْبِي وَأَهْلَ مَوَدَّتِي\nوَكُلَّ فَتًى يَأْتِي لَنَا وَيُمَاشِي",
+   "fr": "",
+   "tr": "Hasantu bihi hizbî wa ahla mawaddatî\nWa kulla fatan ya-tî lanâ wa yumâchî"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nفَإِنَّ مَدِيحَ الْهَاشِمِيِّ رِيَاشِي",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nFa inna madîhal Hâchimiyyi riyâchî"
+  },
+  {
+   "ar": "عَلَيْهِ مَعَ الْأَلِ الْكِرَامِ وَصَحْبِهِ\nصَلاَةً بِهَا دَهْرِي يَطِيبُ مَعَاشِي",
+   "fr": "",
+   "tr": "'Alayhi ma'al âlil kirâmi wa sahbihi\nSalâtan bihâ dahrî yatîbu ma'âchî"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

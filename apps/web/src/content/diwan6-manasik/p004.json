@@ -1,0 +1,50 @@
+{
+ "page": 4,
+ "section": "حرف الثاء",
+ "fr": "Poeme en حرف الثاء — 8 vers.",
+ "ar": "قصيدة حرف الثاء — 8 بيتاً.",
+ "passages": [
+  {
+   "ar": "ثِمَارِي بِأَمْدَاحِي وَإِنِّيَ حَارِثُ\nوَبَانَ شَقَا مَنْ قَالَ رَبِّيَ ثَالِثُ",
+   "fr": "",
+   "tr": "Thimârî bi amdâhî wa inniya hârithu\nWa bâna chaqâ man qâla Rabbiya thâlithu"
+  },
+  {
+   "ar": "وَأَفْضَلُ مَوْجُودٍ رَسُولِي مُحَمَّدٌ\nوَذَلِكَ عَبْدٌ فَالْمُخَالِفُ عَابِثُ",
+   "fr": "",
+   "tr": "Wa afdalu mawjûdin Rasûlî Muhammadun\nWa zâlika 'Abdun fal mukhâlifu 'âbithu"
+  },
+  {
+   "ar": "فَمَنْ قَادَ لِلْحُسْنَى يُوَحِّدْ وَإِنَّمَا\nالَّذِي قَالَ بِالتَّثْلِيثِ فِي الْأَرْضِ عَائِثُ",
+   "fr": "",
+   "tr": "Fa man qâda lil husnâ yuwahhid wa innamâl\nLazî qâla bi t-tathlîthi fîl ardi 'â-ithu"
+  },
+  {
+   "ar": "سَعِدْنَا بِذَا الْإِيمَانِ حِينَ شَقِيتُمُ\nبِتَثْلِيثِكُمْ رَغْمًا فَدِينِيَ وَارِثُ",
+   "fr": "",
+   "tr": "Sa'idnâ bizâl Îmâni hîna chaqîtumu\nBi tathlîthikum raghman fa Dîniya wârithu"
+  },
+  {
+   "ar": "صَلاَةٌ وَصَوْمٌ وَالزَّكَاةُ فَرِيضَةٌ\nوَحَجٌّ وَتَزْوِيجٌ فَذَا الدِّينُ لاَبِثُ",
+   "fr": "",
+   "tr": "Salâtun wa Sawmun wa Z-Zakâtu farîdatun\nWa Hajjun wa Tazwîjun fazâ D-Dînu lâbithu"
+  },
+  {
+   "ar": "بَنَى الدِّينَ طَهَ الْهَاشِمِيُّ مُحَمَّدٌ\nفَإِنِّي مَدَى دَهْرِي بِذَا الدِّينِ مَاكِثُ",
+   "fr": "",
+   "tr": "Banâ D-Dîna Ṭā-Hāl Hâchimiyyu Muhammadun\nFa innî madâ dahrî bizâ D-Dîni mâkithu"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nتَقِينَا شُرُورَ السِّحْرِ إِنْ كَانَ نَافِثُ",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nTaqînâ churûra s-sihri in kâna nâfithu"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ مَا الْمُحِبُّ يُنَافِثُ",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nWa âlin wa sahbin mâl muhibbu yunâfithu"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

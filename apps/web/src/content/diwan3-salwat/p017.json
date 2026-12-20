@@ -1,75 +1,45 @@
 {
  "page": 17,
- "section": "حرف الصَّاد أَيضا",
- "fr": "",
- "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ يُغْنِي الْمُفَقَّى عَنْ بَشَاشَةِ مَنْ بَشَّا\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَدَى الدَّهْرِ إِنْشَادِي لِأَحَمَدَ وَالْإِنْشَا\nعَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nأَكُونُ خَدِيمًا عَابِدًا عَالِمًا أَخْشَى\nتَمَامُ الْعَطَايَا وَالْمَوَاهِبُ لَنْ تُحْصَى\nبُلُوعُ رِسَالَاتِ الشَّفِيعِ إِلَى الْأَقْصَى\nفَأَرْشَدَنَا لِلْمُصْطَفَّى وَ وِدَادِهِ\nوَ تَذْكُرُهُ شَوْقًا إِلَيْهِ بِلَا إِخْصَا\nنَبِيَّ الْهُدَى خَيْرَ الْوَرَى شَافِعَ الْبَرَا\nفَمِنكَ نَوَالُ الْكُلِّ مَنْ عَمَّ أَوْ خَصَا\nعَلَوْتَ جَمِيعَ الْمُرْسَلِيسَ جَلَاكَةُ\nفَأَنْتَ رَسُولُ الْكَائِنَاتِ وَ لَنْ تُحْصَى\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمِنَ الدَّاتِ حَقَّ الدَّاتِ لِلْمُصْطَفَّى نَصَّا\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nيَقْرِبُنِي الْمَاحِي الصَّلَالِ الَّذِي خُصَّا\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالصَّحْبِ الْكِرَامِ وَ مَنْ أَوْصَى\nصَفَا لِي حُبُّ الْهَاشِمِيَّ وَأَخْلَصَا\nلَهُ الْقُلْبُ مِنِي الْحُبَّ حِينَ تَخْلَصَا\nأَيِبْتُ أُرَاعِي التَّجْمَ لِيَلَا مُعَرِدًا\nوَمَا صَدِينِي مَنْ لَامَ أَوْ مَنْ تَنْقَصَا\nفَإِنَّ كِبَارَ التَّاسِ يَاللَّيْلِ شُغْلُهُمْ\nرُكُوعُ وَ أَوْرَادُ تَرَى الْكُلِّ أَخْلَصَا",
+ "section": "حرف الصاد",
+ "fr": "Poeme en حرف الصاد — 7 vers.",
+ "ar": "قصيدة حرف الصاد — 7 بيتاً.",
  "passages": [
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ يُغْنِي الْمُفَقَّى عَنْ بَشَاشَةِ مَنْ بَشَّا",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nwa yughnee al-mufaqqaa 'an bashaashati man bashshaa"
+   "ar": "تَمَامُ الْعَطَايَا وَالْمَوَاهِبُ لَنْ تُحْصَى\nبُلُوغُ رِسَالاَتِ الشَّفِيعِ إِلَى الْأَقْصَى",
+   "fr": "La plénitude des dons – et les faveurs ne sauraient être dénombrées – c’est la propagation des messages de l’intercesseur ﷺ jusqu’aux régions les plus éloignées.",
+   "tr": "Tamâmul 'atâyâ wal mawâhibu lan tuhsâ\nBulûghu risâlâti ch-chafî' i ilâl aqsa"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَدَى الدَّهْرِ إِنْشَادِي لِأَحَمَدَ وَالْإِنْشَا",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nmadaa ad-dahri inshaadee li'ahamada wal-'inshaa"
+   "ar": "فَأَرْشَدَنَا لِلْمُصْطَفَى وَوِدَادِهِ\nوَنَذْكُرُهُ شَوْقًا إِلَيْهِ بِلاَ إِحْصَا",
+   "fr": "Allah nous a guidés vers l’Élu et son amour, et nous l'évoquons sans limite, par désir ardent pour lui.",
+   "tr": "Fa archadanâ lil Mustafâ wa widâdihi\nWa nazkuruhu chawqan ilayhi bilâ ihsâ"
   },
   {
-   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nأَكُونُ خَدِيمًا عَابِدًا عَالِمًا أَخْشَى",
-   "fr": "",
-   "tr": "'alayhi ma'a al-'aali al-kiraami wa sahbihi\nakoonu khadeeman 'aabidan 'aaliman akhshaa"
+   "ar": "نَبِيَّ الْهُدَى خَيْرَ الْوَرَى شَافِعَ الْبَرَا\nفَمِنْكَ نَوَالُ الْكُلِّ مَنْ عَمَّ أَوْ خَصَّا",
+   "fr": "Prophète de guidance, meilleure des créatures, intercesseur de l’humanité, de toi proviennent les dons de tous, de façon générale comme particulière.",
+   "tr": "Nabiyyal Hudâ khayral warâ châfi'al barâ\nFa minka nawâlul kulli man 'amma aw khassâ"
   },
   {
-   "ar": "تَمَامُ الْعَطَايَا وَالْمَوَاهِبُ لَنْ تُحْصَى\nبُلُوعُ رِسَالَاتِ الشَّفِيعِ إِلَى الْأَقْصَى",
-   "fr": "",
-   "tr": "tamaamu al-'ataayaa wal-mawaahibu lan tuhsaa\nbuloo'u risaalaati ash-shafee'i ilaa al-'aqsaa"
+   "ar": "عَلَوْتَ جَمِيعَ الْمُرْسَلِينَ جَلاَلَةً\nفَأَنْتَ رَسُولُ الْكَائِنَاتِ وَلَنْ تُحْصَى",
+   "fr": "Tu as surpassé tous les envoyés en majesté, car tu es le Messager des innombrables créatures.",
+   "tr": "'Alawta jamî 'al Mursalîna jalâlatan\nFa anta Rasûlul kâ-inâti wa lan tuhsâ"
   },
   {
-   "ar": "فَأَرْشَدَنَا لِلْمُصْطَفَّى وَ وِدَادِهِ\nوَ تَذْكُرُهُ شَوْقًا إِلَيْهِ بِلَا إِخْصَا",
-   "fr": "",
-   "tr": "fa'arshadanaa lilmustaffaa wa widaadihi\nwa tadhkuruhu shawqan ilayhi bilaa ikhsaa"
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nمِنَ الذَّاتِ حَقِّ الذَّاتِ لِلْمُصْطَفَى نَصَّا",
+   "fr": "Que la prière et le salut d’Allah soient sur toi, émanant de l’Essence, la Vérité de l’Essence, et adressés explicitement à l’Élu ﷺ.",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nMina z-zâti Haqqi z-zâti lil Mustafâ nassâ"
   },
   {
-   "ar": "نَبِيَّ الْهُدَى خَيْرَ الْوَرَى شَافِعَ الْبَرَا\nفَمِنكَ نَوَالُ الْكُلِّ مَنْ عَمَّ أَوْ خَصَا",
-   "fr": "",
-   "tr": "nabiyya al-hudaa khayra al-waraa shaafi'a al-baraa\nfaminka nawaalu al-kulli man 'amma aw khasaa"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nيُقَرِّبُنِي الْمَاحِي الضَّلاَلَ الَّذِي خُصَّا",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, par cette prière, que l’Effaceur de l’égarement ﷺ, le distingué, me rapproche.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nYuqarribunîl Mâhî d-dalâlal lazî khussâ"
   },
   {
-   "ar": "عَلَوْتَ جَمِيعَ الْمُرْسَلِيسَ جَلَاكَةُ\nفَأَنْتَ رَسُولُ الْكَائِنَاتِ وَ لَنْ تُحْصَى",
-   "fr": "",
-   "tr": "'alawta jamee'a al-mursaleesa jalaakatu\nfa'anta rasoolu al-kaa'inaati wa lan tuhsaa"
-  },
-  {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمِنَ الدَّاتِ حَقَّ الدَّاتِ لِلْمُصْطَفَّى نَصَّا",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nmina ad-daati haqqa ad-daati lilmustaffaa nassaa"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nيَقْرِبُنِي الْمَاحِي الصَّلَالِ الَّذِي خُصَّا",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nyaqribunee al-maahee as-salaali al-dhee khussaa"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالصَّحْبِ الْكِرَامِ وَ مَنْ أَوْصَى",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nma'a al-'aali was-sahbi al-kiraami wa man awsaa"
-  },
-  {
-   "ar": "صَفَا لِي حُبُّ الْهَاشِمِيَّ وَأَخْلَصَا\nلَهُ الْقُلْبُ مِنِي الْحُبَّ حِينَ تَخْلَصَا",
-   "fr": "",
-   "tr": "safaa lee hubbu al-haashimiyya wa'akhlasaa\nlahu al-qulbu minee al-hubba heena takhlasaa"
-  },
-  {
-   "ar": "أَيِبْتُ أُرَاعِي التَّجْمَ لِيَلَا مُعَرِدًا\nوَمَا صَدِينِي مَنْ لَامَ أَوْ مَنْ تَنْقَصَا",
-   "fr": "",
-   "tr": "ayibtu uraa'ee at-tajma liyalaa mu'aridan\nwamaa sadeenee man laama aw man tanqasaa"
-  },
-  {
-   "ar": "فَإِنَّ كِبَارَ التَّاسِ يَاللَّيْلِ شُغْلُهُمْ\nرُكُوعُ وَ أَوْرَادُ تَرَى الْكُلِّ أَخْلَصَا",
-   "fr": "",
-   "tr": "fa'inna kibaara at-taasi yaalllayli shughluhum\nrukoo'u wa awraadu taraa al-kulli akhlasaa"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nمَعَ الْآلِ وَالصَّحْبِ الْكِرَامِ وَمْن أَوْصَى",
+   "fr": "Que la prière d’Allah et son salut soient sur lui, ainsi que sur sa famille, ses nobles compagnons, et ceux qu’il a recommandés.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nMa'al âli wa s-sahbil kirâmi wa man awsâ"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

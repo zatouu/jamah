@@ -1,75 +1,60 @@
 {
  "page": 13,
- "section": "حرف السين",
- "fr": "",
- "ar": "أَرَانِي قَدْ أَطَلَقْتُ طَرْفِي ذَا هَوَى\nفَسَمْتُ بِمَا تَعِي بِهِ كُلُّ عِزْمِيس\nيَلُومُونِي فَازْدَدْتُ شَوْقًا وَ مَغْرَمًا\nلِجَنْبِ الْهُمَامِ الْأَرِيحِيِ الْمُقَدِّسِ\nذَهْبْتُ لَعْفُرِ اللَّهِ فِي كُلِّ مَذْهَبِ\nلِدَرِكِ رَسُولِ اللَّهِ عَيْرَ مُؤِيِّسِ\nلَهُ عِينُ الْآفِ مِنَ الْحُجْبِ شَاهِدًا\nتَحِيّرَ فِيهِ خَاطِرُ الْمُتَحَبِّسِ\nهُوَ الْعِينُ عِينُ الْهَاءِ وَالْهَاءُ عِينُهُ\nلَهُ الْكَغْبَهُ الْعُلِياَ لَهُ بِيْتُ مَقْدِيسِ\nلَهُ طَيِّبَهُ الطَيِّبِى وَ دَارُ مُقَامَةِ\nلَهُ الْخُلْدُ وَالْفِرْدُوسُ خَيْرُ مَعَرَّسِ\nوَ دَارُ سَلَامٍ بَعْدَ عَدْنِ وَ أُزْلِفْتُ\nوَ تَلْمَسُ مُدَاحًا لَهُ كُلِّ مَلْمَسِ\nوَ مَاوَى وَ جَنَّاتُ التَّعِيمِ تَرَبِّتْتُ\nلِخَادِمِهِ تَرْهُو عَلَى كُلِّ مَلْبَسِ\nوَ لَمْ يَبْغَ عَيْرَ الْمُصْطَلَّى وَ حَيِيبِهِ\nوَ لَمْ يَرْضَ بِالْفِرْدُوسِ دُونَ تَقَدِّسِ\nلَهُ مِتِي الْيُومَانِ يَوْمٌ بَقِينُهُ\nوَ يَوْمٌ أُوافِي فِيهِ عَيْرَ مُكْرَدِسِ\nوَ حَلَّ سَوَادَ الْقُلْبِ أَحْمَدُ لَا أَنَا\nبِبَاغٍ سِوَاهُ لَا وَلَا مُتَجَبِّسِ\nلَهُ الْيُومُ مِتِي مِثْلَمَا الْأَمْسُ قَبْلَهُ\nكَذَاكَ الْعُدُ الْآتِي لِحِيَّي الْمُوَنِّسِ\nتَتَرَسْتُ بِالْبَدْرِ الْمُنِيرِ فَإِنَّهُ\nسِنَانِي وَ صَمْصَامِي بِلِيْلِ الْعَرْنَدِسِ",
+ "section": "حرف الشِين",
+ "fr": "Poeme en حرف الشِين — 10 vers.",
+ "ar": "قصيدة حرف الشِين — 10 بيتاً.",
  "passages": [
   {
-   "ar": "أَرَانِي قَدْ أَطَلَقْتُ طَرْفِي ذَا هَوَى\nفَسَمْتُ بِمَا تَعِي بِهِ كُلُّ عِزْمِيس",
-   "fr": "",
-   "tr": "araanee qad atalaqtu tarfee dhaa hawaa\nfasamtu bimaa ta'ee bihi kullu 'izmees"
+   "ar": "شُهُودِي لِعَيْنِ الذَّاتِ طَيَّبَ لِي الْعَيْشَا\nقَدِيمًا أَتَانِي نُورُهُ حَيْثُمَا رُشَّا",
+   "fr": "Ma vision de l’Essence divine m'a adouci la vie, jadis sa lumière m’est parvenue, partout où elle fut répandue.",
+   "tr": "Chuhûdî li 'Ayni Z-Zâti tayyaba lîl 'aychâ\n Qadîman atânî Nûruhu haythumâ ruch-châ"
   },
   {
-   "ar": "يَلُومُونِي فَازْدَدْتُ شَوْقًا وَ مَغْرَمًا\nلِجَنْبِ الْهُمَامِ الْأَرِيحِيِ الْمُقَدِّسِ",
-   "fr": "On me blâme — et je ne crois qu'en ardeur et en passion pour la proximité du preux généreux, le sanctifié.",
-   "tr": "yaloomoonee faazdadtu shawqan wa maghraman\nlijanbi al-humaami al-'areehiyi al-muqaddisi"
+   "ar": "أَتَانِي هَوَاهُ قَبْلَ أَنْ أَعْرِفَ الْهَوَى\nفَإِنِّي مُحِبُّ الْمُصْطَفَى الدَّهْرَ مَا غَشَّا",
+   "fr": "Son amour m’est parvenu avant même que je ne connaisse l’amour ; car je suis l’amoureux de l'Elu, tant que le temps s’écoule.",
+   "tr": "Atânî hawâhu qabla 'an a'rifal hawâ\nFa innî muhibbul Mustafâ d-dahra mâ ghach-châ"
   },
   {
-   "ar": "ذَهْبْتُ لَعْفُرِ اللَّهِ فِي كُلِّ مَذْهَبِ\nلِدَرِكِ رَسُولِ اللَّهِ عَيْرَ مُؤِيِّسِ",
-   "fr": "",
-   "tr": "dhahbtu la'furi al-lahi fee kulli madhhabi\nlidariki rasooli al-lahi 'ayra mu'iyyisi"
+   "ar": "عَلَيْهِ صَلاَةُ رَبِّهِ حَقَّ قَدْرِهِ\nبِهَا حَيْثُمَا أَلْقَى الْأَمِينَ الْعَلِي بَشَّا",
+   "fr": "Que la prière de son Seigneur soit sur lui à la hauteur de son rang ; par elle, à chaque fois que je rencontre le sublime digne de confiance, qu'il se manifeste avec joie.",
+   "tr": "Alayhi salâtu Rabbihi Haqqa Qadrihi\n Bihâ haythumâ alqal Amînal 'alî bach-châ"
   },
   {
-   "ar": "لَهُ عِينُ الْآفِ مِنَ الْحُجْبِ شَاهِدًا\nتَحِيّرَ فِيهِ خَاطِرُ الْمُتَحَبِّسِ",
-   "fr": "",
-   "tr": "lahu 'eenu al-'aafi mina al-hujbi shaahidan\ntaheera feehi khaatiru al-mutahabbisi"
+   "ar": "عَلَيْهِ صَلاَةُ رَبِّهِ حَقَّ قَدْرِهِ\nمَدَى الدَّهْرِ مِنْ عَبْدٍ خَدِيمٍ لَهُ هِشَّا",
+   "fr": "Que la prière de son Seigneur soit éternellement sur lui, à la hauteur de son rang, de la part d’un serviteur dévoué, et joyeux.",
+   "tr": "Alayhi salâtu Rabbihi Haqqa Qadrihi\n Madâ d-dahri min 'Abdin khadîmin lahu hich-châ"
   },
   {
-   "ar": "هُوَ الْعِينُ عِينُ الْهَاءِ وَالْهَاءُ عِينُهُ\nلَهُ الْكَغْبَهُ الْعُلِياَ لَهُ بِيْتُ مَقْدِيسِ",
-   "fr": "",
-   "tr": "huwa al-'eenu 'eenu al-haa'i wal-haa'u 'eenuhu\nlahu al-kaghbahu al-'uleea lahu biytu maqdeesi"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً تَزِينُ الْعَبْدَ وَالطِّرْسَ وَالنَّقْشَا",
+   "fr": "Que la prière et le salut de Dieu soient sur lui; une prière qui embellit le serviteur, le parchemin et les écrits.",
+   "tr": "Alayhi salâtullâhi thumma salâmuhu\n Salâtan tazînul 'Abda wa t-tirsa wa n-naqchâ"
   },
   {
-   "ar": "لَهُ طَيِّبَهُ الطَيِّبِى وَ دَارُ مُقَامَةِ\nلَهُ الْخُلْدُ وَالْفِرْدُوسُ خَيْرُ مَعَرَّسِ",
-   "fr": "À lui Tayba la pure, et la demeure de sa résidence ; à lui la demeure éternelle et le Firdaws, le meilleur des séjours.",
-   "tr": "lahu tayyibahu al-tayyibiaa wa daaru muqaamati\nlahu al-khuldu wal-firdoosu khayru ma'arrasi"
+   "ar": "فَمَنْ عَاشَ يَوْمًا بِاحْتِرَافٍ وَحِكْمَةٍ\nفَإِنِّي بِذِكْرٍ لِلْحَبِيبِ أَرَى الْعَيْشَا",
+   "fr": "Si certains vivent de leur savoir-faire et de leur sagesse, moi, c’est dans la mention du Bien-Aimé que je trouve la vraie vie.",
+   "tr": "Fa man 'âcha yawman bi-htirâfin wa hikmatin\n Fa innî bi zikrin lil Habîbi arâl 'aychâ"
   },
   {
-   "ar": "وَ دَارُ سَلَامٍ بَعْدَ عَدْنِ وَ أُزْلِفْتُ\nوَ تَلْمَسُ مُدَاحًا لَهُ كُلِّ مَلْمَسِ",
-   "fr": "",
-   "tr": "wa daaru salaamin ba'da 'adni wa uzliftu\nwa talmasu mudaahan lahu kulli malmasi"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nبِهِ الدَّهْرَ لاَ أَلْقَى الَّذِي يُورِثُ الطَّيْشَا",
+   "fr": "Que la prière et le salut de Dieu soient sur lui, par elle, que jamais au cours du temps je ne rencontre ce qui engendre la légèreté d’esprit.",
+   "tr": "Alayhi salâtullâhi thumma salâmuhu\n Bihi d-dahra lâ alqâl lazî yûrithu t-taychâ"
   },
   {
-   "ar": "وَ مَاوَى وَ جَنَّاتُ التَّعِيمِ تَرَبِّتْتُ\nلِخَادِمِهِ تَرْهُو عَلَى كُلِّ مَلْبَسِ",
-   "fr": "",
-   "tr": "wa maawaa wa jannaatu at-ta'eemi tarabbittu\nlikhaadimihi tarhoo 'alaa kulli malbasi"
+   "ar": "عَلَى الدُّرَّةِ الْبَيْضَاءِ أَزْكَى صَلاَتِهِ\nصَلاَةً وَتَسْلِيمًا تُضِيءُ لَنَا الْغَطْشَا",
+   "fr": "Sur la Perle blanche les prières les plus pures de Dieu, une prière et un salut qui éclairent pour nous les ténèbres.",
+   "tr": "Alâ d-durratil baydâ-i azkâ salâtihi\n Salâtan wa taslîman tudî-u lanâl ghatchâ"
   },
   {
-   "ar": "وَ لَمْ يَبْغَ عَيْرَ الْمُصْطَلَّى وَ حَيِيبِهِ\nوَ لَمْ يَرْضَ بِالْفِرْدُوسِ دُونَ تَقَدِّسِ",
-   "fr": "",
-   "tr": "wa lam yabgha 'ayra al-mustallaa wa hayeebihi\nwa lam yarda bil-firdoosi doona taqaddisi"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ فِي كُلِّ طَرْفَةٍ\nبِهَا يَلْتَقِي الْأَعْدَاءُ مِنْ حَضْرَتِي بَطْشَا",
+   "fr": "Que la prière de Dieu soit sur lui à chaque instant ; par elle, que mes ennemis se confrontent à une rigueur implacable venant de ma présence.",
+   "tr": "Alayhi salâtullâhi fî kulli tarfatin\n Bihâ yaltaqîl a'dâ-u min hadratî batchâ"
   },
   {
-   "ar": "لَهُ مِتِي الْيُومَانِ يَوْمٌ بَقِينُهُ\nوَ يَوْمٌ أُوافِي فِيهِ عَيْرَ مُكْرَدِسِ",
-   "fr": "",
-   "tr": "lahu mitee al-yoomaani yawmun baqeenuhu\nwa yawmun oofee feehi 'ayra mukradisi"
-  },
-  {
-   "ar": "وَ حَلَّ سَوَادَ الْقُلْبِ أَحْمَدُ لَا أَنَا\nبِبَاغٍ سِوَاهُ لَا وَلَا مُتَجَبِّسِ",
-   "fr": "",
-   "tr": "wa halla sawaada al-qulbi ahmadu laa anaa\nbibaaghin siwaahu laa walaa mutajabbisi"
-  },
-  {
-   "ar": "لَهُ الْيُومُ مِتِي مِثْلَمَا الْأَمْسُ قَبْلَهُ\nكَذَاكَ الْعُدُ الْآتِي لِحِيَّي الْمُوَنِّسِ",
-   "fr": "",
-   "tr": "lahu al-yoomu mitee mithlamaa al-'amsu qablahu\nkadhaaka al-'udu al-'aatee lihiyyay al-muwannisi"
-  },
-  {
-   "ar": "تَتَرَسْتُ بِالْبَدْرِ الْمُنِيرِ فَإِنَّهُ\nسِنَانِي وَ صَمْصَامِي بِلِيْلِ الْعَرْنَدِسِ",
-   "fr": "Je me suis revêtu de la lune éclatante — car elle est ma pointe de lance et ma lame tranchante dans la nuit profonde.",
-   "tr": "tatarastu bil-badri al-muneeri fa'innahu\nsinaanee wa samsaamee biliyli al-'arnadisi"
+   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nصَلاَةٌ مِنَ الْمَوْلَى تُرَشُّ بِهَا رَشَّا",
+   "fr": "Sur lui, ainsi que sa noble famille et ses compagnons, une prière provenant du Maître, par laquelle se répand l’effusion.",
+   "tr": "Alayhi ma'al âlil kirâmi wa sahbihi\n Salâtun minal Mawlâ turach-chu bihâ rach-châ"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

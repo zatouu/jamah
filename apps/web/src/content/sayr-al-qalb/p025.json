@@ -1,0 +1,85 @@
+{
+ "page": 25,
+ "section": "أيضا",
+ "fr": "Poeme en أيضا — 15 vers.",
+ "ar": "قصيدة أيضا — 15 بيتاً.",
+ "passages": [
+  {
+   "ar": "أَ إِيوَانَ كِسْرَى هَلْ دَهَاكَ وَأَنْذَرَا\nبُرُوزُ نَبِيٍّ إِنَّ كِسْرَى تَقَهْقَرَا",
+   "fr": "",
+   "tr": "A Îwâna Kisrâ hal dahâka wa anzarâ\nBurûzu Nabiyyin inna Kisrâ taqahqarâ"
+  },
+  {
+   "ar": "أَكِسْرَى أَنُو شِرْوَانَ جَاءَ مُحَمَّدٌ\nبِآيَاتِهِ الْكُبْرَى وَقَصْرُكَ أَبْصَرَا",
+   "fr": "",
+   "tr": "A Kisrâ Anû Chirwâna jâ-a Muhammadun\nBi âyâtihil kubrâ wa qasruka absarâ"
+  },
+  {
+   "ar": "أَكِسْرَى أَنُو شِرْوَانَ جَاءَ مُحَمَّدٌ\nوَهَلْ قَطَعَ الْأَنْهَارَ أَمْ هَلْ تَفَجَّرَا",
+   "fr": "",
+   "tr": "A Kisrâ Anû Chirwâna jâ-a Muhammadun\nWa hal qata'al an-hâra am hal tafajjarâ"
+  },
+  {
+   "ar": "أَكِسْرَى أَنُو شِرْوَانَ جَاءَ مُحَمَّدٌ\nوَهَلْ قَدْ أَتَاكَ الْمُوبِذَانُ مُكَبِّرَا",
+   "fr": "",
+   "tr": "A Kisrâ Anû Chirwâna jâ-a Muhammadun\nWa hal qad atâkal mûbizânu mukabbirâ"
+  },
+  {
+   "ar": "أَكِسْرَى أَنُو شِرْوَانَ جَاءَ مُحَمَّدٌ\nيُرَتِّلُ ذِكْرًا مُنْذِرًا وَمُبَشِّرَا",
+   "fr": "",
+   "tr": "A Kisrâ Anû Chirwâna jâ-a Muhammadun\nYurattilu Zikran Munziran wa Mubach-chirâ"
+  },
+  {
+   "ar": "وَقَدْ سَجَدَ الْمَعْبُودُ لِلَّهِ نَاطِقًا\nوَقَدْ أَنْبَأَ الْكُهَّانُ مَا كَانَ مُضْمَرَا",
+   "fr": "",
+   "tr": "Wa qad sajadal ma'bûdu lillâhi nâtiqan\nWa qad anba-al kuhhânu mâ kâna mudmarâ"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَى نُورِ الْإِلَهِ الَّذِي خَبَتْ\nبِأَنْوَارِهِ أَنْوَارُ كِسْرَى وَقَيْصَرَا",
+   "fr": "",
+   "tr": "Salâmun 'alâ nûril Ilâhil lazî khabat\nBi anwârihi anwâru Kisrâ wa Qaysarâ"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَى مَنْ جَاءَ وَهْوَ بِمَكَّةٍ\nبِنُورٍ بِهِ إِيوَانُ كِسْرَى تَكَسَّرَا",
+   "fr": "",
+   "tr": "Salâmun 'alâ man jâ-a wahwa bi Makkatin\nBi nûrin bihi Îwânu Kisrâ takassarâ"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَى سِرِّ الْوُجُودِ وَرَمْزِهِ\nفَلِلَّهِ مَا أَعْلَى وَأَغْلَى وَأَبْهَرَا",
+   "fr": "",
+   "tr": "Salâmun 'alâ sirril wujûdi wa ramzihi\nFa lillâhi mâ a'lâ wa aghlâ wa ab-harâ"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَى مَنْ جَاءَ وَالْكَوْنُ كُلُّهُ\nظَلاَمٌ وَمِنْ أَنْوَارِهِ قَدْ تَنَوَّرَا",
+   "fr": "",
+   "tr": "Salâmun 'alâ man jâ-a wal kawnu kulluhu\nZalâmun wa min anwârihi qad tanawwarâ"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَيْهِ مِنْ خَدِيمٍ مُتَيَّمٍ\nبِبَغْدَادَ وَهْنًا لاَ يَنَامُ تَفَكُّرَا",
+   "fr": "",
+   "tr": "Salâmun 'alayhi min khadîmin mutayyamin\nBi Baghdâda wahnan lâ yanâmu tafakkurâ"
+  },
+  {
+   "ar": "فَمَنْ هَدَّ هَذَا الْقَصْرَ وَهْوَ بِمَكَّةٍ\nوَلِيدًا فَلاَ يُبْقِي لِذَا الْكُفْرِ مَظْهَرَا",
+   "fr": "",
+   "tr": "Fa man hadda hâzâl qasra wahwa bi Makkatin\nWalîdan falâ yubqî li zâl kufri maz-harâ"
+  },
+  {
+   "ar": "وَمَنْ هَدَّ هَذَا الْقَصْرَ وَهْوَ بِمَكَّةٍ\nسَيَهْدِمُ قَصْرَ الْكُفْرِ حِينَ تَدَكَّرَا",
+   "fr": "",
+   "tr": "Wa man hadda hâzâl qasra wahwa bi Makkatin\nSa yahdimu qasral kufri hîna tadakkarâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَأُبْصِرُ حَظَّ الْمُسْلِمِينَ مُوَفَّرَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nWa ubsiru hazzal Muslimîna muwaffarâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَيَلْقَى عَدُوُّ الدِّينِ سَوْطًا مُدَمِّرَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nWa yalqâ 'aduwwu D-Dîni sawtan mudammirâ"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

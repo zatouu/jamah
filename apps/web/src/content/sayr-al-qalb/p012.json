@@ -1,0 +1,230 @@
+{
+ "page": 12,
+ "section": "حرف اللام",
+ "fr": "Poeme en حرف اللام — 44 vers.",
+ "ar": "قصيدة حرف اللام — 44 بيتاً.",
+ "passages": [
+  {
+   "ar": "لِطَهَ نَبِيِّ الْأَنْبِيَاءِ ثَنَائِي\nبِوَقْتِ اقْتِرَابِي مِثْلَ وَقْتِ تَنَائِي",
+   "fr": "",
+   "tr": "Li Ṭā-Hā Nabiyyil Anbiyâ-i thanâ-î\nBi waqti-qtirâbî mithla waqti tanâ-î"
+  },
+  {
+   "ar": "أَحِنُّ إِلَيْهِ حَيْثُ كُنْتُ وَإِنْ دَنَتْ\nمَرَابِعُهُ زَخْرَفْتُ فِيهِ ثَنَائِي",
+   "fr": "",
+   "tr": "Ahinnu ilayhi haythu kuntu wa in danat\nMarâbi'uhu zakhraftu fîhi thanâ-î"
+  },
+  {
+   "ar": "تَطَاوَلَ لَيْلِي فِي دَكَارَ مُؤَرَّقًا\nحَنِينًا لِمَنْ بَيْنَ النَّقَا وَقُبَاءِ",
+   "fr": "",
+   "tr": "Tatâwala laylî fî Dakâra mu-arraqan\nHanînan li man bayna N-Naqâ wa Qubâ-i"
+  },
+  {
+   "ar": "بِبَارِيسَ لَيْلاً قَدْ أَرِقْتُ تَشَوُّقًا\nجَفَانِي مَنَامِي اللَّيْلَ كُلَّ جَفَاءِ",
+   "fr": "",
+   "tr": "Bi Barîsa laylan qad ariqtu tachawwuqan\nJafânî manâmîl layla kulla jafâ-i"
+  },
+  {
+   "ar": "بِبَارِيسَ لَكِنِّي أَرُوحُ لِطَيْبَةٍ\nقَدِ ازْدَدْتُ شَوْقًا عِنْدَ قُرْبِ لِقَاءِ",
+   "fr": "",
+   "tr": "Bi Bârîsa lâkinnî arûhu li Taybatin\nQadi-zdadtu chawqan 'inda qurbi liqâ-i"
+  },
+  {
+   "ar": "إِلَى الْحَرَمِ الْعَالِي الرَّفِيعِ مَنَارُهُ\nإِلَى مَرْقَدِ الْمَاحِي الضَّلاَلِ رِوَائِي",
+   "fr": "",
+   "tr": "Ilâl Haramil 'âlî r-rafî' i manâruhu\nIlâ marqadil Mâhî d-dalâli riwâ-î"
+  },
+  {
+   "ar": "إِلَى حُجُرَاتٍ عَظَّمَ اللّٰهُ شَأْنَهَا\nبِذَمِّ مُنَادٍ حَوْلَهَا بِجَفَاءِ",
+   "fr": "",
+   "tr": "Ilâ hujurâtin 'azzamallâhu cha-nahâ\nBi zammi munâdin hawlahâ bi jafâ-i"
+  },
+  {
+   "ar": "إِلَى حُجُرَاتٍ طَهَّرَ اللّٰهُ أَهْلَهَا\nمِنَ الرِّجْسِ وَالْفَحْشَا وَكُلِّ طَخَاءِ",
+   "fr": "",
+   "tr": "Ilâ hujurâtin tahharallâhu ahlahâ\nMina r-rijsi wal fahchâ wa kulli takhâ-i"
+  },
+  {
+   "ar": "مَصَادِرُ آيَاتٍ مَوَارِدُ رَحْمَةٍ\nبِهَا الرَّوْضُ فِيهَا حَلَّ وَحْيُ سَمَاءِ",
+   "fr": "",
+   "tr": "Masâdiru âyâtin mawâridu rahmatin\nBihâ r-rawdu fîhâ halla wahyu samâ-i"
+  },
+  {
+   "ar": "مَحَطَّةُ أَنْظَارِ السَّمَاءِ وَمُنْتَهَى\nمَسِيرِ الْمَلاَ الْعَالِي شُرُوقَ ضِيَاءِ",
+   "fr": "",
+   "tr": "Mahattatu anzâri s-samâ-i wa muntahâ\nMasîril malâl 'âlî churûqa diyâ-i"
+  },
+  {
+   "ar": "فَلَأْيًا صَفَا وَقْتِي وَبَاتَ مُؤَمَّلِي\nقَرِيبًا وَحُبُّ الْهَاشِمِيِّ غِذَائِي",
+   "fr": "",
+   "tr": "Fa la-yan safâ waqtî wa bâta mu-ammalî\nQarîban wa hubbul Hâchimiyyi ghizâ-î"
+  },
+  {
+   "ar": "تَرَى خَنْدَقَ الْمَاحِي الضَّلاَلِ بِهِ اخْتَفَى\nدُجَى الْكُفْرِ وَالْأَهْوَا وَكُلُّ عَنَاءِ",
+   "fr": "",
+   "tr": "Tarâ Khandaqal Mâhî d-dalâli bihi-khtafâ\nDujâl kufri wal ahwâ wa kullu 'anâ-i"
+  },
+  {
+   "ar": "أَنَالُ وُقُوفًا خَاضِعًا مُتَأَدِّبًا\nأَمَامَ الْإِمَامِ الْقَرْمِ وَهْوَ شِفَائِي",
+   "fr": "",
+   "tr": "Anâlu wuqûfan khâdi'an muta-addiban\nAmâmal Imâmil qarmi wahwa chifâ-î"
+  },
+  {
+   "ar": "وَقَفْتُ أَمَامَ الْهَاشِمِيِّ مُصَلِّيًا\nلِرَبِّي فَوَافَانِي كَمَالُ هَنَاءِ",
+   "fr": "",
+   "tr": "Waqaftu amâmal Hâchimiyyi musalliyan\nLi Rabbî fa wâfânî kamâlu hanâ-i"
+  },
+  {
+   "ar": "أُصَلِّي أَمَامِي الْحَقُّ جَلَّ جَلاَلُهُ\nوَخَلْفِي إِمَامِي الْهَاشِمِي بِإِزَائِي",
+   "fr": "",
+   "tr": "Usallî amâmîl Haqqu jalla jalâluhu\nWa khalfî imâmîl Hâchimî bi izâ-î"
+  },
+  {
+   "ar": "مَلاَذِيَ عَبْدَ اللّٰهِ سَيِّدَ خَلْقِهِ\nأَتَيْتُ وَتَدْرِي مَا تَرَكْتُ وَرَائِي",
+   "fr": "",
+   "tr": "Malâziya 'Abdallâhi Sayyida khalqihi\nAtaytu wa tadrî mâ taraktu warâ-î"
+  },
+  {
+   "ar": "فَسَلْ خَالِقِي تَفْرِيجَ كَرْبِي وَكَرْبَ مَنْ\nتَعَلَّقَ بِي إِنِّي بَرِيدُ رَجَاءِ",
+   "fr": "",
+   "tr": "Fa sal khâliqî tafrîja karbî wa karba man\nTa'allaqa bî innî barîdu rajâ-i"
+  },
+  {
+   "ar": "رَسُولُ شُعُوبٍ يَنْتَمُونَ لِأَحْمَدٍ\nبِحُبٍّ وَإِخْلاَصٍ وَصِدْقِ وَلاَءِ",
+   "fr": "",
+   "tr": "Rasûlu chu'ûbin yantamûna li Ahmadin\nBi hubbin wa ikhlâsin wa sidqi walâ-i"
+  },
+  {
+   "ar": "تَحَدَّاهُمُ أَعْدَا الْحَنِيفَةِ جَهْرَةً\nإِلَى خَالِقِي شَكْوًى صَبَاحَ مَسَاءِ",
+   "fr": "",
+   "tr": "Tahaddâhumu a'dâl Hanîfati jahratan\nIlâ khâliqî chakwan sabâha masâ-i"
+  },
+  {
+   "ar": "سَأَلْتُ إِلَهِي أَنْ يُذِلَّ بِسُرْعَةٍ\nعِصَابَاتِ إِسْرَائِيلَ أَهْلِ غَبَاءِ",
+   "fr": "",
+   "tr": "Sa-altu Ilâhî an yuzilla bi sur'atin\n 'Isâbâti Isrâ-îla ahli ghabâ-i"
+  },
+  {
+   "ar": "وَطَهِّرْ لَنَا الْقُدْسَ الشَّرِيفَ وَأَهْلِكَنْ\nإِبَانًا وَدَيَّانًا رِقَابَ إِمَاءِ",
+   "fr": "",
+   "tr": "Wa tahhir lanâl Qudsa ch-charîfa wa ahlikan\nIbânan wa Dayyânan riqâba imâ-i"
+  },
+  {
+   "ar": "لَقَدْ حَارَبُوا عِيسَى وَيَحْيَى وَأَحْمَدًا\nفَهَبْ لِيَهُودِ الْقُدْسِ كُلَّ بَلاَءِ",
+   "fr": "",
+   "tr": "Laqad hârabû 'Îsâ wa Yahyâ wa Ahmadan\nFa hab li Yahûdil Qudsi kulla balâ-i"
+  },
+  {
+   "ar": "وَحَرِّرْ لَنَا سِينَا بِمُوسَى وَأَحْمَدٍ\nوَعِيسَى وَإِبْرَاهِيمَ أَهْلِ عَلاَءِ",
+   "fr": "",
+   "tr": "Wa harrir lanâ Sînâ bi Mûsâ wa Ahmadin\nWa 'Îsâ wa Ibrâhîma ahli 'alâ-i"
+  },
+  {
+   "ar": "وَتَخْفِضُ جُنْسُونًا بِجَاهِ مُحَمَّدٍ\nوَسِرِّ الَّذِي قَدْ جَا بِغَارِ حِرَاءِ",
+   "fr": "",
+   "tr": "Wa takhfidu Junsûnan bijâhi Muhammadin\nWa sirril lazî qad jâ bi ghâri Hirâ-i"
+  },
+  {
+   "ar": "وَبَعْدَ لَيَالٍ فِي سُرُورٍ وَغِبْطَةٍ\nسَبَحْنَا إِلَى الْبَطْحَاءِ بَحْرَ فَضَاءِ",
+   "fr": "",
+   "tr": "Wa ba'da layâlin fî surûrin wa ghibtatin\nSabahnâ ilâl Bat-hâ-i bahra fadâ-i"
+  },
+  {
+   "ar": "فَمَكَّةُ هَذِي ذَا الْمَقَامُ وَهَذِهِ\nجِبَالُ ثَبِيرٍ فِي سَنًى وَسَنَاءِ",
+   "fr": "",
+   "tr": "Fa Makkatu hâzî zâl Maqâmu wa hâzihi\nJibâlu Thabîrin fî sanan wa sanâ-i"
+  },
+  {
+   "ar": "وَذِي عَرَفَاتٌ ذَاكَ جَمْعٌ وَمَشْعَرٌ\nبِهَا وَقَفَ الْمَاحِي لِمَحْوِ الشَّقَاءِ",
+   "fr": "",
+   "tr": "Wa zî 'Arafâtun zâka jam'un wa mach'arun\nBihâ waqafal Mâhî li mahwi ch-chaqâ-i"
+  },
+  {
+   "ar": "يَؤُمُّكَ وَفْدٌ قَدْ طَوَى الْأَرْضَ طَائِرًا\nإِلَى الْمُصْطَفَى الْمُخْتَارِ بَحْرِ عَطَاءِ",
+   "fr": "",
+   "tr": "Ya-ummuka wafdun qad tawâl arda tâ-iran\nIlâl Mustafâl Mukhtâri bahri 'atâ-i"
+  },
+  {
+   "ar": "مَعِي صَاحِبِي حِبِّي وَصِهْرِي وَخَادِمِي\nأَبُو حَرَمِي بَلْقِيسَ أَهْلُ وَفَاءِ",
+   "fr": "",
+   "tr": "Ma 'î sâhibî hibbî wa sihrî wa khâdimî\nAbû haramî Balqîsa ahlu wafâ-i"
+  },
+  {
+   "ar": "جَزَاهُمْ إِلَهِ كُلَّ خَيْرٍ وَيَعْلُوَنْ\nبِنَاؤُهُمُ فِي الْمَجْدِ كُلَّ بِنَاءِ",
+   "fr": "",
+   "tr": "Jazâhum Ilâhi kulla khayrin wa ya'luwan\nBinâ-uhumu fîl majdi kulla binâ-i"
+  },
+  {
+   "ar": "فَهَبْ لِي وَهَبْ عَبْدَ الْمَلِيكِ مُرَادَهُ\nبِلاَ سَبَبٍ إِلاَّ صُدُورُ قَضَاءِ",
+   "fr": "",
+   "tr": "Fa hab lî wa hab 'Abdal Malîki murâdahu\nBilâ sababin illâ sudûru qadâ-i"
+  },
+  {
+   "ar": "وَتَقْبَلُنَا هَبِ الْمُسِيئِينَ جُمْلَةً\nلِمُحْسِنِنَا هَبْنِي لِعَيْنِ الصَّفَاءِ",
+   "fr": "",
+   "tr": "Wa taqbalunâ habil musî-îna jumlatan\nLi muhsininâ habnî li 'ayni s-safâ-i"
+  },
+  {
+   "ar": "جَزَى اللّٰهُ عَنِّي وَالِدِي وَمُعَلِّمِي\nلَدَى حَضْرَةِ الْمَنَّانِ كُلَّ جَزَاءِ",
+   "fr": "",
+   "tr": "Jazâllâhu 'annî wâlidî wa mu'allimî\nLadâ hadratil Mannâni kulla jazâ-i"
+  },
+  {
+   "ar": "بِلاَغُوسَ أَحْبَابٌ كِرَامٌ أَجِلَّةٌ\nفَأَذْكُرُهُمْ أُهْدِي لَهُمْ بِدُعَائِي",
+   "fr": "",
+   "tr": "Bi Lâghûsa ahbâbun kirâmun ajillatun\nFa azkuruhum uhdî lahum bi du'â-î"
+  },
+  {
+   "ar": "بِأَزْرِي بِكَانُو مِنْ أُكَيْنَ لِكَوْلَخٍ\nفَتَذْكَارُهُمْ عِنْدِي بِوَقْتِ صَفَاءِ",
+   "fr": "",
+   "tr": "Bi Azrî bi Kânû min Ukayna li Kawlakhin\nFa tazkâruhum 'indî bi waqti safâ-i"
+  },
+  {
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nأَنَالُ لَدَى الْمَوْلَى كَمَالَ رِضَاءِ",
+   "fr": "",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nAnâlu ladâl Mawlâ kamâla ridâ-i"
+  },
+  {
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَذَا سَيْرُ قَلْبِي وَهْوَ مَحْضُ عَطَاءِ",
+   "fr": "",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nWa zâ sayru qalbî wahwa mahdu 'atâ-i"
+  },
+  {
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَتُلْحِقُنِي بِالْآلِ أَهْلِ عَبَاءِ",
+   "fr": "",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nWa tul-hiqunî bil âli ahli 'abâ-i"
+  },
+  {
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nلِطَهَ مَسِيرِي وَهْوَ مِنْهُ حِبَائِي",
+   "fr": "",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nLi Ṭā-Hā masîrî wahwa minhu hibâ-î"
+  },
+  {
+   "ar": "أَسِيرُ بِهِ لِلَّهِ جَلَّ جَلاَلُهُ\nوَفُزْتُ بِجَمْعٍ حِينَ تَمَّ فَنَائِي",
+   "fr": "",
+   "tr": "Asîru bihi lillâhi jalla jalâluhu\nWa fuztu bi jam'in hîna tamma fanâ-î"
+  },
+  {
+   "ar": "فَخَيَّمَ قَلْبِي عِنْدَ أَحْمَدَ لاَ أُرَى\nأَمِيلُ إِلَى الْأَغْيَارِ بَعْدَ بَقَاءِ",
+   "fr": "",
+   "tr": "Fa khayyama qalbî 'inda Ahmada lâ urâ\nAmîlu ilâl aghyâri ba'da baqâ-i"
+  },
+  {
+   "ar": "أَرَى كُلَّ شَيْءٍ مَا خَلاَ اللّٰهَ بَاطِلاً\nفَحَقَّ يَقِينِي إِذْ أَمَاطَ غِطَائِي",
+   "fr": "",
+   "tr": "Arâ kulla chay-in mâ khalâllâha bâtilan\nFa haqqa yaqînî iz amâta ghitâ-î"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nبِطَهَ سُرُورِي بِالْأَمِينِ غِنَائِي",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nBi Ṭā-Hā surûrî bil Amîni ghinâ-î"
+  },
+  {
+   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nصَلاَةٌ وَتَسْلِيمٌ خِتَامَ ثَنَائِي",
+   "fr": "",
+   "tr": "'Alayhi ma'al âlil kirâmi wa sahbihi\nSalâtun wa taslîmun khitâma thanâ-î"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

@@ -1,0 +1,118 @@
+{
+ "meta": {
+  "pages": 16,
+  "sections": [
+   "حرف اللام",
+   "حرف الهمزة",
+   "حرف الباء",
+   "حرف التاء",
+   "حرف الراء",
+   "الراء أيضا",
+   "حرف النون",
+   "حرف الفاء",
+   "حرف الدال",
+   "حرف الياء"
+  ],
+  "work": "Kanz al-ʿÂrifîn",
+  "workAr": "كنز العارفين في مدح سيد الأولين والآخرين",
+  "author": "Cheikh Ibrâhîm Niass"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "section": "حرف اللام",
+   "chars": 1615,
+   "hasAr": true
+  },
+  {
+   "page": 2,
+   "section": "حرف الهمزة",
+   "chars": 2760,
+   "hasAr": true
+  },
+  {
+   "page": 3,
+   "section": "حرف الباء",
+   "chars": 1813,
+   "hasAr": true
+  },
+  {
+   "page": 4,
+   "section": "حرف التاء",
+   "chars": 1486,
+   "hasAr": true
+  },
+  {
+   "page": 5,
+   "section": "حرف الراء",
+   "chars": 1475,
+   "hasAr": true
+  },
+  {
+   "page": 6,
+   "section": "الراء أيضا",
+   "chars": 1570,
+   "hasAr": true
+  },
+  {
+   "page": 7,
+   "section": "الراء أيضا",
+   "chars": 2312,
+   "hasAr": true
+  },
+  {
+   "page": 8,
+   "section": "الراء أيضا",
+   "chars": 2079,
+   "hasAr": true
+  },
+  {
+   "page": 9,
+   "section": "حرف النون",
+   "chars": 2471,
+   "hasAr": true
+  },
+  {
+   "page": 10,
+   "section": "حرف الفاء",
+   "chars": 547,
+   "hasAr": true
+  },
+  {
+   "page": 11,
+   "section": "حرف الدال",
+   "chars": 342,
+   "hasAr": true
+  },
+  {
+   "page": 12,
+   "section": "حرف الفاء",
+   "chars": 971,
+   "hasAr": true
+  },
+  {
+   "page": 13,
+   "section": "حرف الياء",
+   "chars": 674,
+   "hasAr": true
+  },
+  {
+   "page": 14,
+   "section": "حرف الدال",
+   "chars": 507,
+   "hasAr": true
+  },
+  {
+   "page": 15,
+   "section": "حرف الباء",
+   "chars": 724,
+   "hasAr": true
+  },
+  {
+   "page": 16,
+   "section": "حرف الدال",
+   "chars": 1678,
+   "hasAr": true
+  }
+ ]
+}

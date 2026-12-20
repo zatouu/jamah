@@ -1,0 +1,55 @@
+{
+ "page": 12,
+ "section": "حرف السين",
+ "fr": "Poeme en حرف السين — 9 vers.",
+ "ar": "قصيدة حرف السين — 9 بيتاً.",
+ "passages": [
+  {
+   "ar": "سَلاَمٌ عَلَى طَهَ الْأَمِينِ جَلِيسِي\nسَلاَمٌ عَلَى الْبَدْرِ الْمُنِيرِ أَنِيسِي",
+   "fr": "",
+   "tr": "Salâmun 'alâ Ṭā-Hāl Amîni jalîsî\nSalâmun 'alâl Badril munîri anîsî"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَى هَذَا النَّبِيِّ الرَّئِيسِ\nبِوَقْتِ قِيَامِي مِثْلَ وَقْتِ جُلُوسِي",
+   "fr": "",
+   "tr": "Salâmun 'alâ hâzâ N-Nabiyyi r-ra-îsi\nBi waqti qiyâmî mithla waqti julûsî"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَى الْمُرْدِي لِكُلِّ نُحُوسِ\nسَلاَمٌ عَلَى الْجَائِي بِكُلِِّ نَفِيسِ",
+   "fr": "",
+   "tr": "Salâmun 'alâl murdî li kulli nuhûsi\nSalâmun 'alâl jâ-î bi kulli nafîsi"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَى الْمُغْلِي لِكُلِّ طُرُوسِ\nسَلاَمٌ عَلَى الْمُبْدِي بَهَاءَ نُقُوسِ",
+   "fr": "",
+   "tr": "Salâmun 'alâl mughlî li kulli turûsi\nSalâmun 'alâl mubdî bahâ-a nuqûsi"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَى الْغَازِي بِكُلِّ خَمِيسِ\nسَلاَمٌ عَلَى الْمُفْدَى بِكُلِّ نُفُوسِ",
+   "fr": "",
+   "tr": "Salâmun 'alâl ghâzî bi kulli khamîsi\nSalâmun 'alâl mufdâ bi kulli nufûsi"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَى تَاجٍ لِكُلِّ عَرُوسِ\nسَلاَمٌ عَلَى الشَّافِي فَقَطْ بِمَسِيسِ",
+   "fr": "",
+   "tr": "Salâmun 'alâ tâjin li kulli 'arûsi\nSalâmun 'alâ Ch-Châfî faqat bi masîsi"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَى تُرْبِي وَأَرْضِ غُرُوسِي\nسَلاَمٌ عَلَى غَرْسِي وَبِيرِ أَرِيسِي",
+   "fr": "",
+   "tr": "Salâmun 'alâ turbî wa ardi ghurûsî\nSalâmun 'alâ gharsî wa Bîri Arîsî"
+  },
+  {
+   "ar": "سَلاَمٌ عَلَى الدَّارِي بِدُونِ دُرُوسِ\nسَلاَمٌ عَلَى الْمُعْطِي بِدُونِ مَقِيسِ",
+   "fr": "",
+   "tr": "Salâmun 'alâ d-dârî bi dûni durûsi\nSalâmun 'alâl mu'tî bi dûni maqîsi"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ هُمْ رُؤُوسُ رُؤُوسِ",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nWa âlin wa sahbin hum ru-ûsu ru-ûsi"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

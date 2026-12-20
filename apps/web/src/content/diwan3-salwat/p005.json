@@ -1,75 +1,35 @@
 {
  "page": 5,
- "section": "حرف الخاء",
- "fr": "",
- "ar": "وَنَلْتُ بِهِ كُلَّ الْمُرَادَاتِ إِنَّيِ\nأَتَانِي بِمَدْحِي لِلْأَمِينِ نَجَاحٌ\nأُجَالِسُهُ مَهُمَا صَفَا لِي مَجَالِسِي\nوَيَجْبُرُ كَشَرَ الْغَيْرِ مِنْهُ صَلَاحٌ\nأُجَالِسُ بِالْأَمْدَاحِ سِرَّيِ وَ عُمْدَتِي\nمُحَمَّدُ مَنْ هُوَ لِلْمَهِيضِ جَنَاحٌ\nفَيَنْصُرُ مَظْلُومًا وَيُكْسِبُ دَائِمًا\nإِنِي عَدَمَ لِلْخَلْقِ مِنْهُ فَلَاحٌ\nوَلِي مِنْهُ بَعْدَ الْعُسْرِ يُسْرِّ وَ كَيْفَ لَا\nوَمَا لِي عَلَى الْعَلَاتِ مِنْهُ بَرَاحٌ\nيُحَوِّلُ خَيْرُ النَّاسِ خَالِيِ وَإِنَّهُ\nيَجِيءُ بُعْيْدَ اللَّيْلِ مِنْهُ صَبَاحٌ\nفَإِنِي ذَلِيلٌ عَاجِزٌ مُتَمَسِكٌ\nبَذِيلِ الَّذِي لِلْكُفْرِ مِنْهُ رِمَاحٌ\nكَفَانِي بِمَدْحِ الْهَاشِمِيِّ وَأَزْدِرِي\nسِوَاهُ وَلِي بَعْدَ الْعُدُوِّ رَوَاحٌ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nيَرُوقُ مَدِيحِي فِيهِ وَهُوَ رَبَاحٌ\nعَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nصَلَاهُ كَطِيبَ الْمِسْكِ حِينَ يُفَاحٌ\nخَدِيمٌ تَوَى بِالْبَابِ وَالْحُبُّ رَاسِحٌ\nبِقَلْبٍ لَهُ وَهُوَ الْمَدَائِحَ تَاسِحٌ\nخَتَامَ نِظَامٌ لِلنُبُوةِ فَاقْبَلْنَ\nمُجِبًا مُسِيئًا قَدْ أَتَى وَهُوَ صَارِحٌ\nخِصَالُ الْمَعَالِيِ قَدْ حَوْيَتَ حَمِيعَ مَا\nتَفَرَّقَ فِي الْأَرْسَالِ فَالْمَجْدُ شَامِحٌ",
+ "section": "حرف الثاء",
+ "fr": "Poeme en حرف الثاء — 5 vers.",
+ "ar": "قصيدة حرف الثاء — 5 بيتاً.",
  "passages": [
   {
-   "ar": "وَنَلْتُ بِهِ كُلَّ الْمُرَادَاتِ إِنَّيِ\nأَتَانِي بِمَدْحِي لِلْأَمِينِ نَجَاحٌ",
-   "fr": "",
-   "tr": "wanaltu bihi kulla al-muraadaati innayi\nataanee bimadhee lil'ameeni najaahun"
+   "ar": "ذِمَامُ وَفِيٍّ لاَ يَخُونُ وَيَنْكُثُ\nذِمَامَكَ خَيْرَ النَّاسِ فِيهِ سَيَمْكُثُ",
+   "fr": "Ceci est le pacte d’un fidèle qui ne trahit ni ne rompt le pacte envers toi, meilleur des hommes, et il y demeurera fidèle.",
+   "tr": "Zimâmu wafiyyin lâ yakhûnu wa yankuthu\nZimâmaka khayra N-Nâsi fîhi sa yamkuthu"
   },
   {
-   "ar": "أُجَالِسُهُ مَهُمَا صَفَا لِي مَجَالِسِي\nوَيَجْبُرُ كَشَرَ الْغَيْرِ مِنْهُ صَلَاحٌ",
-   "fr": "",
-   "tr": "ujaalisuhu mahumaa safaa lee majaalisee\nwayajburu kashara al-ghayri minhu salaahun"
+   "ar": "أَجِرْنِي فَإِنَّ الْقَلْبَ ظَلَّ بِوَحْشَةٍ\nوَلَسْتُ أُرَى فِي غَيْرِ حُبِّكَ أَبْحَثُ",
+   "fr": "Accorde moi un refuge, car le cœur a demeuré dans la solitude, et nul ne m’a vu chercher autre chose que ton amour.",
+   "tr": "Ajirnî fa innal qalba zalla bi wahchatin\nWa lastu urâ fî ghayri hubbika ab-hathu"
   },
   {
-   "ar": "أُجَالِسُ بِالْأَمْدَاحِ سِرَّيِ وَ عُمْدَتِي\nمُحَمَّدُ مَنْ هُوَ لِلْمَهِيضِ جَنَاحٌ",
-   "fr": "",
-   "tr": "ujaalisu bil-'amdaahi sirrayi wa 'umdatee\nmuhammadu man huwa lilmaheedi janaahun"
+   "ar": "فَإِنَّ الْتِفَاتَ الْقَلْبِ وَقْتًا لِغَيْرِهِ\nعَذَابٌ شَدِيدٌ لَسْتُ أَرْضَاهُ يَحْدُثُ",
+   "fr": "Car le détournement du cœur, ne serait-ce qu’un instant, vers un autre que lui, est un châtiment sévère dont je n’agrée pas l’avènement.",
+   "tr": "Fa innal tifâtal qalbi waqtan li ghayrihi\n 'Azâbun chadîdun lastu ardâhu yahduthu"
   },
   {
-   "ar": "فَيَنْصُرُ مَظْلُومًا وَيُكْسِبُ دَائِمًا\nإِنِي عَدَمَ لِلْخَلْقِ مِنْهُ فَلَاحٌ",
-   "fr": "",
-   "tr": "fayansuru mazlooman wayuksibu daa'iman\ninee 'adama lilkhalqi minhu falaahun"
+   "ar": "أَجِرْنِي أَجِرْنِي يَا حَبِيبِي فَإِنَّنِي\nضَعِيفٌ حَقِيرٌ فِي ثَنَائِكَ يَلْبَثُ",
+   "fr": "Protège-moi, protège-moi, ô mon bien-aimé, en vérité je suis faible, insignifiant, et demeurant dans ta louange.",
+   "tr": "Ajirnî ajirnî yâ Habîbî fa innanî\nDa 'îfun haqîrun fî thanâ-ika yalbathu"
   },
   {
-   "ar": "وَلِي مِنْهُ بَعْدَ الْعُسْرِ يُسْرِّ وَ كَيْفَ لَا\nوَمَا لِي عَلَى الْعَلَاتِ مِنْهُ بَرَاحٌ",
-   "fr": "",
-   "tr": "walee minhu ba'da al-'usri yusrri wa kayfa laa\nwamaa lee 'alaa al-'alaati minhu baraahun"
-  },
-  {
-   "ar": "يُحَوِّلُ خَيْرُ النَّاسِ خَالِيِ وَإِنَّهُ\nيَجِيءُ بُعْيْدَ اللَّيْلِ مِنْهُ صَبَاحٌ",
-   "fr": "",
-   "tr": "yuhawwilu khayru an-naasi khaaliyi wa'innahu\nyajee'u bu'yda al-layli minhu sabaahun"
-  },
-  {
-   "ar": "فَإِنِي ذَلِيلٌ عَاجِزٌ مُتَمَسِكٌ\nبَذِيلِ الَّذِي لِلْكُفْرِ مِنْهُ رِمَاحٌ",
-   "fr": "",
-   "tr": "fa'inee dhaleelun 'aajizun mutamasikun\nbadheeli al-dhee lilkufri minhu rimaahun"
-  },
-  {
-   "ar": "كَفَانِي بِمَدْحِ الْهَاشِمِيِّ وَأَزْدِرِي\nسِوَاهُ وَلِي بَعْدَ الْعُدُوِّ رَوَاحٌ",
-   "fr": "",
-   "tr": "kafaanee bimadhi al-haashimiyyi wa'azdiree\nsiwaahu walee ba'da al-'uduwwi rawaahun"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nيَرُوقُ مَدِيحِي فِيهِ وَهُوَ رَبَاحٌ",
-   "fr": "",
-   "tr": "'alayhi salaahu al-lahu thumma salaamuhu\nyarooqu madeehee feehi wahuwa rabaahun"
-  },
-  {
-   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nصَلَاهُ كَطِيبَ الْمِسْكِ حِينَ يُفَاحٌ",
-   "fr": "",
-   "tr": "'alayhi ma'a al-'aali al-kiraami wasahbihi\nsalaahu kateeba al-miski heena yufaahun"
-  },
-  {
-   "ar": "خَدِيمٌ تَوَى بِالْبَابِ وَالْحُبُّ رَاسِحٌ\nبِقَلْبٍ لَهُ وَهُوَ الْمَدَائِحَ تَاسِحٌ",
-   "fr": "",
-   "tr": "khadeemun tawaa bil-baabi wal-hubbu raasihun\nbiqalbin lahu wahuwa al-madaa'iha taasihun"
-  },
-  {
-   "ar": "خَتَامَ نِظَامٌ لِلنُبُوةِ فَاقْبَلْنَ\nمُجِبًا مُسِيئًا قَدْ أَتَى وَهُوَ صَارِحٌ",
-   "fr": "",
-   "tr": "khataama nizaamun lilnubooti faaqbalna\nmujiban musee'an qad ataa wahuwa saarihun"
-  },
-  {
-   "ar": "خِصَالُ الْمَعَالِيِ قَدْ حَوْيَتَ حَمِيعَ مَا\nتَفَرَّقَ فِي الْأَرْسَالِ فَالْمَجْدُ شَامِحٌ",
-   "fr": "",
-   "tr": "khisaalu al-ma'aaliyi qad hawyata hamee'a maa\ntafarraqa fee al-'arsaali fal-majdu shaamihun"
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ عَهْدَهُمْ لَيْسَ يَنْكُثُ",
+   "fr": "Que la prière et le salut d’Allah soient sur toi, ainsi que sur ta famille et tes compagnons, dont le pacte n’est jamais rompu.",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nWa âlin wa sahbin 'ahdahum laysa yankuthu"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

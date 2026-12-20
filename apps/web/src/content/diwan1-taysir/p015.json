@@ -1,0 +1,55 @@
+{
+ "page": 15,
+ "section": "حرف الصاد",
+ "fr": "Poeme en حرف الصاد — 9 vers.",
+ "ar": "قصيدة حرف الصاد — 9 بيتاً.",
+ "passages": [
+  {
+   "ar": "صَحَوْتُ عَنِ الْغِيْدِ الْحِسَانِ وَلاَ أَصْحُو\nعَنِ الْمُصْطَفَى الْمُخْتَارِ مَنْ نَحْوَهُ أَنْحُو",
+   "fr": "Je me suis détaché des jeunes femmes charmantes (des désirs mondains), mais jamais je ne me détache de l’Elu, le Choisi, celui vers qui je me dirige.",
+   "tr": "Sahawtu 'anil ghîdil hisâni wa lâ as-hû\n 'Anil Mustafal Mukhtâri man nahwahu an-hû"
+  },
+  {
+   "ar": "مَحَا عَنْ فُؤَادِي كُلَّ غَيْرٍ وَإِنَّهُ\nيُثَبِّتُ فِيهِ الْحَقَّ وَالْحَقُّ لاَ يَمْحُو",
+   "fr": "Il a effacé de mon cœur tout ce qui est autre que Dieu, puis y a ancré la vérité, et la vérité ne s’efface pas.",
+   "tr": "Mahâ 'an fu-â-dî kulla ghayrin wa innahu\n Yuthabbitu fîhil Haqqa wal Haqqu lâ yam-hû"
+  },
+  {
+   "ar": "فَإِنْ كَاثَرَ الْأَقْوَامُ أَكْثَرُهُمْ بِهِ\nفَبَيْعِي وَإِنْفَاقِي لَهُ الرَّأْسُ وَالرِّبْحُ",
+   "fr": "Si les gens rivalisent en richesses, je les surpasse par lui ﷺ, et le capital et le profit de mes transactions lui sont dédiés.",
+   "tr": "Fa in kâtharal aqwâmu aktharuhum bihi\n Fa bay 'î wa infâqî lahu r-ra-su wa r-rib-hu"
+  },
+  {
+   "ar": "شِتَائِي وَصَيْفِي الدَّهْرَ ذِكْرُ مُحَمَّدٍ\nفَيَنْجَحُ قَصْدِي نِعْمَ ذَلِكُمُ النُّجْحُ",
+   "fr": "Mon hiver et mon été sont, en tout temps, consacrés au souvenir de Muhammad ﷺ ; alors mon but est atteint, et quel bel accomplissement.",
+   "tr": "Chitâ-î wa sayfî d-dahra zikru Muhammadin\n Fa yanjahu qasdî ni'ma zâlikumu n-nuj-hu"
+  },
+  {
+   "ar": "حَبَانِي مُرَادِي فِيهِ نَهْجًا مُقَوَّمًا\nسَيَأْتِيهِ مِنِّي الْمَدْحُ مِنْ بَعْدِهِ الْمَدْحُ",
+   "fr": "Il m’a accordé l’accomplissement de mes aspirations en lui, une voie bien guidée. Lui viendront de moi des éloges suivis d’autres éloges.",
+   "tr": "Habânî murâdî fîhi nahjan muqawwaman\n Sa ya-tîhi minnîl mad-hu min ba'dihil mad-hu"
+  },
+  {
+   "ar": "أُحَسِّنُ طِرْسِي بِالصِّفَاتِ صِفَاتِهِ\nوَلِي مِقْوَلٌ فِي الْمُصْطَفَى لَسِنٌ قُحُّ",
+   "fr": "J’embellis mon parchemin par les attributs qui sont les siens ; et j’ai une parole, concernant l’Elu ﷺ, éloquente et pure.",
+   "tr": "Uhassinu tirsî bi s-sifâti sifâtihi\n Wa lî miqwalun fîl Mustafâ lasinun quhhu"
+  },
+  {
+   "ar": "وَمَا ذَا عَلَى بَرْهَامَ يُثْنِي عَلَيْكَ يَا\nمُحَمَّدُ عَيْنَ الْمَدْحِ يَا مَنْ لَهُ الْفَتْحُ",
+   "fr": "Que peut-on donc reprocher à Barhām qui fait ton éloge, O toi Muhammad ﷺ, l’essence même de la louange, toi à qui a été accordée l’ouverture spirituelle.",
+   "tr": "Wa mâ zâ 'alâ Barhāma yuthnî 'alayka yâ\n Muhammadu 'aynal mad-hi yâ man lahul fat-hu"
+  },
+  {
+   "ar": "صَفَائِي وَأُنْسِي إِنْ خَلَوْتُ لِذِكْرِهِ\nوَمَنْ رَامَ تَأْنِيسَ الْمُحِبِّ لَهُ الْوَيْحُ",
+   "fr": "Lorsque je suis seul, je tire ma pureté et mon réconfort de son souvenir ; et malheur à celui qui cherche à tenir compagnie au passionné.",
+   "tr": "Safâ-î wa unsî in khalawtu li zikrihi\n Wa man râma ta-nîsal muhibbi lahul way-hu"
+  },
+  {
+   "ar": "صَلاَةٌ وَتَسْلِيمٌ عَلَى خَيْرِ هَاشِمٍ\nوَآلٍ وَأَصْحَابٍ بِهَا يَجْتَلِي الرُّوحُ",
+   "fr": "Que la prière et le salut d’Allah soient sur le meilleur des Hachémites, ainsi que sur sa famille et ses compagnons, prière par laquelle se purifie l’âme.",
+   "tr": "Salâtun wa taslîmun 'alâ khayri hâchimin\n Wa âlin wa as-hâbin bihâ yajtalî r-rûhu"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

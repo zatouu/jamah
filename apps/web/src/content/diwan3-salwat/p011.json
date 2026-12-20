@@ -1,75 +1,295 @@
 {
  "page": 11,
- "section": "حرف الراء أيضا",
- "fr": "",
- "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nفَفَعْلِي قَبِيحٌ وَالرَّقِيبُ بَصِيرُ\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nفَلَا صَرَّنِي عِنْدَ الْجَلِيلِ فُصُورُ\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَدِيحِي لِحُبِّ الْهَاشِمِي مُشِيرُ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nغَرَامِي وَ تَهْيَامِي عَلَيَّ أَمِيرُ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ صَحْبِ لِلْهَدَاةِ بُدُورُ\nعَلَيْهِ مَدَى الْآيَمِ مَا قَالَ خَادِمُ\nخَادِمٌ لِطَهِ الْهَاشِمِي أَجِيرُ\nلِقَلْبِي مِنَ الْأَشْوَاقِ مَا حَيَّرَ الْفَكَرَا\nوَ أَفْنِيتُ فِيهِ السَّجْعَ وَالتَّظَمَ وَالتَّثَرَا\nإِلَى أَحَمَدٍ شَوْقِي وَوَجْدِي وَلُوعَتِي\nوَمَا لِي دَوَا فِي غَيْرَ أَنْ أَنْسِجَ الشِّغَرَا\nإِذَا ذَكِرَ الْمُخْتَارُ حَنَّتْ يَرَاعَتِي\nلِتَرْبِينِ مَدْحٍ دُونَ أَنْ أُعْمِلَ الْفَكَرَا\nلِأَنَّ رَسُولَ اللَّهِ مَدْحٌ وَ رُوحُهُ\nفَقُلْ فِيهِ مَا قَدْ شِئْتَ لَا تَخْتَشِ الْأِطْرَا\nإِذَا قُلْتَ عَبْدُ اللَّهِ سَبِيدُ خَلْقِهِ\nلِتَنْسِبَ لَهُ مَا شِأْتَ لَا تَخْتَشِ الْكُفْرَا\nهُوَ الكُلُّ مِنْهُ الكُلُّ حَقَّا وَ إِنَّهُ\nاصْطِفَاهُ وَأَعْطَاهُ قَدِيمًا وَلَا حَجْرَا\nأَنَّى أَوَّلَ التَّوْحِيدِ أَوَّلَ ذَاكِرِ\nوَأَوَّلَ مَذْكُورِ وَرَبِّي بِهِ أَسْرَى",
+ "section": "حرف الراء",
+ "fr": "Poeme en حرف الراء — 57 vers.",
+ "ar": "قصيدة حرف الراء — 57 بيتاً.",
  "passages": [
   {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nفَفَعْلِي قَبِيحٌ وَالرَّقِيبُ بَصِيرُ",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nfafa'lee qabeehun war-raqeebu baseeru"
+   "ar": "أُجِيرُ لِمَنْ يَأْوِي إِلَيَّ لِأَنَّنِي\nخَدِيمٌ لِطَهَ الْهَاشِمِيِّ أَجِيرُ",
+   "fr": "Je protège quiconque se réfugie auprès de moi, car je suis serviteur de Ṭāhā le Hachémite, et son humble travailleur.",
+   "tr": "Ujîru liman ya-wî ilayya li annanî\nKhadîmun li Ṭā-Hāl Hâchimiyyi ajîru"
   },
   {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nفَلَا صَرَّنِي عِنْدَ الْجَلِيلِ فُصُورُ",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nfalaa sarranee 'inda al-jaleeli fusooru"
+   "ar": "أَسِيرُ لِفَكِّي لِلْأَسَارَى لِأَنَّنِي\nلَدَى حَضْرَةِ الْمَاحِي الضَّلاَلِ أَسِيرُ",
+   "fr": "Je chemine pour libérer les prisonniers (de ce bas-monde), car moi, je suis captif de la présence de l'Effaceur de l’égarement ﷺ.",
+   "tr": "Asîru li fakkî lil asârâ li annanî\nLadâ hadratil Mâhî d-dalâli asîru"
   },
   {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَدِيحِي لِحُبِّ الْهَاشِمِي مُشِيرُ",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nmadeehee lihubbi al-haashimee musheeru"
+   "ar": "أَمِيرٌ لِكُلِّ الْمُسْنِتِينَ لِأَنَّمَا\nحَبِيبِي وَمَمْدُوحِي الْجَلِيلُ أَمِيرُ",
+   "fr": "Pourvoyeur de tous les indigents, car mon bien-aimé, mon loué, le majestueux, est un souverain.",
+   "tr": "Amîrun li kullil musnitîna li annamâ\nHabîbî wa mamdûhîl jalîlu amîru"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nغَرَامِي وَ تَهْيَامِي عَلَيَّ أَمِيرُ",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\ngharaamee wa tahyaamee 'alayya ameeru"
+   "ar": "نَصِيرُ إِذَا خَافُوا بِأَمْنٍ فَرَبُّنَا\nلِطَهَ وَمَنْ يَأْوِي إِلَيْهِ نَصِيرُ",
+   "fr": "Nous sommes en sécurité quand eux sont saisis de peur, car notre Seigneur est un protecteur pour Ṭāhā et pour quiconque se réfugie auprès de lui.",
+   "tr": "Nasîru izâ khâfû bi amnin fa Rabbunâ\nLi Ṭā-Hā wa man ya-wî ilayhi nasîru"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ صَحْبِ لِلْهَدَاةِ بُدُورُ",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nwa aali wa sahbi lilhadaati budooru"
+   "ar": "فَشَوْقِي إِلَى عَبْدِ الْإِلَهِ مُحَمَّدٍ\nحَمَانِي مَنَامِي وَالدُّمُوعُ تَفُورُ",
+   "fr": "Mon désir ardent envers le serviteur de Dieu, Muḥammad ﷺ, a troublé mon sommeil, et les larmes débordent.",
+   "tr": "Fa chawqî ilâ 'Abdil Ilâhi Muhammadin\nHamânî manâmî wa d-dumû'u tafûru"
   },
   {
-   "ar": "عَلَيْهِ مَدَى الْآيَمِ مَا قَالَ خَادِمُ\nخَادِمٌ لِطَهِ الْهَاشِمِي أَجِيرُ",
-   "fr": "",
-   "tr": "'alayhi madaa al-'aayami maa qaala khaadimu\nkhaadimun litahi al-haashimee ajeeru"
+   "ar": "وَأُنْشِدُ مَا قَالَ الْمُتَيَّمُ دَائِمًا\nوَقَلْبِي بِهِ هَادِي الْعِبَادِ بَشِيرُ",
+   "fr": "Et je récite ce qu’a toujours dit l’amoureux passionné (Majnūn Laylā), tandis que mon cœur n'est réconforté que par le guide des serviteurs ﷺ.",
+   "tr": "Wa unchidu mâ qâlal mutayyamu dâ-iman\nWa qalbî bihi Hâdîl 'ibâdi bachîru"
   },
   {
-   "ar": "لِقَلْبِي مِنَ الْأَشْوَاقِ مَا حَيَّرَ الْفَكَرَا\nوَ أَفْنِيتُ فِيهِ السَّجْعَ وَالتَّظَمَ وَالتَّثَرَا",
-   "fr": "",
-   "tr": "liqalbee mina al-'ashwaaqi maa hayyara al-fakaraa\nwa afneetu feehi as-saj'a wat-tazama wat-tatharaa"
+   "ar": "\"أَسِرْبَ الْقَطَا هَلْ مَنْ يُعِيرُ جَنَاحَهُ\nلَعَلِّي إِلَى مَنْ قَدْ هَوِيتُ أَطِيرُ\"",
+   "fr": "« Ô volée d’oiseaux, lequel d'entre vous me prêtera son aile, que je puisse voler vers celui que j’aime. »",
+   "tr": "\" A sirbal qatâ hal man yu 'îru janâhahu\nLa 'allî ilâ man qad hawîtu atîru \""
   },
   {
-   "ar": "إِلَى أَحَمَدٍ شَوْقِي وَوَجْدِي وَلُوعَتِي\nوَمَا لِي دَوَا فِي غَيْرَ أَنْ أَنْسِجَ الشِّغَرَا",
-   "fr": "",
-   "tr": "ilaa ahamadin shawqee wawajdee waloo'atee\nwamaa lee dawa fee ghayra an ansija ash-shigharaa"
+   "ar": "أُخَاطِبُ خَيْرَ النَّاسِ وَهْوَ مَعِي وَقَدْ\nوَجَمْتُ وَشِعْرِي لِلْمَقَامِ يُشِيرُ",
+   "fr": "Je m'adresse au meilleur des hommes, et il est auprès de moi ; j’ai fini frappé de silence, mais mes écrits désignent sa noble station.",
+   "tr": "Ukhâtibu khayra N-Nâsi wahwa ma 'î wa qad\nWajamtu wa chi'rî lil maqâmi yuchîru"
   },
   {
-   "ar": "إِذَا ذَكِرَ الْمُخْتَارُ حَنَّتْ يَرَاعَتِي\nلِتَرْبِينِ مَدْحٍ دُونَ أَنْ أُعْمِلَ الْفَكَرَا",
-   "fr": "",
-   "tr": "idhaa dhakira al-mukhtaaru hannat yaraa'atee\nlitarbeeni madhin doona an u'mila al-fakaraa"
+   "ar": "تَرَانِي وَإِنِّي غَائِبٌ فِيهِ حَاضِرًا\nوَفَاتَ لِسَانًا مَا تَكِنُّ صُدُورُ",
+   "fr": "Tu me vois, mais je suis absent d’ici et présent en lui ; et la langue est incapable d’exprimer ce que recèlent les poitrines.",
+   "tr": "Tarânî wa innî ghâ-ibun fîhi hâdiran\nWa fâta lisânan mâ takinnu sudûru"
   },
   {
-   "ar": "لِأَنَّ رَسُولَ اللَّهِ مَدْحٌ وَ رُوحُهُ\nفَقُلْ فِيهِ مَا قَدْ شِئْتَ لَا تَخْتَشِ الْأِطْرَا",
-   "fr": "",
-   "tr": "li'anna rasoola al-lahi madhun wa roohuhu\nfaqul feehi maa qad shi'ta laa takhtashi al-'itraa"
+   "ar": "فَبَيْعِي وَحَرْثِي ثُمَّ كَسْبِي بِذِكْرِهِ\nوَذَلِكَ بَيْعٌ لاَ تَرَاهُ يَبُورُ",
+   "fr": "Ma vente, mon labour et mes acquisitions sont issus de sa mention, et c’est une transaction que tu ne verras jamais dépérir.",
+   "tr": "Fa bay 'î wa harthî thumma kasbî bi zikrihi\nWa zâlika bay 'un lâ tarâhu yabûru"
   },
   {
-   "ar": "إِذَا قُلْتَ عَبْدُ اللَّهِ سَبِيدُ خَلْقِهِ\nلِتَنْسِبَ لَهُ مَا شِأْتَ لَا تَخْتَشِ الْكُفْرَا",
-   "fr": "",
-   "tr": "idhaa qulta 'abdu al-lahi sabeedu khalqihi\nlitansiba lahu maa shi'ta laa takhtashi al-kufraa"
+   "ar": "غَنِيتُ بِمَدْحِ الْمُصْطَفَى وَوِدَادِهِ\nبِهِ بَانَ هَدْيِي وَالْفُؤَادُ بَصِيرُ",
+   "fr": "Je me suis enrichi par l’éloge de l’Élu et par son amour ; par lui s’est manifestée ma guidance, et mon cœur est devenu clairvoyant.",
+   "tr": "Ghanîtu bi mad-hil Mustafâ wa widâdihi\nBihi bâna had-yî wal fu-âdu basîru"
   },
   {
-   "ar": "هُوَ الكُلُّ مِنْهُ الكُلُّ حَقَّا وَ إِنَّهُ\nاصْطِفَاهُ وَأَعْطَاهُ قَدِيمًا وَلَا حَجْرَا",
-   "fr": "",
-   "tr": "huwa al-kullu minhu al-kullu haqqaa wa innahu\nistifaahu wa'a'taahu qadeeman walaa hajraa"
+   "ar": "مُحَمَّدُ مَحْمُودٌ وَأَحْمَدُ مُصْطَفًى\nمُقَفًّى أَمِينٌ عَاقِبٌ وَمُنِيرُ",
+   "fr": "Muhammad est le loué, Ahmad est l’Élu, le suivi, le digne de confiance, le dernier envoyé, et celui qui apporte la lumière.",
+   "tr": "Muhammadu Mahmûdun wa Ahmadu Mustafan\nMuqaffan Amînun 'Âqibun wa Munîru"
   },
   {
-   "ar": "أَنَّى أَوَّلَ التَّوْحِيدِ أَوَّلَ ذَاكِرِ\nوَأَوَّلَ مَذْكُورِ وَرَبِّي بِهِ أَسْرَى",
-   "fr": "",
-   "tr": "annaa awwala at-tawheedi awwala dhaakiri\nwa'awwala madhkoori warabbee bihi asraa"
+   "ar": "وَأَحْمَدُ مُخْتَارٌ رَحِيمٌ وَحَاشِرٌ\nسِرَاجٌ بَشِيرٌ حَامِدٌ وَنَذِيرُ",
+   "fr": "Il est Ahmad, le Choisi, miséricordieux, rassembleur (au jour du jugement), flambeau, annonciateur de bonnes nouvelles, louant son seigneur, et avertisseur.",
+   "tr": "Wa Ahmadu Mukhtârun Rahîmun wa Hâchirun\nSirâjun Bachîrun Hâmidun wa Nazîru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nلِيَشْفَعَ فِي ، يَوْمَ السَّمَاءُ تَمُورُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, qu’il intercède en ma faveur le jour où le ciel sera bouleversé.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nLi yachfa'a fî , yawma s-samâ-u tamûru"
+  },
+  {
+   "ar": "تَسَتَّرْتُ عَامِي فِي ظِلاَلِكَ نَاصِرِي\nفَدَامَتْ سُتُورِي إِذْ تُزَالُ سُتُورُ",
+   "fr": "J’ai passé mon année abrité sous ton ombre, ô mon soutien, ainsi mes voiles protecteurs ont demeuré, tandis que les voiles des autres ont été ôtés.",
+   "tr": "Tasattartu 'âmî fî zilâlika nâsirî\nFa dâmat sutûrî iz tuzâlu sutûru"
+  },
+  {
+   "ar": "أُجَاوِرُهُ وَهْوَ الْوَزِيرُ لِخَالِقِي\nفَنِلْتُ جِوَارًا فَالْوَزِيرُ يُجِيرُ",
+   "fr": "Je demeure auprès de lui, et il est le vizir de mon Créateur ; j'ai donc obtenu une protection, car le vizir protège.",
+   "tr": "Ujâwiruhu wahwal Wazîru li khâliqî\nFa niltu jiwâran fal Wazîru yujîru"
+  },
+  {
+   "ar": "أُغَادِي لَدَى الْمَاحِي صَبُوحَ وِصَالِهِ\nفَدَامَ سُرُورِي وَالشُّرُورُ تَطِيرُ",
+   "fr": "Je viens dès l’aube auprès du prophète Mahi l’Effaceur ﷺ, pour la boisson matinale de son union, alors ma joie perdure, tandis que les malheurs s’envolent.",
+   "tr": "Ughâdî ladâl Mâhî sabûha wisâlihi\nFa dâma surûrî wa ch-churûru tatîru"
+  },
+  {
+   "ar": "إِذَا طَرِبُوا مِنْ ذِكْرِ سَلْمَى وَفَرْتَنَى\nفَلِي فِي مَدِيحِ الْهَاشِمِيِّ حُبُورُ",
+   "fr": "Lorsqu’ils s’enthousiasment du souvenir de Salmā et de Fartanā, moi, c’est dans l’éloge du Hachémite que je trouve le bonheur.",
+   "tr": "Izâ taribû min zikri Salmâ wa Fartanâ\nFa lî fî madîhil Hâchimiyyi hubûru"
+  },
+  {
+   "ar": "أَنِسْتُ بِهِ يَوْمِي وَأَنْسِجُ مَدْحَهُ\nفَيَوْمِي بِيُمْنِ الْهَاشِمِيِّ قَصِيرُ",
+   "fr": "Je passe la journée en sa compagnie, composant son éloge ; alors ma journée, par la grâce du Hachémite ﷺ, est courte.",
+   "tr": "Anistu bihi yawmî wa ansiju mad-hahu\nFa yawmî bi yumnil Hâchimiyyi qasîru"
+  },
+  {
+   "ar": "وَلَيْلِيَ مِنْ قُرْبِي إِلَيْهِ مَلَذَّةٌ\nبِهِ طَابَ أَعْوَامِي وَطَابَ شُهُورُ",
+   "fr": "Et ma nuit, par ma proximité avec lui, est pur plaisir. Par lui, mes années sont agréables, de même que mes mois.",
+   "tr": "Wa layliya min qurbî ilayhi malazzatun\nBihi tâba a'wâmî wa tâba chuhûru"
+  },
+  {
+   "ar": "مَحَوْتُ بِهِ عِزَّ الْأُلَى يَخْذُلُونَنِي\nلِرَبِّي أُمُورُ الْعَالَمِينَ تَصِيرُ",
+   "fr": "Par lui, j’ai effacé la gloire de ceux qui m’ont délaissé, à mon Seigneur reviennent les affaires des mondes.",
+   "tr": "Mahawtu bihi 'izzal ulâ yakhzulûnanî\nLi Rabbî umûrul 'âlamîna tasîru"
+  },
+  {
+   "ar": "أَلاَ لَيْتَ شِعْرِي هَلْ يَرَى النَّاسُ مَا أَرَى\nوَلَكِنْ صُدُورُ الْعَارِفِينَ قُبُورُ",
+   "fr": "Ah, si seulement je pouvais savoir si les gens voient ce que je vois ; mais les poitrines des gnostiques sont des tombeaux.",
+   "tr": "A lâ layta chi'rî hal yarâ N-Nâsu mâ arâ\nWa lâkin sudûrul 'ârifîna qubûru"
+  },
+  {
+   "ar": "مَحَا الْمُصْطَفَى مَا قَدْ رَأَيْتُمْ وَإِنَّهُ\nأَتَى بِسِرَاجٍ فِي الْبِلاَدِ يُنِيرُ",
+   "fr": "L’Élu ﷺ a effacé ce que vous aviez vu (comme illusions et fausses croyances), et certes, il est venu avec une lampe qui éclaire les contrées.",
+   "tr": "Mahâl Mustafâ mâ qad ra-aytum wa innahu\nAtâ bi sirâjin fîl bilâdi yunîru"
+  },
+  {
+   "ar": "أَلَمْ يَقْصِمِ الْعُرْبَ الْمُفَخَّمُ أَمْرُهَا\nوَأَذْعَنَ عُجْمٌ وَالْفُؤَادُ قَرِيرُ",
+   "fr": "N’a-t-il pas anéanti les Arabes dont la grandeur était magnifiée ? Les non-Arabes se sont soumis, et mon cœur en est apaisé.",
+   "tr": "A lam yaqsimil 'urbal mufakh-khamu amruhâ\nWa az'ana 'ujmun wal fu-âdu qarîru"
+  },
+  {
+   "ar": "سَلِ الْعُرْبَ عَنْ بَدْرٍ وَفَتْحٍ وَخَنْدَقٍ\nمَذَاقُهُمُ فِي ذِي الْحُرُوبِ مَرِيرُ",
+   "fr": "Interroge les Arabes à propos de Badr, de la Conquête de la Mecque et de Khandaq ; ces guerres leur ont laissé un goût amer.",
+   "tr": "Salil 'Urba 'an Badrin wa Fat-hin wa Khandaqin\nMazâquhumu fî zîl hurûbi marîru"
+  },
+  {
+   "ar": "وَقَدْ رَاعَهُمْ فِي بَطْنِ مَكَّةَ خَيْلُهُ\nلِوَاءُ نَذِيرِ الْخَلْقِ فَوْقُ يَطِيرُ",
+   "fr": "Et sa cavalerie les terrifia en plein cœur de La Mecque, tandis que la bannière de l’Avertisseur des créatures ﷺ flottait au-dessus.",
+   "tr": "Wa qad râ'ahum fî batni Makkata khayluhu\nLiwâ-u nazîril khalqi fawqu yatîru"
+  },
+  {
+   "ar": "وَصَاحِبُهُ الشَّهْمُ الْهُمَامُ وَزِيرُهُ\nعَتِيقٌ لَدَى الْآرَاءِ فَهْوَ مُشِيرُ",
+   "fr": "Avec son compagnon, le vaillant, le noble, son vizir, ʿAtīq (Abū Bakr al-Ṣiddīq), le conseiller au moment de prendre des decisions.",
+   "tr": "Wa sâhibuhu ch-chahmul humâmu wazîruhu\n 'Atîqun ladâl ârâ-i fahwa muchîru"
+  },
+  {
+   "ar": "وَثَالِثُهُمْ بَدْرُ الدُّجَى صَارِمُ الْعِدَى\nحَبِيبِي وَذَا لِلْمُؤْمِنِينَ أَمِيرُ",
+   "fr": "Et leur troisième est la pleine lune des ténèbres, l’épée tranchante contre les ennemis, mon bien-aimé, et celui-ci est l’émir des croyants.",
+   "tr": "Wa thâlithuhum badru d-dujâ sârimul 'idâ\nHabîbî wa zâ lil mu-minîna Amîru"
+  },
+  {
+   "ar": "وَعُثْمَانُ ذُو النُّورَيْنِ حَافِظُ ذِكْرِهِ\nوَقَدْ تَمَّ مِنْهُ لِلْأَمِينِ بُرُورُ",
+   "fr": "Et ʿUthmān, le possesseur des deux lumières, qui a préservé le Coran, il a été d’une bienfaisance complète envers le digne de confiance.",
+   "tr": "Wa 'Uthmânu zû N-Nûrayni hâfizu zikrihi\nWa qad tamma minhu lil Amîni burûru"
+  },
+  {
+   "ar": "وَصِنْوُ رَسُولِ اللّٰهِ لَيْثُ عِدَائِهِ\nفَكُلُّ كَمِيٍّ قَدْ أَتَاهُ جَزُورُ",
+   "fr": "Et le cousin germain du Messager de Dieu ﷺ, lion face à ses ennemis, tout guerrier valeureux est devenu, face à lui, comme une bête vouée au sacrifice.",
+   "tr": "Wa sinwu Rasûlillâhi laythu 'idâ-i-hi\nFa kullu kamiyyin qad atâhu jazûru"
+  },
+  {
+   "ar": "بِسِرِّهِمُ يَا رَبِّ فَانْفِ كُرُوبَنَا\nعَلَى رَغْمِ مَنْ هُو لِلْعِبَادِ غَرُورُ",
+   "fr": "Par leur secret, ô Seigneur, dissipe nos angoisses, n’en déplaise à celui qui trompe les serviteurs (Satan).",
+   "tr": "Bi sirrihimu yâ Rabbi fanfi kurûbanâ\n 'Alâ raghmi man hû lil 'ibâdi gharûru"
+  },
+  {
+   "ar": "أَيَا سَيِّدِي سَلْ خَالِقِي نَصْرَ دِينِهِ\nفَأَنْتَ حَقِيقٌ بِالسُّؤَالِ جَدِيرُ",
+   "fr": "Ô mon maître, implore mon Créateur pour le triomphe de Sa religion, car tu es en droit et digne d’effectuer cette demande.",
+   "tr": "A yâ Sayyidî sal Khâliqî nasra Dînihi\nFa anta haqîqun bi s-su-âli jadîru"
+  },
+  {
+   "ar": "وَرَبِّي جَدِيرٌ بِالْعَطَاءِ وَإِنَّهُ\nعَلَى كُلِّ شَيْءٍ شَاءَهُ لَقَدِيرُ",
+   "fr": "Et mon Seigneur est apte à accorder, et il est capable de toute chose.",
+   "tr": "Wa Rabbî jadîrun bil 'atâ-i wa innahu\n 'Alâ kulli chay-in châ-ahu la qadîru"
+  },
+  {
+   "ar": "فَحَقَّ لَنَا الْبُشْرَى وَدَامَ سُرُورُنَا\nبِفَضْلِ إِلَهِي فَالْإِلَهُ شَكُورُ",
+   "fr": "Notre bonheur est légitime, et notre joie perdure, par la grâce de Dieu, et Dieu est celui qui récompense abondamment.",
+   "tr": "Fa haqqa lanâl buchrâ wa dâma surûrunâ\nBi fadli Ilâhî fal Ilâhu chakûru"
+  },
+  {
+   "ar": "يُعَزِّزُ مَنْ قَدْ شَاءَ وَهْوَ يُذِلُّهُ\nفَمِنْهُ الْعَطَا وَالْمَنْعُ وَهْوَ خَبِيرُ",
+   "fr": "Il honore et humilie qui Il veut ; de Lui viennent le don et la privation, et Il est parfaitement connaissant.",
+   "tr": "Yu'azzizu man qad châ-a wahwa yuzilluhu\nFa minhul 'atâ wal man'u wahwa khabîru"
+  },
+  {
+   "ar": "فَأَعْطَى رَسُولَ اللّٰهِ وَهْوَ حَبِيبُهُ\nفَكُلُّ كَبِيرٍ عِنْدَهُ لَصَغِيرُ",
+   "fr": "Il a donné au Messager de Dieu, et il est Son bien-aimé ; et tout grand devient, auprès de ce dernier, petit.",
+   "tr": "Fa a'tâ Rasûlallâhi wahwa Habîbuhu\nFa kullu kabîrin 'indahu la saghîru"
+  },
+  {
+   "ar": "أَبُوهُ خَلِيلٌ وَهْوَ مُوسَى كَلِيمُهُ\nوَعِيسَى وَهُو رُوحٌ وَنُوحُ شَكُورُ",
+   "fr": "Son père, l’Ami intime (Ibrāhīm), Mūsā l’Interlocuteur, ʿĪsā l’Esprit, et Nūḥ le Reconnaissant.",
+   "tr": "Abûhu Khalîlun wahwa Mûsâ Kalîmuhu\nWa 'Îsâ wa hû Rûhun wa Nûhu chakûru"
+  },
+  {
+   "ar": "و مَا كَابْنِ عَبْدِ اللّٰهِ فِيهِمْ جَمِيعِهِمْ\nفَقَدْ ضَنَّ عَنْ شِبْهِ الْأَمِينِ دُهُورُ",
+   "fr": "Nul n’est comme le fils d’Abdallāh parmi eux tous, car les siècles ont été avares de produire un semblable au digne de confiance ﷺ.",
+   "tr": "Wa mâ ka-bni 'Abdillâhi fîhim jamî' ihim\nFa qad danna 'an chib-hil Amîni duhûru"
+  },
+  {
+   "ar": "وَكُلُّهُمُ بَحْرٌ مِنَ الْعِلْمِ زَاخِرٌ\nوَكُلٌّ لَدَى بَحْرِ الْأَمِينِ غَدِيرُ",
+   "fr": "Chacun d’entre eux est une mer débordante de science, mais comparés à la mer du digne de confiance ﷺ, ils ne sont que des ruisseaux.",
+   "tr": "Wa kulluhumu bahrun minal 'ilmi zâkhirun\nWa kullun ladâ bahril Amîni ghadîru"
+  },
+  {
+   "ar": "فَشَمْسُهُمُ خَيْرُ الْأَنَامِ وَكُلُّهُمْ\nكَوَاكِبُهُ وَسْطَ الصَّفَاءِ تَدُورُ",
+   "fr": "Leur soleil est la meilleure des créatures ﷺ, et tous sont ses étoiles, gravitant au milieu de la pureté.",
+   "tr": "Fa chamsuhumu khayrul Anâmi wa kulluhum\nKawâkibuhu wasta s-safâ-i tadûru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nيَتِمُّ بِهَا لِي فِي الصَّلاَةِ حُضُورُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, par cette prière, que s’accomplisse pour moi la pleine présence dans la prière.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nYatimmu bihâ lî fî s-salâti hudûru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nيَدُومُ لِخَيْرِ النَّاسِ مِنْهَا سُرُورُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, et qu’en découle pour le meilleur des hommes une joie durable.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nYadûmu li khayri N-Nâsi minhâ surûru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nإِلَى اللّٰهِ لِي كُلَّ الزَّمَانِ مَسِيرُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, ma marche est, en tout temps, vers Dieu.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nIlallâhi lî kulla z-zamâni masîru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nبِهَا يُجْبَرُ الْإِسْلاَمُ وَهْوَ كَسِيرُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, par cette prière, que soit consolidé l’Islam, qui a été affaibli.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nBihâ yujbarul Islâmu wahwa kasîru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nرَجَائِي لَدَى خَيْرِ الْأَنَامِ كَبِيرُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, l’espoir que je porte à la meilleure des créatures est immense.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nRajâ-î ladâ khayril Anâmi kabîru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nفَقَبْلِيَ نَالَ الْمَادِحِينَ قُصُورُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, avant moi, les panégyristes ont reconnu leur l’insuffisance.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nFa qabliya nâlal mâdihîna qusûru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nقَلِيلُ مَدِيحِ الْهَاشِمِيِّ كَثِيرُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, une louange du Hachémite ﷺ, si minime soit-elle, se révèle être considérable.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nQalîlu madîhil Hâchimiyyi kathîru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nأَتَاكَ عُبَيْدٌ عَاجِزٌ وَفَقِيرُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, est venu vers toi un humble serviteur, faible et indigent.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nAtâka 'Ubaydun 'âjizun wa faqîru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nمِنَ الْعَبْدِ إِبْرَاهِيمَ وَهْوَ حَقِيرُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, de la part du serviteur Ibrāhīm, qui est insignifiant.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nMinal 'Abdi Ibrâhîma wahwa haqîru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nخَدِيمٌ ضَعِيفُ الْحَالِ وَهْوَ وَقِيرُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, voici un serviteur de faible condition, et accablé.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nKhadîmun da 'îful hâli wahwa waqîru"
+  },
+  {
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nفَفِعْلِي قَبِيحٌ وَالرَّقِيبُ بَصِيرُ",
+   "fr": "Que la prière et le salut d’Allah soient sur toi, mes actes sont blâmables, et le Gardien voit tout.",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nFa fi'lî qabîhun wa r-raqîbu basîru"
+  },
+  {
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nفَلاَ ضَرَّنِي عِنْدَ الْجَلِيلِ قُصُورُ",
+   "fr": "Que la prière et le salut d’Allah soient sur toi, pourvu que mes manquements auprès du Majestueux ne me nuisent pas.",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nFa lâ darranî 'indal Jalîli qusûru"
+  },
+  {
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nمَدِيحِي لِحُبِّ الْهَاشِمِيِّ مُشِيرُ",
+   "fr": "Que la prière et le salut d’Allah soient sur toi, mon éloge montre mon amour pour le Hachémite ﷺ.",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nMadîhî li hubbil Hâchimiyyi muchîru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nغَرَامِي وَتَهْيَامِي عَلَيَّ أَمِيرُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, mon amour et mon extase règnent sur moi en maîtres.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nGharâmî wa tahyâmî 'alayya amîru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nيَجِيشُ غَرَامِي فِي الْحَشَا وَيَثُورُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, mon amour bouillonne dans mes entrailles et se déchaîne.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nYajîchu gharâmî fîl hachâ wa yathûru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ لِلْهُدَاةِ بُدُورُ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, ainsi que sur sa famille et ses compagnons, pleines lunes pour les guides.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nWa âlin wa sahbin lil hudâti budûru"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ مَا قَالَ خَادِمٌ\nخَدِيمٌ لِطَهَ الْهَاشِمِيِّ أَجِيرُ",
+   "fr": "Que la prière d’Allah soit sur lui, tant qu’un serviteur dira : « Je suis serviteur de Ṭāhā le Hachémite, et son humble travailleur ».",
+   "tr": "'Alayhi salâtullâhi mâ qâla khâdimun\nKhadîmun li Ṭā-Hāl Hâchimiyyi ajîru"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

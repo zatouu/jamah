@@ -1,80 +1,30 @@
 {
  "page": 10,
- "section": "حرف الرّاء",
- "fr": "",
- "ar": "أَبُوهُ خَلِيلٌ وَهُوَ مُوسَى كَلِيمُهُ\nوَعِيسَى وَهُوَ رُوحٌ وَ نُوحٌ شَكُورٌ\nوَمَا كَابَنِ عَبْدِ اللَّهِ فِيهِمْ جَمِيعَهُمْ\nفَقَدْ صَنَّ عَنْ شِبْهِ الْأَمِينِ دُهُورٌ\nوَكُلُّهُمْ بَحْرٌ مِنَ الْعِلْمِ زَاخِرٌ\nوَكُلُّ لَدَى بَحْرِ الْأَمِينِ عَدِيرٌ\nفَشَمْسُهُمْ خَيْرٌ الْأَنَامِ وَكُلُّهُمْ\nكَوَاكِيمُهُ وَسَطَ الصَّفَاءِ تَدُورٌ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nيَتَمُّ بِهَا لِي فِي الصَّلَاةِ حُضُورٌ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nيَدُومُ لِخَيْرِ النَّاسِ مِنْهَا شُرُورٌ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nإِلَى اللَّهِ لِي كُلَّ الرَّمَانِ مَسِيرٌ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nبِهَا يُجْبُرُ الْإِسْلَامُ وَهُوَ كَسِيرٌ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nرَجَائِي لَدَى خَيْرِ الْأَنَامِ كَبِيرٌ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nفَقَبْلِي نَالَ الْمَادِحِينَ قُصُورٌ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nقَلِيلُ مَدِيحَ الْهَاشِمِيَ كَثِيرٌ\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nأَتَاكَ عُنِيدٌ عَاجِزٌ وَ فَقِيرٌ\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمِنَ الْعَبْدِ إِبْرَاهِيمَ وَهُوَ حَقِيرٌ\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nخَدِيمٌ صَعِيفٌ الْخَالِ وَهُوَ وَقِيرٌ",
+ "section": "حرف الذال",
+ "fr": "Poeme en حرف الذال — 4 vers.",
+ "ar": "قصيدة حرف الذال — 4 بيتاً.",
  "passages": [
   {
-   "ar": "أَبُوهُ خَلِيلٌ وَهُوَ مُوسَى كَلِيمُهُ\nوَعِيسَى وَهُوَ رُوحٌ وَ نُوحٌ شَكُورٌ",
-   "fr": "",
-   "tr": "aboohu khaleelun wahuwa moosaa kaleemuhu\nwa'eesaa wahuwa roohun wa noohun shakoorun"
+   "ar": "تَذَكَّرْتُ خَيْرَ النَّاسِ طَهَ مَنْ أَنْفَذَا\nمَقَاتِلَ أَعْدَائِي وَأَمْرِيَ نَفَّذَا",
+   "fr": "Je me suis souvenu du meilleur des hommes, Tāhā ﷺ, celui qui a transpercé les points vitaux de mes ennemis et a accompli mon affaire.",
+   "tr": "Tazakkartu khayra N-Nâsi Ṭā-Hā man anfazâ\nMaqâtila a'dâ-î wa amriya naffazâ"
   },
   {
-   "ar": "وَمَا كَابَنِ عَبْدِ اللَّهِ فِيهِمْ جَمِيعَهُمْ\nفَقَدْ صَنَّ عَنْ شِبْهِ الْأَمِينِ دُهُورٌ",
-   "fr": "",
-   "tr": "wamaa kaabani 'abdi al-lahi feehim jamee'ahum\nfaqad sanna 'an shibhi al-'ameeni duhoorun"
+   "ar": "تَذَكَّرْتُهُ فِي حَالَتِي شَاكِيًا لَهُ\nشُؤُونًا عَرَتْنِي لاَ أَرَى الْغَيْرَ مُنْقِذَا",
+   "fr": "Dans ma situation présente, je me suis souvenu de lui, lui exposant des évènements qui m’ont frappé, et je ne vois personne d'autre comme sauveur.",
+   "tr": "Tazakkartuhu fî hâlatî châkiyan lahu\nChu-ûnan 'aratnî lâ arâl ghayra munqizâ"
   },
   {
-   "ar": "وَكُلُّهُمْ بَحْرٌ مِنَ الْعِلْمِ زَاخِرٌ\nوَكُلُّ لَدَى بَحْرِ الْأَمِينِ عَدِيرٌ",
-   "fr": "",
-   "tr": "wakulluhum bahrun mina al-'ilmi zaakhirun\nwakullu ladaa bahri al-'ameeni 'adeerun"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً تَقِينِي مَنْ يُرِيدُ بِيَ الْأَذَى",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, une prière qui me protège de quiconque veut me nuire.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nSalâtan taqînî man yurîdu biyal azâ"
   },
   {
-   "ar": "فَشَمْسُهُمْ خَيْرٌ الْأَنَامِ وَكُلُّهُمْ\nكَوَاكِيمُهُ وَسَطَ الصَّفَاءِ تَدُورٌ",
-   "fr": "",
-   "tr": "fashamsuhum khayrun al-'anaami wakulluhum\nkawaakeemuhu wasata as-safaa'i tadoorun"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nيَتَمُّ بِهَا لِي فِي الصَّلَاةِ حُضُورٌ",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nyatammu bihaa lee fee as-salaati hudoorun"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nيَدُومُ لِخَيْرِ النَّاسِ مِنْهَا شُرُورٌ",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nyadoomu likhayri an-naasi minhaa shuroorun"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nإِلَى اللَّهِ لِي كُلَّ الرَّمَانِ مَسِيرٌ",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nilaa al-lahi lee kulla ar-ramaani maseerun"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nبِهَا يُجْبُرُ الْإِسْلَامُ وَهُوَ كَسِيرٌ",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nbihaa yujburu al-'islaamu wahuwa kaseerun"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nرَجَائِي لَدَى خَيْرِ الْأَنَامِ كَبِيرٌ",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nrajaa'ee ladaa khayri al-'anaami kabeerun"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nفَقَبْلِي نَالَ الْمَادِحِينَ قُصُورٌ",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nfaqablee naala al-maadiheena qusoorun"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nقَلِيلُ مَدِيحَ الْهَاشِمِيَ كَثِيرٌ",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nqaleelu madeeha al-haashimiya katheerun"
-  },
-  {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nأَتَاكَ عُنِيدٌ عَاجِزٌ وَ فَقِيرٌ",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nataaka 'uneedun 'aajizun wa faqeerun"
-  },
-  {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمِنَ الْعَبْدِ إِبْرَاهِيمَ وَهُوَ حَقِيرٌ",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nmina al-'abdi ibraaheema wahuwa haqeerun"
-  },
-  {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nخَدِيمٌ صَعِيفٌ الْخَالِ وَهُوَ وَقِيرٌ",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nkhadeemun sa'eefun al-khaali wahuwa waqeerun"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ أَنْقَذُونِيَ مِنْ أَذَى",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, sur sa famille ainsi que ses compagnons, qui m’ont préservé du mal.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nWa âlin wa sahbin anqazûniya min azâ"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

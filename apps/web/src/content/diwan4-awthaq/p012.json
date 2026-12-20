@@ -1,75 +1,65 @@
 {
  "page": 12,
- "section": "حرف الباء",
- "fr": "",
- "ar": "عَلِي خَدِيمِي خَازِنُ السِّرَّ كَاتِيبِي\nبِتَرِيبِينَ مَدْجِي قَدْ عَلَا كُلَّ فَائِقِي\nفَإِنَّ مَدِيحِي لِلأَمِينَ طَرِيقَةٌ\nلِإِضْرَاكِ فَيُضَ دُونَهُ كُلُّ سَابِقِي\nفَإِنَّ رَسُولَ اللَّهِ وَهُوَ مُسَاعِدِي\nمُحِيطَ بِسِرَّ اللَّهِ رَبِّ الْخَلَائِقِي\nوَ مِنْ بَحْرِهِ لِلصَّحْبِ أَمْسِيْتُ غَارِفًا\nعَلَى وَفْقِ مَا يَزْجُونَ مِنْ فَضْلِ خَالِقِي\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا أُرُويَ ظَمَاكُلِّ وَامِقِي\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ يَتْسَخُ نَهْجُ الْخَثْمِ كُلَّ طَرَائِقِي\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا تَسَقِي الْمُلُوكُ حَدَائِقِي\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nتَزِينُ سُطُورِي الدَّهْرِ بِيضَ الْمَهَارِقِ\nعَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nبُحُورِ النَّدَى أُسْدِ الْوَغَى وَالْمُضَايِقِ\nيُهِيّ جُحَ أَفَكَارِي لِمَدْحِ الْمُزَمِلِ\nغَرَامِي وَ شَوْقِي لِلْجَمَالِ الْمُكَمِلِ\nدَعَانِي جَمَالُ الْمُضْطَفَى فَأَجِبْتُهُ\nبِدَمْعِ كُوبْلِ مِنْ فُوَادِ مُقَتَلِ\nأَرَانِي أُحِبُّ الْعُرْبَ وَالصَّحْبَ مُجْمَلَةٌ\nوَ الْآلَ وَ أَنْصَارًا لِحُبِّ الْمُزَمِلِ\nوَ لَا سِيَّمَا الشَّيْخِينَ ثُمَّ خَلِيفَةٌ\nيَكَتَى أَبَا عَمَرٍ وَ صِنْوَ الْمُبْجَلِ",
+ "section": "حرف اللام",
+ "fr": "Poeme en حرف اللام — 11 vers.",
+ "ar": "قصيدة حرف اللام — 11 بيتاً.",
  "passages": [
   {
-   "ar": "عَلِي خَدِيمِي خَازِنُ السِّرَّ كَاتِيبِي\nبِتَرِيبِينَ مَدْجِي قَدْ عَلَا كُلَّ فَائِقِي",
+   "ar": "لَئِنْ أَحْزَنَ الْأَقْوَامَ هَمٌّ وَأَسْنَتُوا\nفَشَمْلُ هُمُومِي بِالْأَمِينِ مُشَتَّتُ",
    "fr": "",
-   "tr": "'alee khadeemee khaazinu as-sirra kaateebee\nbitareebeena madjee qad 'alaa kulla faa'iqee"
+   "tr": "La-in ahzanal Aqwâma hammun wa asnatû\nFa chamlu humûmî bil Amîni muchattatu"
   },
   {
-   "ar": "فَإِنَّ مَدِيحِي لِلأَمِينَ طَرِيقَةٌ\nلِإِضْرَاكِ فَيُضَ دُونَهُ كُلُّ سَابِقِي",
+   "ar": "لَقَدْ جَاءَ خَيْرُ الْخَلْقِ وَالْجَدْبُ شَامِلٌ\nفَأَخْصَبَتِ الدُّنْيَا فَعَاشُوا وَقُوِّتُوا",
    "fr": "",
-   "tr": "fa'inna madeehee lil'ameena tareeqatun\nli'idraaki fayuda doonahu kullu saabiqee"
+   "tr": "La qad jâ-a khayrul khalqi wal jadbu châmilun\nFa akhsabati d-dunyâ fa 'âchû wa quwwitû"
   },
   {
-   "ar": "فَإِنَّ رَسُولَ اللَّهِ وَهُوَ مُسَاعِدِي\nمُحِيطَ بِسِرَّ اللَّهِ رَبِّ الْخَلَائِقِي",
+   "ar": "فَقَادَ الْبَرَايَا لِلْهِدَايَةِ نَاصِحًا\nوَقَدْ سَمِعُوا الْقُرْآنَ يُتْلَى وَأَنْصَتُوا",
    "fr": "",
-   "tr": "fa'inna rasoola al-lahi wahuwa musaa'idee\nmuheeta bisirra al-lahi rabbi al-khalaa'iqee"
+   "tr": "Fa qâdal Barâyâ lil hidâyati nâsihan\nWa qad sami'ûl Qur-âna yutlâ wa ansatû"
   },
   {
-   "ar": "وَ مِنْ بَحْرِهِ لِلصَّحْبِ أَمْسِيْتُ غَارِفًا\nعَلَى وَفْقِ مَا يَزْجُونَ مِنْ فَضْلِ خَالِقِي",
+   "ar": "فَعَمَّ هُدَى الْهَادِي الْبَسِيطَةَ كُلَّهَا\nوَسَلَّ سُيُوفَ النَّصْرِ صَحْبٌ وَأَصْلَتُوا",
    "fr": "",
-   "tr": "wa min bahrihi lilssahbi amsiytu ghaarifan\n'alaa wafqi maa yazjoona min fadli khaaliqee"
+   "tr": "Fa 'amma hudâl Hâdîl basîtata kullahâ\nWa salla suyûfa n-nasri sahbun wa aslatû"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا أُرُويَ ظَمَاكُلِّ وَامِقِي",
+   "ar": "فَأَشْرَقَ نُورُ الدِّينِ فِي كُلِّ مَوْطِنٍ\nوَصَدَّ عَنِ الْأَوْثَانِ فَرْضٌ مُوَقَّتُ",
    "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nsalaatun bihaa urooya zamaakulli waamiqee"
+   "tr": "Fa achraqa nûru D-Dîni fî kulli mawtinin\nWa sadda 'anil awthâni fardun muwaqqatu"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ يَتْسَخُ نَهْجُ الْخَثْمِ كُلَّ طَرَائِقِي",
+   "ar": "إِلَيْكَ رَسُولَ اللّٰهِ أَشْكُو فَإِنَّ تِي\nقُرُونٌ مَحَوْا أَنْوَارَ دِينٍ وَأَشْمَتُوا",
    "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nwa yatsakhu nahju al-khathmi kulla taraa'iqee"
+   "tr": "Ilayka Rasûlallâhi achkû fa inna tî\nQurûnun mahaw anwâra Dînin wa achmatû"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا تَسَقِي الْمُلُوكُ حَدَائِقِي",
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً بِهَا كُلُّ الْوَرَى لَكَ أَخْبَتُوا",
    "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nsalaatun bihaa tasaqee al-mulooku hadaa'iqee"
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nSalâtan bihâ kullul warâ laka akhbatû"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nتَزِينُ سُطُورِي الدَّهْرِ بِيضَ الْمَهَارِقِ",
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nنَكُونُ بِعَيْشٍ حَيْثُمَا الْقَوْمُ أَسْنَتُوا",
    "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\ntazeenu sutooree ad-dahri beeda al-mahaariqi"
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nNakûnu bi 'aychin haythumâl Qawmu asnatû"
   },
   {
-   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nبُحُورِ النَّدَى أُسْدِ الْوَغَى وَالْمُضَايِقِ",
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً بِهَا أَبْقَى لِرَبِّيَ أَقْنُتُ",
    "fr": "",
-   "tr": "'alayhi ma'a al-'aali al-kiraami wa sahbihi\nbuhoori an-nadaa usdi al-waghaa wal-mudaayiqi"
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nSalâtan bihâ abqâ li Rabbiya aqnutu"
   },
   {
-   "ar": "يُهِيّ جُحَ أَفَكَارِي لِمَدْحِ الْمُزَمِلِ\nغَرَامِي وَ شَوْقِي لِلْجَمَالِ الْمُكَمِلِ",
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَمُلْكٌ لِغَيْرِ الْمُسْلِمِينَ مُفَتَّتُ",
    "fr": "",
-   "tr": "yuhee juha afakaaree limadhi al-muzamili\ngharaamee wa shawqee liljamaali al-mukamili"
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nWa mulkun li ghayril Muslimîna mufattatu"
   },
   {
-   "ar": "دَعَانِي جَمَالُ الْمُضْطَفَى فَأَجِبْتُهُ\nبِدَمْعِ كُوبْلِ مِنْ فُوَادِ مُقَتَلِ",
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ لِلْأَبَاطِيلِ شَتَّتُوا",
    "fr": "",
-   "tr": "da'aanee jamaalu al-mudtafaa fa'ajibtuhu\nbidam'i koobli min fuwaadi muqatali"
-  },
-  {
-   "ar": "أَرَانِي أُحِبُّ الْعُرْبَ وَالصَّحْبَ مُجْمَلَةٌ\nوَ الْآلَ وَ أَنْصَارًا لِحُبِّ الْمُزَمِلِ",
-   "fr": "",
-   "tr": "araanee uhibbu al-'urba was-sahba mujmalatun\nwa al-'aala wa ansaaran lihubbi al-muzamili"
-  },
-  {
-   "ar": "وَ لَا سِيَّمَا الشَّيْخِينَ ثُمَّ خَلِيفَةٌ\nيَكَتَى أَبَا عَمَرٍ وَ صِنْوَ الْمُبْجَلِ",
-   "fr": "",
-   "tr": "wa laa siyyamaa ash-shaykheena thumma khaleefatun\nyakataa abaa 'amarin wa sinwa al-mubjali"
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nWa âlin wa sahbin lil abâtîli chattatû"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

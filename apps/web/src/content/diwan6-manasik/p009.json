@@ -1,0 +1,45 @@
+{
+ "page": 9,
+ "section": "حرف الذال",
+ "fr": "Poeme en حرف الذال — 7 vers.",
+ "ar": "قصيدة حرف الذال — 7 بيتاً.",
+ "passages": [
+  {
+   "ar": "ذَلِيلٌ حَقِيرٌ آخِذًا حُبَّكُمْ غِذَا\nأَتَى مُسْتَغِيثَا حَذْوَ مَنْ قَبْلَهُ حَذَا",
+   "fr": "",
+   "tr": "Zalîlun haqîrun âkhizan hubbakum ghizâ\nAtâ mustaghîthan hazwa man qablahu hazâ"
+  },
+  {
+   "ar": "فَأَنْتَ أَبَا الْأَجْوَادِ مَصْرِفُ مِدْحَتِي\nمِنَ الْعَبْدِ بَرْهَامَ الْحَقِيرِ الثَّنَا خُذَا",
+   "fr": "",
+   "tr": "Fa anta Abâl ajwâdi masrifu mid-hatî\nMinal 'Abdi Barhâmal haqîri th-thanâ khuzâ"
+  },
+  {
+   "ar": "تَلَوْتُ ثَنَاءَ الْحَقِّ جَلَّ جَلاَلُهُ\nعَلَيْكَ فَمَا يُغْنِي الْمَصَاقِعُ بَعْدَ ذَا",
+   "fr": "",
+   "tr": "Talawtu thanâ-al Haqqi jalla jalâluhu\n 'Alayka famâ yughnîl masâqi'u ba'da zâ"
+  },
+  {
+   "ar": "تَقَبَّلْ ثَنَا بَرْهَامَ أَجْزِلْ عَطَاءَهُ\nفَإِنَّكَ مِعْطَاءُ الْجَزِيلِ وَلاَ أَذَى",
+   "fr": "",
+   "tr": "Taqabbal thanâ Barhâma ajzil 'atâ-ahu\nFa innaka mi'tâ-ul jazîli wa lâ azâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً أَرَى الْمَاحِي لِذَا الْعَبْدِ مُنْقِذَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nSalâtan arâl Mâhî lizâl 'Abdi munqizâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nيَكُونُ هَوَى الْمَاحِي مَدَى الدَّهْرِ لِي غِذَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nYakûnu hawâl Mâhî madâ d-dahri lî ghizâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَأَصْحَابٍ أَرَى الْكُلَّ جِهْبِذَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nWa âlin wa as-hâbin arâl kulla jihbizâ"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

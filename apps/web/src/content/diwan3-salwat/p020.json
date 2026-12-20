@@ -1,70 +1,45 @@
 {
  "page": 20,
- "section": "حرف الفاء",
- "fr": "",
- "ar": "نَعَمْ إِنَّ خَيْرُ النَّاسِ أَرْجُوهُ شَافِعاً\nلِنَفْسِي وَلِلْأَهْلِينَ إِذْ جِئْتُ خَاشِعاً\nإِلَى كُلِّ خَلْقِ اللَّهِ أَوْصَلْتَ يَعْمَهُ\nوَإِنِّي وَحَقِّ الْمُصْطَفَىٰ لَسُتُ قَابِعاً\nخَفِيرُ ذَلِيلُ مُذْنِبٍ خَادِمٌ لَكُمْ\nمُجِبٌّ شَدِيدُ الْحُبِّ قَدْ جَاءَ خَاضِعاً\nأَجْرُنِي أَجْزَنِي مُنْخَمِنَاً أَحْمِطِياً\nفَلَمْ أَلَقَ يَوْمَ الرَّوْعِ مَا كُنْتُ صَابِعاً\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةُ بِهَا أُمِسِي لِإِذِينِكَ رَافِعاً\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nأَسُودُ لَدِيكَ الْمَادِحِينَ الْمُصَاقِعاً\nعَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nصَلَاةُ وَتَسْلِيمٍ وَمَنْ كَانَ تَابِعاً\nغَنَى النَّفْسِ أَبْغِيهِ وَالْآلَا سَوَابِغُ\nبِمَدْحِي مَنْ هُوَ فِي السَّخَاءِ مُبَالِغُ\nبِفَلِّي وَوَصِلِ بَغْدَ كَشِبِ سَعَادَةٍ\nلِمَنْ عَدِمُوا يَقْرِي كَسَدَا وَيُبَالِغُ\nأَسِيرُ أَتَى صَيْنَفًا بِبَابِكَ مُغْدِمًا\nفَهَلُ لَكَ فِيهِ وَرُدُكَ الدَّهْرَ سَائِغُ\nأَعِنُهُ أَعِنُهُ يَا مُعِينُ فَإِنَّهُ\nفَقِيرُ وَقِيرُ وَهُوَ خَيْرُكَ بَالِغُ\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَآلِ وَصَحْبِ حَقِّهِمْ مِنْكَ دَامِغُ",
+ "section": "الضاد أيضا",
+ "fr": "Poeme en الضاد أيضا — 7 vers.",
+ "ar": "قصيدة الضاد أيضا — 7 بيتاً.",
  "passages": [
   {
-   "ar": "نَعَمْ إِنَّ خَيْرُ النَّاسِ أَرْجُوهُ شَافِعاً\nلِنَفْسِي وَلِلْأَهْلِينَ إِذْ جِئْتُ خَاشِعاً",
-   "fr": "",
-   "tr": "na'am inna khayru an-naasi arjoohu shaafi'an\nlinafsee walil'ahleena idh ji'tu khaashi'an"
+   "ar": "شُجُونٌ دَهَتْنِي سَيَّرَتْنِي لِمَنْ نَهَضْ\nلِتَفْرِيجِ كَرْبِ الْمُكْرَبِينَ وَمَنْ نَهَضْ",
+   "fr": "Des tourments m'ont accablé et m'ont conduit vers celui qui s’est levé pour soulager l’angoisse des affligés.",
+   "tr": "Chujûnun dahatnî sayyaratnî li man nahad\nLi tafrîji karbil mukrabîna wa man nahad"
   },
   {
-   "ar": "إِلَى كُلِّ خَلْقِ اللَّهِ أَوْصَلْتَ يَعْمَهُ\nوَإِنِّي وَحَقِّ الْمُصْطَفَىٰ لَسُتُ قَابِعاً",
-   "fr": "",
-   "tr": "ilaa kulli khalqi al-lahi awsalta ya'mahu\nwa'innee wahaqqi al-mustafaaa lasutu qaabi'an"
+   "ar": "سَلَوْتُ شُجُونِي فِي مَدِيحِ مُحَمَّدٍ\nفَزَاحَ شُجُونِي وَالسُّرُورُ أَتَى عِوَضْ",
+   "fr": "J’ai apaisé mes soucis dans l’éloge de Muhammad ﷺ ; alors mes tourments se sont dissipés et la joie est venue en échange.",
+   "tr": "Salawtu chujûnî fî madîhi Muhammadin\nFa zâha chujûnî wa s-surûru atâ 'iwad"
   },
   {
-   "ar": "خَفِيرُ ذَلِيلُ مُذْنِبٍ خَادِمٌ لَكُمْ\nمُجِبٌّ شَدِيدُ الْحُبِّ قَدْ جَاءَ خَاضِعاً",
-   "fr": "",
-   "tr": "khafeeru dhaleelu mudhnibin khaadimun lakum\nmujibbun shadeedu al-hubbi qad jaa'a khaadi'an"
+   "ar": "مُحَمَّدُ خَيْرُ النَّاسِ أَكْرَمُ مَحْتِدًا\nوَفَرْعًا وَبَذْلاً وَهْوَ لِلّٰهِ قَدْ مَحَضْ",
+   "fr": "Muhammad ﷺ , le meilleur des hommes, le plus noble par sa lignée, par sa descendance, et par sa générosité ; et il s’est entièrement voué à Dieu.",
+   "tr": "Muhammadu khayru N-Nâsi akramu mahtidan\nWa far'an wa bazlan wahwa lillâhi qad mahad"
   },
   {
-   "ar": "أَجْرُنِي أَجْزَنِي مُنْخَمِنَاً أَحْمِطِياً\nفَلَمْ أَلَقَ يَوْمَ الرَّوْعِ مَا كُنْتُ صَابِعاً",
-   "fr": "",
-   "tr": "ajrunee ajzanee munkhaminaan ahmiteean\nfalam alaqa yawma ar-raw'i maa kuntu saabi'an"
+   "ar": "أَغِثْنِي أَغِثْنِي مُنْحَمِنَّا وَدَارِكَنْ\nلِأَحْوَالِ عَبْدٍ غَيْرَ عَهْدِكَ مَا قَبَضْ",
+   "fr": "Secoures-moi, secoures-moi, ô Munhaminna ﷺ, et rattrape les états d’un serviteur qui n'a rien tenu fermement en dehors de ton pacte.",
+   "tr": "Aghithnî aghithnî Mun-haminnâ wa dârikan\nLi ahwâli 'Abdin ghayra 'ahdika mâ qabad"
   },
   {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةُ بِهَا أُمِسِي لِإِذِينِكَ رَافِعاً",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nsalaatu bihaa umisee li'idheenika raafi'an"
+   "ar": "أَتَتْرُكُ عَبْدًا لاَ يُحِبُّ سِوَاكُمُ\nعَلَى سُوءِ حَالٍ فَهْوَ لاَ يَبْتَغِي الْعِوَضْ",
+   "fr": "Allez-vous abandonner un serviteur qui n'aime que vous, et qui, malgré sa condition misérable, ne recherche aucune contrepartie.",
+   "tr": "A tatruku 'Abdan lâ yuhibbu siwâkumu\n 'Alâ sû-i hâlin fahwa lâ yabtaghîl 'iwad"
   },
   {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nأَسُودُ لَدِيكَ الْمَادِحِينَ الْمُصَاقِعاً",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nasoodu ladeeka al-maadiheena al-musaaqi'an"
+   "ar": "فَفَرِّجْ كُرُوبِي وَاطْوِ كُلَّ مَهَامِهٍ\nلِقُرْبِ مَزَارِ الْمُصْطَفَى حَيْثُمَا نَهَضْ",
+   "fr": "Alors dissipe mes angoisses et écarte toutes les difficultés afin que je puisse m'approcher du sanctuaire de l’Élu ﷺ chaque fois que je me lève pour m'y rendre.",
+   "tr": "Fa farrij kurûbî watwi kulla mahâmihin\nLi qurbi mazâril Mustafâ haythumâ nahad"
   },
   {
-   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nصَلَاةُ وَتَسْلِيمٍ وَمَنْ كَانَ تَابِعاً",
-   "fr": "",
-   "tr": "'alayhi ma'a al-'aali al-kiraami wasahbihi\nsalaatu watasleemin waman kaana taabi'an"
-  },
-  {
-   "ar": "غَنَى النَّفْسِ أَبْغِيهِ وَالْآلَا سَوَابِغُ\nبِمَدْحِي مَنْ هُوَ فِي السَّخَاءِ مُبَالِغُ",
-   "fr": "",
-   "tr": "ghanaa an-nafsi abgheehi wal-'aalaa sawaabighu\nbimadhee man huwa fee as-sakhaa'i mubaalighu"
-  },
-  {
-   "ar": "بِفَلِّي وَوَصِلِ بَغْدَ كَشِبِ سَعَادَةٍ\nلِمَنْ عَدِمُوا يَقْرِي كَسَدَا وَيُبَالِغُ",
-   "fr": "",
-   "tr": "bifallee wawasili baghda kashibi sa'aadatin\nliman 'adimoo yaqree kasadaa wayubaalighu"
-  },
-  {
-   "ar": "أَسِيرُ أَتَى صَيْنَفًا بِبَابِكَ مُغْدِمًا\nفَهَلُ لَكَ فِيهِ وَرُدُكَ الدَّهْرَ سَائِغُ",
-   "fr": "",
-   "tr": "aseeru ataa saynafan bibaabika mughdiman\nfahalu laka feehi waruduka ad-dahra saa'ighu"
-  },
-  {
-   "ar": "أَعِنُهُ أَعِنُهُ يَا مُعِينُ فَإِنَّهُ\nفَقِيرُ وَقِيرُ وَهُوَ خَيْرُكَ بَالِغُ",
-   "fr": "",
-   "tr": "a'inuhu a'inuhu yaa mu'eenu fa'innahu\nfaqeeru waqeeru wahuwa khayruka baalighu"
-  },
-  {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَآلِ وَصَحْبِ حَقِّهِمْ مِنْكَ دَامِغُ",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nwa'aali wasahbi haqqihim minka daamighu"
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ حُبُّهُمْ خَيْرُ مُفْتَرَضْ",
+   "fr": "Que la prière d’Allah et son salut soient sur toi, ainsi que sur ta famille et tes compagnons, dont l'amour est le plus noble des devoirs.",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nWa âlin wa sahbin hubbuhum khayru muftarad"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

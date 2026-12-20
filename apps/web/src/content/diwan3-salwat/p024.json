@@ -1,75 +1,35 @@
 {
  "page": 24,
- "section": "حرف الميم",
- "fr": "",
- "ar": "فَمِنْ مَبْدَاءِ الكُونِينَ لَمْ يَعْلُ نَاقَةً\nأَبْرُ وَ أَوْفَى مِنكَ يَا خَيْرُ مَنْ بَدْلُ\nفَفِيكَ مَدِيحِي وَهُوَ فِيكَ مَطَامِعِي\nوَ أَرْجُو غَنَى الدَّارِينَ وَالْعِلْمُ وَالْعَمْلُ\nوَ مَغْفِرَةٌ مِنْ كُلِّ دَنْبٍ وَ سَتْرٍ مَا\nتَضَمَنَ سِرِّي وَالْهِدَايَةَ وَالْجَدْلُ\nوَ بَارِكَ رَبُّ الْعَرِشِ فِي كُلِّ مَا لَنَا\nمِنْ أَهْلٍ وَ أَوْلَادٍ وَ كُلِّ الَّنِي وَصْلُ\nوَ إِنْ لَمْ تُدَارِكِنِي فَعَرَشِي سَاقِطٌ\nفَإِنِّي قَدْ أَكْتَرَتُ فِي الدَّنْبِ وَالزَّلْلُ\nوَ لَمْ أَرْجُ إِلَا أَنَّ أَحَمَدَ شَافِعَ\nلِمَنْ قَالَ سَطْرًا فِي ثَنَاهُ وَ مَا عَمِلُ\nفَإِنْ لَمْ يَكُنْ قَدْ صَحَّ عَنْكَ لَقَدْ جَرَى\nبِهِ مَثْلٌ وَالْعُرْبُ مَا عَيَّرُوا الْمَثْلُ\nوَ إِنِّي عَلَى مَا قَدْ جَتِيتُ مُتِيَمٌ\nأَسِيرُ غَرَامٍ فَالْفُوادُ يَكُمْ فُتِلُ\nوَ لَمْ تَدُمْ الطَّاعَاتُ مِتِّي تَكَاسْلَا\nوَ لَكِنَّ لِي عَزَّمَا عَلَيْهِ وَلَا حَوْلُ\nعَزَّمْتُ عَلَى فِغْلِ الْأَوَامِرِ تَارِكًا\nجَمِيعَ التَّوَاهِي وَالْفُوادُ بِكَ اتَّكَلُ\nوَنِفْتُ يَرِّبِّي وَالْأَمِينُ وَسِيلَتِي\nأَجْرِنِي عَرِيبًا فِي جَوَارِكَ قَدْ نَزَلُ\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلٍ وَ أَصْحَابٍ هُدَاةٍ إِلَى السُّبْلُ\nخَيِبِي رَسُولِ اللَّهِ وَهُوَ الْمُتِيَمُ\nمَدَى الدَّهْرِ فِيهِ خَاطِرِي بِتَجْمَحِمُ",
+ "section": "حرف الغين",
+ "fr": "Poeme en حرف الغين — 5 vers.",
+ "ar": "قصيدة حرف الغين — 5 بيتاً.",
  "passages": [
   {
-   "ar": "فَمِنْ مَبْدَاءِ الكُونِينَ لَمْ يَعْلُ نَاقَةً\nأَبْرُ وَ أَوْفَى مِنكَ يَا خَيْرُ مَنْ بَدْلُ",
-   "fr": "",
-   "tr": "famin mabdaa'i al-kooneena lam ya'lu naaqatan\nabru wa awfaa minka yaa khayru man badlu"
+   "ar": "غِنَى النَّفْسِ أَبْغِيهِ وَالْآلاَءُ سَابِغُ\nبِمَدْحِيَ مَنْ هُو فِي السَّخَاءِ مُبَالِغُ",
+   "fr": "Je recherche la richesse de l’âme et les bienfaits abondants, par la louange de celui qui excelle dans la générosité ﷺ.",
+   "tr": "Ghinâ n-nafsi abghîhi wal âlâ-u sâbighu\nBi mad-hiya man hû fî s-sakhâ-i mubâlighu"
   },
   {
-   "ar": "فَفِيكَ مَدِيحِي وَهُوَ فِيكَ مَطَامِعِي\nوَ أَرْجُو غَنَى الدَّارِينَ وَالْعِلْمُ وَالْعَمْلُ",
-   "fr": "",
-   "tr": "fafeeka madeehee wahuwa feeka mataami'ee\nwa arjoo ghanaa ad-daareena wal-'ilmu wal-'amlu"
+   "ar": "يَفُكُّ الْأَسَارَى يُوصِلُ الرَّحْمَ كَاسِبًا\nلِمَا عُدِمُوا يُعْطِى الْقِرَى وَيُبَالِغُ",
+   "fr": "Il libère les captifs, entretient les liens de parenté, procure aux démunis ce qui leur manque, offre l’hospitalité, et excelle dans tout ceci.",
+   "tr": "Yafukkul asârâ yûsilu r-rahma kâsiban\nLimâ 'udimû yu'tîl qirâ wa yubâlighu"
   },
   {
-   "ar": "وَ مَغْفِرَةٌ مِنْ كُلِّ دَنْبٍ وَ سَتْرٍ مَا\nتَضَمَنَ سِرِّي وَالْهِدَايَةَ وَالْجَدْلُ",
-   "fr": "",
-   "tr": "wa maghfiratun min kulli danbin wa satrin maa\ntadamana sirree wal-hidaayata wal-jadlu"
+   "ar": "أَسِيرٌ أَتَى ضَيْفًا بِبَابِكَ مُعْدِمًا\nفَهَلْ لَكَ فِيهِ وِرْدُكَ الدَّهْرَ سَائِغُ",
+   "fr": "Voici un captif venu à ta porte en tant qu’hôte démuni, alors as‑tu pour lui ton breuvage agréable à boire en tout temps ?",
+   "tr": "Asîrun atâ dayfan bi bâbika mu'diman\nFa hal laka fîhi wirduka d-dahra sâ-ighu"
   },
   {
-   "ar": "وَ بَارِكَ رَبُّ الْعَرِشِ فِي كُلِّ مَا لَنَا\nمِنْ أَهْلٍ وَ أَوْلَادٍ وَ كُلِّ الَّنِي وَصْلُ",
-   "fr": "",
-   "tr": "wa baarika rabbu al-'arishi fee kulli maa lanaa\nmin ahlin wa awlaadin wa kulli al-nee waslu"
+   "ar": "أَعِنْهُ أَعِنْهُ يَا مُعِينُ فَإِنَّهُ\nفَقِيرٌ وَقِيرٌ وَهْوَ خَيْرُكَ بَالِغُ",
+   "fr": "Secoures‑le, secoures‑le, ô toi le Secoureur, car il est pauvre et accablé, et ta bonté est parvenue à tous.",
+   "tr": "A'in-hu a'in-hu yâ mu 'înu fa innahu\nFaqîrun Waqîrun wahwa khayruka bâlighu"
   },
   {
-   "ar": "وَ إِنْ لَمْ تُدَارِكِنِي فَعَرَشِي سَاقِطٌ\nفَإِنِّي قَدْ أَكْتَرَتُ فِي الدَّنْبِ وَالزَّلْلُ",
-   "fr": "",
-   "tr": "wa in lam tudaarikinee fa'arashee saaqitun\nfa'innee qad aktaratu fee ad-danbi waz-zallu"
-  },
-  {
-   "ar": "وَ لَمْ أَرْجُ إِلَا أَنَّ أَحَمَدَ شَافِعَ\nلِمَنْ قَالَ سَطْرًا فِي ثَنَاهُ وَ مَا عَمِلُ",
-   "fr": "",
-   "tr": "wa lam arju ilaa anna ahamada shaafi'a\nliman qaala satran fee thanaahu wa maa 'amilu"
-  },
-  {
-   "ar": "فَإِنْ لَمْ يَكُنْ قَدْ صَحَّ عَنْكَ لَقَدْ جَرَى\nبِهِ مَثْلٌ وَالْعُرْبُ مَا عَيَّرُوا الْمَثْلُ",
-   "fr": "",
-   "tr": "fa'in lam yakun qad sahha 'anka laqad jaraa\nbihi mathlun wal-'urbu maa 'ayyaroo al-mathlu"
-  },
-  {
-   "ar": "وَ إِنِّي عَلَى مَا قَدْ جَتِيتُ مُتِيَمٌ\nأَسِيرُ غَرَامٍ فَالْفُوادُ يَكُمْ فُتِلُ",
-   "fr": "",
-   "tr": "wa innee 'alaa maa qad jateetu mutiyamun\naseeru gharaamin fal-foodu yakum futilu"
-  },
-  {
-   "ar": "وَ لَمْ تَدُمْ الطَّاعَاتُ مِتِّي تَكَاسْلَا\nوَ لَكِنَّ لِي عَزَّمَا عَلَيْهِ وَلَا حَوْلُ",
-   "fr": "",
-   "tr": "wa lam tadum at-taa'aatu mittee takaaslaa\nwa lakinna lee 'azzamaa 'alayhi walaa hawlu"
-  },
-  {
-   "ar": "عَزَّمْتُ عَلَى فِغْلِ الْأَوَامِرِ تَارِكًا\nجَمِيعَ التَّوَاهِي وَالْفُوادُ بِكَ اتَّكَلُ",
-   "fr": "",
-   "tr": "'azzamtu 'alaa fighli al-'awaamiri taarikan\njamee'a at-tawaahee wal-foodu bika attakalu"
-  },
-  {
-   "ar": "وَنِفْتُ يَرِّبِّي وَالْأَمِينُ وَسِيلَتِي\nأَجْرِنِي عَرِيبًا فِي جَوَارِكَ قَدْ نَزَلُ",
-   "fr": "",
-   "tr": "waniftu yarribbee wal-'ameenu waseelatee\najrinee 'areeban fee jawaarika qad nazalu"
-  },
-  {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلٍ وَ أَصْحَابٍ هُدَاةٍ إِلَى السُّبْلُ",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nwa aalin wa ashaabin hudaatin ilaa as-sublu"
-  },
-  {
-   "ar": "خَيِبِي رَسُولِ اللَّهِ وَهُوَ الْمُتِيَمُ\nمَدَى الدَّهْرِ فِيهِ خَاطِرِي بِتَجْمَحِمُ",
-   "fr": "",
-   "tr": "khayibee rasooli al-lahi wahuwa al-mutiyamu\nmadaa ad-dahri feehi khaatiree bitajmahimu"
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ حَقُّهُمْ مِنْكَ دَامِغُ",
+   "fr": "Que la prière de Dieu et son salut soient sur toi, ta famille et tes compagnons, dont la vérité reçue de toi est irréfutable.",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nWa âlin wa sahbin haqquhum minka dâmighu"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

@@ -1,0 +1,45 @@
+{
+ "page": 1,
+ "section": "حرف الهمزة",
+ "fr": "Poeme en حرف الهمزة — 7 vers.",
+ "ar": "قصيدة حرف الهمزة — 7 بيتاً.",
+ "passages": [
+  {
+   "ar": "قِرَايَ لَدَى الْمَاحِي قُبَيْلَ حِبَائِي\nقَبُولِي وَتَطْهِيرِي وَرَفْعُ غِطَائِي",
+   "fr": "Mon cadeau d’accueil auprès du prophète Mahi l’Effaceur ﷺ, avant tout autre don, c’est mon agrément, ma purification, et la levée de mon voile.",
+   "tr": "Qirâya ladâl Mâhî qubayla hibâ-î\nQabûlî wa tat-hîrî wa raf 'u ghitâ-î"
+  },
+  {
+   "ar": "وَيُثْبِتُنِي فِي الْخَادِمِينَ حَظِيَّهُمْ\nوَيَقْبَلُ أَمْدَاحِي لِيَوْمِ لِقَاءِ",
+   "fr": "Et qu’il m’établisse parmi les serviteurs, comme le mieux pourvu, et qu’il agrée mes louanges jusqu’au jour de la Rencontre.",
+   "tr": "Wa yuth-bitunî fîl khâdimîna haziyyahum\nWa yaqbalu amdâhî li yawmi liqâ-i"
+  },
+  {
+   "ar": "وَيَقْطَعُ عَنِّي الْبَيْنَ بِالْوَصْلِ دَائِمًا\nقَدِ اشْتَعَلَتْ بِالشَّوْقِ كُلُّ حَشَائِي",
+   "fr": "Et qu’il me coupe de la séparation par l’union permanente ; certes, tout mon être s’est embrasé de désir ardent.",
+   "tr": "Wa yaqta'u 'annîl bayna bil wasli dâ-iman\nQadi-chta'alat bi ch-chawqi kullu hachâ-î"
+  },
+  {
+   "ar": "أَ أَحْمَدُ يَا خَيْرَ الْأَنَامِ نَبِيَّنَا\nفَمِنْكَ أَتَى الْأَرْسَالَ كُلُّ حِبَاءِ",
+   "fr": "Ô Ahmad, ô meilleure des créatures, notre Prophète, de toi proviennent les dons de tous les envoyés.",
+   "tr": "A Ahmadu yâ khayral anâmi Nabiyyanâ\nFa minka atâl arsâla kullu hibâ-i"
+  },
+  {
+   "ar": "وَفِي كُلِّ حَيٍّ مِنْ حِبَائِكَ نِعْمَةٌ\nفَأَسْدِلْ لِإِبْرَاهِيمَ سَيْبَ عَطَاءِ",
+   "fr": "Et dans chaque contrée se trouvent des grâces provenant de tes dons, alors répands sur Ibrāhīm un flot de dons.",
+   "tr": "Wa fî kulli hayyin min hibâ-ika ni'matun\nFa asdil li Ibrâhîma sayba 'atâ-i"
+  },
+  {
+   "ar": "فَقِيرٌ غَرِيبٌ شَاعِرٌ خَادِمٌ لَكُمْ\nمُحِبٌّ لَقَى لِلْحُبِّ كُلَّ جَفَاءِ",
+   "fr": "Pauvre, singulier, votre poète et serviteur, amoureux qui, par amour, a subi toute sorte d’aversion.",
+   "tr": "Faqîrun gharîbun châ'irun khâdimun lakum\nMuhibbun laqâ lil hubbi kulla jafâ-i"
+  },
+  {
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَأَصْحَابٍ وَأَهْلِ عَبَاءِ",
+   "fr": "Que la prière d’Allah et son salut soient sur toi, ainsi que sur la famille, les compagnons, et les gens du manteau.",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nWa âlin wa as-hâbin wa ahli 'abâ-i"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

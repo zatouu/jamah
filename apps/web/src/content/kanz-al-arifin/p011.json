@@ -1,0 +1,30 @@
+{
+ "page": 11,
+ "section": "حرف الدال",
+ "fr": "Poeme en حرف الدال — 4 vers.",
+ "ar": "قصيدة حرف الدال — 4 بيتاً.",
+ "passages": [
+  {
+   "ar": "يَا سَيِّدِي يَا رَسُولَ اللّٰهِ خُذْ بِيَدِي\nفَلَمْ أَجِدْ غَيْرَ خَيْرِ الْخَلْقِ لِي سَنَدِي",
+   "fr": "",
+   "tr": "Yâ Sayyidî yâ Rasûlallâhi khuz bi yadî\nFalam ajid ghayra khayril khalqi lî sanadî"
+  },
+  {
+   "ar": "وَيَسِّرَنَّ أُمُورِي إِنَّنِي وَجِلٌ\nوَعَاجِزٌ وَذَلِيلٌ أَنْتَ مُعْتَمَدِي",
+   "fr": "",
+   "tr": "Wa yassiranna umûrî innanî wajilun\nWa 'âjizun wa zalîlun anta mu'tamadî"
+  },
+  {
+   "ar": "وَشُدَّ فَقْرِي وَلاَ آوِي إِلَى أَحَدٍ\nإِنِّي أَخُو ثِقَةٍ أَنْ تَأْخُذُوا بِيَدِي",
+   "fr": "",
+   "tr": "Wa chudda faqrî wa lâ âwî ilâ ahadin\nInnî akhû thiqatin an ta-khuzû bi yadî"
+  },
+  {
+   "ar": "لَوْلاَكَ لَمْ يَقَعِ التَّكْوِينُ مَا خُلِقَتْ\nشَمْسٌ وَلاَ قَمَرٌ إِلَيْكَ مُسْتَنَدِي",
+   "fr": "",
+   "tr": "Lawlâka lam yaqa'i t-takwînu mâ khuliqat\nChamsun wa lâ qamarun ilayka mustanadî"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

@@ -1,75 +1,65 @@
 {
  "page": 27,
- "section": "حرف الشين",
- "fr": "",
- "ar": "سلامٌ على قبر الأمين ورؤضة\nثريك ضياء يزدري كل بازغ\nسلامٌ على رؤض البقيع فإنني\nيودي سلامي كل آت وبالغ\nمحا حمها حب الفرى من خواطري\nفما لندنا ذات الشموع البوازغ\nوذلك من حب الحبيب فحبه\nمتى يفدقن في القلب أعظم دامغ\nعليه صلاة الله ثم سلامه\nويصبغ قلب العبد من خير صابغ\nعليه صلاة الله ثم سلامه\nو تستأصل الأعداء من كل زائغ\nعليه صلاة الله ثم سلامه\nو أكسى كسا الأنوار من كل سابغ\nعليه صلاة الله ثم سلامه\nو آل و صحب أندروا كل بالغ\nشهدت ولا ألقى لعهدي أنكت\nيأتي على حبي لأحمد أمكت\nأجبك حبها لا يكيف أمره\nو كل الذي يهواك أو من يحدث\nفأيتي ألقى المضطقى القرم ليته\nعلى عوجي دهري يروعي ينفت\nبحب رسول الله سادت عشيرتي\nو تسلي و من يرعى ذمامي و يمكت\nبحب رسول الله تعلمو مديبتي\nعلى المدن والأمصار والخير يحدث",
+ "section": "حرف الغين",
+ "fr": "Poeme en حرف الغين — 11 vers.",
+ "ar": "قصيدة حرف الغين — 11 بيتاً.",
  "passages": [
   {
-   "ar": "سلامٌ على قبر الأمين ورؤضة\nثريك ضياء يزدري كل بازغ",
+   "ar": "غَرَامِي دَعَانِي لِلْفُرَيْشِ وَرَابِغِ\nوَطَيْبَةِ خَيْرِ الْخَلْقِ مُعْطِي السَّوَابِغِ",
    "fr": "",
-   "tr": "slmun 'laa qbr al-'myn wr'dh\nthryk dy' yzdry kl bzgh"
+   "tr": "Gharâmî da'ânî lil Furaychi wa Râbighi\nWa Taybati khayril khalqi mu'tî s-sawâbighi"
   },
   {
-   "ar": "سلامٌ على رؤض البقيع فإنني\nيودي سلامي كل آت وبالغ",
+   "ar": "سَلاَمٌ عَلَى بِيرَيْ عَلِيٍّ وَرُومَةٍ\nفَمَنْ لِي بِكَأْسٍ مِنْ بُضَاعَةَ سَائِغِ",
    "fr": "",
-   "tr": "slmun 'laa r'd al-bqy' f'nny\nywdy slmy kl aat wblgh"
+   "tr": "Salâmun 'alâ Bîray 'Aliyyin wa Rûmatin\nFaman lî bi Ka-sin min budâ'ata sâ-ighi"
   },
   {
-   "ar": "محا حمها حب الفرى من خواطري\nفما لندنا ذات الشموع البوازغ",
+   "ar": "سَلاَمٌ عَلَى زَرْقَاءِ عَيْنٍ وَقَدْ سَمَتْ\nعَلَى الْحُورِ وَا شَوْقِي لِسَلْعٍ وَرَابِغِ",
    "fr": "",
-   "tr": "mh hmh hb al-fraa mn khwtry\nfm lndn dht al-shmw' al-bwzgh"
+   "tr": "Salâmun 'alâ Zarqâ-i 'aynin wa qad samat\n 'Alâl hûri wâ chawqî li Sal'in wa Râbighi"
   },
   {
-   "ar": "وذلك من حب الحبيب فحبه\nمتى يفدقن في القلب أعظم دامغ",
+   "ar": "سَلاَمٌ عَلَى قَبْرِ الْأَمِينِ وَرَوْضَةٍ\nتُرِيكَ ضِيَاءً يَزْدَرِي كُلَّ بَازِغِ",
    "fr": "",
-   "tr": "wdhlk mn hb al-hbyb fhbh\nmtaa yfdqn fy al-qlb a'zm dmgh"
+   "tr": "Salâmun 'alâ qabril Amîni wa rawdatin\nTurîka diyâ-an yazdarî kulla bâzighi"
   },
   {
-   "ar": "عليه صلاة الله ثم سلامه\nويصبغ قلب العبد من خير صابغ",
+   "ar": "سَلاَمٌ عَلَى رَوْضِ الْبَقِيعِ فَإِنَّنِي\nيُوَدِّي سَلاَمِي كُلُّ آتٍ وَبَالِغِ",
    "fr": "",
-   "tr": "'lyh slh al-lh thm slmh\nwysbgh qlb al-'bd mn khyr sbgh"
+   "tr": "Salâmun 'alâ rawdil Baqî' i fa innanî\nYuwaddî salâmî kullu âtin wa bâlighi"
   },
   {
-   "ar": "عليه صلاة الله ثم سلامه\nو تستأصل الأعداء من كل زائغ",
+   "ar": "مَحَا حُبُّهَا حُبَّ الْقُرَى مِنْ خَوَاطِرِي\nفَمَا لُنْدُنًا ذَاتَ الشُّمُوعِ الْبَوَازِغِ",
    "fr": "",
-   "tr": "'lyh slh al-lh thm slmh\nw tst'sl al-''d' mn kl z'gh"
+   "tr": "Mahâ hubbuhâ hubbal Qurâ min khawâtirî\nFamâ Lundunan zâta ch-chumû'il bawâzighi"
   },
   {
-   "ar": "عليه صلاة الله ثم سلامه\nو أكسى كسا الأنوار من كل سابغ",
+   "ar": "وَذَلِكَ مِنْ حُبِّ الْحَبِيبِ فَحُبُّهُ\nمَتَى يُقْذَفَنْ فِي الْقَلْبِ أَعْظَمُ دَامِغِ",
    "fr": "",
-   "tr": "'lyh slh al-lh thm slmh\nw aksaa ks al-'nwr mn kl sbgh"
+   "tr": "Wa zâlika min hubbil Habîbi fa hubbuhu\nMatâ yuqzafan fîl qalbi a'zamu dâmighi"
   },
   {
-   "ar": "عليه صلاة الله ثم سلامه\nو آل و صحب أندروا كل بالغ",
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَيُصْبَغُ قَلْبُ الْعَبْدِ مِنْ خَيْرِ صَابِغِ",
    "fr": "",
-   "tr": "'lyh slh al-lh thm slmh\nw aal w shb andrw kl blgh"
+   "tr": "' Alayhi salâtullâhi thumma salâmuhu\nWa yusbaghu qalbul 'Abdi min khayri sâbighi"
   },
   {
-   "ar": "شهدت ولا ألقى لعهدي أنكت\nيأتي على حبي لأحمد أمكت",
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَتَسْتَأْصِلُ الْأَعْدَاءَ مِنْ كُلِّ زَائِغِ",
    "fr": "",
-   "tr": "shhdt wl alqaa l'hdy ankt\ny'ty 'laa hby l'hmd amkt"
+   "tr": "' Alayhi salâtullâhi thumma salâmuhu\nWa tasta-silul a'dâ-a min kulli zâ-ighi"
   },
   {
-   "ar": "أجبك حبها لا يكيف أمره\nو كل الذي يهواك أو من يحدث",
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَأُكْسَى كِسَا الْأَنْوَارِ مِنْ كُلِّ سَابِغِ",
    "fr": "",
-   "tr": "ajbk hbh l ykyf amrh\nw kl al-dhy yhwk aw mn yhdth"
+   "tr": "' Alayhi salâtullâhi thumma salâmuhu\nWa uksâ kisâl anwâri min kulli sâbighi"
   },
   {
-   "ar": "فأيتي ألقى المضطقى القرم ليته\nعلى عوجي دهري يروعي ينفت",
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ أَنْذَرُوا كُلَّ بَالِغِ",
    "fr": "",
-   "tr": "f'yty alqaa al-mdtqaa al-qrm lyth\n'laa 'wjy dhry yrw'y ynft"
-  },
-  {
-   "ar": "بحب رسول الله سادت عشيرتي\nو تسلي و من يرعى ذمامي و يمكت",
-   "fr": "",
-   "tr": "bhb rswl al-lh sdt 'shyrty\nw tsly w mn yr'aa dhmmy w ymkt"
-  },
-  {
-   "ar": "بحب رسول الله تعلمو مديبتي\nعلى المدن والأمصار والخير يحدث",
-   "fr": "",
-   "tr": "bhb rswl al-lh t'lmw mdybty\n'laa al-mdn wl'msr wlkhyr yhdth"
+   "tr": "' Alayhi salâtullâhi thumma salâmuhu\nWa âlin wa sahbin anzarû kulla bâlighi"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

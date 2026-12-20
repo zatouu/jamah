@@ -1,75 +1,130 @@
 {
  "page": 10,
  "section": "حرف الراء",
- "fr": "",
- "ar": "عسى المُصطفى يوما يجود بوضيه\nو يغطي مرادي : يا خديم لتأخذا\nعليه صلاة الله ثم سلامه\nأكرر تسليم الحيب تلددا\nعليه صلاة الله ثم سلامه\nمع الآل والأصحاب ما الثور أنقدا\nجعلتك يا خير الأنام سفيرا\nو كل زمان قد أراك مجيرا\nيكفيك ربح الخلق طرا و خسره\nو عيرك لم يأفوا لديه نقيرا\nفأنت حيب الله والملك ملكه\nأراك أمينا للإله وزيرا\nفبرهام هذا العبد بالحقو لائد\nفلم يك يخشى من سواك أميرا\nيزيد أماني مد عكفت يبابه\nرعود عدو إذ أراه حسيرا\nفهل يخشين يوح لدى كبد السما\nنباحا لمغلول الكلاب ضريرا\nفحب رسول الله عنم و زاحة\nو حصن أراه للمحب مصيرا\nتخذت وداد المُصطفى و مديحه\nجوادي و سيفي والقنا و خفيرا\nوذا الجيش والزاد المبلغ للمتى\nو ذاك لعمر الله نعم نصيرا\nوهو خاتم للرسل وهو إمامهم\nفأول تلك الرسل جاء أخيرا",
+ "fr": "Poeme en حرف الراء — 24 vers.",
+ "ar": "قصيدة حرف الراء — 24 بيتاً.",
  "passages": [
   {
-   "ar": "عسى المُصطفى يوما يجود بوضيه\nو يغطي مرادي : يا خديم لتأخذا",
-   "fr": "Peut-être l'Élu, un jour, se montrera-t-il généreux et donnera-t-il ce que je convoite : « ô serviteur, prends ! »",
-   "tr": "'saa al-mustfaa ywm yjwd bwdyh\nw yghty mrdy : y khdym lt'khdh"
+   "ar": "جَعَلْتُكَ يَا خَيْرَ الْأَنَامِ سَفِيرَا\nوَكُلَّ زَمَانٍ قَدْ أَرَاكَ مُجِيرَا",
+   "fr": "Je t’ai désigné, O meilleur des êtres, comme mon ambassadeur, et en tout temps, je t’ai vu comme mon protecteur.",
+   "tr": "Ja'altuka yâ khayral anâmi safîrâ\n Wa kulla zamânin qad arâka mujîrâ"
   },
   {
-   "ar": "عليه صلاة الله ثم سلامه\nأكرر تسليم الحيب تلددا",
-   "fr": "Sur lui la prière de Dieu, puis Sa paix — je répète le salut au Bien-aimé, avec délices.",
-   "tr": "'lyh slh al-lh thm slmh\nakrr tslym al-hyb tldd"
+   "ar": "بِكَفَّيْكَ رِبْحُ الْخَلْقِ طُرًّا وَخُسْرُهُ\nوَغَيْرُكَ لَمْ يُلْفُوا لَدَيْهِ نَقِيرَا",
+   "fr": "Entre tes deux mains se trouvent le gain et la perte de toutes les créatures, et ils n’ont trouvé chez personne d’autre que toi la moindre part.",
+   "tr": "Bi kaffayka rib-hul khalqi turran wa khusruhu\n Wa ghayruka lam yulfû laday-hi naqîrâ"
   },
   {
-   "ar": "عليه صلاة الله ثم سلامه\nمع الآل والأصحاب ما الثور أنقدا",
-   "fr": "",
-   "tr": "'lyh slh al-lh thm slmh\nm' al-'aal wl'shb m al-thwr anqd"
+   "ar": "وَأَنْتَ حَبِيبُ اللّٰهِ وَالْمُلْكُ مُلْكُهُ\nأَرَاكَ أَمِينًا لِلْإِلَهِ وَزِيرَا",
+   "fr": "Tu es le Bien-Aimé de Dieu, et la royauté Lui appartient, je te vois comme un confident fidèle et un vizir auprès du Très-Haut.",
+   "tr": "Wa anta Habîbullâhi wal Mulku Mulkuhu\n Arâka Amînan lil Ilâhi Wazîrâ"
   },
   {
-   "ar": "جعلتك يا خير الأنام سفيرا\nو كل زمان قد أراك مجيرا",
-   "fr": "Je t'ai pris, ô meilleur des hommes, pour ambassadeur — et chaque époque te voit protecteur.",
-   "tr": "j'ltk y khyr al-'nm sfyr\nw kl zmn qd ark mjyr"
+   "ar": "فَبَرْهَامُ هَذَا الْعَبْدُ بِالْحِقْوِ لاَئِذٌ\nفَلَمْ يَكُ يَخْشَى مِنْ سِوَاكَ أَمِيرَا",
+   "fr": "Et Barhām, ce serviteur, s’est réfugié dans ton giron, et il ne craint nul souverain autre que toi.",
+   "tr": "Fa Barhāmu hâzal 'Abdu bil hiqwi lâ-izun\n Falam yaku yakhchâ min siwâka amîrâ"
   },
   {
-   "ar": "يكفيك ربح الخلق طرا و خسره\nو عيرك لم يأفوا لديه نقيرا",
-   "fr": "",
-   "tr": "ykfyk rbh al-khlq tr w khsrh\nw 'yrk lm y'fw ldyh nqyr"
+   "ar": "يَزِيدُ أَمَانِي مُذْ عَكَفْتُ بِبَابِهِ\nرُعُودُ عَدُوٍّ إِذْ أَرَاهُ حَسِيرَا",
+   "fr": "Depuis que je me suis établi à sa porte, les menaces de l’ennemi augmentent ma confiance, car je les vois comme veines.",
+   "tr": "Yazîdu amânî muz 'akaftu bi bâbihi\n Ru'ûdu 'aduwwin iz arâhu hasîrâ"
   },
   {
-   "ar": "فأنت حيب الله والملك ملكه\nأراك أمينا للإله وزيرا",
-   "fr": "Tu es le bien-aimé de Dieu — la royauté Lui appartient — je te vois le digne de confiance de Dieu et Son ministre.",
-   "tr": "f'nt hyb al-lh wlmlk mlkh\nark amyn ll'lh wzyr"
+   "ar": "فَهَلْ يَخْشِيَنْ يُوحٌ لَدَى كَبِدِ السَّمَا\nنُبَاحًا لِمَغْلُولِ الْكِلاَبِ ضَرِيرَا",
+   "fr": "L'étoile Yuh, en plein cœur du ciel, craindrait-elle les aboiements du chien enchainé et aveugle ?",
+   "tr": "Fa hal yakhchiyan Yûhun ladâ kabidi s-samâ\n Nubâhan li maghlûlil kilâbi darîrâ"
   },
   {
-   "ar": "فبرهام هذا العبد بالحقو لائد\nفلم يك يخشى من سواك أميرا",
-   "fr": "",
-   "tr": "fbrhm hdh al-'bd blhqw l'd\nflm yk ykhshaa mn swk amyr"
+   "ar": "فَحُبُّ رَسُولِ اللّٰهِ غُنْمٌ وَرَاحَةٌ\nوَحِصْنٌ أَرَاهُ لِلْمُحِبِّ مَصِيرَا",
+   "fr": "L’amour du Messager de Dieu est un butin, une paix, et une forteresse que je vois comme destinés à l’amant.",
+   "tr": "Fa hubbu Rasûlillâhi ghun-mun wa râhatun \n Wa hisnun arâhu lil muhibbi masîrâ"
   },
   {
-   "ar": "يزيد أماني مد عكفت يبابه\nرعود عدو إذ أراه حسيرا",
-   "fr": "",
-   "tr": "yzyd amny md 'kft ybbh\nr'wd 'dw idh arh hsyr"
+   "ar": "تَخِذْتُ وِدَادَ الْمُصْطَفَى وَمَدِيحَهُ\nجَوَادِي وَسَيْفِي وَالْقَنَا وَخَفِيرَا",
+   "fr": "J’ai choisi l’amour de l’Elu ﷺ et sa louange comme monture, épée, lance et gardien.",
+   "tr": "Takhiztu widâdal Mustafâ wa madîhahu\n Jawâdî wa sayfî wal qanâ wa khafîrâ"
   },
   {
-   "ar": "فهل يخشين يوح لدى كبد السما\nنباحا لمغلول الكلاب ضريرا",
-   "fr": "",
-   "tr": "fhl ykhshyn ywh ldaa kbd al-sm\nnbh lmghlwl al-klb dryr"
+   "ar": "وَذَا الْجَيْشُ وَالزَّادُ الْمُبَلِّغُ لِلْمُنَى\nوَذَاكَ لَعَمْرُ اللّٰهِ نِعْمَ نَصِيرَا",
+   "fr": "Et c’est mon armée, et la provision qui mène aux aspirations, et celui-là ﷺ, je jure par Dieu, est un excellent secoureur.",
+   "tr": "Wa zal jaychu wa z-zâdul muballighu lil munâ\n Wa zâka la 'amrullâhi ni'ma nasîrâ"
   },
   {
-   "ar": "فحب رسول الله عنم و زاحة\nو حصن أراه للمحب مصيرا",
-   "fr": "",
-   "tr": "fhb rswl al-lh 'nm w zhh\nw hsn arh llmhb msyr"
+   "ar": "وَهُو خَاتِمٌ لِلرُّسْلِ وَهْوَ إِمَامُهُمْ\nفَأَوَّلُ تِلْكَ الرُّسْلِ جَاءَ أَخِيرَا",
+   "fr": "Il est le sceau des messagers et leur guide, le premier d’entre eux et celui venu en dernier.",
+   "tr": "Wa hû Khâtimun li R-Rusli wahwa imâmuhum\n Fa awwalu tilka r-rusli jâ-a akhîrâ"
   },
   {
-   "ar": "تخذت وداد المُصطفى و مديحه\nجوادي و سيفي والقنا و خفيرا",
-   "fr": "J'ai pris l'amour de l'Élu et sa louange pour monture, épée, lance et garde rapprochée.",
-   "tr": "tkhdht wdd al-mustfaa w mdyhh\njwdy w syfy wlqn w khfyr"
+   "ar": "وَبَاطِنُهُمْ حَقًّا وَذَلِكَ ظَاهِرٌ\nفَجَاءَ بَشِيرًا لِلْجُمُوعِ نَذِيرَا",
+   "fr": "Et il est véritablement leur intériorité, et cela est manifeste. Il est venu comme annonciateur et avertisseur pour les masses.",
+   "tr": "Wa bâtinuhum haqqan wa zâlika zâhirun\n Fa jâ-a Bachîran lil jumû'i Nazîrâ"
   },
   {
-   "ar": "وذا الجيش والزاد المبلغ للمتى\nو ذاك لعمر الله نعم نصيرا",
-   "fr": "Voilà l'armée et la provision qui mènent au but — et voilà, par la vie de Dieu, le meilleur des auxiliaires.",
-   "tr": "wdh al-jysh wlzd al-mblgh llmtaa\nw dhk l'mr al-lh n'm nsyr"
+   "ar": "فَآلَيْتُ لاَ أَنْفَكُّ أَنْسِجُ مَدْحَهُ\nوَكُنْتُ لِشُرْبِ الْعَاشِقِينَ مُدِيرَا",
+   "fr": "J’ai juré de ne jamais cesser de faire ses éloges, et je suis devenu le distributeur de la boisson des amants.",
+   "tr": "Fa âlaytu lâ anfakku ansiju mad-hahu\n Wa kuntu li churbil 'âchiqîna mudîrâ"
   },
   {
-   "ar": "وهو خاتم للرسل وهو إمامهم\nفأول تلك الرسل جاء أخيرا",
-   "fr": "Il est le sceau des messagers et leur imam — le premier d'entre les messagers vint en dernier.",
-   "tr": "whw khtm llrsl whw immhm\nf'wl tlk al-rsl j' akhyr"
+   "ar": "فَأَسْقَيْتُهُمْ نَهْلاً وَعَلاًّ وِدَادَهُ\nوَبَلْهَ مُدَامَ الْغَافِلِينَ حَقِيرَا",
+   "fr": "Je les ai abreuvés de son amour, abondamment et jusqu’à satiété, loin du vin méprisable des insouciants.",
+   "tr": "Fa asqaytuhum nahlan wa 'allan widâdahu\n Wa bal-ha mudâmal ghâfilîna haqîrâ"
+  },
+  {
+   "ar": "سُكَارَى بِلاَ إِثْمٍ وَغَوْلٍ فَيَا لَهُمْ\nصَفَا وَقْتُهُمْ وَالْمُلْكُ كَانَ كَبِيرَا",
+   "fr": "Ivres sans péché ni altération, que leur état est sublime ! Leur moment est pur, et leur royaume immense.",
+   "tr": "Sukârâ bilâ ithmin wa ghawlin fayâ lahum\n Safâ waqtuhum wal mulku kâna kabîrâ"
+  },
+  {
+   "ar": "بِمَقْعَدِ صِدْقٍ جَالِسِينَ جَلِيسُهُمْ\nمَلِيكُ جُمُوعِ الْمَالِكِينَ قَدِيرَا",
+   "fr": "Assis dans un lieu de véracité, leur compagnon est le Roi des rois, le Tout-Puissant.",
+   "tr": "Bi maq'adi sidqin jâlisîna jalîsuhum\n Malîku jumû'il mâlikîna qadîrâ"
+  },
+  {
+   "ar": "يَسِيرُونَ سَيْرًا فِي الْمَجَالِسِ فَاعْجَبَنْ\nلِسَيْرِ جُلُوسٍ يُشْبِهُونَ صُخُورَا",
+   "fr": "Ils effectuent une marche dans les assemblées, sois émerveillé de la marche des assis, semblables à des rochers.",
+   "tr": "Yasîrûna sayran fîl majâlisi fa'jaban\n Li sayri julûsin yuch-bihûna sukhûrâ"
+  },
+  {
+   "ar": "وَقَدْ رَتَعُوا فِي تِلْكَ رَوْضَ مَعَارِفٍ\nتَرَاهُمْ سُكُوتًا وَالْمَقَامَ مُشِيرَا",
+   "fr": "Et certes ils se sont nourris de gnose dans ce jardin, tu les vois silencieux, mais leur état est révélateur.",
+   "tr": "Wa qad rata'û fî tilka rawda ma'ârifin\n Tarâhum sukûtan wal maqâma muchîrâ"
+  },
+  {
+   "ar": "كَلاَمٌ قَدِيمٌ لاَ يُمَلُّ سَمَاعُهُ\nيَكُونُ عَلَى الْجَمْعِ الْقَدِيمِ خُمُورَا",
+   "fr": "Une parole ancienne dont l’écoute ne lasse jamais, elle est, pour l’assemblée devancière, un vin d’extase.",
+   "tr": "Kalâmun qadîmun lâ yumallu samâ'uhu\n Yakûnu 'alâl jam'il qadîmi khumûrâ"
+  },
+  {
+   "ar": "خَدِيمُكَ هَذَا أَسْقِهِ كُلَّ بُرْهَةٍ\nوَأَحْيِ بِهِ طُولَ الزَّمَانِ قُبُورَا",
+   "fr": "Ton serviteur que voici, abreuve-le à chaque instant, et par lui, fais revivre les tombes (les coeurs morts) à travers les âges.",
+   "tr": "Khadîmuka hâzâ asqihi kulla bur-hatin\n Wa ahyî bihi tûla z-zamâni qubûrâ"
+  },
+  {
+   "ar": "خَدِيمُكَ مَلِّكْهُ الْمُلُوكَ وَأَمْرَهَا\nخَدِيمُكَ مَخْدُومَ الْمُلُوكِ أَمِيرَا",
+   "fr": "Ton serviteur, consacre-le maître des rois et de leurs affaires ; ton serviteur, fais de lui un émir servi par les rois.",
+   "tr": "Khadîmuka mallik-hul mulûka wa amrahâ\n Khadîmuka makhdûmal mulûki amîrâ"
+  },
+  {
+   "ar": "مُطَاعًا أَمِينًا فِي الْعَوَالِمِ كُلِّهَا\nفَيُرْشِدُهُمْ نَحْوَ الْإِلَهِ بَصِيرَا",
+   "fr": "Suivi et digne de confiance dans l’univers tout entier, il les guide vers Dieu avec clairvoyance.",
+   "tr": "Mutâ'an amînan fîl awâlimi kullihâ\n Fa yurchiduhum nahwal Ilâhi basîrâ"
+  },
+  {
+   "ar": "رَجَائِي وَظَنِّي فِي الْحَبِيبِ وَحِبِّهِ\nكَبِيرٌ أُلَقَّاهُ كَبِيرُ كَبِيرَا",
+   "fr": "Mon espoir et ma confiance en l’Aimé et son Bien-aimé sont immenses, et leur accomplissement sera tout aussi grand et immense.",
+   "tr": "Rajâ-î wa zannî fîl Habîbi wa hibbihi\n Kabîrun ulaqqâhu kabîru kabîrâ"
+  },
+  {
+   "ar": "بِجَاهِ عَظِيمِ الْجَاهِ أَحْمَدَ سَيِّدِي\nوَمَنْ هَاجَرُوا أَوْ مَنْ رَآهُ نَصِيرَا",
+   "fr": "Par la grâce de celui à l’immense prestige, Ahmad mon maître, et par ceux qui ont émigré ou l’ont vu comme un allié (Muhaajirins et Ansars).",
+   "tr": "Bijâhi 'azîmil jâhi Ahmada Sayyidî\n Wa man hâjarû aw man ra-âhu nasîrâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةٌ إِذْ يُفَضُّ خِتَامُهَا\nتَفُوحُ لِمَنْ قَدْ كَانَ مِنْكَ عَشِيرَا",
+   "fr": "Sur lui une prière qui, lorsque son scellé est rompu, se répand sur celui qui fut ton proche compagnon.",
+   "tr": "Alayhi salâtun iz yufaddu khitâmuhâ\n Tafûhu li man qad kâna minka 'achîrâ"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

@@ -1,0 +1,55 @@
+{
+ "page": 13,
+ "section": "حرف الياء",
+ "fr": "Poeme en حرف الياء — 9 vers.",
+ "ar": "قصيدة حرف الياء — 9 بيتاً.",
+ "passages": [
+  {
+   "ar": "إِنَّ لِي فَرْحَةً بِذِكْرِ نَبِيِّ\nحُبُّهُ صَارَ ظَاهِرِي وَخَفِيِّي",
+   "fr": "",
+   "tr": "Inna lî far-hatan bi zikri Nabiyyî\nHubbuhu sâra zâhirî wa khafiyyî"
+  },
+  {
+   "ar": "إِنَّهُ بُغْيَتِي وَمُنْيَةُ قَلْبِي\nوَخَفِيرِي وَجُعْبَتِي وَعِصِيِّي",
+   "fr": "",
+   "tr": "Innahu bughyatî wa munyatu qalbî\nWa khafîrî wa ju'batî wa 'isiyyî"
+  },
+  {
+   "ar": "وَهْوَ خِلِّي حَقًّا وَجَنَّةُ خُلْدِي\nوَأَمِينِي وَمَلْجَإِي وَصَفِيِّي",
+   "fr": "",
+   "tr": "Wahwa khillî haqqan wa jannatu khuldî\nWa amînî wa malja-î wa safiyyî"
+  },
+  {
+   "ar": "وَهْوَ كَنْزِي وَذُخْرَتِي وَمَلاَذِي\nوَهْوَ عُمْرِي مُسْتَقْبَلِي وَمُضِيِّي",
+   "fr": "",
+   "tr": "Wahwa kanzî wa zukhratî wa malâzî\nWahwa 'umrî mustaqbalî wa mudiyyî"
+  },
+  {
+   "ar": "فَيَقِينِي دَهْرِي يَقِينِي يَقِينًا\nلَسْتُ أَخْشَى قِلًى حَيَاةَ الْخَلِيِّ",
+   "fr": "",
+   "tr": "Fa yaqînî dahrî yaqînî yaqînan\nLastu akhchâ qilan hayâtal khaliyyi"
+  },
+  {
+   "ar": "لاِنْتِصَارِي بِالْمُصْطَفَى فِي حَيَاتِي\nوَهْوَ كَهْفِي وَمُنْقِذِي وَوَلِيِّي",
+   "fr": "",
+   "tr": "Li-ntisârî bil Mustafâ fî hayâtî\nWahwa kahfî wa munqizî wa waliyyî"
+  },
+  {
+   "ar": "حَسْبِيَ اللّٰهُ وَالْأَمِينُ وَلِيًّا\nوَكَفَى بِالْخِلِّ الصَّدُوقِ الْوَفِيِّ",
+   "fr": "",
+   "tr": "Hasbiyallâhu wal Amînu waliyyan\nWa kafâ bil khilli s-sadûqil wafiyyi"
+  },
+  {
+   "ar": "لَسْتُ أَخْشَى كَيْدَ الزَّمَانِ وَلاَ مَكْ\nرَ الْأَعَادِي وَلاَ بَذَاءَ الْبَذِيِّ",
+   "fr": "",
+   "tr": "Lastu akhchâ kayda z-zamâni wa lâ mak-\n-ral a'âdî wa lâ bazâ-al baziyyi"
+  },
+  {
+   "ar": "وَعَلَيْهِ مِنَ الْإِلَهِ صَلاَةٌ\nوَسَلاَمٌ دَوَامَ فَضْلِ النَّبِيِّ",
+   "fr": "",
+   "tr": "Wa 'alayhi minal Ilâhi salâtun\nWa salâmun dawâma fadli N-Nabiyyi"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

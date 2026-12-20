@@ -1,0 +1,65 @@
+{
+ "page": 6,
+ "section": "حرف الواو",
+ "fr": "Poeme en حرف الواو — 11 vers.",
+ "ar": "قصيدة حرف الواو — 11 بيتاً.",
+ "passages": [
+  {
+   "ar": "وَإِنَّ شِفَائِي فِي السِّقَامِ وَلاَ غَرْوَا\nمَدِيحُ حَبِيبِ اللّٰهِ مَنْ لاَ لَهُ شَرْوَى",
+   "fr": "",
+   "tr": "Wa inna chifâ-î fî s-siqâmi wa lâ gharwâ\nMadîhu Habîbillâhi man lâ lahu charwâ"
+  },
+  {
+   "ar": "نَبِيٌّ أَتَانَا وَهْوَ نُورٌ وَكُلُّهُ\nمِنَ اللّٰهِ بُرْهَانٌ وَتِي الْغَايَةُ الْقُصْوَى",
+   "fr": "",
+   "tr": "Nabiyyun atânâ wahwa Nûrun wa kulluhu\nMinallâhi bur-hânun wa tîl ghâyatul quswâ"
+  },
+  {
+   "ar": "فَوَجْهُكَ بُرْهَانٌ وَقَلْبُكَ مِثْلُهُ\nوَعَيْنٌ وَسَمْعٌ مِثْلُ ذَاكَ وَلاَ غَرْوَا",
+   "fr": "",
+   "tr": "Fa waj-huka bur-hânun wa qalbuka mithluhu\nWa 'aynun wa sam'un mithlu zâka wa lâ gharwâ"
+  },
+  {
+   "ar": "لِسَانٌ شَكُورٌ ثُمَّ رِجْلٌ وَرَاحَةٌ\nمِنَ الْكُلِّ آيٌ أَزْرَتِ الْمَنَّ وَالسَّلْوَى",
+   "fr": "",
+   "tr": "Lisânun chakûrun thumma rijlun wa râhatun\nMinal kulli âyun azratil manna wa s-salwâ"
+  },
+  {
+   "ar": "لِذَاكَ سَرَى نُورًا وَوَافَى بُعَيْدَ مَا\nأَضَاءَ جَمِيعَ الْكَائِنَاتِ الضِّيَا الْأَقْوَى",
+   "fr": "",
+   "tr": "Li zâka sarâ nûran wa wâfâ bu'ayda mâ \nAdâ-a jamî 'al kâ-inâti d-diyâl aqwâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً بِهَا نِلْنَا مِنَ الْمُصْطَفَى الْمَأْوَى",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nSalâtan bihâ nilnâ minal Mustafâl ma-wâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً بِهَا فَوْقَ الْفَرَادِيسِ لِي مَثْوَى",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nSalâtan bihâ fawqal farâdîsi lî mathwâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً بِهَا تُجْلَى الضَّلاَلاَتُ وَالْأَهْوَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nSalâtan bihâ tujlâ d-dalâlâtu wal ahwâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nبِهَذَيْنِ لَمْ يُدْرِكْ لَنَا مُدْرِكٌ شَأْوَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nBi hâzayni lam yudrik lanâ mudrikun cha-wâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nعَلَى الْمُصْطَفَى الْمُخْتَارِ مَنْ يَرْكَبُ الْقَصْوَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\n 'Alâl Mustafâl Mukhtâri man yarkabul Qaswâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ مِنْهُمُ فَاضَتِ الْأَضْوَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nWa âlin wa sahbin minhumu fâdatil adwâ"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

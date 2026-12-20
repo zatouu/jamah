@@ -1,70 +1,65 @@
 {
  "page": 2,
  "section": "حرف الباء",
- "fr": "",
- "ar": "قَلِيلُ وَدَادِ الْعَبْدِ فِيكَ صَفَاءُ\nوَ مَدْحُكَ مِنْ دَاءِ الْقُلُوبِ شِفَاءُ\nوَ ذِكْرِكَ يَا خَيْرَ الْأَنَامِ عَنِيمَةٌ\nوَ لِلْمُبْتَغِيِ الْعَلِيَا سَنَا وَ سَنَاءُ\nفَإِنَّكَ يَا يَاسِينُ طَهَ مُحَمَّدٌ\nأَتَاكَ مِنَ الْمُولَى الْجَلِيلِ ثَنَاءُ\nوَ قَدْ خَضَعَ الْعَزْشُ الْمَجِيدُ لِوطَائَةٍ\nفَإِنَّكَ فَوْقَ الْكَائِنَاتِ سَمَاءُ\nوَ صَلَتْ بِكَ الْأَرْسَالُ وَالْكُلُّ خَادِمٌ\nمِنَ الْخَضِرَةِ الْعَلِيَا أَتَاهُ عَلَاءُ\nخَدِيمُكَ إِنِرَاهِيمَ يَطْمَعُ فِيكَ يَا\nكَرِيمَا بِهِ لِلْأَنِيَبَاءِ عَطَاءُ\nوَ أَنْتَ مُحِيطٌ بِالشُّوْونِ فَلَا أَرَى\nأَنَّصَ عَلَى الْحَاجَاتِ مِنْكَ عِنَاءُ\nعَلِيكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةُ بِهَا يَنْفَكُ عَنْهُ غَطَاءُ\nعَلِيكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nبِهَا يَنْجَلِي الظَّلْمَا وَ نِيلَ جِبَاءُ\nعَلِيكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْأَهْلِ طُرَّا مِنْ حَوْنَهُ عَبَاءُ\nفَمَا لِيَ عَيْرَ الْمُضْطَفَىِ الْبَدْرِ مَأْرْبُ\nوَ فِي جَائِزَاتِ الْغَيْرِ مَا لِيَ مَرْعَبُ\nهُوَ الْكُلُّ مِنْهُ الْكُلُّ بَطْنَا وَ ظَاهِرَا\nفَبَهْرُ سِوَاهُ مَا لَنَا فِيهِ مَشْرِبُ",
+ "fr": "Poeme en حرف الباء — 11 vers.",
+ "ar": "قصيدة حرف الباء — 11 بيتاً.",
  "passages": [
   {
-   "ar": "قَلِيلُ وَدَادِ الْعَبْدِ فِيكَ صَفَاءُ\nوَ مَدْحُكَ مِنْ دَاءِ الْقُلُوبِ شِفَاءُ",
-   "fr": "Le peu d'amour du serviteur est, en toi, pureté ; et ta louange est, pour le mal des cœurs, guérison.",
-   "tr": "qaleelu wadaadi al-'abdi feeka safaa'u\nwa madhuka min daa'i al-quloobi shifaa'u"
+   "ar": "فَمَا لِيَ غَيْرَ الْمُصْطَفَى الْبَدْرِ مَأْرَبُ\nوَفِي جَائِزَاتِ الْغَيْرِ مَا لِيَ مَرْغَبُ",
+   "fr": "Je n’ai d'autre objectif que l’Élu, la pleine lune ﷺ, et dans les faveurs des autres, je ne trouve aucun attrait.",
+   "tr": "Famâ liya ghayral Mustafâl Badri ma-rabu\nWa fî jâ-izâtil ghayri mâ liya marghabu"
   },
   {
-   "ar": "وَ ذِكْرِكَ يَا خَيْرَ الْأَنَامِ عَنِيمَةٌ\nوَ لِلْمُبْتَغِيِ الْعَلِيَا سَنَا وَ سَنَاءُ",
-   "fr": "Ton évocation, ô meilleur des créatures, est un profit ; et pour qui aspire aux degrés suprêmes, éclat et splendeur.",
-   "tr": "wa dhikrika yaa khayra al-'anaami 'aneematun\nwa lilmubtaghiyi al-'aliyaa sanaa wa sanaa'u"
+   "ar": "هُوَ الْكُلُّ مِنْهُ الْكُلُّ بَطْناً وَظَاهِراً\nفَبَحْرٌ سِوَاهُ مَا لَنَا فِيهِ مَشْرَبُ",
+   "fr": "Il est le Tout, de lui provient le Tout, dans le caché comme dans l'apparent ; quant à un océan autre que lui ﷺ, nous n’y trouvons point de breuvage.",
+   "tr": "Huwal kullu min-hul kullu batnan wa zâhiran\nFa bahrun siwâhu mâ lanâ fîhi machrabu"
   },
   {
-   "ar": "فَإِنَّكَ يَا يَاسِينُ طَهَ مُحَمَّدٌ\nأَتَاكَ مِنَ الْمُولَى الْجَلِيلِ ثَنَاءُ",
-   "fr": "Car toi, ô Yâsîn, Tâhâ, Muhammad — t'est venu du Seigneur Magnifique l'éloge.",
-   "tr": "fa'innaka yaa yaaseenu taha muhammadun\nataaka mina al-moolaa al-jaleeli thanaa'u"
+   "ar": "فَمِنْ نُورِهِ الْكَوْنَانِ مِنْهُ تَفَجَّرَتْ\nعُلُومُ جَمِيعِ الرُّسْلِ وَالْكُلُّ يَشْرَبُ",
+   "fr": "De sa lumière proviennent les deux mondes ; de lui ﷺ émanent les sciences de tous les messagers, et tous s’abreuvent (en lui).",
+   "tr": "Fa min nûrihil kawnâni min-hu tafajjarat\n'Ulûmu jamî' i R-Rusli wal kullu yachrabu"
   },
   {
-   "ar": "وَ قَدْ خَضَعَ الْعَزْشُ الْمَجِيدُ لِوطَائَةٍ\nفَإِنَّكَ فَوْقَ الْكَائِنَاتِ سَمَاءُ",
-   "fr": "Le Trône glorieux s'est incliné devant ta station, car tu es, au-dessus de toutes les créatures, un ciel.",
-   "tr": "wa qad khada'a al-'azshu al-majeedu liwtaa'atin\nfa'innaka fawqa al-kaa'inaati samaa'u"
+   "ar": "فَمُوسَى وَإِبْرَاهِيمُ وَالرُّوحُ كُلُّهُمْ\nتَوَسَّلَ بِالْهَادِي الْأَمِينِ فَقُرِّبُوا",
+   "fr": "Les prophètes Moussa, Ibrāhīm et l’Esprit (Insa) ont tous cherché l’intercession du Guide, le digne de confiance et furent rapprochés.",
+   "tr": "Fa Mûsa wa Ibrâhîmu wa R-Rûhu kulluhum\nTawassala bil Hâdîl Amîni fa qurribû"
   },
   {
-   "ar": "وَ صَلَتْ بِكَ الْأَرْسَالُ وَالْكُلُّ خَادِمٌ\nمِنَ الْخَضِرَةِ الْعَلِيَا أَتَاهُ عَلَاءُ",
-   "fr": "C'est par toi que les messagers sont parvenus — tous à ton service ; de la Verte suprême leur est venue l'élévation.",
-   "tr": "wa salat bika al-'arsaalu wal-kullu khaadimun\nmina al-khadirati al-'aliyaa ataahu 'alaa'u"
+   "ar": "هُوَ الْكَامِلُ الْمَحْمُودُ وَالسُّؤْلُ وَالْمُنَى\nوَأَنْتَ الْحَبِيبُ الْمُصْطَفَى وَالْمُقَرَّبُ",
+   "fr": "Il est le Parfait, le Loué, le souhait et le désir profond, et tu es le Bien-Aimé, l’Élu et le Rapproché.",
+   "tr": "Huwal Kâmilul Mahmûdu wa s-su-lu wal munâ\nWa antal Habîbul Mustafâ wal muqarrabu"
   },
   {
-   "ar": "خَدِيمُكَ إِنِرَاهِيمَ يَطْمَعُ فِيكَ يَا\nكَرِيمَا بِهِ لِلْأَنِيَبَاءِ عَطَاءُ",
-   "fr": "Ton serviteur Ibrâhîm met en toi son espérance, ô Généreux par qui les prophètes reçoivent les dons.",
-   "tr": "khadeemuka iniraaheema yatma'u feeka yaa\nkareemaa bihi lil'aniyabaa'i 'ataa'u"
+   "ar": "وَقَدْ شَهِدَ اللّٰهُ الْعَظِيمُ بِأَنَّهُ\nعَظِيمٌ لِخَيْرِ الْخَلْقِ خُلْقٌ مُهَذَّبُ",
+   "fr": "Et certes Dieu le Majestueux a témoigné qu’il ﷺ est sublime, et que la meilleure des créatures est dotée d’une moralité éminente.",
+   "tr": "Wa qad chahidallâhul 'Azîmu bi annahu\n'Azîmun li khayril khalqi khulqun muhazzabu"
   },
   {
-   "ar": "وَ أَنْتَ مُحِيطٌ بِالشُّوْونِ فَلَا أَرَى\nأَنَّصَ عَلَى الْحَاجَاتِ مِنْكَ عِنَاءُ",
-   "fr": "Tu embrasses toutes les affaires — je ne vois donc pour toi nulle peine à pourvoir les besoins.",
-   "tr": "wa anta muheetun bish-shuwwni falaa araa\nannasa 'alaa al-haajaati minka 'inaa'u"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً بِهَا يَنْقَادُ لِلْعَبْدِ مَطْلَبُ",
+   "fr": "Que la prière d’Allah et son salut soient sur lui, prière par laquelle les aspirations s’orientent vers le serviteur.",
+   "tr": "Alayhi salâtullâhi thumma salâmuhu \nSalâtan bihâ yanqâdu lil 'Abdi matlabu"
   },
   {
-   "ar": "عَلِيكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةُ بِهَا يَنْفَكُ عَنْهُ غَطَاءُ",
-   "fr": "Sur toi la prière de Dieu, puis Sa paix — prière par laquelle se déchire pour lui tout voile.",
-   "tr": "'aleeka salaatu al-lahi thumma salaamuhu\nsalaatu bihaa yanfaku 'anhu ghataa'u"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ فِي كُلِّ طَرْفَةٍ\nكَذَاكَ سَلاَمٌ مِثْلَ مِسْكٍ أَوْ أَطْيَبُ",
+   "fr": "Que la prière d’Allah soit sur lui à chaque instant, ainsi qu’un salut aussi agréable voire meilleur que le musc.",
+   "tr": "Alayhi salâtullâhi fî kulli tarfatin\nKazâka salâmun mithla miskin aw atyabu"
   },
   {
-   "ar": "عَلِيكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nبِهَا يَنْجَلِي الظَّلْمَا وَ نِيلَ جِبَاءُ",
-   "fr": "Sur toi la prière de Dieu, puis Sa paix — par elle les ténèbres se dissipent et l'on atteint l'impossible.",
-   "tr": "'aleeka salaatu al-lahi thumma salaamuhu\nbihaa yanjalee az-zalmaa wa neela jibaa'u"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً لَنَا كُلَّ الْمَقَامَاتِ تَجْلِبُ",
+   "fr": "Que la prière d’Allah et son salut soient sur lui, prière qui nous apporte tous les rangs spirituels.",
+   "tr": "Alayhi salâtullâhi thumma salâmuhu \nSalâtan lanâ kullal maqâmâti tajlibu"
   },
   {
-   "ar": "عَلِيكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْأَهْلِ طُرَّا مِنْ حَوْنَهُ عَبَاءُ",
-   "fr": "",
-   "tr": "'aleeka salaatu al-lahi thumma salaamuhu\nma'a al-'ahli turraa min hawnahu 'abaa'u"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً لَنَا بِالْمُصْطَفَى الْجَدْبُ يَخْصِبُ",
+   "fr": "Que la prière d’Allah et son salut soient sur lui, prière qui, par la grâce de l’Élu, rend fertile la sécheresse pour nous.",
+   "tr": "Alayhi salâtullâhi thumma salâmuhu\nSalâtan lanâ bil Mustafâl jadbu yakhsibu"
   },
   {
-   "ar": "فَمَا لِيَ عَيْرَ الْمُضْطَفَىِ الْبَدْرِ مَأْرْبُ\nوَ فِي جَائِزَاتِ الْغَيْرِ مَا لِيَ مَرْعَبُ",
-   "fr": "",
-   "tr": "famaa liya 'ayra al-mudtafayi al-badri ma'rbu\nwa fee jaa'izaati al-ghayri maa liya mar'abu"
-  },
-  {
-   "ar": "هُوَ الْكُلُّ مِنْهُ الْكُلُّ بَطْنَا وَ ظَاهِرَا\nفَبَهْرُ سِوَاهُ مَا لَنَا فِيهِ مَشْرِبُ",
-   "fr": "Il est le Tout ; de Lui le tout, en secret et en évidence — hors de Lui nulle source où abreuver nos soifs.",
-   "tr": "huwa al-kullu minhu al-kullu batnaa wa zaahiraa\nfabahru siwaahu maa lanaa feehi mashribu"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nمَعَ الْآلِ وَالْأَصْحَابِ دَهْرًا تُقَرِّبُ",
+   "fr": "Que la prière d’Allah et son salut soient sur lui, ainsi que sur sa famille et ses compagnons, une prière qui rapproche éternellement.",
+   "tr": "Alayhi salâtullâhi thumma salâmuhu \n Ma'al âli wal as-hâbi dahran tuqarribu"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

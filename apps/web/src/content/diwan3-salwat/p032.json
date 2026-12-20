@@ -1,75 +1,50 @@
 {
  "page": 32,
- "section": "حرف الواو",
- "fr": "",
- "ar": "نِيِّ كَرِيمٌ رَحْمَةُ النَّاسِ رَاحَةٌ\nبِهِ يَقْتَدِي الْأَكْوَانُ إِلَّا لِنَامُهَا\nقَدَاكَ وَ إِنْ خَاتَثْ سُلِيقَى وَ أَخْلَقَتْ\nتَجِدْهُ مَدَى الْآيَامِ وَافِ ذِمَامُهَا\nقَدَاكَ الَّذِي إِنْ مَنَّ يَوْمَا بِوضِيلِهِ\nقَمَا ضَرَّ مِنْ وَغْدِ لِسُلْمَى جَهَامُهَا\nقَدَاكَ إِذَا خُيِّلَتْ سَمَعَ كَلَامِهِ\nتَصِيرُ سُلِيمَى كَالْهِبَاءِ كَلَامُهَا\nعَلَيْهِ صَلَاةُ اللَّهِ ثَمَّ سَلَامُهُ\nيُسَاقُ لِنَفْسِي الدَّهْرِ مِنْكَ مَرَامُهَا\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالصَّحْبِ التِّقَاتُ كِرَامُهَا\nوَ إِيِّ أُسَّى الدَّهْرِ سُغْدَى كَذَا أَرَوَى\nلِحُبِّ حِيبِ مَا تَدَكَّرْتُهُ أَرَوَى\nفَإِنْ تَسَأَلُوا عَنْ مَذْهِبِي وَ مُتَّيَمِي\nفَحُبُّ النَّبِيِّ الْهَاشِمِي وَهُوَ مَنْ أَهُوَى\nإِلَيْهِ مَسِيرِي وَهُوَ قَصْدِي وَمَطْلِي\nسَبِيلِي افْتِفَا مَا عَنْ جَلَالَتِهِ يُرَوَى\nفَإِنْ مَنَّ لِي بِالْوَضِلِ يَوْمَا مُحَمَّدٌ\nشَفِيتُ عَلِيلاً إِذْ مَسَافَتْهُ تُطْوَى\nوَمَنْ صَدَّ عَنِي وَالْأَمِينُ مُواصِلِي\nوَمَنْ مَنَّ لِي بِالْوَضِلِ سِيَّانِ فِي الْجَدَوَى\nهُوَ الْيَمْنُ وَالتَّيْسِيرُ وَالسَّعْدُ وَالْمَتَى\nلَهَ الْغُرُوةُ الْوُثْقَى وَهُوَ الْمَسْتَدُ الْأَقْوَى\nأَتَى وَ أَبَانَ الرَّشْدَ لِلْخَلْقِ وَالْهُدَى\nوَمَهَدَّ لِلْإِسْلَامِ فَانْزَاحَتِ الْأَسْوَا",
+ "section": "حرف النون",
+ "fr": "Poeme en حرف النون — 8 vers.",
+ "ar": "قصيدة حرف النون — 8 بيتاً.",
  "passages": [
   {
-   "ar": "نِيِّ كَرِيمٌ رَحْمَةُ النَّاسِ رَاحَةٌ\nبِهِ يَقْتَدِي الْأَكْوَانُ إِلَّا لِنَامُهَا",
-   "fr": "",
-   "tr": "niyyi kareemun rahmatu an-naasi raahatun\nbihi yaqtadee al-'akwaanu illaa linaamuhaa"
+   "ar": "ثَوَى لِيَ حُبِّي ذَاكَ وَهْوَ الْمُبَيِّنُ\nلِمَا شَرَعَ الْمَوْلَى وَإِنِّيَ مُومِنُ",
+   "fr": "Mon amour est établi, et ceci manifeste ce que le Maître a prescrit (le devoir d'aimer le prophète), et moi, je suis croyant.",
+   "tr": "Thawâ liya hubbî zâka wahwal mubayyinu\nLimâ chara'al Mawlâ wa inniya mûminu"
   },
   {
-   "ar": "قَدَاكَ وَ إِنْ خَاتَثْ سُلِيقَى وَ أَخْلَقَتْ\nتَجِدْهُ مَدَى الْآيَامِ وَافِ ذِمَامُهَا",
-   "fr": "",
-   "tr": "qadaaka wa in khaatath suleeqaa wa akhlaqat\ntajidhu madaa al-'aayaami waafi dhimaamuhaa"
+   "ar": "وَذَاكَ الْمَكِي النُّورُ السِّرَاجُ بِحُبِّهِ\nصُبِغْتُ بِهِ وَالصِِّبْغُ بِالْحُبِّ أَحْسَنُ",
+   "fr": "Et celui‑là est le Mecquois, la lumière et le flambeau. J’ai été teint avec son amour, et la teinture par l’amour est la plus belle.",
+   "tr": "Wa zâkal Makî n-nûru s-sirâju bi hubbihi\nSubightu bihi wa s-sibghu bil hubbi ahsanu"
   },
   {
-   "ar": "قَدَاكَ الَّذِي إِنْ مَنَّ يَوْمَا بِوضِيلِهِ\nقَمَا ضَرَّ مِنْ وَغْدِ لِسُلْمَى جَهَامُهَا",
-   "fr": "",
-   "tr": "qadaaka al-dhee in manna yawmaa biwdeelihi\nqamaa darra min waghdi lisulmaa jahaamuhaa"
+   "ar": "فَمَنْ لِي بِسَيْرٍ فِي الْحَجِيجِ لِطَيْبَةٍ\nأُعَفِّرُ خَدًّا فِي الرِّيَاضِ وَأُحْسِنُ",
+   "fr": "Qui m'accordera une marche parmi les pélerins vers Tayba ? Que je frotte de la meilleure des manières mes joues contre le sol de ses jardins.",
+   "tr": "Fa man lî bi sayrin fîl Hajîji li Taybatin\nU'affiru khaddan fî r-riyâdi wa uhsinu"
   },
   {
-   "ar": "قَدَاكَ إِذَا خُيِّلَتْ سَمَعَ كَلَامِهِ\nتَصِيرُ سُلِيمَى كَالْهِبَاءِ كَلَامُهَا",
-   "fr": "",
-   "tr": "qadaaka idhaa khuyyilat sama'a kalaamihi\ntaseeru suleemaa kal-hibaa'i kalaamuhaa"
+   "ar": "فَمَنْ لِي وَذَنْبِي كَالْقُيُودِ بِوَقْفَةٍ\nلَدَى قَبْرِ خَيْرِ النَّاسِ وَهْوَ الْمُزَيَّنُ",
+   "fr": "Qui me l'accordera, alors que mes péchés sont comme des entraves à mon halte auprès de la tombe du meilleur des hommes, lui le paré de beauté.",
+   "tr": "Fa man lî wa zanbî kal quyûdi bi waqfatin\nLadâ qabri khayri N-Nâsi wahwal muzayyanu"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثَمَّ سَلَامُهُ\nيُسَاقُ لِنَفْسِي الدَّهْرِ مِنْكَ مَرَامُهَا",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thamma salaamuhu\nyusaaqu linafsee ad-dahri minka maraamuhaa"
+   "ar": "فَمَنْ لِي وَقَدْ هَاجَ اشْتِيَاقِي بِزَوْرَةٍ\nأَفُكُّ بِهَا قَيْدَ الذُّنُوبِ وَأُعْلِنُ",
+   "fr": "Qui me l'accordera, alors que mon désir de le visiter s'est embrasé, et par cette visite je briserai les chaînes des péchés de façon manifeste.",
+   "tr": "Fa man lî wa qad hâja-chtiyâqî bi zawratin\nAfukku bihâ qayda z-zunûbi wa u'linu"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالصَّحْبِ التِّقَاتُ كِرَامُهَا",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nma'a al-'aali was-sahbi at-tiqaatu kiraamuhaa"
+   "ar": "فَإِنِّي وَتَهْيَامِي وَوَجْدِي وَمَغْرَمِي\nأُرَجِّي لِقًا إِذْ حَوْلَ ذَاكَ أُدَنْدِنُ",
+   "fr": "Certes, avec ma passion ardente, mon extase et mon amour, j'espère une rencontre, car je ne cesse de fredonner à ce sujet.",
+   "tr": "Fa innî wa tahyâmî wa wajdî wa maghramî\nUrajjî liqan iz hawla zâka udandinu"
   },
   {
-   "ar": "وَ إِيِّ أُسَّى الدَّهْرِ سُغْدَى كَذَا أَرَوَى\nلِحُبِّ حِيبِ مَا تَدَكَّرْتُهُ أَرَوَى",
-   "fr": "",
-   "tr": "wa iyyi ussaa ad-dahri sughdaa kadhaa arawaa\nlihubbi heebi maa tadakkartuhu arawaa"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nلِأَبْقَى وَإِنِّي مُؤْمِنٌ بِكَ مُحْسِنُ",
+   "fr": "Que la prière d’Allah et son salut soient sur lui, par cette prière, que je demeure croyant en toi, et vertueux.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nLi abqâ wa innî mu-minun bika muhsinu"
   },
   {
-   "ar": "فَإِنْ تَسَأَلُوا عَنْ مَذْهِبِي وَ مُتَّيَمِي\nفَحُبُّ النَّبِيِّ الْهَاشِمِي وَهُوَ مَنْ أَهُوَى",
-   "fr": "",
-   "tr": "fa'in tasa'aloo 'an madhhibee wa muttayamee\nfahubbu an-nabiyyi al-haashimee wahuwa man ahuwaa"
-  },
-  {
-   "ar": "إِلَيْهِ مَسِيرِي وَهُوَ قَصْدِي وَمَطْلِي\nسَبِيلِي افْتِفَا مَا عَنْ جَلَالَتِهِ يُرَوَى",
-   "fr": "",
-   "tr": "ilayhi maseeree wahuwa qasdee wamatlee\nsabeelee iftifaa maa 'an jalaalatihi yurawaa"
-  },
-  {
-   "ar": "فَإِنْ مَنَّ لِي بِالْوَضِلِ يَوْمَا مُحَمَّدٌ\nشَفِيتُ عَلِيلاً إِذْ مَسَافَتْهُ تُطْوَى",
-   "fr": "",
-   "tr": "fa'in manna lee bil-wadili yawmaa muhammadun\nshafeetu 'aleelan idh masaafathu tutwaa"
-  },
-  {
-   "ar": "وَمَنْ صَدَّ عَنِي وَالْأَمِينُ مُواصِلِي\nوَمَنْ مَنَّ لِي بِالْوَضِلِ سِيَّانِ فِي الْجَدَوَى",
-   "fr": "",
-   "tr": "waman sadda 'anee wal-'ameenu moosilee\nwaman manna lee bil-wadili siyyaani fee al-jadawaa"
-  },
-  {
-   "ar": "هُوَ الْيَمْنُ وَالتَّيْسِيرُ وَالسَّعْدُ وَالْمَتَى\nلَهَ الْغُرُوةُ الْوُثْقَى وَهُوَ الْمَسْتَدُ الْأَقْوَى",
-   "fr": "",
-   "tr": "huwa al-yamnu wat-tayseeru was-sa'du wal-mataa\nlaha al-ghurootu al-wuthqaa wahuwa al-mastadu al-'aqwaa"
-  },
-  {
-   "ar": "أَتَى وَ أَبَانَ الرَّشْدَ لِلْخَلْقِ وَالْهُدَى\nوَمَهَدَّ لِلْإِسْلَامِ فَانْزَاحَتِ الْأَسْوَا",
-   "fr": "",
-   "tr": "ataa wa abaana ar-rashda lilkhalqi wal-hudaa\nwamahadda lil'islaami faanzaahati al-'aswa"
+   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nصَلاَةٌ وَتَسْلِيمٌ لِحُبِّي مُبَيِّنُ",
+   "fr": "Sur lui, ainsi que sur sa noble famille et ses compagnons, une prière et une salutation qui manifestent mon amour.",
+   "tr": "'Alayhi ma'al âlil kirâmi wa sahbihi\nSalâtun wa taslîmun li hubbî mubayyinu"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

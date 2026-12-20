@@ -1,70 +1,65 @@
 {
  "page": 16,
  "section": "حرف الضاد",
- "fr": "",
- "ar": "ديائر لمن قد بات عزشًا لعزشه\nو وافى يخميس لن ثمرى سرمدًا تفصا\nأعقر خيّي بالرُّبُوع رُبُوعه\nو أستفى بماء الشأن ثربة من خصا\nو أخبره ما قد لقيت من الأسى\nو إن كان لم يختج إلى ذكره نصا\nفبحر محيط بالعباد و أمرها\nفلم يك في تفصيله يطلب الخرصا\nعليه صلاة الله ثم سلامه\nمع الآل والأصحاب من عم أو خصا\nعليه صلاة الله ثم سلامه\nصلاة بها من بحره نذرك المصا\nمحمد ماحي الكُفر بالهدي مخلصا\nمفيد الجدى والمنتقى المترتصا\nإمام أتى للأنبيا متقدّما\nو عمّ تفعا للبريّة مخلصا\nفسر سرى في الكائنات معيّما\nو بالعز والتمجيد كان مخصصا\nهو الشمس إلا آنه عم نوره\nهو الغيث إلا آنه الدهر قلصا\nعليه صلاة الله ثم سلامه\nصلاة ثرقينا إلى ما تخصصا\nعزامي و شوقي للنبي الذي مخض\nنصيحنه والحب في ذاته قرض",
+ "fr": "Poeme en حرف الضاد — 11 vers.",
+ "ar": "قصيدة حرف الضاد — 11 بيتاً.",
  "passages": [
   {
-   "ar": "ديائر لمن قد بات عزشًا لعزشه\nو وافى يخميس لن ثمرى سرمدًا تفصا",
-   "fr": "",
-   "tr": "dy'r lmn qd bt 'zshan l'zshh\nw wfaa ykhmys ln thmraa srmdan tfs"
+   "ar": "غَرَامِي وَشَوْقِي لِلنَّبِيِّ الَّذِي مَحَضْ\nنَصِيحَتَهُ وَالْحُبُّ فِي ذَاتِهِ فَرَضْ",
+   "fr": "Mon amour passionné et mon désir vont vers le Prophète ﷺ, qui a purement offert son conseil (à sa communauté), et dont l’amour de l’essence est une obligation.",
+   "tr": "Gharâmî wa chawqî li N-Nabiyyil lazî mahad\n Nasîhatahu wal hubbu fî zâtihi farad"
   },
   {
-   "ar": "أعقر خيّي بالرُّبُوع رُبُوعه\nو أستفى بماء الشأن ثربة من خصا",
-   "fr": "",
-   "tr": "a'qr khyyy blrruboo' ruboo'h\nw astfaa bm' al-sh'n thrbh mn khs"
+   "ar": "حَبِيبِي حَبِيبُ اللّٰهِ طَهَ مُحَمَّدٌ\nوَذَاكَ دَوَاءُ الْقَلْبِ إِنْ ضَاقَ أَوْ مَرِضْ",
+   "fr": "Mon bien-aimé, TāHā ﷺ, Muhammad ﷺ, est le Bien-Aimé de Dieu, et cela est le remède du cœur lorsque celui-ci se resserre ou qu’il est malade.",
+   "tr": "Habîbî Habîbullâhi Ṭā-Hā Muhammadun\n Wa zâka dawâ-ul qalbi in dâqa aw marid"
   },
   {
-   "ar": "و أخبره ما قد لقيت من الأسى\nو إن كان لم يختج إلى ذكره نصا",
-   "fr": "",
-   "tr": "w akhbrh m qd lqyt mn al-'saa\nw in kn lm ykhtj ilaa dhkrh ns"
+   "ar": "مَحَبَّتُهُ قُوتُ الْقُلُوبِ وَرَاحَةٌ\nمِنَ الْهَمِّ وَالْأَحْزَانِ وَالْحُبُّ مُفْتَرَضْ",
+   "fr": "Son amour est la subsistance des cœurs et un repos face à l’angoisse et aux chagrins, et son amour est un devoir.",
+   "tr": "Mahabbatuhu qûtul qulûbi wa râhatun\n Minal hammi wal ahzâni wal hubbu muftarad"
   },
   {
-   "ar": "فبحر محيط بالعباد و أمرها\nفلم يك في تفصيله يطلب الخرصا",
-   "fr": "",
-   "tr": "fbhr mhyt bl'bd w amrh\nflm yk fy tfsylh ytlb al-khrs"
+   "ar": "أَلاَ يَا رَسُولَ اللّٰهِ وَجَّهْتُ وِجْهَتِي\nإِلَيْكَ فَكُنْ لِي الدَّهْرَ إِنْ عَارِضٌ عَرَضْ",
+   "fr": "Ô Messager d’Allah, je me suis orienté vers toi, alors sois mon soutien à jamais lorsque survient un obstacle.",
+   "tr": "A lâ yâ Rasûlallâhi wajjahtu wij-hatî\n Ilayka fa kun lî d-dahra in 'âridun 'arad"
   },
   {
-   "ar": "عليه صلاة الله ثم سلامه\nمع الآل والأصحاب من عم أو خصا",
-   "fr": "",
-   "tr": "'lyh slh al-lh thm slmh\nm' al-'aal wl'shb mn 'm aw khs"
+   "ar": "فَلاَ عُدَّةٌ فِي النَّائِبَاتِ سِوَاكُمُ\nلِذَا الْعَبْدِ وَالْمَطْلُوبُ ذَاتُكَ وَالْغَرَضْ",
+   "fr": "Pour ce serviteur, il n’y a point de secours face aux épreuves en dehors de vous, et votre essence est l’objectif et le but ultime.",
+   "tr": "Falâ 'uddatun fî n-nâ-ibâti siwâkumu\n Lizâl 'Abdi wal matlûbu zâtuka wal gharad"
   },
   {
-   "ar": "عليه صلاة الله ثم سلامه\nصلاة بها من بحره نذرك المصا",
-   "fr": "",
-   "tr": "'lyh slh al-lh thm slmh\nslh bh mn bhrh ndhrk al-ms"
+   "ar": "فَمَا لِيَ إِلاَّ أَحْمَدٌ وَصِحَابُهُ\nوَذَلِكَ كَنْزٌ لاَ يَزُولُ وَيَنْقَرِضْ",
+   "fr": "Je n’ai personne en dehors d’Ahmad et ses compagnons, et ceci est un trésor inépuisable et éternel.",
+   "tr": "Famâ liya illâ Ahmadun wa sihâbuhu\n Wa zâlika kanzun lâ yazûlu wa yanqarid"
   },
   {
-   "ar": "محمد ماحي الكُفر بالهدي مخلصا\nمفيد الجدى والمنتقى المترتصا",
-   "fr": "",
-   "tr": "mhmd mhy al-kufr blhdy mkhls\nmfyd al-jdaa wlmntqaa al-mtrts"
+   "ar": "أَبُو بَكْرٍ الْعَالِي الْإِمَامُ وَسَيِّدِي\nأَبُو حَفْصٍ الْفَارُقُ لِلدِّينِ قَدْ نَهَضْ",
+   "fr": "Abu Bakr, le sublime, le guide, et mon maître Abu Hafs (Umar), celui qui distingue le vrai du faux, et qui s’est dressé pour la religion.",
+   "tr": "Abû Bakrinil 'âlîl Imâmu wa Sayyidî\n Abû Hafsinil Fârûqu li D-Dîni qad nahad"
   },
   {
-   "ar": "إمام أتى للأنبيا متقدّما\nو عمّ تفعا للبريّة مخلصا",
-   "fr": "",
-   "tr": "imm ataa ll'nby mtqddm\nw 'mm tf' llbryyh mkhls"
+   "ar": "وَعُثْمَانُ ذُو النُّورَيْنِ وَاللَّيْثُ سَيِّدِي\nأَبُو حَسَنٍ مَنْ حُبُّهُ الدَّهْرَ يُفْتَرَضْ",
+   "fr": "Et ʿUthmān, possesseur des deux lumières, et le lion, mon maître Abū Hasan ('Ali), dont l’amour est prescrit à jamais.",
+   "tr": "Wa Uthmânu zû N-Nûrayni wal laythu Sayyidî\n Abû Hasanin man hubbuhu d-dahra yuftarad"
   },
   {
-   "ar": "فسر سرى في الكائنات معيّما\nو بالعز والتمجيد كان مخصصا",
-   "fr": "",
-   "tr": "fsr sraa fy al-k'nt m'yym\nw bl'z wltmjyd kn mkhss"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nبِهَا أَعْتَلِي فَوْقَ الْحَجِيجِ وَمَنْ عَرَضْ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, par cette prière, je m’élève au-dessus des pèlerins et de quiconque se présente (dans la maison sacrée).",
+   "tr": "Alayhi salâtullâhi thumma salâmuhu\n Bihâ a'talî fawqal hajîji wa man 'arad"
   },
   {
-   "ar": "هو الشمس إلا آنه عم نوره\nهو الغيث إلا آنه الدهر قلصا",
-   "fr": "",
-   "tr": "hw al-shms il aanh 'm nwrh\nhw al-ghyth il aanh al-dhr qls"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nبِهَا دَنَسِي مِنْ حُبِّ أَحْمَدَ قَدْ رُحِضْ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, prière par laquelle ma souillure a été lavée, par l’amour d’Ahmad.",
+   "tr": "Alayhi salâtullâhi thumma salâmuhu\nBihâ danasî min hubbi Ahmada qad ruhid"
   },
   {
-   "ar": "عليه صلاة الله ثم سلامه\nصلاة ثرقينا إلى ما تخصصا",
-   "fr": "",
-   "tr": "'lyh slh al-lh thm slmh\nslh thrqyn ilaa m tkhss"
-  },
-  {
-   "ar": "عزامي و شوقي للنبي الذي مخض\nنصيحنه والحب في ذاته قرض",
-   "fr": "",
-   "tr": "'zmy w shwqy llnby al-dhy mkhd\nnsyhnh wlhb fy dhth qrd"
+   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nوَمَنْ أَمْسَكُوا دِينَ النَّبِيِّ وَمَنْ قَبَضْ",
+   "fr": "Sur lui, ainsi que sur sa noble famille et ses compagnons, et sur ceux qui ont préservé et tenu fermement la religion du prophète.",
+   "tr": "Alayhi ma'al âlil kirâmi wa sahbihi\n Wa man amsakû Dîna N-Nabiyyi wa man qabad"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

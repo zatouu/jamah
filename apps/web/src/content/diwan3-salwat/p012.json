@@ -1,80 +1,190 @@
 {
  "page": 12,
- "section": "حرف الراء أيضا",
- "fr": "",
- "ar": "لَهُ وَإِلَيْهِ كُلُّ شَأْنِ وَإِنَّهُ\nحَيْبُ إِلَهِ الْخَلْقِ نَاطَ بِهِ الْأَمْرَا\nلَهُ الرَّأسُ مِي ثُمَّ وَنَهْمِي وَلِحَيْتِي\nوَظَهْرِي وَبَطْلِي وَالْوَلاءُ وَمَا جَرَى\nأَتِيثُكَ عَبْدًا إِنْ تَسْمَهُ بِبَيْعِهِ\nجَهَارًا يَرَى ذَا مِنكُمْ عِنْدَهُ فَخَرَا\nأَتِيثُكَ لَا أَرْجُو سِوَاكَ وَإِنَّنِي\nفَقِيرٌ وَقِيرٌ لَا مَتَالَ وَلَا صَبْرَا\nتَرْلُتُ لَدَى خَيْرِ الْوَرَى مُتَكَفِّفًا\nوَأَرْجُو بِهِ مَا لَمْ يَتْلُ مَنْ أَتَى مِصْرَا\nثُنِيلُ الْمُنَى وَلُتَدْفَعَ الشَّرِّ عَاجِلًا\nفَغَيْرُكَ لَا يُغْطِي تَوَالًا وَلَوْ نَزَرَا\nسَمَوْتَ عَنِ الْأَكُوانِ بَطْنًا وَظَاهِرًا\nفَإِنَّكَ خَيْرُ الْمُرْسَلِينَ لَنَا طُرَّا\nبِسِرِّكَ بِمَا خَيْرَ الْبَرِيَّةِ أَبْتَغِي\nكَمَالَ الْمُنَى وَلُتُغْطِنِي لِلْعَدَى قَهْرَا\nجَمَايِ رَسُولُ اللَّهِ وَهُوَ تَحْصُنِي\nبِأَمْدَاحِهِ نِلْنَا الْكَرَامَةَ وَالسِّنْرَا\nأَرْدُ بِهِ كَيْدَ الْعَدَى فِي نُحُورِهِمْ\nوَمَكْرَهُمْ لَا بَأْسَ فِينَا وَلَا شَرَّا\nنَتَالُ بِهِ مَا فَاتَ عَدَّا تَقْضُلًا\nوَلَا عَزَوَ أَنْ نِلْنَا الَّذِي يُعْجِزُ الْحَصْرَا\nكَفَانِي انْتِسَابِي لِلنَّبِيِّ وَحَزْبِهِ\nإِذَا افْتَحَرُوا يَوْمًا كَفَانِي بِهِ فَخَرَا\nأَلَا بِا رَسُولَ اللَّهِ فَارْفَعَ شِكَايَتِي\nلِمَوْلَاكَ مَنْ يُغْطِي الْمَتَافَعَ وَالصُّرَّا\nتَرَى الْبَدْلَ وَالْفِيضَ الْعَظِيمَ وَضِدْتَا\nيَرَى الْبَأْسَ وَالصَّرَاءَ وَالشَّرِّ وَالْوَزَرَا",
+ "section": "الراء أيضا",
+ "fr": "Poeme en الراء أيضا — 36 vers.",
+ "ar": "قصيدة الراء أيضا — 36 بيتاً.",
  "passages": [
   {
-   "ar": "لَهُ وَإِلَيْهِ كُلُّ شَأْنِ وَإِنَّهُ\nحَيْبُ إِلَهِ الْخَلْقِ نَاطَ بِهِ الْأَمْرَا",
-   "fr": "",
-   "tr": "lahu wa'ilayhi kullu sha'ni wa'innahu\nhaybu ilahi al-khalqi naata bihi al-'amraa"
+   "ar": "لِقَلْبِي مِنَ الْأَشْوَاقِ مَا حَيَّرَ الْفِكْرَا\nوَأَفْنَيْتُ فِيهِ السَّجْعَ وَالنَّظْمَ وَالنَّثْرَا",
+   "fr": "Dans mon cœur, se trouvent des élans de désir qui troublent la pensée, et j’y ai épuisé prose rimée, poésie et prose libre.",
+   "tr": "Li qalbî minal achwâqi mâ hayyaral fikrâ\nWa afnaytu fîhi s-saj'a wa n-nazma wa n-nathrâ"
   },
   {
-   "ar": "لَهُ الرَّأسُ مِي ثُمَّ وَنَهْمِي وَلِحَيْتِي\nوَظَهْرِي وَبَطْلِي وَالْوَلاءُ وَمَا جَرَى",
-   "fr": "",
-   "tr": "lahu ar-ra'su mee thumma wanahmee walihaytee\nwazahree wabatlee wal-wal'u wamaa jaraa"
+   "ar": "إِلَى أَحْمَدٍ شَوْقِي وَوَجْدِي وَلَوْعَتِي\nوَمَا لِي دَوًا فِي غَيْرِ أَنْ أَنْسِجَ الشِّعْرَا",
+   "fr": "Vers Ahmad s'orientent mon désir, mon amour et ma passion brûlante, et je n’ai d’autre remède que de composer des poèmes.",
+   "tr": "Ilâ Ahmadin chawqî wa wajdî wa law'atî\nWa mâ lî dawan fî ghayri an ansija ch-chi'râ"
   },
   {
-   "ar": "أَتِيثُكَ عَبْدًا إِنْ تَسْمَهُ بِبَيْعِهِ\nجَهَارًا يَرَى ذَا مِنكُمْ عِنْدَهُ فَخَرَا",
-   "fr": "",
-   "tr": "ateethuka 'abdan in tasmahu bibay'ihi\njahaaran yaraa dhaa minkum 'indahu fakharaa"
+   "ar": "إِذَا ذُكِرَ الْمُخْتَارُ حَنَّتْ يَرَاعَتِي\nلِتَزْيِينِ مَدْحٍ دُونَ أَنْ أُعْمِلَ الْفِكْرَا",
+   "fr": "Lorsque le Choisi ﷺ est mentionné, ma plume désire ardemment embellir les éloges, sans que j’aie à mobiliser ma pensée.",
+   "tr": "Izâ zukiral Mukhtâru hannat yarâ 'atî\nLi tazyîni mad-hin dûna an u'milal fikrâ"
   },
   {
-   "ar": "أَتِيثُكَ لَا أَرْجُو سِوَاكَ وَإِنَّنِي\nفَقِيرٌ وَقِيرٌ لَا مَتَالَ وَلَا صَبْرَا",
-   "fr": "",
-   "tr": "ateethuka laa arjoo siwaaka wa'innanee\nfaqeerun waqeerun laa mataala walaa sabraa"
+   "ar": "لِأَنَّ رَسُولَ اللّٰهِ مَدْحٌ وَرُوحُهُ\nفَقُلْ فِيهِ مَا قَدْ شِئْتَ لاَ تَخْتَشِ الْإِطْرَا",
+   "fr": "Car le Messager de Dieu est une louange, et l’esprit même de la louange, alors proclame à son sujet tout ce que tu veux, sans craindre un excès d’éloge.",
+   "tr": "Li anna Rasûlallâhi mad-hun wa rûhuhu\nFa qul fîhi mâ qad chi-ta lâ takhtachil itrâ"
   },
   {
-   "ar": "تَرْلُتُ لَدَى خَيْرِ الْوَرَى مُتَكَفِّفًا\nوَأَرْجُو بِهِ مَا لَمْ يَتْلُ مَنْ أَتَى مِصْرَا",
-   "fr": "",
-   "tr": "tarlutu ladaa khayri al-waraa mutakaffifan\nwa'arjoo bihi maa lam yatlu man ataa misraa"
+   "ar": "إِذَا قُلْتَ عَبْدُ اللّٰهِ سَيِّدُ خَلْقِهِ\nلِتَنْسِبْ لَهُ مَا شِأْتَ لاَ تَخْتَشِ الْكُفْرَا",
+   "fr": "Si tu dis de lui qu’il est le serviteur de Dieu et maître de Sa création, attribue‑lui ce que tu veux, sans craindre de basculer dans la mécréance.",
+   "tr": "Izâ qulta 'Abdullâhi Sayyidu khalqihi\nLi tansib lahu mâ chi-ta lâ takhtachil kufrâ"
   },
   {
-   "ar": "ثُنِيلُ الْمُنَى وَلُتَدْفَعَ الشَّرِّ عَاجِلًا\nفَغَيْرُكَ لَا يُغْطِي تَوَالًا وَلَوْ نَزَرَا",
-   "fr": "",
-   "tr": "thuneelu al-munaa walutadfa'a ash-sharri 'aajilan\nfaghayruka laa yughtee tawaalan walaw nazaraa"
+   "ar": "هُوَ الْكُلُّ مِنْهُ الْكُلُّ حَقًّا وَإِنَّهُ\nاصْطَفَاهُ وَأَعْطَاهُ قَدِيمًا وَلاَ حَجْرَا",
+   "fr": "Il est le Tout, et de lui provient le Tout en vérité ; et certes Dieu l’a élu et lui a donné depuis toujours, et sans restriction.",
+   "tr": "Huwal kullu minhul kullu haqqan wa innahu-\n-stafâhu wa a'tâhu qadîman wa lâ hajrâ"
   },
   {
-   "ar": "سَمَوْتَ عَنِ الْأَكُوانِ بَطْنًا وَظَاهِرًا\nفَإِنَّكَ خَيْرُ الْمُرْسَلِينَ لَنَا طُرَّا",
-   "fr": "",
-   "tr": "samawta 'ani al-'akooni batnan wazaahiran\nfa'innaka khayru al-mursaleena lanaa turraa"
+   "ar": "أَتَى أَوَّلَ التَّوْحِيدِ أَوَّلَ ذَاكِرٍ\nوَأَوَّلَ مَذْكُورٍ وَرَبِّي بِهِ أَسْرَى",
+   "fr": "Il fut le premier à proclamer l’unicité divine, le premier à mentionner Dieu, le premier à être mentionné, et mon Seigneur lui fit faire l’ascension.",
+   "tr": "Atâ awwala t-taw-hîdi awwala zâkirin\nWa awwala mazkûrin wa Rabbî bihi asrâ"
   },
   {
-   "ar": "بِسِرِّكَ بِمَا خَيْرَ الْبَرِيَّةِ أَبْتَغِي\nكَمَالَ الْمُنَى وَلُتُغْطِنِي لِلْعَدَى قَهْرَا",
-   "fr": "",
-   "tr": "bisirrika bimaa khayra al-bariyyati abtaghee\nkamaala al-munaa walutughtinee lil'adaa qahraa"
+   "ar": "لَهُ وَإِلَيْهِ كُلُّ شَأْنٍ وَإِنَّهُ\nحَبِيبُ إِلَهِ الْخَلْقِ نَاطَ بِهِ الْأَمْرَا",
+   "fr": "Toutes les affaires viennent de lui et se rapportent à lui, et il est le bien-aimé du Dieu de la création, à lui est suspendu l’ordre divin.",
+   "tr": "Lahu wa ilayhi kullu cha-nin wa innahu\nHabîbu Ilâhil khalqi nâta bihil amrâ"
   },
   {
-   "ar": "جَمَايِ رَسُولُ اللَّهِ وَهُوَ تَحْصُنِي\nبِأَمْدَاحِهِ نِلْنَا الْكَرَامَةَ وَالسِّنْرَا",
-   "fr": "",
-   "tr": "jamaayi rasoolu al-lahi wahuwa tahsunee\nbi'amdaahihi nilnaa al-karaamata was-sinraa"
+   "ar": "لَهُ الرَّأْسُ مِنِّي ثُمَّ وَجْهِي وَلِحْيَتِي\nوَظَهْرِي وَبَطْنِي وَالْوَلاَءُ وَمَا جَرَى",
+   "fr": "Lui appartiennent ma tête, mon visage, ma barbe, mon dos, mon ventre, mon allégeance et tout ce qui advient me concernant.",
+   "tr": "Lahu r-ra-su minnî thumma waj-hî wa lihyatî\nWa zahrî wa batnî wal walâ-u wa mâ jarâ"
   },
   {
-   "ar": "أَرْدُ بِهِ كَيْدَ الْعَدَى فِي نُحُورِهِمْ\nوَمَكْرَهُمْ لَا بَأْسَ فِينَا وَلَا شَرَّا",
-   "fr": "",
-   "tr": "ardu bihi kayda al-'adaa fee nuhoorihim\nwamakrahum laa ba'sa feenaa walaa sharraa"
+   "ar": "أَتَيْتُكَ عَبْدًا إِنْ تَسُمْهُ بِبَيْعِهِ\nجِهَارًا يَرَى ذَا مِنْكُمُ عِنْدَهُ فَخْرَا",
+   "fr": "Je suis venu à vous comme un serviteur qui, si vous marchandez pour le vendre au grand jour, considèrera cela comme un honneur de votre part.",
+   "tr": "Ataytuka 'Abdan in tasum-hu bi bay'ihi\nJihâran yarâ zâ minkumu 'indahu fakhrâ"
   },
   {
-   "ar": "نَتَالُ بِهِ مَا فَاتَ عَدَّا تَقْضُلًا\nوَلَا عَزَوَ أَنْ نِلْنَا الَّذِي يُعْجِزُ الْحَصْرَا",
-   "fr": "",
-   "tr": "nataalu bihi maa faata 'addaa taqdulan\nwalaa 'azawa an nilnaa al-dhee yu'jizu al-hasraa"
+   "ar": "أَتَيْتُكَ لاَ أَرْجُو سِوَاكَ وَإِنَّنِي\nفَقِيرٌ وَقِيرٌ لاَ مَنَالَ وَلاَ صَبْرَا",
+   "fr": "Je suis venu à toi, n’espérant nul autre que toi ; et certes je suis pauvre, accablé, sans ressources et sans patience.",
+   "tr": "Ataytuka lâ arjû siwâka wa innanî\nFaqîrun waqîrun lâ manâla wa lâ sabrâ"
   },
   {
-   "ar": "كَفَانِي انْتِسَابِي لِلنَّبِيِّ وَحَزْبِهِ\nإِذَا افْتَحَرُوا يَوْمًا كَفَانِي بِهِ فَخَرَا",
-   "fr": "",
-   "tr": "kafaanee intisaabee lilnnabiyyi wahazbihi\nidhaa iftaharoo yawman kafaanee bihi fakharaa"
+   "ar": "نَزَلْتُ لَدَى خَيْرِ الْوَرَى مُتَكَفِّفًا\nوَأَرْجُو بِهِ مَا لَمْ يَنَلْ مَنْ أَتَى مِصْرَا",
+   "fr": "Je suis venu auprès de la meilleure des créatures les mains tendues, et j’espère par lui ce que ceux partis en Égypte n’ont jamais obtenu (À ceux partis en Egypte Dieu avait dit “Descendez en Égypte, vous y trouverez ce que vous demandez” (S 2 V 61). Ici l’auteur espère obtenir plus que ce qu’il demande).",
+   "tr": "Nazaltu ladâ khayril warâ mutakaffifan\nWa arjû bihi mâ lam yanal man atâ misrâ"
   },
   {
-   "ar": "أَلَا بِا رَسُولَ اللَّهِ فَارْفَعَ شِكَايَتِي\nلِمَوْلَاكَ مَنْ يُغْطِي الْمَتَافَعَ وَالصُّرَّا",
-   "fr": "",
-   "tr": "alaa bi rasoola al-lahi faarfa'a shikaayatee\nlimawlaaka man yughtee al-mataafa'a was-surraa"
+   "ar": "تُنِيلُ الْمُنَى وَلْتَدْفَعِ الشَّرَّ عَاجِلاً\nفَغَيْرُكَ لاَ يُعْطِي نَوَالاً وَلَوْ نَزْرَا",
+   "fr": "Tu accordes les souhaits, repousses donc le mal rapidement ; car nul autre que toi n’accorde le moindre don.",
+   "tr": "Tunîlul munâ wal tadfa'i ch-charra 'âjilan\nFa ghayruka lâ yu'tî nawâlan wa law nazrâ"
   },
   {
-   "ar": "تَرَى الْبَدْلَ وَالْفِيضَ الْعَظِيمَ وَضِدْتَا\nيَرَى الْبَأْسَ وَالصَّرَاءَ وَالشَّرِّ وَالْوَزَرَا",
-   "fr": "",
-   "tr": "taraa al-badla wal-feeda al-'azeema wadidtaa\nyaraa al-ba'sa was-saraa'a wash-sharri wal-wazaraa"
+   "ar": "سَمَوْتَ عَنِ الْأَكْوَانِ بَطْنًا وَظَاهِرًا\nفَإِنَّكَ خَيْرُ الْمُرْسَلِينَ لَنَا طُرَّا",
+   "fr": "Tu t’es élevé au‑delà des mondes, intérieurement et extérieurement ; et tu es le meilleur parmi tous ceux qui nous ont été envoyé.",
+   "tr": "Samawta 'anil akwâni batnan wa zâhiran\nFa innaka khayrul Mursalîna lanâ turrâ"
+  },
+  {
+   "ar": "بِسِرِّكَ يَا خَيْرَ الْبَرِيَّةِ أَبْتَغِي\nكَمَالَ الْمُنَى وَلْتُعْطِنِي لِلْعِدَى قَهْرَا",
+   "fr": "Par ton secret, ô meilleure des créatures, je recherche l’accomplissement total des espérances ; et accorde‑moi une victoire écrasante contre les ennemis.",
+   "tr": "Bi sirrika yâ khayral bariyyati abtaghî\nKamâlal munâ wal tu'tinî lil 'idâ qahrâ"
+  },
+  {
+   "ar": "حِمَايَ رَسُولُ اللّٰهِ وَهْوَ تَحَصُّنِي\nبِأَمْدَاحِهِ نِلْنَا الْكَرَامَةَ وَالسِّتْرَا",
+   "fr": "Le Messager de Dieu est ma protection et ma forteresse ; par ses louanges nous avons obtenu l’honneur et le voile protecteur.",
+   "tr": "Himâya Rasûlullâhi wahwa tahassunî\nBi amdâhihi nilnâl karâmata wa s-sitrâ"
+  },
+  {
+   "ar": "أَرُدُّ بِهِ كَيْدَ الْعِدَى فِي نُحُورِهِمْ\nوَمَكْرَهُمُ لاَ بَأْسَ فِينَا وَلاَ شَرَّا",
+   "fr": "Par lui je repousse les ruses des ennemis contre leurs propres poitrines, de même que leurs complots ; aucun dommage ni mal ne nous atteint.",
+   "tr": "Aruddu bihi kaydal 'idâ fî nuhûrihim\nWa makrahumu lâ ba-sa fînâ wa lâ charrâ"
+  },
+  {
+   "ar": "نَنَالُ بِهِ مَا فَاتَ عَدًّا تَفَضُّلاً\nوَلاَ غَرْوَ أَنْ نِلْنَا الَّذِي يُعْجِزُ الْحَصْرَا",
+   "fr": "Par lui nous obtenons ce qui ne peut être énuméré, par pure faveur ; et rien d’étonnant que nous ayons reçu ce qui défie toute énumération.",
+   "tr": "Nanâlu bihi mâ fâta 'addan tafaddulan\nWa lâ gharwa an nilnâl lazî yu'jizul hasrâ"
+  },
+  {
+   "ar": "كَفَانِي انْتِسَابِي لِلنَّبِيِّ وَحِزْبِهِ\nإِذَا افْتَخَرُوا يَوْمًا كَفَانِي بِهِ فَخْرَا",
+   "fr": "Me suffit mon appartenance au Prophète et à sa communauté, si d’autres se glorifient d’un quelconque prestige, il me suffit comme gloire.",
+   "tr": "Kafânî-n-tisâbî li N-Nabiyyi wa hizbihi\nIzâ-ftakharû yawman kafânî bihi fakhrâ"
+  },
+  {
+   "ar": "أَلاَ يَا رَسُولَ اللّٰهِ فَارْفَعْ شِكَايَتِي\nلِمَوْلاَكَ مَنْ يُعْطِي الْمَنَافِعَ وَالضُّرَّا",
+   "fr": "Ô Messager de Dieu, expose mes requêtes à ton Seigneur, Celui qui accorde les bienfaits et impose les épreuves.",
+   "tr": "A lâ yâ Rasûlallâhi farfa' chikâyatî\nLi Mawlâka man yu'tîl manâfi'a wa d-durrâ"
+  },
+  {
+   "ar": "نَرَى الْبَذْلَ وَالْفَيْضَ الْعَظِيمَ وَضِدُّنَا\nيَرَى الْبَأْسَ وَالضَّرَّاءَ وَالشَّرَّ وَالْوِزْرَا",
+   "fr": "Nous jouissons du don et de l’immense effusion, tandis que nos ennemis ne rencontrent que la rigueur, l’épreuve, le mal et le fardeau.",
+   "tr": "Narâl bazla wal faydal 'azîma wa diddunâ\nYarâl ba-sa wa d-darrâ-a wa ch-charra wal wizrâ"
+  },
+  {
+   "ar": "نَرَى الْعِزَّ وَالْفَضْلَ الْجَزِيلَ وَمَنْ يَثِقْ\nبِذَيْلِكَ حَتْمٌ أَنْ يَنَالَ الْمُنَى تَتْرَى",
+   "fr": "Nous recevons la gloire et la grâce abondante ; et quiconque s’agrippe à ton pan est certain d’atteindre ses souhaits de manière successive.",
+   "tr": "Narâl 'izza wal fadlal jazîla wa man yathiq\nBi zaylika hatmun an yanâlal munâ tatrâ"
+  },
+  {
+   "ar": "يَسُوقُ إِلَيَّ الْمُصْطَفَى مَا أَرُومُهُ\nوَيَسْمَحُ لِي بِالْعَوْدِ مِنْ طَيْبَةَ الْغَرَّا",
+   "fr": "L’Élu ﷺ m’apporte tout ce que je désire, et il m’accorde le retour depuis Ṭayba la resplendissante.",
+   "tr": "Yasûqu ilayyal Mustafâ mâ arûmuhu\nWa yasmahu lî bil 'awdi min Taybatal gharrâ"
+  },
+  {
+   "ar": "كَشَفْتُ بِحُبِّيهِ الْحِجَابَ وَإِنَّنِي\nطَوَيْتُ بِذِكْرِ الْمُصْطَفَى مَهْمَهًا قَفْرَا",
+   "fr": "Par son amour, j’ai levé le voile, et certes, par la mention de l’Élu ﷺ, j’ai parcouru des déserts arides (des connaissances difficilement accessibles).",
+   "tr": "Kachaftu bi hubbîhil hijâba wa innanî\nTawaytu bi zikril Mustafâ mahmahan qafrâ"
+  },
+  {
+   "ar": "نَبَذْتُ بِهِ كُلَّ الْعِدَى وَقَصَمْتُهُمْ\nوَقَطَّعْتُهُمْ لاَ خَيْرَ نَالُوا وَلاَ ذُخْرَا",
+   "fr": "Par lui j’ai repoussé tous les ennemis, les ai brisés et anéantis ; et ils n’ont obtenu ni bien ni réserve.",
+   "tr": "Nabaztu bihi kullal 'idâ wa qasamtuhum\nWa qatta'tuhum lâ khayra nâlû wa lâ zukhrâ"
+  },
+  {
+   "ar": "تُحَاوِلُ أَبْنَاءُ الْبَغَايَا مَكِيدَةً\nلِخَادِمِ خَيْرِ الْخَلْقِ لاَ حَبَّذَا مَكْرَا",
+   "fr": "Les fils de l'infamie tentent une machination contre le serviteur de la meilleure des créatures ; quel stratagème détestable !",
+   "tr": "Tuhâwilu abnâ-ul baghâyâ makîdatan\nLi khâdimi khayril khalqi lâ habbazâ makrâ"
+  },
+  {
+   "ar": "مَشَوْا وَافْتَرَوْا بَلْ زَخْرَفُوا فِي نَمِيمَةً\nوَرَبِّي بِفَضْلٍ مِنْهُ يُولِي الْعِدَى الْقَهْرَا",
+   "fr": "Ils se sont mobilisés, ont inventé et enjolivé des calomnies à mon endroit ; et mon Seigneur, par sa grâce, inflige aux ennemis la défaite.",
+   "tr": "Machaw waftaraw bal zakhrafû fî namîmatan\nWa Rabbî bi fadlin minhu yûlîl 'idâl qahrâ"
+  },
+  {
+   "ar": "نَدُومُ بِحَمْدِ اللّٰهِ فِي ظِلِّ رَاحَةٍ\nوَأَمْنٍ عَلَى رَغْمِ الَّذِي يَقْصِدُ الضَّيْرَا",
+   "fr": "Nous demeurons dans la louange de Dieu, sous l’ombre de la quiétude et de la sécurité, en dépit de celui qui cherche à nuire.",
+   "tr": "Nadûmu bi Hamdillâhi fî zilli râhatin\nWa amnin 'alâ raghmil lazî yaqsidu d-dayrâ"
+  },
+  {
+   "ar": "إِذَا اشْتَغَلُوا بِالْمَكْرِ وَالزُّورِ إِنَّنِي\nبِمَدْحِ حَبِيبِ اللّٰهِ شُغْلِي كَذَا دَهْرَا",
+   "fr": "Lorsqu'eux s’occupent de stratagèmes et de mensonges, moi, je suis occupé à faire l'éloge du Bien‑Aimé de Dieu, et ceci pour toujours.",
+   "tr": "Izâ-chtaghalû bil makri wa z-zûri innanî\nBi mad-hi Habîbillâhi chughlî kazâ dahrâ"
+  },
+  {
+   "ar": "لَهُ كُلَّ وَقْتٍ مِنْ قَرِيضِي قَصِيدَةٌ\nأَفُوزُ بِهِ فِي هَذِهِ الدَّارِ وَالْأُخْرَى",
+   "fr": "A chaque instant, lui vient un poème provenant de mes œuvres poétiques ; par cela je triomphe ici‑bas et dans l’au‑delà.",
+   "tr": "Lahu kulla waqtin min qarîdî qasîdatun\nAfûzu bihi fî hâzihi d-dâri wal ukhrâ"
+  },
+  {
+   "ar": "ظَلَمْتُ كَثِيرًا كُلَّ ظُلْمٍ وَإِنَّنِي\nأُوَحِّدُ حَقًّا دُونَ أَنْ أُشْرِكَ الذَّرَّا",
+   "fr": "J'ai commis toute sorte d’injustice, mais je proclame véritablement l’unicité divine, sans rien lui associer.",
+   "tr": "Zalamtu kathîran kulla zulmin wa innanî\nUwahhidu haqqan dûna an uchrika z-zarrâ"
+  },
+  {
+   "ar": "أُحِبُّ كَذَا خَيْرَ الْأَنَامِ مُحَمَّدًا\nوَلَمْ أَنْسَهُ مَا دُمْتُ بَرًّا وَلاَ بَحْرَا",
+   "fr": "Et j’aime tout autant la meilleure des créatures, Muhammad ﷺ, et je ne l’oublie jamais, que je sois sur terre ou sur mer.",
+   "tr": "Uhibbu kazâ khayral Anâmi Muhammadan\nWa lam ansahu mâ dumtu barran wa lâ bahrâ"
+  },
+  {
+   "ar": "لَجَأْتُ إِلَيْهِ مِنْهُ جَلْبِي مَسَرَّتِي\nوَدَفْعِي بِهِ لاَ زَيْدَ أَرْجُو وَلاَ عَمْرَا",
+   "fr": "Je me suis réfugié auprès de lui ; de lui provient mon bonheur, et par lui est ma protection, je n’espère donc ni Zayd ni ‘Amr.",
+   "tr": "Laja-tu ilayhi minhu jalbî masarratî\nWa daf 'î bihi lâ zayda arjû wa lâ 'amrâ"
+  },
+  {
+   "ar": "مَحَا حُبُّهُ حُبَّ السِّوَى إِنَّ حُبَّهُ\nمَتَى يَرْسَخَنْ فِي الْقَلْبِ يَنْفِ السِّوَى جَهْرَا",
+   "fr": "Son amour efface tout amour destiné à autrui, car lorsque son amour s’enracine dans le cœur, il chasse ouvertement tout ce qui est autre.",
+   "tr": "Mahâ hubbuhu hubba s-siwâ inna hubbahu\nMatâ yarsakhan fîl qalbi yanfi s-siwâ jahrâ"
+  },
+  {
+   "ar": "يَؤُمُّ جَنَابَ الْمُصْطَفَى كُلَّ بُرْهَةٍ\nصَلاَةٌ وَتَسْلِيمٌ تُنَاسِبُهُ قَدْرَا",
+   "fr": "Se dirigent vers la noble présence de l’Élu ﷺ, à chaque instant, une prière et un salut proportionnés à son rang.",
+   "tr": "Ya-ummu janâbal Mustafâ kulla bur-hatin\nSalâtun wa taslîmun tunâsibuhu qadrâ"
+  },
+  {
+   "ar": "نَكُونُ بِهَا فِي كُلِّ عِزٍّ وَمَنْعَةٍ\nوَيُجْرِي لَنَا مِنْ جُودِهِ الْمَجْدَ وَالسَّتْرَا",
+   "fr": "Par eux, nous sommes dans une gloire et une protection totales ; et nous parviennent de sa générosité gloire et voile protecteur.",
+   "tr": "Nakûnu bihâ fî kulli 'izzin wa man'atin\nWa yujrî lanâ min jûdihil majda wa s-satrâ"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

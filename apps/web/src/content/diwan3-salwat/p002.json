@@ -1,75 +1,40 @@
 {
  "page": 2,
  "section": "حرف الباء",
- "fr": "",
- "ar": "قراي لدى الماحي قُبْيلَ جبائي\nقبولي و تطهيري و رفع غطائي\nويثبتني في الخادمينَ خطيهم\nويفبل أمداحي ليسوم لقاء\nويفطع عني البينَ بالوضل دائما\nقد اشتعلت بالشؤق كل حشائي\nأَأَحَمُدُ يا خيرَ الأنام نبيتا\nفمنك أتى الأرسال كل جباء\nوفي كل حي من جبائك نعمة\nفأسدل لإبراهيم سبب عطاء\nفقير عرب شاعر خادم لكم\nمحب لقى للحب كل جفاء\nعليك صلاة الله ثم سلامه\nوال و أصحاب و أهل عباء\nطحا بي شؤقي للأمين و أطرب\nوما شاقني غيد بني الشيب تلعب\nتيقمت أن الله كان و لم يرزل\nوأنك محبوب لديه مقرب\nوأنك هاد للخلائق مرشد\nوأنك هاد للإله محب\nوأنك للأكوان نور و رحمة\nواتي ملاذي والمهيمن مذنب\nعليه صلاة الله ثم سلامه\nسلام لدى خير الخلائق مطرب\nعليه مع الآل الكرام و صحبه\nصلاة وتسليم من المسك أطيب",
+ "fr": "Poeme en حرف الباء — 6 vers.",
+ "ar": "قصيدة حرف الباء — 6 بيتاً.",
  "passages": [
   {
-   "ar": "قراي لدى الماحي قُبْيلَ جبائي\nقبولي و تطهيري و رفع غطائي",
-   "fr": "",
-   "tr": "qry ldaa al-mhy qubyla jb'y\nqbwly w tthyry w rf' ght'y"
+   "ar": "طَحَا بِيَ شَوْقِي لِلْأَمِينِ وَأَطْرَبُ\nوَمَا شَاقَنِي غِيدٌ بِذِي الشَّيْبِ تَلْعَبُ",
+   "fr": "Mon désir brûlant pour le digne de confiance ﷺ m’a submergé et je suis réjoui. Et ce ne sont pas les jeunes femmes gracieuses, qui s’amusent avec les hommes aux cheveux blancs, qui m’ont charmé.",
+   "tr": "Tahâ biya chawqî lil Amîni wa atrabu\nWa mâ châqanî ghîdun bizî ch-chaybi tal'abu"
   },
   {
-   "ar": "ويثبتني في الخادمينَ خطيهم\nويفبل أمداحي ليسوم لقاء",
-   "fr": "",
-   "tr": "wythbtny fy al-khdmyna khtyhm\nwyfbl amdhy lyswm lq'"
+   "ar": "تَيَقَّنْتُ أَنَّ اللَّهَ كَانَ وَلَمْ يَزَلْ\nوَأَنَّكَ مَحْبُوبٌ لَدَيْهِ مُقَرَّبُ",
+   "fr": "J’ai acquis la certitude que Dieu a toujours été et demeure, et que tu es aimé auprès de Lui, et rapproché.",
+   "tr": "Tayaqqantu annallâha kâna wa lam yazal\nWa annaka mahbûbun laday-hi muqarrabu"
   },
   {
-   "ar": "ويفطع عني البينَ بالوضل دائما\nقد اشتعلت بالشؤق كل حشائي",
-   "fr": "",
-   "tr": "wyft' 'ny al-byna blwdl d'm\nqd asht'lt blsh'q kl hsh'y"
+   "ar": "وَأَنَّكَ هَادٍ لِلْخَلاَئِقِ مُرْشِدٌ\nوَأَنَّكَ هَادٍ لِلْإِلَهِ ، مُحَبَّبُ",
+   "fr": "Et que tu es un guide pour les créatures, leur montrant la voie. Et que tu es un guide vers Dieu, et aimé.",
+   "tr": "Wa annaka Hâdin lil khalâ-iqi murchidun\nWa annaka Hâdin lil Ilâhi , muhabbabu"
   },
   {
-   "ar": "أَأَحَمُدُ يا خيرَ الأنام نبيتا\nفمنك أتى الأرسال كل جباء",
-   "fr": "",
-   "tr": "a'ahamudu y khyra al-'nm nbyt\nfmnk ataa al-'rsl kl jb'"
+   "ar": "وَأَنَّكَ لِلْأَكْوَانِ نُورٌ وَرَحْمَةٌ\nوَإِنِّي مَلاَذِي وَالْمُهَيْمِنِ مُذْنِبُ",
+   "fr": "Et que tu es une lumière et une miséricorde pour les mondes ; et moi, ô mon refuge, je le jure sur Celui qui veille sur tout, je suis pécheur.",
+   "tr": "Wa annaka lil akwâni nûrun wa rahmatun\nWa innî malâzî wal Muhaymini muznibu"
   },
   {
-   "ar": "وفي كل حي من جبائك نعمة\nفأسدل لإبراهيم سبب عطاء",
-   "fr": "",
-   "tr": "wfy kl hy mn jb'k n'mh\nf'sdl l'brhym sbb 't'"
+   "ar": "عَلَيْهِ صَلاَةُ اللَّهِ ثُمَّ سَلاَمُهُ\nسَلاَمٌ لَدَى خَيْرِ الْخَلاَئِقِ مُطْرِبُ",
+   "fr": "Que la prière et le salut de Dieu soient sur lui, un salut qui réjouit la meilleure des créatures.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nSalâmun ladâ khayril khalâ-iqi mutribu"
   },
   {
-   "ar": "فقير عرب شاعر خادم لكم\nمحب لقى للحب كل جفاء",
-   "fr": "",
-   "tr": "fqyr 'rb sh'r khdm lkm\nmhb lqaa llhb kl jf'"
-  },
-  {
-   "ar": "عليك صلاة الله ثم سلامه\nوال و أصحاب و أهل عباء",
-   "fr": "",
-   "tr": "'lyk slh al-lh thm slmh\nwl w ashb w ahl 'b'"
-  },
-  {
-   "ar": "طحا بي شؤقي للأمين و أطرب\nوما شاقني غيد بني الشيب تلعب",
-   "fr": "",
-   "tr": "th by sh'qy ll'myn w atrb\nwm shqny ghyd bny al-shyb tl'b"
-  },
-  {
-   "ar": "تيقمت أن الله كان و لم يرزل\nوأنك محبوب لديه مقرب",
-   "fr": "",
-   "tr": "tyqmt an al-lh kn w lm yrzl\nw'nk mhbwb ldyh mqrb"
-  },
-  {
-   "ar": "وأنك هاد للخلائق مرشد\nوأنك هاد للإله محب",
-   "fr": "",
-   "tr": "w'nk hd llkhl'q mrshd\nw'nk hd ll'lh mhb"
-  },
-  {
-   "ar": "وأنك للأكوان نور و رحمة\nواتي ملاذي والمهيمن مذنب",
-   "fr": "",
-   "tr": "w'nk ll'kwn nwr w rhmh\nwty mldhy wlmhymn mdhnb"
-  },
-  {
-   "ar": "عليه صلاة الله ثم سلامه\nسلام لدى خير الخلائق مطرب",
-   "fr": "",
-   "tr": "'lyh slh al-lh thm slmh\nslm ldaa khyr al-khl'q mtrb"
-  },
-  {
-   "ar": "عليه مع الآل الكرام و صحبه\nصلاة وتسليم من المسك أطيب",
-   "fr": "",
-   "tr": "'lyh m' al-'aal al-krm w shbh\nslh wtslym mn al-msk atyb"
+   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nصَلاَةٌ وَتَسْلِيمٌ مِنَ الْمِسْكِ أَطْيَبُ",
+   "fr": "Sur lui, ainsi que sur sa noble famille et ses compagnons, une prière et un salut plus suaves que le musc.",
+   "tr": "'Alayhi ma'al âlil kirâmi wa sahbihi\nSalâtun wa taslîmun minal miski atyabu"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

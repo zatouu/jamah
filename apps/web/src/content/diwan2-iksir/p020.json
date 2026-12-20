@@ -1,75 +1,60 @@
 {
  "page": 20,
- "section": "حرف العين",
- "fr": "",
- "ar": "وَأَزْهَرْ لَوْنِ أَدْعَجَ الْعَيْنِ تَزْدِرِي\nبِعَيْنِ مَهَى عِنْدَ الْحَمِيلَةِ تَرْتَعَ\nوَأَنْجَلْ عَيْنِ أَهْدَبُ الشَّفْرِ وَاسِعَ\nجَبِينَ رَسُولِ اللَّهِ وَالْحُلْقَ أَوْسَعَ\nأَزْجَ وَ أَفْنَى وَجْهُ طَهَ مُدَوَّرٌ\nوَلِحِيْتُهُ كَثَّا وَ صَدَرٌ مُوسَّعَ\nوَمَنْكِيهُ أَعْظَمْ بِهِ وَ عِطَامُهُ\nضِحَامٌ وَ رَبْعَ الْقَدِّ طَهَ الْمُرْفَعَ\nكَذَا عَضَدُ عَنْلٌ وَ عَنْلٌ ذِرَاعُهُ\nمُرْحَبُ رَاحَاتِ وَالْأَنْوَارَ تَلْمَعَ\nوَسَائِلُ أَطْرَافِ وَ عَيْرُ مُشَدَّبِ\nعَظِيمِ كَرَادِيسِ مِنَ الْخُلْقِ أَرْفَعَ\nوَأَشْنَبُ ثُعْرِ إِنْ تَبَسَّمْ يَنْجِلِي\nكَحَيَّ عَمَامٍ أَوْ لَكَالْبَرْقِ يَلْمَعَ\nوَهَامَثُهُ عُظْمَى لِشَعْرِ تَرْجُلٌ\nوَخَافِضُ طَرْفِ سَاكِتٍ فَهُوَ يَخْشَعَ\nوَأَحْرَانُهُ مَوْصُولَةٌ بِتَفْكُرٍ\nوَإِنْ قَالَ قَالَ الْفُصْلَ وَالْحَقَ يَرْجِعَ\nوَيَنْظُرْ لَحْظَاً وَهُوَ لِلْأَرْضِ غَالِبًا\nيَسُوقُ صِحَابًا وَالْمَلَائِكَ تَنْبَعَ\nوَجِيدُ رَسُولِ اللَّهِ يُشْبِهُ دُمِيَّةً\nإِذَا فَرَقَ الْأَشْعَارَ يَبْدُو وَ يَلْمَعَ\nوَكَالِلُؤُلُو الْمَكْنُونِ وَالْمِسْكُ عَزْفَهُ\nفَمِثْلَ رَسُولِ اللَّهِ لَمْ يَخْطَ مَجْمَعَ\nوَأَخْلَمْ خَلْقَ اللَّهِ أَعْدَلُ خَلْقِهِ\nمِنَ النَّاسِ أَسْخَى بَلْ مِنَ النَّاسِ أَشْجَعَ",
+ "section": "حرف الغين",
+ "fr": "Poeme en حرف الغين — 10 vers.",
+ "ar": "قصيدة حرف الغين — 10 بيتاً.",
  "passages": [
   {
-   "ar": "وَأَزْهَرْ لَوْنِ أَدْعَجَ الْعَيْنِ تَزْدِرِي\nبِعَيْنِ مَهَى عِنْدَ الْحَمِيلَةِ تَرْتَعَ",
-   "fr": "",
-   "tr": "wa'azhar lawni ad'aja al-'ayni tazdiree\nbi'ayni mahaa 'inda al-hameelati tarta'a"
+   "ar": "خَلِيلِيَ عَرِّسْ عِنْدَ قَهْوَةِ رَابِغِ\nتَبِيتُ تُرَاعِي النَّجْمَ مِنْ كُلِّ بَازِغِ",
+   "fr": "O mon ami, arrête-toi à la halte de Rābigh (halte traditionnelle sur la route de Hijāz) et passes la nuit à contempler chaque étoile qui apparait.",
+   "tr": "Khalîliya 'arris 'inda qahwati râbighi\n Tabîtu turâ-î n-najma min kulli bâzighi"
   },
   {
-   "ar": "وَأَنْجَلْ عَيْنِ أَهْدَبُ الشَّفْرِ وَاسِعَ\nجَبِينَ رَسُولِ اللَّهِ وَالْحُلْقَ أَوْسَعَ",
-   "fr": "",
-   "tr": "wa'anjal 'ayni ahdabu ash-shafri waasi'a\njabeena rasooli al-lahi wal-hulqa awsa'a"
+   "ar": "وَسِرْ يَوْمَهُ فَإِنْ تَبِنْ لَكَ قُبَّةٌ\nدُوَيْنَ السَّمَا تُزْرِي بِنُورِ الْبَوَازِغِ",
+   "fr": "Et le jour, poursuis ta route, et si apparait devant toi un dôme qui éclipse l’éclat des astres (Qubbatul Ḥaḍrā, le Dôme Vert),",
+   "tr": "Wa sir yawmahu fa in tabin laka qubbatun\n Duwayna s-samâ tuzrî bi nûril bawâzighi"
   },
   {
-   "ar": "أَزْجَ وَ أَفْنَى وَجْهُ طَهَ مُدَوَّرٌ\nوَلِحِيْتُهُ كَثَّا وَ صَدَرٌ مُوسَّعَ",
-   "fr": "",
-   "tr": "azja wa afnaa wajhu taha mudawwarun\nwalihiytuhu kaththaa wa sadarun moossa'a"
+   "ar": "تُصَلِّ عَلَى خَيْرِ الْأَنَامِ مُحَمَّدٍ\nفَيُلْقَى عَلَيْكَ الْحَقُّ مِنْ كُلِّ دَامِغِ",
+   "fr": "Prie sur la meilleure des créatures, Muhammad ﷺ, et la vérité te sera donnée par tout argument irréfutable.",
+   "tr": "Tusalli 'alâ khayril anâmi Muhammadin\n Fa yulqâ 'alaykal Haqqu min kulli dâmighi"
   },
   {
-   "ar": "وَمَنْكِيهُ أَعْظَمْ بِهِ وَ عِطَامُهُ\nضِحَامٌ وَ رَبْعَ الْقَدِّ طَهَ الْمُرْفَعَ",
-   "fr": "",
-   "tr": "wamankeehu a'zam bihi wa 'itaamuhu\ndihaamun wa rab'a al-qaddi taha al-murfa'a"
+   "ar": "لِتَنْزِلْ عَنِ الْأَكْوَارِ وَامْشِ تَكَرُّمًا\nوَمَرِّغْ خُدَيْدًا فِي الرُّبُوعِ وَبَالِغِ",
+   "fr": "Descends de ta monture et marche, par respect. Frotte tes joues contre le sol de ces demeures, et fais-le pleinement.",
+   "tr": "Li tanzil 'anil akwâri wamchi takarruman\n Wa marrigh khudaydan fî r-rubû'i wa bâlighi"
   },
   {
-   "ar": "كَذَا عَضَدُ عَنْلٌ وَ عَنْلٌ ذِرَاعُهُ\nمُرْحَبُ رَاحَاتِ وَالْأَنْوَارَ تَلْمَعَ",
-   "fr": "",
-   "tr": "kadhaa 'adadu 'anlun wa 'anlun dhiraa'uhu\nmurhabu raahaati wal-'anwaara talma'a"
+   "ar": "وَعَرِّجْ عَلَى بِيرَيْ أَرِيسٍ وَرُومَةٍ\nفَتَشْفِي غَلِيلَ النَّفْسِ مِنْ كُلِّ سَائِغِ",
+   "fr": "Et fais un détour vers les deux puits d’Arīs et Rūmah, tu y apaiseras la soif de l’âme par toute boisson douce.",
+   "tr": "Wa 'arrij 'alâ bîray Arîsin wa Rûmatin\n Fa tachfî ghalîla n-nafsi min kulli sâ-ighi"
   },
   {
-   "ar": "وَسَائِلُ أَطْرَافِ وَ عَيْرُ مُشَدَّبِ\nعَظِيمِ كَرَادِيسِ مِنَ الْخُلْقِ أَرْفَعَ",
-   "fr": "",
-   "tr": "wasaa'ilu atraafi wa 'ayru mushaddabi\n'azeemi karaadeesi mina al-khulqi arfa'a"
+   "ar": "وَشِمْ صَخْرَةً مَلْسَاءَ فِي جَنْبِ حَمْزَةٍ\nفَتُكْسَى إِذَا مَا جِئْتَهَا كُلَّ سَابِغِ",
+   "fr": "Et hume la pierre lisse près de Hamza (à Uhud) ; tu seras couvert, lorsque tu t’y rendras, de toute bénédiction enveloppante.",
+   "tr": "Wa chim sakhratan malsâ-a fî janbi hamzatin\n Fa tuksâ izâ mâ ji-tahâ kulla sâbighi"
   },
   {
-   "ar": "وَأَشْنَبُ ثُعْرِ إِنْ تَبَسَّمْ يَنْجِلِي\nكَحَيَّ عَمَامٍ أَوْ لَكَالْبَرْقِ يَلْمَعَ",
-   "fr": "",
-   "tr": "wa'ashnabu thu'ri in tabassam yanjilee\nkahayya 'amaamin aw lakaalbarqi yalma'a"
+   "ar": "تَرَى حَرَمَ الْهَادِي الْأَمِينِ وَنُورُهُ\nيُرِيكَ رِيَاضَ الْخُلْدِ فِي عَيْنِ فَارِغِ",
+   "fr": "Tu verras le sanctuaire du Guide fidèle et sa lumière, qui te révèlera les jardins du Paradis d’un œil purifié.",
+   "tr": "Tarâ haramal Hâdîl Amîni wa nûruhu\n Yurîka riyâdal khuldi fî 'ayni fârighi"
   },
   {
-   "ar": "وَهَامَثُهُ عُظْمَى لِشَعْرِ تَرْجُلٌ\nوَخَافِضُ طَرْفِ سَاكِتٍ فَهُوَ يَخْشَعَ",
-   "fr": "",
-   "tr": "wahaamathuhu 'uzmaa lisha'ri tarjulun\nwakhaafidu tarfi saakitin fahuwa yakhsha'a"
+   "ar": "تَرَى مَرْقَدَ الْمَاحِي الضَّلاَلَ وَحَوْلَهُ\nوَزِيرَاهُ مِنْ تَحْتِ الدُّرُوعِ السَّوَابِغِ",
+   "fr": "Tu verras le tombeau de l'Effaceur de l’égarement ﷺ, et à ses côtés ses deux fidèles compagnons, sous les rideaux couvrants (les sitaras).",
+   "tr": "Tarâ marqadal Mâhî d-dalâla wa hawlahu\n Wa zîrâhu min tahti d-durû'i s-sawâbighi"
   },
   {
-   "ar": "وَأَحْرَانُهُ مَوْصُولَةٌ بِتَفْكُرٍ\nوَإِنْ قَالَ قَالَ الْفُصْلَ وَالْحَقَ يَرْجِعَ",
-   "fr": "",
-   "tr": "wa'ahraanuhu mawsoolatun bitafkurin\nwa'in qaala qaala al-fusla wal-haqa yarji'a"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nبِهَا أَحْتَمِي مِنْ كُلِّ بَاغٍ وَمَاضِغِ",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, prière par laquelle je me protège de tout oppresseur et de tout médisant.",
+   "tr": "Alayhi salâtullâhi thumma salâmuhu\n Bihâ ahtamî min kulli bâghin wa mâdighi"
   },
   {
-   "ar": "وَيَنْظُرْ لَحْظَاً وَهُوَ لِلْأَرْضِ غَالِبًا\nيَسُوقُ صِحَابًا وَالْمَلَائِكَ تَنْبَعَ",
-   "fr": "",
-   "tr": "wayanzur lahzaan wahuwa lil'ardi ghaaliban\nyasooqu sihaaban wal-malaa'ika tanba'a"
-  },
-  {
-   "ar": "وَجِيدُ رَسُولِ اللَّهِ يُشْبِهُ دُمِيَّةً\nإِذَا فَرَقَ الْأَشْعَارَ يَبْدُو وَ يَلْمَعَ",
-   "fr": "",
-   "tr": "wajeedu rasooli al-lahi yushbihu dumiyyatan\nidhaa faraqa al-'ash'aara yabdoo wa yalma'a"
-  },
-  {
-   "ar": "وَكَالِلُؤُلُو الْمَكْنُونِ وَالْمِسْكُ عَزْفَهُ\nفَمِثْلَ رَسُولِ اللَّهِ لَمْ يَخْطَ مَجْمَعَ",
-   "fr": "",
-   "tr": "wakaalilu'uloo al-maknooni wal-misku 'azfahu\nfamithla rasooli al-lahi lam yakhta majma'a"
-  },
-  {
-   "ar": "وَأَخْلَمْ خَلْقَ اللَّهِ أَعْدَلُ خَلْقِهِ\nمِنَ النَّاسِ أَسْخَى بَلْ مِنَ النَّاسِ أَشْجَعَ",
-   "fr": "",
-   "tr": "wa'akhlam khalqa al-lahi a'dalu khalqihi\nmina an-naasi askhaa bal mina an-naasi ashja'a"
+   "ar": "مَعَ الْآلِ وَالْأَصْحَابِ مَا قَالَ شَيِّقٌ\nخَلِيلِيَ عَرِّسْ عِنْدَ قَهْوَةِ رَابِغِ",
+   "fr": "Ainsi que sur sa famille et ses compagnons, tant qu'un amoureux passionné dira : O mon ami, arrête-toi à la halte de Rābigh.",
+   "tr": "Ma'al âli wal as-hâbi mâ qâla chayyiqun\n Khalîliya 'arris 'inda qahwati râbighi"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

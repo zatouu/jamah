@@ -1,0 +1,45 @@
+{
+ "page": 22,
+ "section": "حرف التاء",
+ "fr": "Poeme en حرف التاء — 7 vers.",
+ "ar": "قصيدة حرف التاء — 7 بيتاً.",
+ "passages": [
+  {
+   "ar": "تَرَانِي سَمِيرَ النَّجْمِ بِاللَّيْلِ حَافِظَا\nوِدَادَ الْمُقَفَّى لِلْعُهُودِ مُحَافِظَا",
+   "fr": "",
+   "tr": "Tarânî samîra n-najmi bil layli hâfizâ\nWidâdal Muqaffâ lil 'uhûdi muhâfizâ"
+  },
+  {
+   "ar": "عَلَى الْخَدِّ دَمْعِي يَرْجُفُ الْقَلْبُ مَوْهِنًا\nأُنَاشِدُ أَشْعَارَ الْمَحَبَّةِ لاَفِظَا",
+   "fr": "",
+   "tr": "'Alâl khaddi dam'î yarjuful qalbu maw-hinan\nUnâchidu ach'âral mahabbati lâfizâ"
+  },
+  {
+   "ar": "تَرَى الشِّيبَ أَمْثَالِي سُجُودًا قَدْ أَخْلَصُوا\nلَدَى الذِّكْرِ تُلْفِي الْكُلَّ لِلذِّكْرِ حَافِظَا",
+   "fr": "",
+   "tr": "Tarâ ch-chîba amthâlî sujûdan qad akhlasû\nLadâ Z-Zikri tulfîl kulla li Z-Zikri hâfizâ"
+  },
+  {
+   "ar": "وَحَسْبِيَ مَدْحُ الْمُنْحَمِنَّا وَذِكْرُهُ\nفَلَمْ أَلْتَفِتْ لِلْغَيْرِ دَهْرًا مُلاَحِظَا",
+   "fr": "",
+   "tr": "Wa hasbiya mad-hul Mun-haminnâ wa zikruhu\nFa lam altafit lil ghayri dahran mulâhizâ"
+  },
+  {
+   "ar": "شَفِيعَ الْوَرَى لَيْثَ الْعُرُوبَةِ مَرْكَزًا\nلِشَرْعِ إِلَهِ الْعَرْشِ لِلْخَلْقِ وَاعِظَا",
+   "fr": "",
+   "tr": "Chafî'al warâ laythal 'urûbati markazan\nLi char'i Ilâhil 'Archi lil khalqi wâ'izâ"
+  },
+  {
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَرُحْتُ إِلَيْكَ مِثْلَ مَنْ رَاحَ قَارِظَا",
+   "fr": "",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nWa ruhtu ilayka mithla man râha qârizâ"
+  },
+  {
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ عَنْكَ لاَقَوْا مَوَاعِظَا",
+   "fr": "",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nWa âlin wa sahbin 'anka lâqaw mawâ'izâ"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

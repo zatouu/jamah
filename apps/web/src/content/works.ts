@@ -219,23 +219,23 @@ export const works: Record<string, WorkDef> = {
   'diwan2-iksir': {
     slug: 'diwan2-iksir',
     meta: {
-      work: 'Iksîr as-Saʿâda — Dîwân 2',
+      work: 'Iksîr as-Saʿâdât — Dîwân 2',
       workAr: 'إكسير السعادات في مدح سيد السادات',
       author: 'Cheikh Ibrâhîm Niass',
-      translator: 'traduction progressive non relue',
-      pages: 38,
+      translator: 'traduction communautaire officielle',
+      pages: 32,
       sections: [],
     },
     notices: {
       index: {
-        fr: 'Deuxième recueil des Dîwânîn as-Sitta de Cheikh Ibrâhîm Niass — l’élixir des félicités dans la louange du maître des maîtres. Texte arabe vocalisé issu de reconnaissance optique en cours de relecture, vers par vers ; la traduction française sera ajoutée progressivement. Pour consultation et récitation, pas comme texte de référence validé.',
-        ar: 'الديوان الثاني من دواوين الستة للشيخ إبراهيم نياس — إكسير السعادات في مدح سيد السادات. النص العربي مستخرج ضوئياً وقيد المراجعة، بيتاً بيتاً؛ الترجمة الفرنسية ستضاف تدريجياً. للاطلاع والتلاوة لا كمرجع معتمد.',
-        en: 'The second diwan of Cheikh Ibrâhîm Niass’s Dîwânîn as-Sitta — the elixir of felicities in praise of the master of masters. Vocalized Arabic text from OCR under review, verse by verse; French translation will be added progressively. For consultation and recitation, not as a validated reference.',
+        fr: 'Deuxième recueil des Dawâwîn as-Sitta de Cheikh Ibrâhîm Niass — l’élixir des félicités dans la louange du maître des maîtres. Texte arabe vocalisé vérifié, un poème par page, vers par vers, avec la traduction française communautaire officielle et la translittération — issues de l’application officielle « ad-Dawâwîn as-Sitt ».',
+        ar: 'الديوان الثاني من دواوين الستة للشيخ إبراهيم نياس — إكسير السعادات في مدح سيد السادات. نص عربي مضبوط موثق، قصيدة في كل صفحة، بيتاً بيتاً، مع الترجمة الفرنسية الرسمية للجماعة والنقل الصوتي — من تطبيق «الدواوين الست» الرسمي.',
+        en: 'The second diwan of Cheikh Ibrâhîm Niass’s Dawâwîn as-Sitta — the elixir of felicities in praise of the master of masters. Verified vocalized Arabic text, one poem per page, verse by verse, with the official community French translation and transliteration — from the official “ad-Dawâwîn as-Sitt” app.',
       },
       passage: {
-        fr: 'OCR en cours de relecture · pas de traduction française pour l’instant · translittération automatique',
-        ar: 'نص مستخرج ضوئياً قيد المراجعة · لا ترجمة فرنسية حالياً · التحويل الصوتي آلي',
-        en: 'OCR under review · no French translation yet · automatic transliteration',
+        fr: 'texte vérifié · traduction française communautaire officielle · translittération communautaire',
+        ar: 'نص موثق · ترجمة فرنسية رسمية · نقل صوتي معتمد',
+        en: 'verified text · official community French translation · community transliteration',
       },
     },
     loadIndex: async () => (await import('@/content/diwan2-iksir/index.json')).default as never,
@@ -251,22 +251,22 @@ export const works: Record<string, WorkDef> = {
     slug: 'diwan3-salwat',
     meta: {
       work: 'Salwat ash-Shujūn — Dîwân 3',
-      workAr: 'سلوة الشجون',
+      workAr: 'سلوة الشجون في مدح النبي المأمون',
       author: 'Cheikh Ibrâhîm Niass',
-      translator: 'pas de traduction — arabe seul',
-      pages: 33,
+      translator: 'traduction communautaire officielle',
+      pages: 37,
       sections: [],
     },
     notices: {
       index: {
-        fr: 'Troisième recueil des Dîwânîn as-Sitta — la consolation du chagrin. Texte arabe vocalisé issu de reconnaissance optique en cours de relecture, vers par vers ; traduction française à venir. Pour consultation et récitation, pas comme référence validée.',
-        ar: 'الديوان الثالث من دواوين الستة — سلوة الشجون. النص مستخرج ضوئياً وقيد المراجعة بيتاً بيتاً؛ الترجمة الفرنسية قادمة. للاطلاع والتلاوة لا كمرجع معتمد.',
-        en: 'The third diwan — the consolation of sorrow. OCR Arabic under review, verse by verse; French translation to come. For consultation and recitation, not as a validated reference.',
+        fr: 'Troisième recueil des Dawâwîn as-Sitta — la consolation du chagrin, dans la louange du Prophète digne de confiance. Texte arabe vocalisé vérifié, un poème par page, vers par vers, avec la traduction française communautaire officielle et la translittération — issues de l’application officielle « ad-Dawâwîn as-Sitt ».',
+        ar: 'الديوان الثالث من دواوين الستة — سلوة الشجون في مدح النبي المأمون. نص عربي مضبوط موثق، قصيدة في كل صفحة، بيتاً بيتاً، مع الترجمة الفرنسية الرسمية للجماعة والنقل الصوتي — من تطبيق «الدواوين الست» الرسمي.',
+        en: 'The third diwan — the consolation of sorrow, in praise of the trustworthy Prophet. Verified vocalized Arabic text, one poem per page, verse by verse, with the official community French translation and transliteration — from the official “ad-Dawâwîn as-Sitt” app.',
       },
       passage: {
-        fr: 'OCR en cours de relecture · pas de traduction française pour l’instant · translittération automatique',
-        ar: 'نص مستخرج ضوئياً قيد المراجعة · لا ترجمة فرنسية حالياً · التحويل الصوتي آلي',
-        en: 'OCR under review · no French translation yet · automatic transliteration',
+        fr: 'texte vérifié · traduction française communautaire officielle · translittération communautaire',
+        ar: 'نص موثق · ترجمة فرنسية رسمية · نقل صوتي معتمد',
+        en: 'verified text · official community French translation · community transliteration',
       },
     },
     loadIndex: async () => (await import('@/content/diwan3-salwat/index.json')).default as never,
@@ -282,28 +282,215 @@ export const works: Record<string, WorkDef> = {
     slug: 'diwan4-awthaq',
     meta: {
       work: 'Awthaq al-ʿUrā — Dîwân 4',
-      workAr: 'أوثق العرى',
+      workAr: 'أوثق العرى في مدح سيد الورى',
       author: 'Cheikh Ibrâhîm Niass',
-      translator: 'pas de traduction — arabe seul',
+      translator: 'pas encore de traduction — arabe et translittération',
       pages: 29,
       sections: [],
     },
     notices: {
       index: {
-        fr: 'Quatrième recueil des Dîwânîn as-Sitta — la plus solide des attaches, dans la louange du maître. Texte arabe vocalisé issu de reconnaissance optique en cours de relecture, vers par vers ; traduction française à venir. Pour consultation et récitation, pas comme référence validée.',
-        ar: 'الديوان الرابع من دواوين الستة — أوثق العرى في مدح سيدي. النص مستخرج ضوئياً وقيد المراجعة بيتاً بيتاً؛ الترجمة الفرنسية قادمة. للاطلاع والتلاوة لا كمرجع معتمد.',
-        en: 'The fourth diwan — the firmest handhold, in praise of the master. OCR Arabic under review, verse by verse; French to come. For consultation and recitation, not validated.',
+        fr: 'Quatrième recueil des Dawâwîn as-Sitta — la plus solide des attaches, dans la louange du maître des humains. Texte arabe vocalisé vérifié, un poème par page, vers par vers, avec la translittération — issus de l’application officielle « ad-Dawâwîn as-Sitt ». La traduction française n’existe pas encore : elle sera ajoutée progressivement.',
+        ar: 'الديوان الرابع من دواوين الستة — أوثق العرى في مدح سيد الورى. نص عربي مضبوط موثق، قصيدة في كل صفحة، بيتاً بيتاً، مع النقل الصوتي — من تطبيق «الدواوين الست» الرسمي. الترجمة الفرنسية غير موجودة بعد: ستضاف تدريجياً.',
+        en: 'The fourth diwan — the firmest handhold, in praise of the master of mankind. Verified vocalized Arabic text, one poem per page, verse by verse, with transliteration — from the official “ad-Dawâwîn as-Sitt” app. No French translation yet: it will be added progressively.',
       },
       passage: {
-        fr: 'OCR en cours de relecture · pas de traduction française pour l’instant · translittération automatique',
-        ar: 'نص مستخرج ضوئياً قيد المراجعة · لا ترجمة فرنسية حالياً · التحويل الصوتي آلي',
-        en: 'OCR under review · no French translation yet · automatic transliteration',
+        fr: 'texte vérifié · pas encore de traduction française · translittération communautaire',
+        ar: 'نص موثق · لا ترجمة فرنسية بعد · نقل صوتي معتمد',
+        en: 'verified text · no French translation yet · community transliteration',
       },
     },
     loadIndex: async () => (await import('@/content/diwan4-awthaq/index.json')).default as never,
     loadPage: async (n) => {
       try {
         return (await import(`@/content/diwan4-awthaq/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
+
+  'diwan1-taysir': {
+    slug: 'diwan1-taysir',
+    meta: {
+      work: 'Taysîr al-Wusûl — Dîwân 1',
+      workAr: 'تيسير الوصول إلى حضرة الرسول',
+      author: 'Cheikh Ibrâhîm Niass',
+      translator: 'traduction communautaire officielle',
+      pages: 28,
+      sections: [],
+    },
+    notices: {
+      index: {
+        fr: 'Premier recueil des Dawâwîn as-Sitta de Cheikh Ibrâhîm Niass — la facilitation de l’accès à la presence du Messager. Texte arabe vocalisé vérifié, un poème par page, vers par vers, avec la traduction française communautaire officielle et la translittération — issues de l’application officielle « ad-Dawâwîn as-Sitt ».',
+        ar: 'الديوان الأول من دواوين الستة للشيخ إبراهيم نياس — تيسير الوصول إلى حضرة الرسول. نص عربي مضبوط موثق، قصيدة في كل صفحة، بيتاً بيتاً، مع الترجمة الفرنسية الرسمية للجماعة والنقل الصوتي — من تطبيق «الدواوين الست» الرسمي.',
+        en: 'The first diwan — the facilitation of access to the presence of the Messenger. Verified vocalized Arabic text, one poem per page, verse by verse, with the official community French translation and transliteration — from the official “ad-Dawâwîn as-Sitt” app.',
+      },
+      passage: {
+        fr: 'texte vérifié · traduction française communautaire officielle · translittération communautaire',
+        ar: 'نص موثق · ترجمة فرنسية رسمية · نقل صوتي معتمد',
+        en: 'verified text · official community French translation · community transliteration',
+      },
+    },
+    loadIndex: async () => (await import('@/content/diwan1-taysir/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/diwan1-taysir/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
+  'diwan5-shifa': {
+    slug: 'diwan5-shifa',
+    meta: {
+      work: 'Shifâ al-Asqâm — Dîwân 5',
+      workAr: 'شفاء الأسقام في مدح خير الأنام',
+      author: 'Cheikh Ibrâhîm Niass',
+      translator: 'pas encore de traduction — arabe et translittération',
+      pages: 30,
+      sections: [],
+    },
+    notices: {
+      index: {
+        fr: 'Cinquième recueil des Dawâwîn as-Sitta — la guérison des maux, dans la louange de la meilleure des créatures. Texte arabe vocalisé vérifié, un poème par page, vers par vers, avec la translittération — issus de l’application officielle « ad-Dawâwîn as-Sitt ». La traduction française n’existe pas encore : elle sera ajoutée progressivement.',
+        ar: 'الديوان الخامس من دواوين الستة — شفاء الأسقام في مدح خير الأنام. نص عربي مضبوط موثق، قصيدة في كل صفحة، بيتاً بيتاً، مع النقل الصوتي — من تطبيق «الدواوين الست» الرسمي. الترجمة الفرنسية غير موجودة بعد: ستضاف تدريجياً.',
+        en: 'The fifth diwan — the healing of sicknesses, in praise of the best of mankind. Verified vocalized Arabic text, one poem per page, verse by verse, with transliteration — from the official “ad-Dawâwîn as-Sitt” app. No French translation yet: it will be added progressively.',
+      },
+      passage: {
+        fr: 'texte vérifié · pas encore de traduction française · translittération communautaire',
+        ar: 'نص موثق · لا ترجمة فرنسية بعد · نقل صوتي معتمد',
+        en: 'verified text · no French translation yet · community transliteration',
+      },
+    },
+    loadIndex: async () => (await import('@/content/diwan5-shifa/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/diwan5-shifa/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
+  'diwan6-manasik': {
+    slug: 'diwan6-manasik',
+    meta: {
+      work: 'Manâsik Ahl al-Widâd — Dîwân 6',
+      workAr: 'مناسك أهل الوداد في مدح خير العباد',
+      author: 'Cheikh Ibrâhîm Niass',
+      translator: 'pas encore de traduction — arabe et translittération',
+      pages: 29,
+      sections: [],
+    },
+    notices: {
+      index: {
+        fr: 'Sixième recueil des Dawâwîn as-Sitta — les rites des gens d’amour, dans la louange du meilleur des serviteurs. Texte arabe vocalisé vérifié, un poème par page, vers par vers, avec la translittération — issus de l’application officielle « ad-Dawâwîn as-Sitt ». La traduction française n’existe pas encore : elle sera ajoutée progressivement.',
+        ar: 'الديوان السادس من دواوين الستة — مناسك أهل الوداد في مدح خير العباد. نص عربي مضبوط موثق، قصيدة في كل صفحة، بيتاً بيتاً، مع النقل الصوتي — من تطبيق «الدواوين الست» الرسمي. الترجمة الفرنسية غير موجودة بعد: ستضاف تدريجياً.',
+        en: 'The sixth diwan — the rites of the people of love, in praise of the best of servants. Verified vocalized Arabic text, one poem per page, verse by verse, with transliteration — from the official “ad-Dawâwîn as-Sitt” app. No French translation yet: it will be added progressively.',
+      },
+      passage: {
+        fr: 'texte vérifié · pas encore de traduction française · translittération communautaire',
+        ar: 'نص موثق · لا ترجمة فرنسية بعد · نقل صوتي معتمد',
+        en: 'verified text · no French translation yet · community transliteration',
+      },
+    },
+    loadIndex: async () => (await import('@/content/diwan6-manasik/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/diwan6-manasik/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
+  'kanz-al-arifin': {
+    slug: 'kanz-al-arifin',
+    meta: {
+      work: 'Kanz al-ʿÂrifîn',
+      workAr: 'كنز العارفين في مدح سيد الأولين والآخرين',
+      author: 'Cheikh Ibrâhîm Niass',
+      translator: 'pas encore de traduction — arabe et translittération',
+      pages: 16,
+      sections: [],
+    },
+    notices: {
+      index: {
+        fr: 'Recueil additionnel des Dawâwîn — le trésor des connaissants, dans la louange du maître des premiers et des derniers. Texte arabe vocalisé vérifié, un poème par page, vers par vers, avec la translittération — issus de l’application officielle « ad-Dawâwîn as-Sitt ». La traduction française n’existe pas encore : elle sera ajoutée progressivement.',
+        ar: 'ديوان إضافي — كنز العارفين في مدح سيد الأولين والآخرين. نص عربي مضبوط موثق، قصيدة في كل صفحة، بيتاً بيتاً، مع النقل الصوتي — من تطبيق «الدواوين الست» الرسمي. الترجمة الفرنسية غير موجودة بعد: ستضاف تدريجياً.',
+        en: 'Additional collection — the treasure of the knowers, in praise of the master of the first and the last. Verified vocalized Arabic text, one poem per page, verse by verse, with transliteration — from the official “ad-Dawâwîn as-Sitt” app. No French translation yet: it will be added progressively.',
+      },
+      passage: {
+        fr: 'texte vérifié · pas encore de traduction française · translittération communautaire',
+        ar: 'نص موثق · لا ترجمة فرنسية بعد · نقل صوتي معتمد',
+        en: 'verified text · no French translation yet · community transliteration',
+      },
+    },
+    loadIndex: async () => (await import('@/content/kanz-al-arifin/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/kanz-al-arifin/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
+  'nur-al-haqq': {
+    slug: 'nur-al-haqq',
+    meta: {
+      work: 'Nûr al-Haqq',
+      workAr: 'نور الحق في مدح الذي جاء بالصدق',
+      author: 'Cheikh Ibrâhîm Niass',
+      translator: 'pas encore de traduction — arabe et translittération',
+      pages: 28,
+      sections: [],
+    },
+    notices: {
+      index: {
+        fr: 'Recueil additionnel des Dawâwîn — la lumière de la Vérité, dans la louange de celui qui est venu avec la sincérité. Texte arabe vocalisé vérifié, un poème par page, vers par vers, avec la translittération — issus de l’application officielle « ad-Dawâwîn as-Sitt ». La traduction française n’existe pas encore : elle sera ajoutée progressivement.',
+        ar: 'ديوان إضافي — نور الحق في مدح الذي جاء بالصدق. نص عربي مضبوط موثق، قصيدة في كل صفحة، بيتاً بيتاً، مع النقل الصوتي — من تطبيق «الدواوين الست» الرسمي. الترجمة الفرنسية غير موجودة بعد: ستضاف تدريجياً.',
+        en: 'Additional collection — the light of Truth, in praise of the one who came with sincerity. Verified vocalized Arabic text, one poem per page, verse by verse, with transliteration — from the official “ad-Dawâwîn as-Sitt” app. No French translation yet: it will be added progressively.',
+      },
+      passage: {
+        fr: 'texte vérifié · pas encore de traduction française · translittération communautaire',
+        ar: 'نص موثق · لا ترجمة فرنسية بعد · نقل صوتي معتمد',
+        en: 'verified text · no French translation yet · community transliteration',
+      },
+    },
+    loadIndex: async () => (await import('@/content/nur-al-haqq/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/nur-al-haqq/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
+  'sayr-al-qalb': {
+    slug: 'sayr-al-qalb',
+    meta: {
+      work: 'Sayr al-Qalb',
+      workAr: 'سير القلب بمدح المصطفى الحب إلى حضرة الرب',
+      author: 'Cheikh Ibrâhîm Niass',
+      translator: 'pas encore de traduction — arabe et translittération',
+      pages: 25,
+      sections: [],
+    },
+    notices: {
+      index: {
+        fr: 'Recueil additionnel des Dawâwîn — le voyage du cœur, par la louange de l’Élu, de l’amour vers la présence du Seigneur. Texte arabe vocalisé vérifié, un poème par page, vers par vers, avec la translittération — issus de l’application officielle « ad-Dawâwîn as-Sitt ». La traduction française n’existe pas encore : elle sera ajoutée progressivement.',
+        ar: 'ديوان إضافي — سير القلب بمدح المصطفى الحب إلى حضرة الرب. نص عربي مضبوط موثق، قصيدة في كل صفحة، بيتاً بيتاً، مع النقل الصوتي — من تطبيق «الدواوين الست» الرسمي. الترجمة الفرنسية غير موجودة بعد: ستضاف تدريجياً.',
+        en: 'Additional collection — the journey of the heart, through praise of the Chosen One, in love, to the presence of the Lord. Verified vocalized Arabic text, one poem par page, verse by verse, with transliteration — from the official “ad-Dawâwîn as-Sitt” app. No French translation yet: it will be added progressively.',
+      },
+      passage: {
+        fr: 'texte vérifié · pas encore de traduction française · translittération communautaire',
+        ar: 'نص موثق · لا ترجمة فرنسية بعد · نقل صوتي معتمد',
+        en: 'verified text · no French translation yet · community transliteration',
+      },
+    },
+    loadIndex: async () => (await import('@/content/sayr-al-qalb/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/sayr-al-qalb/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
       } catch {
         return null
       }

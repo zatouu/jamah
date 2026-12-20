@@ -1,75 +1,40 @@
 {
  "page": 16,
  "section": "حرف الشين",
- "fr": "",
- "ar": "فَإِنَّكَ خَيْرُ النَّاسِ أَنْتَ الْمُبَارِزُ\nلِإِعْلَاءِ دِينِ اللَّهِ أَنْتَ الْمُتَاجِرُ\nوَإِنَّكَ أَسْخَى النَّاسِ أَشْجَعَ فَارِسِ\nإِذَا دَانَ مَنْ قَدْ كَانَ قَبْلُ يُمِارِزُ\nقَسْمَتْ وَ لَمْ تَبْخَلْ وَ مَا فُهْتَ كَاذِبَا\nوَ لَسْتَ جَبَانَا مِنْ عَطَاكَ الْجَوَائِزُ\nوَ هَذَا عُبِيدٌ قَدْ أَتَى مُتَكَيِفَا\nعَلَى آنَّهُ بِالْحُبِّ وَالْحِبُّ فَائِزُ\nيَرُومُ مَنَالًا قَدْ تَقَاصَرَ دُوتُهُ\nفُحُولٌ مَضُوا لَا عَزَوَ إِذْ هُوَ جَائِزُ\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ أَصْحَابِ عَلَى الدِّينِ بَارِزُوا\nمَلَا الْقُلْبَ حُبُّ الْمُضْطَفَى وَ تَنَافُسِي\nمَدَى الآهْرِ فِي وَضْلِيهِ وَهُوَ مُجَالِسِي\nتَطَوْفُتْ فِي الْأَفَاقِ طَالِبَ وَضْلِيهِ\nوَ شَدَّ اغْتَرَايِ وَالْأَمِينُ مُوَانِسِي\nفَلَيْسَ رَجَايِ فِي تَمَامِ وَضَالِهِ\nقَوِيًا وَ إِنِّي عَنْهُ لَسْتُ بِيَائِسِ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ أَصْحَابِ بُدُورِ الْحَنَادِسِ\nسِفَارٌ مَعَ الْهَادِيِ لِذَلِكَ لَا تَخْشَى\nهَوَانَا وَلَا طُلُمَا وَ جُورًا وَلَا بَطْشَا\nأُخَاطِبُهُ بِالْمَدْحِ وَهُوَ مُوَتِسِي\nوَ حِينَ صَفَا الْمَاحِي فَمَا ضَرَّ مَنْ عَشَا\nنَبِيَّ عَلَيْهِ قَبْلُ صَلَّى مُسَلِّمَا\nإِلَهُ الْبَرَايَا وَهُوَ مِنْ حُجَّهِ أَنْشَا",
+ "fr": "Poeme en حرف الشين — 6 vers.",
+ "ar": "قصيدة حرف الشين — 6 بيتاً.",
  "passages": [
   {
-   "ar": "فَإِنَّكَ خَيْرُ النَّاسِ أَنْتَ الْمُبَارِزُ\nلِإِعْلَاءِ دِينِ اللَّهِ أَنْتَ الْمُتَاجِرُ",
-   "fr": "",
-   "tr": "fa'innaka khayru an-naasi anta al-mubaarizu\nli'i'laa'i deeni al-lahi anta al-mutaajiru"
+   "ar": "سِفَارٌ مَعَ الْهَادِي لِذَلِكَ لاَ نَخْشَى\nهَوَانًا وَلاَ ظُلْمًا وَجَوْرًا وَلاَ بَطْشَا",
+   "fr": "Le voyage est avec le guide ﷺ, c’est pourquoi nous ne craignons ni humiliation, ni injustice, ni oppression, ni violence.",
+   "tr": "Sifârun ma'al Hâdî li zâlika lâ nakhchâ\nHawânan wa lâ zulman wa jawran wa lâ batchâ"
   },
   {
-   "ar": "وَإِنَّكَ أَسْخَى النَّاسِ أَشْجَعَ فَارِسِ\nإِذَا دَانَ مَنْ قَدْ كَانَ قَبْلُ يُمِارِزُ",
-   "fr": "",
-   "tr": "wa'innaka askhaa an-naasi ashja'a faarisi\nidhaa daana man qad kaana qablu yumirizu"
+   "ar": "أُخَاطِبُهُ بِالْمَدْحِ وَهْوَ مُؤَنِّسِي\nوَحِينَ صَفَا الْمَاحِي فَمَا ضَرَّ مَنْ غَشَّا",
+   "fr": "Je m’adresse à lui par la louange, et il est ma douce compagnie. Et lorsque le prophète Mahi l’Effaceur ﷺ resplendit de sa pureté, le mal de celui qui dupe ne me nuit pas.",
+   "tr": "Ukhâtibuhu bil mad-hi wahwa mu-annisî\nWa hîna safâl Mâhî famâ darra man ghach-châ"
   },
   {
-   "ar": "قَسْمَتْ وَ لَمْ تَبْخَلْ وَ مَا فُهْتَ كَاذِبَا\nوَ لَسْتَ جَبَانَا مِنْ عَطَاكَ الْجَوَائِزُ",
-   "fr": "",
-   "tr": "qasmat wa lam tabkhal wa maa fuhta kaadhibaa\nwa lasta jabaanaa min 'ataaka al-jawaa'izu"
+   "ar": "نَبِيٌّ عَلَيْهِ قَبْلُ صَلَّى مُسَلِّمًا\nإِلَهُ الْبَرَايَا وَهْوَ مِنْ حُبِّهِ أَنْشَا",
+   "fr": "Prophète sur lequel, auparavant, le Dieu des créatures pria et envoya son salut ; et c’est par l’amour qu’il lui porte qu’il établit la création.",
+   "tr": "Nabiyyun 'alayhi qablu sallâ musalliman\nIlâhul Barâyâ wahwa min hubbihi anchâ"
   },
   {
-   "ar": "وَ هَذَا عُبِيدٌ قَدْ أَتَى مُتَكَيِفَا\nعَلَى آنَّهُ بِالْحُبِّ وَالْحِبُّ فَائِزُ",
-   "fr": "",
-   "tr": "wa hadhaa 'ubeedun qad ataa mutakayifaa\n'alaa aannahu bil-hubbi wal-hibbu faa'izu"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَيُغْنِي الْمُقَفَّى عَنْ بَشَاشَةِ مَنْ بَشَّا",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, et que le prophète al-Muqaffā ﷺ (celui qui vient en dernier) me suffise au‑delà de la jovialité de ceux qui m’accueillent avec le sourire.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nWa yughnîl Muqaffâ 'an bachâchati man bach-châ"
   },
   {
-   "ar": "يَرُومُ مَنَالًا قَدْ تَقَاصَرَ دُوتُهُ\nفُحُولٌ مَضُوا لَا عَزَوَ إِذْ هُوَ جَائِزُ",
-   "fr": "",
-   "tr": "yaroomu manaalan qad taqaasara dootuhu\nfuhoolun madoo laa 'azawa idh huwa jaa'izu"
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nمَدَى الدَّهْرِ إِنْشَادِي لِأَحْمَدَ وَالْإِنْشَا",
+   "fr": "Que la prière et le salut d’Allah soient sur lui, mes chants et mes compositions poétiques sont à jamais pour Ahmad ﷺ.",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nMadâ d-dahri inchâdî li Ahmada wal inchâ"
   },
   {
-   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ أَصْحَابِ عَلَى الدِّينِ بَارِزُوا",
-   "fr": "",
-   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nwa aali wa ashaabi 'alaa ad-deeni baarizoo"
-  },
-  {
-   "ar": "مَلَا الْقُلْبَ حُبُّ الْمُضْطَفَى وَ تَنَافُسِي\nمَدَى الآهْرِ فِي وَضْلِيهِ وَهُوَ مُجَالِسِي",
-   "fr": "",
-   "tr": "malaa al-qulba hubbu al-mudtafaa wa tanaafusee\nmadaa al-'aahri fee wadleehi wahuwa mujaalisee"
-  },
-  {
-   "ar": "تَطَوْفُتْ فِي الْأَفَاقِ طَالِبَ وَضْلِيهِ\nوَ شَدَّ اغْتَرَايِ وَالْأَمِينُ مُوَانِسِي",
-   "fr": "",
-   "tr": "tatawfut fee al-'afaaqi taaliba wadleehi\nwa shadda ightaraayi wal-'ameenu muwaanisee"
-  },
-  {
-   "ar": "فَلَيْسَ رَجَايِ فِي تَمَامِ وَضَالِهِ\nقَوِيًا وَ إِنِّي عَنْهُ لَسْتُ بِيَائِسِ",
-   "fr": "",
-   "tr": "falaysa rajaayi fee tamaami wadaalihi\nqawiyan wa innee 'anhu lastu biyaa'isi"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ أَصْحَابِ بُدُورِ الْحَنَادِسِ",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nwa aali wa ashaabi budoori al-hanaadisi"
-  },
-  {
-   "ar": "سِفَارٌ مَعَ الْهَادِيِ لِذَلِكَ لَا تَخْشَى\nهَوَانَا وَلَا طُلُمَا وَ جُورًا وَلَا بَطْشَا",
-   "fr": "",
-   "tr": "sifaarun ma'a al-haadiyi lidhalika laa takhshaa\nhawaanaa walaa tulumaa wa jooran walaa batshaa"
-  },
-  {
-   "ar": "أُخَاطِبُهُ بِالْمَدْحِ وَهُوَ مُوَتِسِي\nوَ حِينَ صَفَا الْمَاحِي فَمَا ضَرَّ مَنْ عَشَا",
-   "fr": "",
-   "tr": "ukhaatibuhu bil-madhi wahuwa muwatisee\nwa heena safaa al-maahee famaa darra man 'ashaa"
-  },
-  {
-   "ar": "نَبِيَّ عَلَيْهِ قَبْلُ صَلَّى مُسَلِّمَا\nإِلَهُ الْبَرَايَا وَهُوَ مِنْ حُجَّهِ أَنْشَا",
-   "fr": "",
-   "tr": "nabiyya 'alayhi qablu sallaa musallimaa\nilahu al-baraayaa wahuwa min hujjahi anshaa"
+   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nأَكُونُ خَدِيمًا عَابِدًا عَالِمًا أَخْشَى",
+   "fr": "Sur lui la prière et le salut d’Allah, ainsi que sur sa noble famille et ses compagnons , par cette prière, que je sois un serviteur, un adorateur, et un savant qui craint Dieu.",
+   "tr": "'Alayhi ma'al âlil kirâmi wa sahbihi\nAkûnu khadîman 'âbidan 'âliman akhchâ"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

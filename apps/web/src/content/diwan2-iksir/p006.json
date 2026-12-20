@@ -1,70 +1,70 @@
 {
  "page": 6,
  "section": "حرف الحاء",
- "fr": "",
- "ar": "عَلَيْهِ صَلَاةُ اللهِ ثُمَّ سَلَامُهُ\nصَلَاةً لَتَا أَنْوَارَهَا تَتَبَلَّجُ\nعَلَيْهِ صَلَاةُ اللهِ ثُمَّ سَلَامُهُ\nصَلَاةً بِهَا كُلُّ الكُرُوبِ تُفَرَّجُ\nعَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nصَلَاةً وَ تَسْلِيمُ مِنَ الطِّيبِ أَأَرْجُ\nلَقْدَ فَاحَ لِي مِنْ نَشْرٍ أَحْمَدَ فَائِحَفَحَرَمَّنِي تَوْمِي الدُّمُوعُ السَّوَافِحُ\nتَقَطَّعُ أَكْبَادِي بِعِشْقِ وَ مَطْمَعِتَنَازَعُهُ يَأْسَ فَضَاقَ الْجَوَانِحُ\nحَمْدَتُ إِلَهِي إِذْ بَلِيتُ يِحْتِهِفَمِنْهُ بَدَا لِلْعَالَمِينَ الْمَضَالِحُ\nوَ نِلْتُ بِهِ مَا فَاتَ حَدَّا تَقَضُّلَاحَيَاتِي طُوبَى وَهُوَ مَوْتِي صَالِحُلَكَ الْحَمْدُ كُلُّ الْحَمْدِ شُكُرَا وَ صَلِينَعَلَى مَنْ لِعَلَيْتَاهِ تَطِيبُ الْمَدَائِحُ\nلَكَ الْحَمْدُ يَا مَوْلَايَ حَقَّا وَ صَلِينَعَلَيْهِ مَدَى الْآيَامِ مَا نَاحَ نَائِحُ\nمُحَمَّدُ عَبْدُ اللهِ أَحْمَدُ حَامِدُتَبَدَّتُ لَتَا مِنْهُ الْمُتَى وَالْمَنَائِحُ\nتَهَى عَنْ دُيُورِي كُلَّ بُوْسٍ وَ عُمَّةٍوَ طَلِرٍ وَ شُوْمٍ قَدْ تُرِيهَا الْبَوَارِحُ\nوَ أَلْهَمَتَا ذِكْرَ الْإِلَهِ وَ مَدْحَ مَنْتَكِلُّ لَدَى أَدَنَى تَنَاهُ الْقَرَائِحُ\nتَبَدَّتُ لَهُ ذَاتُ الْمُهِيْمِنِ سَاذِجَاوَ ذَلِكَ مَزْمَى كَلَّ عَنْهُ الْقَوَارِحُ",
+ "fr": "Poeme en حرف الحاء — 12 vers.",
+ "ar": "قصيدة حرف الحاء — 12 بيتاً.",
  "passages": [
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللهِ ثُمَّ سَلَامُهُ\nصَلَاةً لَتَا أَنْوَارَهَا تَتَبَلَّجُ",
-   "fr": "Sur lui la prière de Dieu, puis Sa paix — une prière dont les lumières resplendissent.",
-   "tr": "'alayhi salaatu al-lhi thumma salaamuhu\nsalaatan lataa anwaarahaa tataballaju"
+   "ar": "لَقَدْ فَاحَ لِي مِنْ نَشْرِ أَحْمَدَ فَائِحُ\nفَيَحْرِمُنِي نَوْمِي الدُّمُوعُ السَّوَافِحُ",
+   "fr": "Certes une senteur provenant du parfum d'Ahmad s'est diffusée autour de moi, et mes larmes ruisselantes me privent de sommeil.",
+   "tr": "Laqad fâha lî min nachri Ahmada fâ-ihu\n Fa yahrimunî namwî d-dumû'u s-sawâfihu"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللهِ ثُمَّ سَلَامُهُ\nصَلَاةً بِهَا كُلُّ الكُرُوبِ تُفَرَّجُ",
-   "fr": "Sur lui la prière de Dieu, puis Sa paix — une prière par laquelle toutes les afflictions se dissipent.",
-   "tr": "'alayhi salaatu al-lhi thumma salaamuhu\nsalaatan bihaa kullu al-kuroobi tufarraju"
+   "ar": "تَقَطَّعُ أَكْبَادِي بِعِشْقٍ وَمَطْمَعٍ\nتَنَازَعَهُ يَأْسٌ فَضَاقَ الْجَوَانِحُ",
+   "fr": "Mes entrailles se déchirent d’amour passionné et de convoitise tiraillée par le désespoir, alors mes flancs se sont resserrés.",
+   "tr": "Taqatta'u akbâdî bi 'ichqin wa matma'in\n Tanâza'ahu ya-sun fadâqal jawânihu"
   },
   {
-   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nصَلَاةً وَ تَسْلِيمُ مِنَ الطِّيبِ أَأَرْجُ",
-   "fr": "Sur lui, avec la noble Famille et ses compagnons, une prière et un salut au parfum le plus exquis.",
-   "tr": "'alayhi ma'a al-'aali al-kiraami wasahbihi\nsalaatan wa tasleemu mina at-teebi a'arju"
+   "ar": "حَمِدْتُ إِلَهِي إِذْ بُلِيتُ بِحُبِّهِ\nفَمِنْهُ بَدَا لِلْعَالَمِينَ الْمَصَالِحُ",
+   "fr": "J’ai loué mon Seigneur pour avoir été éprouvé par son amour ﷺ, car de lui sont apparus les bienfaits des mondes.",
+   "tr": "Hamid-tu Ilâhî iz bulîtu bi hubbihi\n Fa min-hu badâ lil 'âlamînal masâlihu"
   },
   {
-   "ar": "لَقْدَ فَاحَ لِي مِنْ نَشْرٍ أَحْمَدَ فَائِحَفَحَرَمَّنِي تَوْمِي الدُّمُوعُ السَّوَافِحُ",
-   "fr": "",
-   "tr": "laqda faaha lee min nashrin ahmada faa'ihafaharammanee tawmee ad-dumoo'u as-sawaafihu"
+   "ar": "وَنِلْتُ بِهِ مَا فَاتَ حَدًّا تَفَضُّلاً\nحَيَاتِيَ طُوبَى وَهْوَ مَوْتِيَ صَالِحُ",
+   "fr": "Par lui ﷺ j’ai obtenu ce qui dépassait toute limite, par pure grâce ; ma vie est bénie et ma mort est vertueuse.",
+   "tr": "Wa niltu bihi mâ fâta haddan tafaddulan\n Hayâtiya tûbâ wahwa mawtiya sâlihu"
   },
   {
-   "ar": "تَقَطَّعُ أَكْبَادِي بِعِشْقِ وَ مَطْمَعِتَنَازَعُهُ يَأْسَ فَضَاقَ الْجَوَانِحُ",
-   "fr": "Mes entrailles se déchirent entre amour et espérance — que le désespoir vient disputer, et les cœurs s'oppressent.",
-   "tr": "taqatta'u akbaadee bi'ishqi wa matma'itanaaza'uhu ya'sa fadaaqa al-jawaanihu"
+   "ar": "لَكَ الْحَمْدُ كُلُّ الْحَمْدِ شُكْرًا وَصَلِّيَنْ\nعَلَى مَنْ لِعَلْيَاهُ تَطِيبُ الْمَدَائِحُ",
+   "fr": "À Toi la louange, toute la louange, par pure gratitude, et prie sur celui dont l’élévation embellit les louanges.",
+   "tr": "Lakal hamdu kullul hamdi chukran wa salliyan\n 'Alâ man li 'alyâhu tatîbul madâ-ihu"
   },
   {
-   "ar": "حَمْدَتُ إِلَهِي إِذْ بَلِيتُ يِحْتِهِفَمِنْهُ بَدَا لِلْعَالَمِينَ الْمَضَالِحُ",
-   "fr": "Je loue mon Dieu de m'avoir éprouvé par son amour — par lui apparut aux mondes ce qui les réforme.",
-   "tr": "hamdatu ilahee idh baleetu yihtihifaminhu badaa lil'aalameena al-madaalihu"
+   "ar": "لَكَ الْحَمْدُ يَا مَوْلاَيَ حَقًّا وَصَلِّيَنْ\nعَلَيْهِ مَدَى الْأَيَّامِ مَا نَاحَ نَائِحُ",
+   "fr": "A Toi la louange, O mon Seigneur, en toute vérité, et prie donc sur lui ﷺ à travers les jours, tant que pleure le pleureur.",
+   "tr": "Lakal hamdu yâ Mawlâya haqqan wa salliyan\n 'Alayhi madâl ayyâmi mâ nâha nâ-ihu"
   },
   {
-   "ar": "وَ نِلْتُ بِهِ مَا فَاتَ حَدَّا تَقَضُّلَاحَيَاتِي طُوبَى وَهُوَ مَوْتِي صَالِحُلَكَ الْحَمْدُ كُلُّ الْحَمْدِ شُكُرَا وَ صَلِينَعَلَى مَنْ لِعَلَيْتَاهِ تَطِيبُ الْمَدَائِحُ",
-   "fr": "",
-   "tr": "wa niltu bihi maa faata haddaa taqaddulaahayaatee toobaa wahuwa mawtee saalihulaka al-hamdu kullu al-hamdi shukuraa wa saleena'alaa man li'alaytaahi tateebu al-madaa'ihu"
+   "ar": "مُحَمَّدُ عَبْدُ اللّٰهِ أَحْمَدُ حَامِدٌ\nتَبَدَّتْ لَنَا مِنْهُ الْمُنَى وَالْمَنَائِحُ",
+   "fr": "Muhammad, serviteur de Dieu, Ahmad, le louangeur ﷺ ; de lui se sont manifestés pour nous les souhaits et les dons.",
+   "tr": "Muhammadu 'Abdullâhi Ahmadu Hâmidun\n Tabaddat lanâ min-hul munâ wal manâ-ihu"
   },
   {
-   "ar": "لَكَ الْحَمْدُ يَا مَوْلَايَ حَقَّا وَ صَلِينَعَلَيْهِ مَدَى الْآيَامِ مَا نَاحَ نَائِحُ",
-   "fr": "À Toi la louange, ô mon Maître, en vérité ; et prie sur lui tant que durent les jours, tant qu'un roucoulement s'élèvera.",
-   "tr": "laka al-hamdu yaa mawlaaya haqqaa wa saleena'alayhi madaa al-'aayaami maa naaha naa'ihu"
+   "ar": "نَفَى عَنْ دُيُورِي كُلَّ بُؤْسٍ وَغُمَّةٍ\nوَطَيْرٍ وَشُؤْمٍ قَدْ تُرِيهَا الْبَوَارِحُ",
+   "fr": "Il a chassé de mes demeures toute détresse, toute angoisse, tout oiseau de mauvais augure et tout présage funeste révélé par les vents (superstition liée aux oiseaux ou à la direction du vent).",
+   "tr": "Nafâ 'an duyûrî kulla bu-sin wa ghummatin\n Wa tayrin wa chu-min qad turîhâl bawârihu"
   },
   {
-   "ar": "مُحَمَّدُ عَبْدُ اللهِ أَحْمَدُ حَامِدُتَبَدَّتُ لَتَا مِنْهُ الْمُتَى وَالْمَنَائِحُ",
-   "fr": "",
-   "tr": "muhammadu 'abdu al-lhi ahmadu haamidutabaddatu lataa minhu al-mutaa wal-manaa'ihu"
+   "ar": "وَأَلْهَمَنَا ذِكْرَ الْإِلَهِ وَمَدْحَ مَنْ\nتَكِلُّ لَدَى أَدْنَى ثَنَاهُ الْقَرَائِحُ",
+   "fr": "Et il ﷺ nous a inspiré le rappel de Dieu et la louange de celui dont l'éloge le plus modeste épuise les esprits les plus subtils.",
+   "tr": "Wa al-hamanâ zikral Ilâhi wa mad-ha man\n Takillu ladâ adnâ thanâhul qarâ-ihu"
   },
   {
-   "ar": "تَهَى عَنْ دُيُورِي كُلَّ بُوْسٍ وَ عُمَّةٍوَ طَلِرٍ وَ شُوْمٍ قَدْ تُرِيهَا الْبَوَارِحُ",
-   "fr": "",
-   "tr": "tahaa 'an duyooree kulla buwsin wa 'ummatinwa talirin wa shuwmin qad tureehaa al-bawaarihu"
+   "ar": "تَبَدَّتْ لَهُ ذَاتُ الْمُهَيْمِنِ سَاذِجًا\nوَذَلِكَ مَرْمًى كَلَّ عَنْهُ الْقَوَارِحُ",
+   "fr": "L'Essence du Gardien Suprême s’est manifestée à lui, pure et sans artifice, et cela est un objectif qui épuise les facultés des plus grands.",
+   "tr": "Tabaddat lahu Zâtul Muhaymini sâzijan\n Wa zâlika marman kalla 'anhul qawârihu"
   },
   {
-   "ar": "وَ أَلْهَمَتَا ذِكْرَ الْإِلَهِ وَ مَدْحَ مَنْتَكِلُّ لَدَى أَدَنَى تَنَاهُ الْقَرَائِحُ",
-   "fr": "",
-   "tr": "wa alhamataa dhikra al-'ilahi wa madha mantakillu ladaa adanaa tanaahu al-qaraa'ihu"
+   "ar": "فَذَلِكَ عَبْدُ الْعَيْنِ سَيِّدُ نُقْطَةٍ\nبِهَا حَصَلَتْ لِلْعَالَمِينَ الْمَرَابِحُ",
+   "fr": "Celui-là est le serviteur de l’Essence, maître du point (le point du Ba ب) par lequel les mondes ont obtenu les profits.",
+   "tr": "Fa zâlika 'Abdul 'Ayni Sayyidu Nuqtatin\n Bihâ hasalat lil 'âlamînal marâbihu"
   },
   {
-   "ar": "تَبَدَّتُ لَهُ ذَاتُ الْمُهِيْمِنِ سَاذِجَاوَ ذَلِكَ مَزْمَى كَلَّ عَنْهُ الْقَوَارِحُ",
-   "fr": "",
-   "tr": "tabaddatu lahu dhaatu al-muhiymini saadhijaawa dhalika mazmaa kalla 'anhu al-qawaarihu"
+   "ar": "عَلَيْهِ صَلاَةُ رَبِّهِ حَقَّ قَدْرِهِ\nوَمَا فَاحَ عِنْدَ الْإِخْتِتَامِ الْفَوَائِحُ",
+   "fr": "Sur lui la prière de son Seigneur à la mesure de son rang sublime, tant que se diffusent les parfums au moment de la clôture (du poème, de la même façon qu’ils se diffusaient à son début).",
+   "tr": "Alayhi salâtu Rabbihi haqqa qadrihi\n Wa mâ fâha 'indal ikhtitâmil fawâ-ihu"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

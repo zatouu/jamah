@@ -1,0 +1,55 @@
+{
+ "page": 20,
+ "section": "حرف الراء",
+ "fr": "Poeme en حرف الراء — 9 vers.",
+ "ar": "قصيدة حرف الراء — 9 بيتاً.",
+ "passages": [
+  {
+   "ar": "رَفَعْتُ لِوَاءَ الدِّينِ بِالذِّكْرِ صَارِخَا\nوَذِكْرِي وَوُدِّي كَانَ فِي الْقَلْبِ رَاسِخَا",
+   "fr": "",
+   "tr": "Rafa'tu liwâ-a D-Dîni bi Z-Zikri sârikhâ\nWa zikrî wa wuddî kâna fîl qalbi râsikhâ"
+  },
+  {
+   "ar": "فَيَا مَا أُحَيْلَى ذِكْرُ طَهَ مُحَمَّدٍ\nرَسُولٍ أَتَى بِالذِّكْرِ لِلْغَيْرِ نَاسِخَا",
+   "fr": "",
+   "tr": "Fa yâ mâ uhaylâ zikru Ṭā-Hā Muhammadin\nRasûlin atâ bi Z-Zikri lil ghayri nâsikhâ"
+  },
+  {
+   "ar": "أَلاَ اعْتَصِمُوا بِالْحَبْلِ حَبْلِ مُحَمَّدٍ\nرِجَالاً وَأَطْفَالاً نِسًا وَمَشَايِخَا",
+   "fr": "",
+   "tr": "A lâ'tasimû bil habli habli Muhammadin\nRijâlan wa atfâlan nisan wa machâyikhâ"
+  },
+  {
+   "ar": "تَفُوقُوا رِجَالاً مُدْلِجِينَ قَدَ ادْمَنُوا\nمَسِيرًا وَجَابُوا فَدْفَدًا وَسَرَابِخَا",
+   "fr": "",
+   "tr": "Tafûqû rijâlan mudlijîna qad-admanû\nMasîran wa jâbû fadfadan wa sarâbikhâ"
+  },
+  {
+   "ar": "بِخَيْرِ نَبِيٍّ جَاءَ مِنْ خَيْرِ مَالِكٍ\nبِبَرْزَخِ أَقْطَابٍ قَدْ أَمْسَوْا بَرَازِخَا",
+   "fr": "",
+   "tr": "Bi khayri Nabiyyin jâ-a min khayri Mâlikin\nBi barzakhi Aqtâbin qad amsaw barâzikhâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nتُوَاصِلُنِي مَا جُبْتُ حِسًّا فَرَاسِخَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nTuwâsilûnî mâ jubtu hissan farâsikhâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَأَعْلُو بِهَادِي الْخَلْقِ شُمًّا شَوَامِخَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nWa a'lû bi Hâdîl khalqi chumman chawâmikhâ"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nأَهُدُّ بِذِكْرَاهُ الْجِبَالَ الرَّوَاسِخَا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nAhuddu bi zikrâhul jibâla r-rawâsikhâ"
+  },
+  {
+   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nوَكُلُّهُمُ بِالذِّكْرِ قَدْ كَانَ صَارِخَا",
+   "fr": "",
+   "tr": "'Alayhi ma'al âlil kirâmi wa sahbihi\nWa kulluhumu bi z-zikri qad kâna sârikhâ"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

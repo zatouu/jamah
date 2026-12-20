@@ -1,0 +1,40 @@
+{
+ "page": 14,
+ "section": "حرف الدال",
+ "fr": "Poeme en حرف الدال — 6 vers.",
+ "ar": "قصيدة حرف الدال — 6 بيتاً.",
+ "passages": [
+  {
+   "ar": "دَعُونِي مِنَ التَّثْلِيثِ إِفْكٌ وَفِرْيَةٌ\nفَلِلَّهِ كُلُّ الْخَلْقِ ، أَحِّدْ وَوَحِّدِ",
+   "fr": "",
+   "tr": "Da'ûnî mina t-tathlîthi ifkun wa fir-yatun\nFa Lîllâhi kullul khalqi , ahhid wa wahhidi"
+  },
+  {
+   "ar": "كَفَى أَنَّهُ بَاقٍ قَدِيمٌ فَحَادِثٌ\nيَمُوتُ عُبَيْدٌ لِلْإِلَهِ الْمُوَحَّدِ",
+   "fr": "",
+   "tr": "Kafâ annahu bâqin qadîmun fa hâdithun\nYamûtu 'Ubdaydun lil Ilâhil muwahhadi"
+  },
+  {
+   "ar": "كَذَبْتُمْ وَبَيْتِ اللّٰهِ نَعْبُدُ حَادِثًا\nوَنَنْسَى قَدِيمًا ذَاكَ عَيْنُ تَمَرُّدِ",
+   "fr": "",
+   "tr": "Kazabtum wa Baytillâhi na'budu hâdithan\nWa nansâ qadîman zâka 'aynu tamarrudi"
+  },
+  {
+   "ar": "فَعِيسَى وَمَهْمَا جَلَّ حَيًّا وَمَيِّتًا\nفَمَا فِيهِ مِنْ ضُرٍّ وَلاَ دَرْكِ مَقْصَدِ",
+   "fr": "",
+   "tr": "Fa 'Îsâ wa mahmâ jalla hayyan wa mayyitan\nFamâ fîhi min durrin wa lâ darki maqsadi"
+  },
+  {
+   "ar": "رَسُولٌ كَرِيمٌ مَا عَصَى قَطُّ رَبَّهُ\nوَهُو عَابِدٌ بُغْيَاهُ رِضْوَانُ سَيِّدِ",
+   "fr": "",
+   "tr": "Rasûlun Karîmun mâ asâ qattu Rabbahu\nWa hû 'Âbidun bughyâhu ridwânu Sayyidi"
+  },
+  {
+   "ar": "أَيَعْبُدُ رَبٌّ نَفْسَهُ ضَلَّ رَأْيُكُمْ\nوَيَاكُلُ مُضْطَرًّا فَذَا غَيْرُ مُوجَدِ",
+   "fr": "",
+   "tr": "A ya'budu Rabbun nafsahu dalla ra-yukum\nWa yâkulu mud-tarran fazâ ghayru mûjadi"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

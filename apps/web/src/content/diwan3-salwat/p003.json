@@ -1,75 +1,45 @@
 {
  "page": 3,
  "section": "حرف التاء",
- "fr": "",
- "ar": "رضا المُنْحَمِنَا مَطَلَبِي خِيْشُمَا نِلْتُ\nرَضَاهُ حَوْتُ كَفِي جَمِيعَ الَّذِي رُمْتُ\nوَيَصْعَرُ فِي عِيْنِي تِلَادِي وَ طَارِفِي\nإِدْرَكَ رَضَى الْمَاحِي حِيَاتِي وَ إِنْ مِتُّ\nفَقَوْلِي إِلَى تَصْوِيرِ مَدْجَكَ صَادِقُ\nوَدَلَّ عَلَى صِدْقِي جَمِيعُ الَّذِي قُلْتُ\nفَكُلِّي مَشْغُولُ يَكُلِّ مُحَمَّدٍ\nوَلَمْ أَنَّخَذْ خِلَاً سِوَاهُ وَ مَا نِلْتُ\nوَلَكِ افْتِفَا آتَّارِهِ وَ فِعَالِهِ\nعَسِيرٌ عَلَى الْأَعْضَاءِ مِنْ أَجْلِ ذَا تُبْتُ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nبِكَثَرَةِ تَسْلِمِي عَلَى الْمُصْطَفَى فُفْتُ\nعَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nصَلَاهُ وَ تَسْلِيمُ فَإِنِّي بِهِ فُزْتُ\nفَحَيِّي لِحَيْرِ الْخَلْقِ أَحَمَدَ ثَابِتُ\nعَلَى آتَّنِي فِيهِ يَزِيدُ وَ ثَابِتُ\nفَمَا الْحُسْنُ إِلَّا حُسْنُ وَجْهِ مُحَمَّدٍ\nبِيِبْتُ يُتَاجِي رَبِّهِ وَهُوَ قَانْتُ\nوَ إِنِّي مَدَى الْأَيَّامِ شِغْرِي مَدِيحُهُ\nوَ فِكْرِي فِيهِ الدَّهْرِ وَفَتِي صَامِتُ\nفَمَا لَدَّ عِيْسُشُ دُونَ تِيْلِ وَصَالِهِ\nفَغَرْسُ هَوَى الْمَاحِي بِقَلْبِي ثَابِتُ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nلِثَقْضَى لَتَا بِالْحُبِّ تِلَكَ الْقَوَائِتُ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nوَآلِ وَصَحْبِ حُمُّهِمْ لِي ثَابِتُ",
+ "fr": "Poeme en حرف التاء — 7 vers.",
+ "ar": "قصيدة حرف التاء — 7 بيتاً.",
  "passages": [
   {
-   "ar": "رضا المُنْحَمِنَا مَطَلَبِي خِيْشُمَا نِلْتُ\nرَضَاهُ حَوْتُ كَفِي جَمِيعَ الَّذِي رُمْتُ",
-   "fr": "",
-   "tr": "rd al-munhaminaa matalabee khiyshumaa niltu\nradaahu hawtu kafee jamee'a al-dhee rumtu"
+   "ar": "رِضَا الْمُنْحَمِنَّا مَطْلَبِي حَيْثُمَا نِلْتُ\nرِضَاهُ حَوَتْ كَفِّي جَمِيعَ الَّذِي رُمْتُ",
+   "fr": "L'agrément du bienfaiteur ﷺ est mon objectif, et si je l’obtiens, mes mains auront saisi tout ce que je désirais.",
+   "tr": "Ridâl Mun-haminnâ matlabî haythumâ niltu\nRidâhu hawat kaffî jamî 'al lazî rumtu"
   },
   {
-   "ar": "وَيَصْعَرُ فِي عِيْنِي تِلَادِي وَ طَارِفِي\nإِدْرَكَ رَضَى الْمَاحِي حِيَاتِي وَ إِنْ مِتُّ",
-   "fr": "",
-   "tr": "wayas'aru fee 'iynee tilaadee wa taarifee\nidraka radaa al-maahee hiyaatee wa in mittu"
+   "ar": "وَيَصْغُرُ فِي عَيْنِي تِلاَدِي وَطَارِفِي\nلِدَرْكِ رِضَى الْمَاحِي حَيَاتِي وَإِنْ مِتُّ",
+   "fr": "Et mes biens, anciens comme nouveaux, deviennent insignifiants à mes yeux pour atteindre l’agrément du prophète Mahi l’Effaceur ﷺ, que je vive ou que je meurs.",
+   "tr": "Wa yasghuru fî 'aynî tilâdî wa târifî\nLi darki ridâl Mâhî hayâtî wa in mittu"
   },
   {
-   "ar": "فَقَوْلِي إِلَى تَصْوِيرِ مَدْجَكَ صَادِقُ\nوَدَلَّ عَلَى صِدْقِي جَمِيعُ الَّذِي قُلْتُ",
-   "fr": "",
-   "tr": "faqawlee ilaa tasweeri madjaka saadiqu\nwadalla 'alaa sidqee jamee'u al-dhee qultu"
+   "ar": "فَقَوْلِي إِلَى تَصْوِيرِ مَدْحِكَ صَادِقٌ\nوَدَلَّ عَلَى صِدْقِي جَمِيعُ الَّذِي قُلْتُ",
+   "fr": "Mon discours, dans l’expression de ton éloge, est véridique, et tout ce que j’ai dit atteste de ma sincérité.",
+   "tr": "Fa qawlî ilâ taswîri mad-hika sâdiqun\nWa dalla 'alâ sidqî jamî 'ul lazî qultu"
   },
   {
-   "ar": "فَكُلِّي مَشْغُولُ يَكُلِّ مُحَمَّدٍ\nوَلَمْ أَنَّخَذْ خِلَاً سِوَاهُ وَ مَا نِلْتُ",
-   "fr": "",
-   "tr": "fakullee mashghoolu yakulli muhammadin\nwalam annakhadh khilaan siwaahu wa maa niltu"
+   "ar": "فَكُلِّيَ مَشْغُولٌ بِكُلِّ مُحَمَّدٍ\nوَلَمْ أَتَّخِذْ خِلاًّ سِوَاهُ وَمَا نِلْتُ",
+   "fr": "Tout mon être est consacré à l’entièreté de Muhammad ﷺ, et je n’ai pris pour ami intime que lui, et je n'ai personne en dehors de lui.",
+   "tr": "Fa kulliya machghûlun bi kulli Muhammadin\nWa lam attakhiz khillan siwâhu wa mâ niltu"
   },
   {
-   "ar": "وَلَكِ افْتِفَا آتَّارِهِ وَ فِعَالِهِ\nعَسِيرٌ عَلَى الْأَعْضَاءِ مِنْ أَجْلِ ذَا تُبْتُ",
-   "fr": "",
-   "tr": "walaki iftifaa aattaarihi wa fi'aalihi\n'aseerun 'alaa al-'a'daa'i min ajli dhaa tubtu"
+   "ar": "وَلَكِ اقْتِفَا آثَارِهِ وَفِعَالِهِ\nعَسِيرٌ عَلَى الْأَعْضَاءِ مِنْ أَجْلِ ذَا تُبْتُ",
+   "fr": "Et certes, suivre ses traces et ses actes est difficile pour les membres du corps, c’est pourquoi je me suis repenti.",
+   "tr": "Wa laki-qtifâ âthârihi wa fi'âlihi\n 'Asîrun 'alâl a'dâ-i min ajli zâ tubtu"
   },
   {
-   "ar": "عَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nبِكَثَرَةِ تَسْلِمِي عَلَى الْمُصْطَفَى فُفْتُ",
-   "fr": "",
-   "tr": "'alayhi salaahu al-lahu thumma salaamuhu\nbikatharati taslimee 'alaa al-mustafaa fuftu"
+   "ar": "عَلَيْهِ صَلاَةُ اللَّهِ ثُمَّ سَلاَمُهُ\nبِكَثْرَةِ تَسْلِيمِي عَلَى الْمُصْطَفَى ، فُقْتُ",
+   "fr": "Que la prière et le salut de Dieu soient sur lui, par l’abondance de mes salutations sur l’Élu, j’ai atteint un rang supérieur",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nBi kathrati taslîmî 'alal Mustafâ , fuqtu"
   },
   {
-   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nصَلَاهُ وَ تَسْلِيمُ فَإِنِّي بِهِ فُزْتُ",
-   "fr": "",
-   "tr": "'alayhi ma'a al-'aali al-kiraami wa sahbihi\nsalaahu wa tasleemu fa'innee bihi fuztu"
-  },
-  {
-   "ar": "فَحَيِّي لِحَيْرِ الْخَلْقِ أَحَمَدَ ثَابِتُ\nعَلَى آتَّنِي فِيهِ يَزِيدُ وَ ثَابِتُ",
-   "fr": "",
-   "tr": "fahayyee lihayri al-khalqi ahamada thaabitu\n'alaa aattanee feehi yazeedu wa thaabitu"
-  },
-  {
-   "ar": "فَمَا الْحُسْنُ إِلَّا حُسْنُ وَجْهِ مُحَمَّدٍ\nبِيِبْتُ يُتَاجِي رَبِّهِ وَهُوَ قَانْتُ",
-   "fr": "",
-   "tr": "famaa al-husnu illaa husnu wajhi muhammadin\nbiyibtu yutaajee rabbihi wahuwa qaantu"
-  },
-  {
-   "ar": "وَ إِنِّي مَدَى الْأَيَّامِ شِغْرِي مَدِيحُهُ\nوَ فِكْرِي فِيهِ الدَّهْرِ وَفَتِي صَامِتُ",
-   "fr": "",
-   "tr": "wa innee madaa al-'ayyaami shighree madeehuhu\nwa fikree feehi ad-dahri wafatee saamitu"
-  },
-  {
-   "ar": "فَمَا لَدَّ عِيْسُشُ دُونَ تِيْلِ وَصَالِهِ\nفَغَرْسُ هَوَى الْمَاحِي بِقَلْبِي ثَابِتُ",
-   "fr": "",
-   "tr": "famaa ladda 'iysushu doona tiyli wasaalihi\nfagharsu hawaa al-maahee biqalbee thaabitu"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nلِثَقْضَى لَتَا بِالْحُبِّ تِلَكَ الْقَوَائِتُ",
-   "fr": "",
-   "tr": "'alayhi salaahu al-lahu thumma salaamuhu\nlithaqdaa lataa bil-hubbi tilaka al-qawaa'itu"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nوَآلِ وَصَحْبِ حُمُّهِمْ لِي ثَابِتُ",
-   "fr": "",
-   "tr": "'alayhi salaahu al-lahu thumma salaamuhu\nwa'aali wasahbi hummuhim lee thaabitu"
+   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nصَلاَةٌ وَتَسْلِيمٌ فَإِنِّي بِهِ فُزْتُ",
+   "fr": "Sur lui, ainsi que sur sa noble famille et ses compagnons, une prière et un salut, et par lui j’ai triomphé.",
+   "tr": "'Alayhi ma'al âlil kirâmi wa sahbihi\nSalâtun wa taslîmun fa innî bihi fuztu"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

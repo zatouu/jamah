@@ -1,0 +1,45 @@
+{
+ "page": 16,
+ "section": "حرف العين",
+ "fr": "Poeme en حرف العين — 7 vers.",
+ "ar": "قصيدة حرف العين — 7 بيتاً.",
+ "passages": [
+  {
+   "ar": "عَلَى طَيْبَةٍ دَارِ الْحَبِيبِ رِيَاضُ\nجِنَانٍ فَلِلْأَقْطَابِ فِيهِ حِيَاضُ",
+   "fr": "",
+   "tr": "'Alâ Taybatin dâril Habîbi riyâdu\nJinânin fa lil Aqtâbi fîhi hiyâdu"
+  },
+  {
+   "ar": "يُقَدِّسُ فِيهِ الْعَبْدُ وَهْوَ مُقَرَّبٌ\nلِرَبِّ الْبَرَايَا وَالْعُلُومُ تُفَاضُ",
+   "fr": "",
+   "tr": "Yuqaddisu fîhil 'Abdu wahwa muqarrabun\nLi Rabbil Barâyâ wal 'ulûmu tufâdu"
+  },
+  {
+   "ar": "فَيَغْبِطُ أَمْلاَكُ الْمَجِيدِ مَقَامَ مَنْ\nبِبَحْرٍ مِنَ الْأَنْوَارِ فِيهِ رِيَاضُ",
+   "fr": "",
+   "tr": "Fa yaghbitu amlâkul Majîdi maqâma man\nBi Bahrin minal anwâri fîhi riyâdu"
+  },
+  {
+   "ar": "فَرَوْضٌ أَرِيضٌ حَضْرَةٌ قُدُسِيَّةٌ\nتَشَبَّهْ بِقَوْمٍ قَدْ غَشَوْهُ وَخَاضُوا",
+   "fr": "",
+   "tr": "Fa rawdun arîdun hadratun qudusiyyatun\nTachabbah bi qawmin qad ghachaw-hu wa khâdû"
+  },
+  {
+   "ar": "فَمَا لَذَّ عَيْشِي فِي رُبُوعِ سِوَائِهِ\nوَقَدْ حَالَ بِيدٌ وَهْيَ جَيْرِ عِرَاضُ",
+   "fr": "",
+   "tr": "Famâ lazza 'aychî fî rubû'i siwâ-ihi\nWa qad hâla bîdun wahya jayri 'irâdu"
+  },
+  {
+   "ar": "عَلَى سَاكِنِي سَلْعٍ سَلاَمٌ مُكَرَّرٌ\nتُزَكَّى بِهِ نَفْسِي أَجَلْ وَتُرَاضُ",
+   "fr": "",
+   "tr": "'Alâ sâkinî Sal'in salâmun mukarrarun\nTuzakkâ bihi nafsî ajal wa turâdu"
+  },
+  {
+   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَصَحْبِهِ\nلِصُحْفِي وَوَجْهِي مِنْ سَنَاهُ بَيَاضُ",
+   "fr": "",
+   "tr": "'Alayhi ma'al âlil kirâmi wa sahbihi\nLi suhfî wa waj-hî min sanâhu bayâdu"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

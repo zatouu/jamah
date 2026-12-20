@@ -1,80 +1,70 @@
 {
  "page": 9,
- "section": "حرف الرّاء",
- "fr": "",
- "ar": "مَحَا الْمُصْطَفَىٰ مَا قَدْ رَأَيْتُمْ وَإِنَّهُ\nأَنَّى بِسِرَاجٍ فِي الْبِلَادِ يُنِيرُ\nأَلَمْ يَقْصِمِ الْغُرْبَ الْمُفَحَّمَ أَمْرُهَا\nوَأَدْعَنَ حُجُّمَ وَالْفُوَادَ قَرِيرُ\nسَلِ الْغُرْبَ عَنْ بَدْرٍ وَقَتْحٍ وَخَنْدَقٍ\nمَدَا فَهُمْ فِي ذِي الْحُرُوبِ مَرِيرُ\nوَقَدْ رَاعَهُمْ فِي بَطْنِ مَكَّةٍ خَيْلُهُ\nلِوَاءُ نَذِيرِ الْخَلْقِ فَوْقُ يَطِيرُ\nوَصَاحِبُهُ الشَّهْمُ الْهُمَامُ وَزِيرُهُ\nعَنِيقٌ لَدَى الْآزَاءِ فَهُوَ مُشِيرُ\nوَتَالِثُهُمْ بَدْرُ الدُّحَى صَارِمُ الْعِدَى\nحَبِيبِي وَذَا لِلْمُؤْمِنِينَ أَمِيرُ\nوَعُثْمَانُ دُو النُّورِينِ حَافِظُ ذِكْرِهِ\nوَقَدْ تَمَّ مِنْهُ لِلْأَمِينِ بُرُورُ\nوَصِنُو رَسُولِ اللَّهِ لِيْثُ عِدَائِهِ\nفَكُلُّ كَمِيَّ قَدْ أَتَاهُ جَرُورُ\nبِسِرِّهِمْ يَا رَبِّ فَانْفِ كُرُوبَتَا\nعَلَى رَغْمِ مَنْ هُوَ لِلْعِبَادِ غَرُورُ\nأَيَا سَيِّدِي سَلُ خَالِقِي نَصَرَ دِينِهِ\nفَأَنْتَ حَقِيقٌ بِالشُّوَالِ جَدِيرُ\nوَرَبِّي جَدِيرٌ بِالْعَطَاءِ وَإِنَّهُ\nعَلَى كُلِّ شَيْءٍ شَاءَهُ لَقَدِيرُ\nفَحَقَّ لَنَا الْبَشْرَى وَدَامَ سُرُورُنَا\nبِفُضْلِ إِلَهِي فَالْإِلَهُ شَكُورُ\nيُعْرِزُ مَنْ قَدْ شَاءَ وَهُوَ يُذِّلُهُ\nفَمِنْهُ الْعَطَا وَالْمَنْعُ وَهُوَ خَيِّرُ\nفَأَعْطَى رَسُولَ اللَّهِ وَهُوَ حَبِيبُهُ\nفَكُلُّ كَبِيرٍ عِنْدَهُ لَصِغِيرُ",
+ "section": "حرف الدال",
+ "fr": "Poeme en حرف الدال — 12 vers.",
+ "ar": "قصيدة حرف الدال — 12 بيتاً.",
  "passages": [
   {
-   "ar": "مَحَا الْمُصْطَفَىٰ مَا قَدْ رَأَيْتُمْ وَإِنَّهُ\nأَنَّى بِسِرَاجٍ فِي الْبِلَادِ يُنِيرُ",
-   "fr": "",
-   "tr": "mahaa al-mustafaaa maa qad ra'aytum wa'innahu\nannaa bisiraajin fee al-bilaadi yuneeru"
+   "ar": "دَوَائِيَ دَائِي وَهْوَ حُبِّي مُحَمَّدَا\nأَبَا الْقَاسِمِ الْهَادِي لِمَنْ قَدْ تَوَحَّدَا",
+   "fr": "Mon remède est ma maladie, et c’est mon amour pour Muhammad ﷺ, Abāl Qāsim, le guide pour quiconque s’est voué à l’unicité.",
+   "tr": "Dawâ-iya dâ-î wahwa hubbî Muhammadâ\nAbâl Qâsimil Hâdî liman qad tawahhadâ"
   },
   {
-   "ar": "أَلَمْ يَقْصِمِ الْغُرْبَ الْمُفَحَّمَ أَمْرُهَا\nوَأَدْعَنَ حُجُّمَ وَالْفُوَادَ قَرِيرُ",
-   "fr": "",
-   "tr": "alam yaqsimi al-ghurba al-mufahhama amruhaa\nwa'ad'ana hujjuma wal-fuwaada qareeru"
+   "ar": "حَبَاكَ إِلَهٌ وَاسِعُ الْفَضْلِ وَالْعَطَا\nوَسِيلَتَهُ الْعُظْمَى وَدُمْتَ مُحَمَّدَا",
+   "fr": "Dieu, aux faveurs et aux dons immenses, t’a gratifié de Sa médiation suprême, et tu demeures abondamment loué.",
+   "tr": "Habâka Ilâhun wâsi'ul fadli wal 'atâ\nWasîlatahul 'uzmâ wa dumta Muhammadâ"
   },
   {
-   "ar": "سَلِ الْغُرْبَ عَنْ بَدْرٍ وَقَتْحٍ وَخَنْدَقٍ\nمَدَا فَهُمْ فِي ذِي الْحُرُوبِ مَرِيرُ",
-   "fr": "",
-   "tr": "sali al-ghurba 'an badrin waqathin wakhandaqin\nmadaa fahum fee dhee al-huroobi mareeru"
+   "ar": "لَخَيْرَ رَسُولٍ جِئْتَ أَنْصَحَ مُنْذِرٍ\nوَخَيْرَ شَفِيعٍ خَيْرَ مَنْ أَجْزَلَ النَّدَى",
+   "fr": "Assurément le meilleur des messagers, tu es venu étant le plus sincère des avertisseurs, le meilleur intercesseur, et le plus généreux en largesses.",
+   "tr": "La khayra Rasûlin ji-ta ansaha munzirin\nWa khayra chafî 'in khayra man ajzala n- nadâ"
   },
   {
-   "ar": "وَقَدْ رَاعَهُمْ فِي بَطْنِ مَكَّةٍ خَيْلُهُ\nلِوَاءُ نَذِيرِ الْخَلْقِ فَوْقُ يَطِيرُ",
-   "fr": "",
-   "tr": "waqad raa'ahum fee batni makkatin khayluhu\nliwaa'u nadheeri al-khalqi fawqu yateeru"
+   "ar": "وَإِنِّي رَسُولَ اللّٰهِ فِيكَ مُتَيَّمٌ\nفَلَمْ أَتَّخِذْ خِلاًّ سِوَاكَ وَسَيِّدَا",
+   "fr": "Ô Messager d’Allah, je suis passionnément épris de toi, et je n’ai ni ami ni maître en dehors de toi.",
+   "tr": "Wa innî Rasûlallâhi fîka mutayyamun\nFalam attakhiz khillan siwâka wa Sayyidâ"
   },
   {
-   "ar": "وَصَاحِبُهُ الشَّهْمُ الْهُمَامُ وَزِيرُهُ\nعَنِيقٌ لَدَى الْآزَاءِ فَهُوَ مُشِيرُ",
-   "fr": "",
-   "tr": "wasaahibuhu ash-shahmu al-humaamu wazeeruhu\n'aneequn ladaa al-'aazaa'i fahuwa musheeru"
+   "ar": "فَسُسْ لِيَ دَهْرِي يَا أَمِينُ فَلاَ أُرَى\nأُقَاسِي عَنَاءً مِنْ عَرِيبٍ تَمَرَّدَا",
+   "fr": "Prends en charge mes affaires, ô toi le digne de confiance, afin qu’on ne me voie pas endurer une peine provenant d’un ennemi rebelle.",
+   "tr": "Fa sus liya dahrî yâ Amînu falâ urâ\nUqâsî 'anâ-an min 'arîbin tamarradâ"
   },
   {
-   "ar": "وَتَالِثُهُمْ بَدْرُ الدُّحَى صَارِمُ الْعِدَى\nحَبِيبِي وَذَا لِلْمُؤْمِنِينَ أَمِيرُ",
-   "fr": "",
-   "tr": "wataalithuhum badru ad-duhaa saarimu al-'idaa\nhabeebee wadhaa lilmu'mineena ameeru"
+   "ar": "وَزِدْ لِيَ حُبِّي فِي الْحَبِيبِ فَإِنَّنِي\nرَأَيْتُ قُصُورِي عَنْ حُقُوقٍ وَعَنْ هُدَى",
+   "fr": "Et accrois mon amour pour le Bien‑Aimé, certes j’ai constaté mes manquements vis à vis des devoirs et de la droiture.",
+   "tr": "Wa zid liya hubbî fîl Habîbi fa innanî\nRa-aytu qusûrî 'an huqûqin wa 'an hudâ"
   },
   {
-   "ar": "وَعُثْمَانُ دُو النُّورِينِ حَافِظُ ذِكْرِهِ\nوَقَدْ تَمَّ مِنْهُ لِلْأَمِينِ بُرُورُ",
-   "fr": "",
-   "tr": "wa'uthmaanu doo an-nooreeni haafizu dhikrihi\nwaqad tamma minhu lil'ameeni burooru"
+   "ar": "وَتَحْلُو حَيَاتِي ثُمَّ مَوْتِي فَإِنَّنِي\nضَعِيفٌ ذَلِيلٌ قَدْ فَزِعْتُ لِأَحْمَدَا",
+   "fr": "Et adoucit ma vie, puis ma mort ; car étant faible et humblement soumis, je me suis réfugié auprès d’Ahmad ﷺ.",
+   "tr": "Wa tahlû hayâtî thumma mawtî fa innanî\nDa 'îfun zalîlun qad fazi'tu li Ahmadâ"
   },
   {
-   "ar": "وَصِنُو رَسُولِ اللَّهِ لِيْثُ عِدَائِهِ\nفَكُلُّ كَمِيَّ قَدْ أَتَاهُ جَرُورُ",
-   "fr": "",
-   "tr": "wasinoo rasooli al-lahi liythu 'idaa'ihi\nfakullu kamiyya qad ataahu jarooru"
+   "ar": "حَلاَوَةُ مَوْتِي وَاتِّسَاعٌ لِمَضْجَعِي\nوَلُقْيَا حَبِيبِ اللّٰهِ أَفْضَلِ مَنْ هَدَا",
+   "fr": "Et accorde-moi une mort douce, de même que l’élargissement de ma tombe, et la rencontre du Bien‑Aimé de Dieu, le meilleur des guides.",
+   "tr": "Halâwatu mawtî wa-ttisâ'un li madja 'î\nWa luqyâ Habîbillâhi afdali man hadâ"
   },
   {
-   "ar": "بِسِرِّهِمْ يَا رَبِّ فَانْفِ كُرُوبَتَا\nعَلَى رَغْمِ مَنْ هُوَ لِلْعِبَادِ غَرُورُ",
-   "fr": "",
-   "tr": "bisirrihim yaa rabbi faanfi kuroobataa\n'alaa raghmi man huwa lil'ibaadi gharooru"
+   "ar": "مُقَاسَاةُ أَمْرَاضٍ وَنَزْعٍ وَسَكْرَةٍ\nتُعَوِّضُنِي عَنْهَا حُضُورًا وَمَشْهَدَا",
+   "fr": "Les épreuves de la maladie, de l’arrachement de l’âme et de l’agonie, compenses-les pour moi par ta présence et ta vision.",
+   "tr": "Muqâsâtu amrâdin wa naz'in wa sakratin\nTu'awwidunî 'anhâ hudûran wa mach-hadâ"
   },
   {
-   "ar": "أَيَا سَيِّدِي سَلُ خَالِقِي نَصَرَ دِينِهِ\nفَأَنْتَ حَقِيقٌ بِالشُّوَالِ جَدِيرُ",
-   "fr": "",
-   "tr": "ayaa sayyidee salu khaaliqee nasara deenihi\nfa'anta haqeequn bish-shuwaali jadeeru"
+   "ar": "بِجَاهِ رَسُولِ اللّٰهِ كَهْفِي وَمَسْنَدِي\nفَلَمْ يَلْقَ إِبْرَاهِيمُ مَا لَمْ يُعَوَّدَا",
+   "fr": "Par le prestige du Messager de Dieu, mon refuge et mon soutien, que Ibrāhīm ne soit pas confronté à ce à quoi il n’ést pas habitué.",
+   "tr": "Bijâhi Rasûlillâhi kahfî wa masnadî\nFa lam yalqa Ibrâhîmu mâ lam yu'awwadâ"
   },
   {
-   "ar": "وَرَبِّي جَدِيرٌ بِالْعَطَاءِ وَإِنَّهُ\nعَلَى كُلِّ شَيْءٍ شَاءَهُ لَقَدِيرُ",
-   "fr": "",
-   "tr": "warabbee jadeerun bil-'ataa'i wa'innahu\n'alaa kulli shay'in shaa'ahu laqadeeru"
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً تُرِي عَهْدِي لَدَيْكَ مُوَكَّدَا",
+   "fr": "Que la prière d’Allah et son salut soient sur toi, une prière qui atteste de mon pacte consolidé envers toi.",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nSalâtan turî 'ahdî ladayka muwakkadâ"
   },
   {
-   "ar": "فَحَقَّ لَنَا الْبَشْرَى وَدَامَ سُرُورُنَا\nبِفُضْلِ إِلَهِي فَالْإِلَهُ شَكُورُ",
-   "fr": "",
-   "tr": "fahaqqa lanaa al-bashraa wadaama suroorunaa\nbifudli ilahee fal-'ilahu shakooru"
-  },
-  {
-   "ar": "يُعْرِزُ مَنْ قَدْ شَاءَ وَهُوَ يُذِّلُهُ\nفَمِنْهُ الْعَطَا وَالْمَنْعُ وَهُوَ خَيِّرُ",
-   "fr": "",
-   "tr": "yu'rizu man qad shaa'a wahuwa yudhdhiluhu\nfaminhu al-'ataa wal-man'u wahuwa khayyiru"
-  },
-  {
-   "ar": "فَأَعْطَى رَسُولَ اللَّهِ وَهُوَ حَبِيبُهُ\nفَكُلُّ كَبِيرٍ عِنْدَهُ لَصِغِيرُ",
-   "fr": "",
-   "tr": "fa'a'taa rasoola al-lahi wahuwa habeebuhu\nfakullu kabeerin 'indahu lasigheeru"
+   "ar": "عَلَيْكَ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ قَدْ قَفَوْكَ عَلَى الْهُدَى",
+   "fr": "Que la prière d’Allah et son salut soient sur toi, ainsi que sur ta famille et tes compagnons, qui t’ont suivi dans la voie de la guidance.",
+   "tr": "'Alayka salâtullâhi thumma salâmuhu\nWa âlin wa sahbin qad qafawka 'alâl hudâ"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

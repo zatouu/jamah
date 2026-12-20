@@ -1,75 +1,100 @@
 {
  "page": 4,
- "section": "حرف الجيم",
- "fr": "",
- "ar": "بِذَاتِكَ يَا رَبِّي بِسِرٍ صِفَاتِهِ\nوَ نُورِكَ يَا رَبِّي أَيِّ كُلِّ مَخْتِدِ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالصَّحْبِ الْكِرَامِ وَ أَحْمَدِ\nجَعَلْتُ رَجَائِي فِي الَّذِي هُوَ حَاضِرِي\nأَبُو القَاسِمِ الْمَاحِي الصَّلَالَ وَ نَاصِرِي\nبِقَبْضٍ وَ بَسْطٍ لَا أَأَمِلُ عَيْرَهُ\nوَ يَعْمَ سِلَاحِي لِلْعَدُوِ الْمُكَابِرِ\nإِذَا حَازَ غَيْرِي عُدَّةٌ وَ عَرْمَرَمَا\nفَحَسَبِي رَسُولُ اللَّهِ عَنْ كُلِّ نَاصِرِ\nأَلَمْ يَرْفَعَنْ عُرْبَ الْجَزِيرَةِ بَعْدَ مَا\nحَجَوَا فَارِسَا تَعْلُو الْوَرَى بِالْأَكَاسِرِ\nوَ تَحْسِبُ بِالرُّومِ القَّيَاصِرُ أَنَّهَا\nتَسَامَى عَلَى أَهْلِ الْعُلَا وَالْمَعَاشِرِ\nفَصَارُوا مُلُوكَ الْأَرْضِ وَالْكُلُّ تَحْتَهُمْ\nوَ قَدْ أَرْشَدُوا الْأَفْئَالَ فَوْقَ الْمَنَابِرِ\nوَفَلُوا شَبَاةَ الْمَارِدِينَ وَ زَعْزَعُوا\nحُصُونَا وَ أَرْكَانَ الْبُغَاةِ الْجَمَاهِرِ\nأَلَمْ تُعْطِ لِلْجِنْلِي فَوْقَ مُرَادِهِ\nبِلَا كُلْفَةٍ إِذْ حِثْتُهُ بِالْبَشَائِرِ\nأَلَمْ تَنْصِبَ الشَّيْخَ التِّجَانِيَ خَاتِمَا\nوَ أَعْلِيْتُهُ فَوْقَ الشَّيْمُوخِ الْأَكَابِرِ\nفَهَلْ لَكَ فِي ذَا الْعَبْدِ دُونَ تَأَهْلِ\nمَنَالٌ قِيْمِسِي عَدَّهُ بِالْخَتَاصِرِ\nفَهَلْ لَكَ فِي بُرْهَامِ يَا خَيْرُ مُرْسَلِ\nمُسَاعَدَةٌ فِي كُلِّ بَطْنٍ وَ ظَاهِرِ",
+ "section": "حرف الدال",
+ "fr": "Poeme en حرف الدال — 18 vers.",
+ "ar": "قصيدة حرف الدال — 18 بيتاً.",
  "passages": [
   {
-   "ar": "بِذَاتِكَ يَا رَبِّي بِسِرٍ صِفَاتِهِ\nوَ نُورِكَ يَا رَبِّي أَيِّ كُلِّ مَخْتِدِ",
+   "ar": "دَعَوْتُ رَسُولَ اللّٰهِ مُذْ عَمَّنَا الْكَرْبُ\nوَسِيَّانِ فِي هَذَاكُمُ الشَّرْقُ وَالْغَرْبُ",
    "fr": "",
-   "tr": "bidhaatika yaa rabbee bisirin sifaatihi\nwa noorika yaa rabbee ayyi kulli makhtidi"
+   "tr": "Da'awtu Rasûlallâhi muz 'ammanâl karbu\nWa siyyâni fî hâzâkumu ch-charqu wal gharbu"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالصَّحْبِ الْكِرَامِ وَ أَحْمَدِ",
+   "ar": "وَلَمْ يَكُ عِنْدَ الْخَلْقِ حَامٍ سِوَاؤُهُ\nوَلَمْ يَنْفَعَنْ بُعْدٌ وَلَمْ يَنْفَعَنْ قُرْبُ",
    "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nma'a al-'aali was-sahbi al-kiraami wa ahmadi"
+   "tr": "Wa lam yaku 'indal khalqi hâmin siwâ-uhu\nWa lam yanfa'an bu'dun wa lam yanfa'an qurbu"
   },
   {
-   "ar": "جَعَلْتُ رَجَائِي فِي الَّذِي هُوَ حَاضِرِي\nأَبُو القَاسِمِ الْمَاحِي الصَّلَالَ وَ نَاصِرِي",
+   "ar": "فَلَمْ أَرَ حِصْنًا مَانِعًا يَقْصُدُونَهُ\nسِوَى ظِلِّ خَيْرِ الْخَلْقِ إِذْ جَاءَنَا الرُّعْبُ",
    "fr": "",
-   "tr": "ja'altu rajaa'ee fee al-dhee huwa haadiree\naboo al-qaasimi al-maahee as-salaala wa naasiree"
+   "tr": "Fa lam ara hisnan mâni'an yaqsudûnahu\nSiwâ zilli khayril khalqi iz jâ-anâ r-ru'bu"
   },
   {
-   "ar": "بِقَبْضٍ وَ بَسْطٍ لَا أَأَمِلُ عَيْرَهُ\nوَ يَعْمَ سِلَاحِي لِلْعَدُوِ الْمُكَابِرِ",
+   "ar": "فَزَحْزَحَ عَنَّا كُلَّ كَرْبٍ أَنَالَنَا\nمَنَالاً بِهِ قَدْ قَرَّ عَيْنِيَ وَالْقَلْبُ",
    "fr": "",
-   "tr": "biqabdin wa bastin laa a'amilu 'ayrahu\nwa ya'ma silaahee lil'aduwi al-mukaabiri"
+   "tr": "Fa zahzaha 'annâ kulla karbin anâlanâ\nManâlan bihi qad qarra 'ayniya wal qalbu"
   },
   {
-   "ar": "إِذَا حَازَ غَيْرِي عُدَّةٌ وَ عَرْمَرَمَا\nفَحَسَبِي رَسُولُ اللَّهِ عَنْ كُلِّ نَاصِرِ",
+   "ar": "وَشَادَ لَنَا مَجْدًا تَقَاعَسَ دُونَهُ\nأَكَاسِرُ فُرْسٍ وَالْقَيَاصِرَةُ النُّجْبُ",
    "fr": "",
-   "tr": "idhaa haaza ghayree 'uddatun wa 'armaramaa\nfahasabee rasoolu al-lahi 'an kulli naasiri"
+   "tr": "Wa châda lanâ majdan taqâ'asa dûnahu\nAkâsiru fursin wal qayâsiratu n-nujbu"
   },
   {
-   "ar": "أَلَمْ يَرْفَعَنْ عُرْبَ الْجَزِيرَةِ بَعْدَ مَا\nحَجَوَا فَارِسَا تَعْلُو الْوَرَى بِالْأَكَاسِرِ",
+   "ar": "وَلاَ غَرْوَ أَنَّ الْمُصْطَفَى الْقَرْمَ جُودُهُ\nبِهِ سَعِدَ الْكَوْنَانِ وَالْعُجْمُ وَالْعُرْبُ",
    "fr": "",
-   "tr": "alam yarfa'an 'urba al-jazeerati ba'da maa\nhajawa faarisaa ta'loo al-waraa bil-'akaasiri"
+   "tr": "Wa lâ gharwa annal Mustafâl qarma jûduhu\nBihi sa'idal kawnâni wal 'ujmu wal 'urbu"
   },
   {
-   "ar": "وَ تَحْسِبُ بِالرُّومِ القَّيَاصِرُ أَنَّهَا\nتَسَامَى عَلَى أَهْلِ الْعُلَا وَالْمَعَاشِرِ",
+   "ar": "وَلاَ غَرْوَ أَنَّ الْمُصْطَفَى الْقَرْمَ جُودُهُ\nبِهِ نُزِّلَ الْفُرْقَانُ وَالْعِلْمُ وَالْخِصْبُ",
    "fr": "",
-   "tr": "wa tahsibu bir-roomi al-qqayaasiru annahaa\ntasaamaa 'alaa ahli al-'ulaa wal-ma'aashiri"
+   "tr": "Wa lâ gharwa annal Mustafâl qarma jûduhu\nBihi nuzzilal Furqânu wal 'ilmu wal khisbu"
   },
   {
-   "ar": "فَصَارُوا مُلُوكَ الْأَرْضِ وَالْكُلُّ تَحْتَهُمْ\nوَ قَدْ أَرْشَدُوا الْأَفْئَالَ فَوْقَ الْمَنَابِرِ",
+   "ar": "بِهِ آدَمٌ قَدْ تِيبَ مِنْ بَعْدِ وَحْشَةٍ\nوَنَالَ مَقَامًا دُونَهُ انْحَطَّتِ الشُّهْبُ",
    "fr": "",
-   "tr": "fasaaroo mulooka al-'ardi wal-kullu tahtahum\nwa qad arshadoo al-'af'aala fawqa al-manaabiri"
+   "tr": "Bihi Âdamun qad tîba min ba'di wahchatin\nWa nâla maqâman dûnahu-n-hattati ch-chuhbu"
   },
   {
-   "ar": "وَفَلُوا شَبَاةَ الْمَارِدِينَ وَ زَعْزَعُوا\nحُصُونَا وَ أَرْكَانَ الْبُغَاةِ الْجَمَاهِرِ",
+   "ar": "وَيَشْكُرُ إِذْ نَادَاهُ وَالْبَحْرُ زَاخِرٌ\nأَتَاهُ سَلاَمٌ بَانَ عَنْ أَهْلِهِ الرَّيْبُ",
    "fr": "",
-   "tr": "wafaloo shabaata al-maarideena wa za'za'oo\nhusoonaa wa arkaana al-bughaati al-jamaahiri"
+   "tr": "Wa yachkuru iz nâdâhu wal bahru zâkhirun\nAtâhu salâmun bâna 'an ahlihi r-raybu"
   },
   {
-   "ar": "أَلَمْ تُعْطِ لِلْجِنْلِي فَوْقَ مُرَادِهِ\nبِلَا كُلْفَةٍ إِذْ حِثْتُهُ بِالْبَشَائِرِ",
+   "ar": "كَذَلِكَ إِبْرَاهِيمُ قَدْ نَالَ خُلَّةً\nوَمُوسَى كَلاَمًا دُونَهُ الْعَقْلُ وَاللُّبُّ",
    "fr": "",
-   "tr": "alam tu'ti liljinlee fawqa muraadihi\nbilaa kulfatin idh hithtuhu bil-bashaa'iri"
+   "tr": "Kazâlika Ibrâhîmu qad nâla khullatan\nWa Mûsâ kalâman dûnahul 'aqlu wal lubbu"
   },
   {
-   "ar": "أَلَمْ تَنْصِبَ الشَّيْخَ التِّجَانِيَ خَاتِمَا\nوَ أَعْلِيْتُهُ فَوْقَ الشَّيْمُوخِ الْأَكَابِرِ",
+   "ar": "كَذَلِكَ رُوحُ اللّٰهِ عِيسَى وَإِنَّهُ\nتَرَفَّعَ لِلْمَوْلَى وَإِنْ جَاءَنَا نَرْبُو",
    "fr": "",
-   "tr": "alam tansiba ash-shaykha at-tijaaniya khaatimaa\nwa a'liytuhu fawqa ash-shaymookhi al-'akaabiri"
+   "tr": "Kazâlika Rûhullâhi 'Îsâ wa innahu\nTaraffa'a lil Mawlâ wa in jâ-anâ narbû"
   },
   {
-   "ar": "فَهَلْ لَكَ فِي ذَا الْعَبْدِ دُونَ تَأَهْلِ\nمَنَالٌ قِيْمِسِي عَدَّهُ بِالْخَتَاصِرِ",
+   "ar": "فَيَا رَبِّ هَبْ لِي بِالْأَمِينِ وِرَاثَةً\nلَهُمْ كُلِّهِمْ بِالْمُصْطَفَى قُضِيَ النَّحْبُ",
    "fr": "",
-   "tr": "fahal laka fee dhaa al-'abdi doona ta'ahli\nmanaalun qiymisee 'addahu bil-khataasiri"
+   "tr": "Fayâ Rabbi hab lî bil Amîni wirâthatan\nLahum kullihim bil Mustafâ qudiya n-nahbu"
   },
   {
-   "ar": "فَهَلْ لَكَ فِي بُرْهَامِ يَا خَيْرُ مُرْسَلِ\nمُسَاعَدَةٌ فِي كُلِّ بَطْنٍ وَ ظَاهِرِ",
+   "ar": "وَتُورِثُنِي يَا رَبِّ مِنْكَ خِلاَفَةً\nوَعِلْمًا وَجُودًا دُونَ أَنْمُلِهِ السُّحْبُ",
    "fr": "",
-   "tr": "fahal laka fee burhaami yaa khayru mursali\nmusaa'adatun fee kulli batnin wa zaahiri"
+   "tr": "Wa tûrithunî yâ Rabbi minka Khilâfatan\nWa 'ilman wa jûdan dûna anmulihi s-suhbu"
+  },
+  {
+   "ar": "وَتَجْعَلُ مِصْرِي هَذِهِ مُطْمَئِنَّةً\nتَسُوسُ بِلاَدَ اللّٰهِ لَمْ يَنْحُهَا كَرْبُ",
+   "fr": "",
+   "tr": "Wa taj'alu misrî hâzihi mutma-innatan\nTasûsu bilâdallâhi lam yan-huhâ karbu"
+  },
+  {
+   "ar": "وَتَهْدِي بِهَا أَجْنَاسَ خَلْقِكَ كُلِّهَا\nعَلَى رَغْمِ أَنْفٍ مِنْ مُنَاوٍ وَمَنْ يَصْبُو",
+   "fr": "",
+   "tr": "Wa tahdî bihâ ajnâsa khalqika kullihâ\n 'Alâ raghmi anfin min munâwin wa man yasbû"
+  },
+  {
+   "ar": "وَتَقْضِي إِلَهِي مَا أَتَاكَ مَطَالِبًا\nمِنَ الْعَبْدِ إِبْرَاهِيمَ وَلْيَاتِهِ الْجَلْبُ",
+   "fr": "",
+   "tr": "Wa taqdî Ilâhî mâ atâka matâliban\nMinal 'Abdi Ibrâhîma wal yâtihil jalbu"
+  },
+  {
+   "ar": "وَتَرْزُقُهُ التَّكْوِينَ يَا خَيْرَ سَيِّدٍ\nوَيَذْهَبُ عَنِّي الْهَمُّ وَالشَّكُّ وَالْعَيْبُ",
+   "fr": "",
+   "tr": "Wa tarzuquhu t-takwîna yâ khayra Sayyidin\nWa yaz-habu 'annîl hammu wa ch-chakku wal 'aybu"
+  },
+  {
+   "ar": "صَلاَةٌ وَتَسْلِيمٌ عَلَى النُّورِ سَرْمَدًا\nكَذَا الْآلُ وَالْأَوْلاَدُ وَالْأَهْلُ وَالصَّحْبُ",
+   "fr": "",
+   "tr": "Salâtun wa taslîmun 'alâ N-Nûri sarmadan\nKazâl âlu wal awlâdu wal ahlu wa s-sahbu"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

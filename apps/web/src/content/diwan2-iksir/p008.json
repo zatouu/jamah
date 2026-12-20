@@ -1,75 +1,105 @@
 {
  "page": 8,
- "section": "حرف الدّال",
- "fr": "",
- "ar": "بَرى الْقُلْبُ حُبُّ الْهَاشِمِيِّ مُحَمَّد\nتَحَوَّفَ نَوْمِي بِالْغَرَامِ الْمُسْهَدِ\nرَسُولٌ مِنَ الْكَنْزِ الْقَدِيمِ مَنَالُهُ\nتَحَيّرَ فِيهِ خَاطِرُ الْمُتَرِدِدِ\nعُبُودَتُهُ مَفْرُونَةُ بِسِيَادَةِ\nبَشِيرٌ نَذِيرٌ قَاصِدٌ خَيْرٌ مَفْصِدِ\nمَدَلَّتُهُ الْعِزْرُ الْقَدِيمُ جَلَالُهُ\nجَمَالٌ فَيَبْدُو بِالْجَمَالِ الْمُجَدِدِ\nفَقِيرٌ عَنِي حَامِدٌ وَ مُحَمَّدٌ\nجَوَادٌ كَرِيمٌ مَدْحُهُ خَيْرٌ مُنْشَدِ\nوَ لِنَسِ يُرى مَنْ ضَامَهُ الدَّهْرُ ضَارِعًا\nمَدى الدَّهْرِ إِلَا نَالَهُ خَيْرٌ مُنْجِدِ\nوَ هَذَا خَدِيمٌ قَدْ أَتَى مُتَكَيَّفًا\nفَمَلِي لَهُ كَفِيكَ يَا خَيْرَ صِنْدِدِ\nوَ كُنْ حِصْتَهُ عَمَا يَخَافُ وَ كُنْ لَهُ\nفَهْلُ وَرَزْ يُلْفَى كَأَحْمَدَ سِيِدِي\nعَلَيْهِ صَلَاةُ رَبِّهِ حَقِّ قَدْرِهِ\nمَعَ الْآلِ وَالْأَصْحَابِ بَلْ كُلِّ أَحْمَدِ\nقَصَى لِي قَاضِي الْحُبِّ وَهُوَ مُبَرِرٌ\nبِأَنِي الْمُجْلِي فِي مَحَبَّةِ أَحْمَدِ\nلِذَالِكَ أَقْضِي فِي الْوُجُودِ بِأَسْرِهِ\nقَصَاءَ ذَوِي الْأَمْلَاكِ عَيْرَ مُفَتَّدِ\nفَلَلْتُ شَبَاتَ الْمُعْتَدِينَ وَ طَالَمَا\nأُحِيدُ أَدْهَاتًا لِإِدْزَاكِ مَفْصِدِي\nوَ فَرَقْتُ جَمْعًا لِلْأَبَاطِلِ جَامِعًا\nلِأَشْتَاتِ أَشْوَاقِ بِقَلْبِ مُعَبَّدِ",
+ "section": "حرف الدال",
+ "fr": "Poeme en حرف الدال — 19 vers.",
+ "ar": "قصيدة حرف الدال — 19 بيتاً.",
  "passages": [
   {
-   "ar": "بَرى الْقُلْبُ حُبُّ الْهَاشِمِيِّ مُحَمَّد\nتَحَوَّفَ نَوْمِي بِالْغَرَامِ الْمُسْهَدِ",
-   "fr": "L'amour du Hachimite, Muhammad, a transpercé le cœur — une passion qui tient éveillé a chassé mon sommeil.",
-   "tr": "baraa al-qulbu hubbu al-haashimiyyi muhammad\ntahawwafa nawmee bil-gharaami al-mushadi"
+   "ar": "بَرَى الْقَلْبَ حُبُّ الْهَاشِمِيِّ مُحَمَّدِ\nتَخَوَّفَ نَوْمِي بِالْغَرَامِ الْمُسَهِّدِ",
+   "fr": "L’amour de Muhammad ﷺ, le Hachémite, a consumé mon cœur, et mon sommeil a été perturbé par une passion qui me garde éveillé.",
+   "tr": "Barâl qalba hubbul Hâchimiyyi Muhammadi\n Takhawwafa nawmî bil gharâmil musahhidi"
   },
   {
-   "ar": "رَسُولٌ مِنَ الْكَنْزِ الْقَدِيمِ مَنَالُهُ\nتَحَيّرَ فِيهِ خَاطِرُ الْمُتَرِدِدِ",
-   "fr": "",
-   "tr": "rasoolun mina al-kanzi al-qadeemi manaaluhu\ntahayyra feehi khaatiru al-mutarididi"
+   "ar": "رَسُولٌ مِنَ الْكَنْزِ الْقَدِيمِ مَنَالُهُ\nتَحَيَّرَ فِيهِ خَاطِرُ الْمُتَرَدِّدِ",
+   "fr": "Messager issu du Trésor préexistant, la pensée du cheminant s'égare en lui.",
+   "tr": "Rasûlun minal kanzil qadîmi manâluhu\n Tahayyara fîhi khâtirul mutaraddidi"
   },
   {
-   "ar": "عُبُودَتُهُ مَفْرُونَةُ بِسِيَادَةِ\nبَشِيرٌ نَذِيرٌ قَاصِدٌ خَيْرٌ مَفْصِدِ",
-   "fr": "",
-   "tr": "'uboodatuhu mafroonatu bisiyaadati\nbasheerun nadheerun qaasidun khayrun mafsidi"
+   "ar": "عُبُودَتُهُ مَقْرُونَةٌ بِسِيَادَةٍ\nبَشِيرٌ نَذِيرٌ قَاصِدٌ خَيْرُ مَقْصَدِ",
+   "fr": "Sa servitude est étroitement liée à la seigneurie ; Heureux présage, Avertisseur, entièrement dévoué à Dieu, il est le meilleur des objectifs.",
+   "tr": "Ubûdatuhu maqrûnatun bi Siyâdatin\n Bachîrun Nazîrun Qâsidun khayru maqsadi"
   },
   {
-   "ar": "مَدَلَّتُهُ الْعِزْرُ الْقَدِيمُ جَلَالُهُ\nجَمَالٌ فَيَبْدُو بِالْجَمَالِ الْمُجَدِدِ",
-   "fr": "",
-   "tr": "madallatuhu al-'izru al-qadeemu jalaaluhu\njamaalun fayabdoo bil-jamaali al-mujadidi"
+   "ar": "مَذَلَّتُهُ الْعِزُّ الْقَدِيمُ جَلاَلُهُ\nجَمَالٌ فَيَبْدُو بِالْجَمَالِ الْمُجَدَّدِ",
+   "fr": "Sa soumission est la noblesse préexistante (servitude liée à la seigneurie), et sa majesté est une beauté qui se révèle dans une splendeur toujours renouvelée.",
+   "tr": "Mazallatuhul 'izzul qadîmu jalâluhu\n Jamâlun fa yabdû bil jamâlil mujaddadi"
   },
   {
-   "ar": "فَقِيرٌ عَنِي حَامِدٌ وَ مُحَمَّدٌ\nجَوَادٌ كَرِيمٌ مَدْحُهُ خَيْرٌ مُنْشَدِ",
-   "fr": "Pauvre et riche à la fois, louangeur et loué, généreux, noble — sa louange est le meilleur des chants.",
-   "tr": "faqeerun 'anee haamidun wa muhammadun\njawaadun kareemun madhuhu khayrun munshadi"
+   "ar": "فَقِيرٌ غَنِيٌّ حَامِدٌ وَمُحَمَّدٌ\nجَوَادٌ كَرِيمٌ مَدْحُهُ خَيْرُ مُنْشَدِ",
+   "fr": "Pauvre devant Dieu, riche en ce qu’il reçoit tout de Lui, il est louangeur et abondamment loué. Généreux, noble, sa louange est la meilleure des poésies.",
+   "tr": "Faqîrun Ghaniyyun Hâmidun wa Muhammadun\n Jawâdun Karîmun mad-huhu khayru munchadi"
   },
   {
-   "ar": "وَ لِنَسِ يُرى مَنْ ضَامَهُ الدَّهْرُ ضَارِعًا\nمَدى الدَّهْرِ إِلَا نَالَهُ خَيْرٌ مُنْجِدِ",
-   "fr": "",
-   "tr": "wa linasi yuraa man daamahu ad-dahru daari'an\nmadaa ad-dahri ilaa naalahu khayrun munjidi"
+   "ar": "وَلَيْسَ يُرَى مَنْ ضَامَهُ الدَّهْرُ ضَارِعًا\nمَدَى الدَّهْرِ إِلاَّ نَالَهُ خَيْرُ مُنْجِدِ",
+   "fr": "Jamais, à travers le temps, on ne verra celui que le temps a accablé s’abaisser en supplications sans que ne vienne à sa rescousse le meilleur des secoureurs.",
+   "tr": "Wa laysa yurâ man dâmahu d-dahru dâri'an\n Madâ d-dahri illâ nâlahu khayru munjidi"
   },
   {
-   "ar": "وَ هَذَا خَدِيمٌ قَدْ أَتَى مُتَكَيَّفًا\nفَمَلِي لَهُ كَفِيكَ يَا خَيْرَ صِنْدِدِ",
-   "fr": "",
-   "tr": "wa hadhaa khadeemun qad ataa mutakayyafan\nfamalee lahu kafeeka yaa khayra sindidi"
+   "ar": "وَهَذَا خَدِيمٌ قَدْ أَتَى مُتَكَفِّفًا\nفَمُدَّ لَهُ كَفَّيْكَ يَا خَيْرَ صِنْدِدِ",
+   "fr": "Et voici ton serviteur venu les mains tendues, alors tends lui tes deux mains (remplies de dons), O le plus noble des nobles.",
+   "tr": "Wa hâzâ khadîmun qad atâ mutakaffifan\n Fa mudda lahu kaffayka yâ khayra sindidi"
   },
   {
-   "ar": "وَ كُنْ حِصْتَهُ عَمَا يَخَافُ وَ كُنْ لَهُ\nفَهْلُ وَرَزْ يُلْفَى كَأَحْمَدَ سِيِدِي",
-   "fr": "",
-   "tr": "wa kun histahu 'amaa yakhaafu wa kun lahu\nfahlu waraz yulfaa ka'ahmada siyidee"
+   "ar": "وَكُنْ حِصْنَهُ عَمَّا يَخَافُ وَكُنْ لَهُ\nفَهَلْ وَزَرٌ يُلْفَى كَأَحْمَدَ سَيِّدِي",
+   "fr": "Et sois son rempart contre tout ce qu’il redoute, et sois son soutien. Peut-on trouver meilleur refuge que Ahmad, mon maître ?",
+   "tr": "Wa kun hisnahu 'ammâ yakhâfu wa kun lahu\n Fa hal wazarun yulfâ ka Ahmada Sayyidî"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ رَبِّهِ حَقِّ قَدْرِهِ\nمَعَ الْآلِ وَالْأَصْحَابِ بَلْ كُلِّ أَحْمَدِ",
-   "fr": "",
-   "tr": "'alayhi salaatu rabbihi haqqi qadrihi\nma'a al-'aali wal-'ashaabi bal kulli ahmadi"
+   "ar": "عَلَيْهِ صَلاَةُ رَبِّهِ حَقَّ قَدْرِهِ\nمَعَ الْآلِ وَالْأَصْحَابِ بَلْ كُلِّ أَحْمَدِ",
+   "fr": "Sur lui la prière de son Seigneur à la mesure de son rang sublime, ainsi que sur sa famille, ses compagnons, mais aussi sur tout ce qui est lié à Ahmad.",
+   "tr": "Alayhi salâtu Rabbihi Haqqa Qadrihi\n Ma'al âli wal as-hâbi bal kulli Ahmadi"
   },
   {
-   "ar": "قَصَى لِي قَاضِي الْحُبِّ وَهُوَ مُبَرِرٌ\nبِأَنِي الْمُجْلِي فِي مَحَبَّةِ أَحْمَدِ",
-   "fr": "",
-   "tr": "qasaa lee qaadee al-hubbi wahuwa mubarirun\nbi'anee al-mujlee fee mahabbati ahmadi"
+   "ar": "قَضَى لِيَ قَاضِي الْحُبِّ وَهْوَ مُبَرِّزٌ\nبِأَنِّي الْمُجَلِّي فِي مَحَبَّةِ أَحْمَدِ",
+   "fr": "Le juge suprême de l’amour, maître dans son domaine, a décrété que j'étais le pionnier dans l’amour d’Ahmad.",
+   "tr": "Qadâ liya qâdil hubbi wahwa mubarrizun\n Bi annîl mujallî fî mahabbati Ahmadi"
   },
   {
-   "ar": "لِذَالِكَ أَقْضِي فِي الْوُجُودِ بِأَسْرِهِ\nقَصَاءَ ذَوِي الْأَمْلَاكِ عَيْرَ مُفَتَّدِ",
-   "fr": "",
-   "tr": "lidhaalika aqdee fee al-wujoodi bi'asrihi\nqasaa'a dhawee al-'amlaaki 'ayra mufattadi"
+   "ar": "لِذَالِكَ أَقْضِي فِي الْوُجُودِ بِأَسْرِهِ\nقَضَاءَ ذَوِي الْأَمْلاَكِ غَيْرَ مُفَنَّدِ",
+   "fr": "C'est la raison pour laquelle je décrète dans l’existence dans sa globalité, d’un jugement irréfutable digne de celui des souverains.",
+   "tr": "Li zâlika aqdî fîl wujûdi bi asrihi\n Qadâ-a zawîl amlâki ghayra mufannadi"
   },
   {
-   "ar": "فَلَلْتُ شَبَاتَ الْمُعْتَدِينَ وَ طَالَمَا\nأُحِيدُ أَدْهَاتًا لِإِدْزَاكِ مَفْصِدِي",
-   "fr": "",
-   "tr": "falaltu shabaata al-mu'tadeena wa taalamaa\nuheedu adhaatan li'idzaaki mafsidee"
+   "ar": "فَلَلْتُ شَبَاتَ الْمُعْتَدِينَ وَطَالَمَا\nأُحَدِّدُ أَذْهَانًا لِإِدْرَاكِ مَقْصَدِي",
+   "fr": "J’ai émoussé les lames tranchantes des agresseurs, et bien souvent, j’ai aiguisé les esprits pour qu’ils saisissent mon intention (le sens de mes propos, de mes allusions).",
+   "tr": "Falaltu chabâtal mu'tadîna wa tâlamâ\n Uhaddidu az-hânan li idrâki maqsadî"
   },
   {
-   "ar": "وَ فَرَقْتُ جَمْعًا لِلْأَبَاطِلِ جَامِعًا\nلِأَشْتَاتِ أَشْوَاقِ بِقَلْبِ مُعَبَّدِ",
-   "fr": "",
-   "tr": "wa faraqtu jam'an lil'abaatili jaami'an\nli'ashtaati ashwaaqi biqalbi mu'abbadi"
+   "ar": "وَفَرَّقْتُ جَمْعًا لِلْأَبَاطِلِ جَامِعًا\nلِأَشْتَاتِ أَشْوَاقٍ بِقَلْبٍ مُعَبَّدِ",
+   "fr": "Et j’ai dispersé l’union des illusions pour rassembler les fragments d’amour dans les cœurs dévoués.",
+   "tr": "Wa farraqtu jam'an lil abâtili jâmi'an\n Li achtâti achwâqin bi qalbin mu'abbadi"
+  },
+  {
+   "ar": "بِحُبِّ رَسُولِ اللّٰهِ طَهَ مُحَمَّدٍ\nحَبِيبِ إِلَهِ الْعَالَمِينَ الْمُمَجَّدِ",
+   "fr": "Par l’amour du Messager de Dieu, Ṭā-Hā Muhammad ﷺ , le Bien-Aimé du Seigneur des mondes, le Glorifié.",
+   "tr": "Bi hubbi Rasûlillâhi Ṭā-Hā Muhammadin\n Habîbi Ilâhil 'âlamînal mumajjadi"
+  },
+  {
+   "ar": "حَبِيبٌ خَلِيلٌ تَمَّ مَعْنًى وَصُورَةً\nوَوَصْفًا وَذَاتًا خَيْرُ مَأْوًى وَمَرْصَدِ",
+   "fr": "Bien-aimé et ami intime d'Allah, parfait intérieurement, en apparence, en attributs et en essence, meilleur refuge et observatoire (des vérités divines).",
+   "tr": "Habîbun Khalîlun tamma ma'nan wa sûratan\n Wa wasfan wa zâtan khayru ma-wan wa marsadi"
+  },
+  {
+   "ar": "تَكَامَلَ فِيهِ الْحُسْنُ غَيْبًا وَمَشْهَدًا\nفَلَيْسَ كَطَهَ الْمُصْطَفَى غَيْرُ مَشْهَدِي",
+   "fr": "La beauté s’est accomplie en lui dans l’invisible comme dans le visible ; aucune vision n'est comparable à celle de Ṭā-Hā l’Elu ﷺ.",
+   "tr": "Takâmala fîhil husnu ghayban wa mach-hadan\n Fa laysa ka Ṭā-Hāl Mustafâ ghayru mach-hadî"
+  },
+  {
+   "ar": "وَأَثْنَى عَلَيْهِ رَبُّنَا بِكَلاَمِهِ\nفَأَعْيَا بَلِيغٌ دُونَهُ يَدَ مُسْنَدِ",
+   "fr": "Et notre Seigneur l’a loué par Sa parole (le Coran), et face à cela les orateurs éloquents ont été dépassés à travers le temps.",
+   "tr": "Wa athnâ 'alayhi Rabbunâ bi kalâmihi\n Fa a'yâ balîghun dûnahu yada musnadi"
+  },
+  {
+   "ar": "وَيَكْفِيهِ مَدْحًا ذَاتُهُ وَصِفَاتُهُ\nمُحَمَّدُ فِعْلُ الْحَمْدِ مِنْ حَمْدِ أَحْمَدِ",
+   "fr": "Son essence et ses attributs suffisent à le louer, Muhammad ﷺ est l’acte de la louange, issu de la louange d’Ahmad.",
+   "tr": "Wa yakfîhi mad-han zâtuhu wa sifâtuhu\n Muhammadu fi'lul Hamdi min Hamdi Ahmadi"
+  },
+  {
+   "ar": "عَلَيْهِ وَآلِ الصِّدْقِ أَعْلَى صَلاَتِهِ\nكَذَا مَنْ بَرَاهُ الشَّوْقُ نَحْوَ مُحَمَّدِ",
+   "fr": "Sur lui et sur sa famille véridique la plus haute des prières divines, ainsi que sur tous ceux que l’amour a guidé vers Muhammad.",
+   "tr": "Alayhi wa âli s-sidqi a'lâ salâtihi\n Kazâ man barâhu ch-chawqu nahwa Muhammadi"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

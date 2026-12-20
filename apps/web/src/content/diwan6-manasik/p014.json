@@ -1,0 +1,35 @@
+{
+ "page": 14,
+ "section": "حرف الصاد",
+ "fr": "Poeme en حرف الصاد — 5 vers.",
+ "ar": "قصيدة حرف الصاد — 5 بيتاً.",
+ "passages": [
+  {
+   "ar": "صَفَا لِيَ وَقْتِي وَالْحَبِيبُ يُخَصِّصُ\nوَإِنِّيَ مَحْبُوبٌ لِطَهَ مُخَصَّصُ",
+   "fr": "",
+   "tr": "Safâ liya waqtî wal Habîbu yukhassisu\nWa inniya mahbûbun li Ṭā-Hā mukhassasu"
+  },
+  {
+   "ar": "مُرَادٌ لِحَمْلِ السِّرِّ مِنْ قَبْلِ نَشْأَتِي\nمُرَبٍّ لِكُلِّ الْعَارِفِينَ وَمُخْلِصُ",
+   "fr": "",
+   "tr": "Murâdun li hamli s-sirri min qabli nach-atî\nMurabbin li kullil 'ârifîna wa mukhlisu"
+  },
+  {
+   "ar": "وَإِنْ دَهِشَ الْأَقْطَابُ يَوْمًا بِمَشْهَدٍ\nرَأَوْنِيَ وَانْقَادُوا إِلَيَّ وَأَخْلَصُوا",
+   "fr": "",
+   "tr": "Wa in dahichal Aqtâbu yawman bi mach-hadin\nRa-awniya wan-qâdû ilayya wa akhlasû"
+  },
+  {
+   "ar": "رَأَيْتُ رَسُولَ اللّٰهِ نَصَّ بِأَنَّنِي\nسَفِيرٌ لَهُ فِي الْكَائِنَاتِ مُخَلِّصُ",
+   "fr": "",
+   "tr": "Ra-aytu Rasûlallâhi nassa bi annanî\nSafîrun lahu fîl kâ-inâti mukhallisu"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَأَصْحَابٍ سَمَوْا وَتَخَصَّصُوا",
+   "fr": "",
+   "tr": "'Alayhi salâtullâhi thumma salâmuhu\nWa âlin wa as-hâbin samaw wa takhassasû"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

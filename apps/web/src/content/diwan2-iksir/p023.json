@@ -1,75 +1,135 @@
 {
  "page": 23,
- "section": "حرف الفاء",
- "fr": "",
- "ar": "مُحَمَّدُ عَبْدُ اللهِ سَيِّدُ خَلْقِهِ\nوَ سَلِّمْ عَلَيْهِ وَارْحَمَّنَّ وَ شَرِّفَا\nتَجَلَّتْ لَهُ الدَّاتُ الْعَلِيْةِ سَاذِجَا\nوَ عَيْنُ الْعَمَى وَالطَّمَسِ مُعَطَى وَ مُنْحَفَا\nفَتَّمَّهُ رَبُّ كَرِيمَ أَحَبَّهُ\nوَ أَكْمَلَهُ حِسَّا وَ مَعَنَّى وَ ضَعَّفَا\nحَبَاهُ وَ أَجْدَاهُ وَ قَرَّبَ ذَاتَهُ\nلِحَضَرَتِهِ الْعَلَيْا وَ أَعْطَى وَ بَيَّفَا\nفَهُوَ أَوَّلُ التَّوْحِيدِ أَوَّلُ قَابِلٍ\nتَجَلِّي ذَاتِ الْحَقِ زَحْرَحَ رَفْرَفَا\nوَأَوَّلُ مَوْجُودٍ وَأَوَّلُ خَادِمٍ\nوَأَوَّلُ مَخْدُومٍ أُطِيعَ وَ أُنْحِفَا\nوَأَوَّلُ مَدْكُورٍ وَأَوَّلُ ذَاكِرٍ\nوَأَوْفَى لَتَا خِرْقَا سَرِّيَا مُشَرِّفَا\nفَأَعْطَى لِكُلِّ الْخَلْقِ كُلِّ فَوَاضِلٍ\nوَ أَعْطَى لِأَهْلِ الْفُضْلِ فَضْلَا وَ نَفْتَفَا\nبِهِ بَانَ سِرُّ الْكَاتِنَاتِ فَآدَمَ\nفَنُوحَ فَابْرَاهِيمَ فَالْكُلِّ أَتْحَفَا\nفَمُوسَى فَعِيسَى ثُمَّ حِيَّي مُحَمَّدُ\nبِهِ أُنْحِفُوا حَمْلَ الْأَمَانَةِ وَالْوَفَا\nوَ مَارِبِعَ مِنْ خَيْرِ الْأَنَامِ مُحَمَّدٍ\nسَوَى ظِلْلَهِ مَاحِي الظِّلَالِ مُنْقِّفَا\nبِغَارِ حِرَاءٍ قَدْ أَتَنَهُ رِسَالَةٌ\nمِنَ اللَّهِ مَهْمَا جَاءَهُ مُتَعَكِّفَا\nفَجَاءَ نَذِيرَا ذَاعِيَا وَ مُبِيَّشَرَا\nوَ أَرْشَدَ مِنْ قَدْ كَانَ قَبْلُ تَعَسَّفَا",
+ "section": "حرف الكاف",
+ "fr": "Poeme en حرف الكاف — 25 vers.",
+ "ar": "قصيدة حرف الكاف — 25 بيتاً.",
  "passages": [
   {
-   "ar": "مُحَمَّدُ عَبْدُ اللهِ سَيِّدُ خَلْقِهِ\nوَ سَلِّمْ عَلَيْهِ وَارْحَمَّنَّ وَ شَرِّفَا",
-   "fr": "",
-   "tr": "muhammadu 'abdu al-lhi sayyidu khalqihi\nwa sallim 'alayhi waarhammanna wa sharrifaa"
+   "ar": "حَمَامَةَ وَادِي الدَّوِّ وَيْلَكِ مَا لَكِ\nفَقَدْ هِجْتِ لِي تَذْكَارَ نَجلِ الْعَوَاتِكِ",
+   "fr": "Ô colombe de la vallée de Daww, malheur à toi, qu’as‑tu donc ? Tu as éveillé en moi le souvenir du fils des ʿAwātik ﷺ (plusieurs des ancêtres du prophète ﷺ portaient le nom ʿĀtika).",
+   "tr": "Hamâmata wâdî d-dawwi waylaki mâ laki\n Fa qad hijti lî tazkâra najlil 'Awâtiki"
   },
   {
-   "ar": "تَجَلَّتْ لَهُ الدَّاتُ الْعَلِيْةِ سَاذِجَا\nوَ عَيْنُ الْعَمَى وَالطَّمَسِ مُعَطَى وَ مُنْحَفَا",
-   "fr": "",
-   "tr": "tajallat lahu ad-daatu al-'aliyti saadhijaa\nwa 'aynu al-'amaa wat-tamasi mu'ataa wa munhafaa"
+   "ar": "سَلاَمٌ عَلَى قَبْرِ الْأَمِينِ الْمُبَارَكِ\nفَكَنْزٌ لِأَحْيَاءٍ وَذُخْرُ الْهَوَالِكِ",
+   "fr": "Que la paix soit sur la tombe du digne de confiance ﷺ, le béni, trésor pour les vivants et réserve pour les morts.",
+   "tr": "Salâmun 'alâ qabril Amînil Mubâraki\n Fa kanzun li ahyâ-in wa zukhrul hawâliki"
   },
   {
-   "ar": "فَتَّمَّهُ رَبُّ كَرِيمَ أَحَبَّهُ\nوَ أَكْمَلَهُ حِسَّا وَ مَعَنَّى وَ ضَعَّفَا",
-   "fr": "",
-   "tr": "fattammahu rabbu kareema ahabbahu\nwa akmalahu hissaa wa ma'annaa wa da''afaa"
+   "ar": "سَلاَمٌ عَلَى فَخْرٍ لِنَضْرٍ وَمَالِكِ\nوَغُنْيَةِ أَيْتَامٍ وَمَأْوَى الْمَمَالِكِ",
+   "fr": "Que la paix soit sur la fierté de Nadr et Mālik, richesse des orphelins et refuge des dominés.",
+   "tr": "Salâmun 'alâ fakhrin li Nadrin wa Mâliki\n Wa ghunyati aytâmin wa ma-wâl mamâliki"
   },
   {
-   "ar": "حَبَاهُ وَ أَجْدَاهُ وَ قَرَّبَ ذَاتَهُ\nلِحَضَرَتِهِ الْعَلَيْا وَ أَعْطَى وَ بَيَّفَا",
-   "fr": "",
-   "tr": "habaahu wa ajdaahu wa qarraba dhaatahu\nlihadaratihi al-'alay wa a'taa wa bayyafaa"
+   "ar": "سَلاَمٌ عَلَيْهِ مِنْ خَدِيمٍ مُتَيَّمٍ\nيُبَشِّرُهُ مِنْ كُلِّ حَاكٍ وَحَائِكِ",
+   "fr": "Salutations sur lui ﷺ, de la part d’un serviteur passionné, qui lui apporte la bonne nouvelle de la part de tous ceux qui racontent et composent ses louanges.",
+   "tr": "Salâmun 'alayhi min khadîmin mutayyamin\n Yubach-chiruhu min kulli hâkin wa hâ-iki"
   },
   {
-   "ar": "فَهُوَ أَوَّلُ التَّوْحِيدِ أَوَّلُ قَابِلٍ\nتَجَلِّي ذَاتِ الْحَقِ زَحْرَحَ رَفْرَفَا",
-   "fr": "",
-   "tr": "fahuwa awwalu at-tawheedi awwalu qaabilin\ntajallee dhaati al-haqi zahraha rafrafaa"
+   "ar": "فَإِنْ يَكُ جُثْمَانِي بِسِنْغَالَ إِنَّنِي\nبِرُوحِي لَدَى ذَاكَ الْحَبِيبِ الْمُبَارَكِ",
+   "fr": "Et même si mon corps est au Sénégal, certes, par mon âme, je suis auprès de ce bien-aimé béni.",
+   "tr": "Fa in yaku juthmânî bi Singhâla innanî\n Bi rûhî ladâ zâkal Habîbil mubâraki"
   },
   {
-   "ar": "وَأَوَّلُ مَوْجُودٍ وَأَوَّلُ خَادِمٍ\nوَأَوَّلُ مَخْدُومٍ أُطِيعَ وَ أُنْحِفَا",
-   "fr": "",
-   "tr": "wa'awwalu mawjoodin wa'awwalu khaadimin\nwa'awwalu makhdoomin utee'a wa unhifaa"
+   "ar": "أَحَضْرَةَ خَيْرِ الْخَلْقِ حَضْرَةَ سَيِّدِي\nوَيَا حَضْرَةَ الْمُخْتَارِ مُبْدِي الْمَنَاسِكِ",
+   "fr": "Ô présence de la meilleure des créatures, présence de mon maître, ô présence de l’Élu, révélateur des pratiques cultuelles.",
+   "tr": "A hadrata khayril khalqi hadrata Sayyidî\n Wa yâ hadratal Mukhtâri mubdîl manâsiki"
   },
   {
-   "ar": "وَأَوَّلُ مَدْكُورٍ وَأَوَّلُ ذَاكِرٍ\nوَأَوْفَى لَتَا خِرْقَا سَرِّيَا مُشَرِّفَا",
-   "fr": "",
-   "tr": "wa'awwalu madkoorin wa'awwalu dhaakirin\nwa'awfaa lataa khirqaa sarriyaa musharrifaa"
+   "ar": "أُحِبُّكِ حُبًّا تَامَ قَلْبِي وَقَادَهُ\nوَمَا ذَا عَلَيَّ فِي امْتِدَاحِ جَنَابِكِ",
+   "fr": "Je t’aime d’un amour qui asservit mon cœur et le guide, quel blâme aurais-je donc à louer ta noble majesté ?",
+   "tr": "Uhibbuki hubban tâma qalbî wa qâdahu\n Wa mâ zâ 'allaya fî-mtidâhi janâbiki"
   },
   {
-   "ar": "فَأَعْطَى لِكُلِّ الْخَلْقِ كُلِّ فَوَاضِلٍ\nوَ أَعْطَى لِأَهْلِ الْفُضْلِ فَضْلَا وَ نَفْتَفَا",
-   "fr": "",
-   "tr": "fa'a'taa likulli al-khalqi kulli fawaadilin\nwa a'taa li'ahli al-fudli fadlaa wa naftafaa"
+   "ar": "فَآيُكِ لاَ تُحْصَى وَقَدْرُكِ فَوْقَهَا\nوَمِقْدَارُكِ السَّامِي الْعَلِي فَوْقَ ذَلِكِ",
+   "fr": "Tes signes sont innombrables, mais ton rang les surpasse, et ton degré sublime et élevé est encore au‑delà de tout cela.",
+   "tr": "Fa âyuki lâ tuhsâ wa qadruki fawqahâ\n Wa miqdâruki s-sâmîl 'alî fawqa zâliki"
   },
   {
-   "ar": "بِهِ بَانَ سِرُّ الْكَاتِنَاتِ فَآدَمَ\nفَنُوحَ فَابْرَاهِيمَ فَالْكُلِّ أَتْحَفَا",
-   "fr": "",
-   "tr": "bihi baana sirru al-kaatinaati fa'aadama\nfanooha faabraaheema fal-kulli athafaa"
+   "ar": "فَأَنْتَ حَبِيبُ اللّٰهِ جَلَّ جَلاَلُهُ\nوَأَوْلاَكَ مَا أَوْلاَكَ غَيْرَ مُشَارَكِ",
+   "fr": "Tu es le bien-aimé de Dieu, exaltée soit Sa majesté, et Il t’a accordé ce qu’Il t’a accordé, sans partage.",
+   "tr": "Fa anta Habîbullâhi jalla jalâluhu\n Wa awlâka mâ awlâka ghayra muchâraki"
   },
   {
-   "ar": "فَمُوسَى فَعِيسَى ثُمَّ حِيَّي مُحَمَّدُ\nبِهِ أُنْحِفُوا حَمْلَ الْأَمَانَةِ وَالْوَفَا",
-   "fr": "",
-   "tr": "famoosaa fa'eesaa thumma hiyyay muhammadu\nbihi unhifoo hamla al-'amaanati wal-wafaa"
+   "ar": "سَرَى بِكَ لَيْلاً ثُمَّ أَدْنَاكَ جَاذِبًا\nوَفُزْتَ بِسِرٍّ فَاتَ خَاطِرَ سَالِكِ",
+   "fr": "Il t’a fait voyager de nuit, puis t’a rapproché en t’attirant, et tu as obtenu un secret qui dépasse la pensée du cheminant.",
+   "tr": "Sarâ bika laylan thumma adnâka jâziban\n Wa fuzta bi sirrin fâta khâtira sâliki"
   },
   {
-   "ar": "وَ مَارِبِعَ مِنْ خَيْرِ الْأَنَامِ مُحَمَّدٍ\nسَوَى ظِلْلَهِ مَاحِي الظِّلَالِ مُنْقِّفَا",
-   "fr": "",
-   "tr": "wa maaribi'a min khayri al-'anaami muhammadin\nsawaa zillahi maahee az-zilaali munqqifaa"
+   "ar": "خَرَجْتَ مِنَ الْأَكْوَانِ وَالسِّرِّ سَامِيًا\nوَفُتَّ اعْتِلاَءً كُلَّ حَيٍّ وَهَالِكِ",
+   "fr": "Tu as transcendé les mondes et les secrets en t’élevant, et tu as surpassé en élevation tout vivant et tout mort.",
+   "tr": "Kharajta minal akwâni wa s-sirri sâmiyan\n Wa futta'tilâ-an kulla hayyin wa hâliki"
   },
   {
-   "ar": "بِغَارِ حِرَاءٍ قَدْ أَتَنَهُ رِسَالَةٌ\nمِنَ اللَّهِ مَهْمَا جَاءَهُ مُتَعَكِّفَا",
-   "fr": "",
-   "tr": "bighaari hiraa'in qad atanahu risaalatun\nmina al-lahi mahmaa jaa'ahu muta'akkifaa"
+   "ar": "وَغِبْتَ عَنِ الْمَكْنُونِ وَالْغَيْبِ رَاقِيًا\nوَفُتَّ لَعَمْرِي كُلَّ دَارٍ وَدَارِكِ",
+   "fr": "Tu t'es soustrait au caché et à l'invisible en t'élevant, et, par ma vie, tu as surpassé tout sachant et tout réalisé.",
+   "tr": "Wa ghibta 'anil maknûni wal ghaybi râqiyan\n Wa futta la 'amrî kulla dârin wa dâriki"
   },
   {
-   "ar": "فَجَاءَ نَذِيرَا ذَاعِيَا وَ مُبِيَّشَرَا\nوَ أَرْشَدَ مِنْ قَدْ كَانَ قَبْلُ تَعَسَّفَا",
-   "fr": "",
-   "tr": "fajaa'a nadheeraa dhaa'iyaa wa mubiyyasharaa\nwa arshada min qad kaana qablu ta'assafaa"
+   "ar": "أَيَا حَيُّ يَا قَيُّومُ يَا رَبِّ هَبْ لَنَا\nنَصِيبًا مِنَ السِّرِّ الْعَزِيزِ الْمَدَارِكِ",
+   "fr": "Ô Vivant, Ô Subsistant, Ô Seigneur, accorde-nous une part du secret aux nobles compréhensions.",
+   "tr": "A yâ Hayyu yâ Qayyûmu yâ Rabbi hab lanâ\n Nâsîban mina s-sirril 'azîzil madâriki"
+  },
+  {
+   "ar": "وَتَجْعَلُنِي دَهْرِي خَدِيمَ جَنَابِهِ\nبِنَفْسِي وَرُوحِي مُخْلِصًا عِنْدَ مَالِكِي",
+   "fr": "Et fais de moi, toute ma vie durant, par mon âme et mon esprit, serviteur de sa noble personne, sincère dans sa relation avec son Maître (Dieu).",
+   "tr": "Wa taj'alunî dahrî khadîma janâbihi\n Bi nafsî wa rûhî mukhlisan 'inda Mâlikî"
+  },
+  {
+   "ar": "أَرَانِيَ عَبْدًا سَاءَهُ سُوءُ حَالِهِ\nفَلَمْ يَكُ يَرْجُو غَيْرَ مَحْضِ تَدَارُكِ",
+   "fr": "Je me vois étant un serviteur affligé par son misérable état, et il n’espère rien d’autre qu’une pure miséricorde réparatrice.",
+   "tr": "Arâniya 'Abdan sâ-ahu sû-u hâlihi\n Fa lam yaku yarjû ghayra mahdi tadâruki"
+  },
+  {
+   "ar": "يَظُنُّونَ بِي خَيْرًا وَلاَ خَيْرَ إِنَّمَا\nرَأَوْا حَضْرَةَ الْمَحْبُوبِ سَتْرَ جَمَالِكِ",
+   "fr": "Ils pensent du bien de moi, mais il n’en est rien ; ils n’ont vu en réalité que la présence du Bien-aimé, voile de ta beauté (voile qui rend perceptible la beauté divine sous une forme supportable).",
+   "tr": "Yazunnûna bî khayran wa lâ khayra innamâ\n Ra-aw hadratal Mahbûbi satra jamâliki"
+  },
+  {
+   "ar": "فَلاَ تَفْضَحَنْ يَوْمَ الْوُقُوفِ مُقَصِّرًا\nوَكُنْ لِيَ يَا مَوْلاَيَ مُنْجِي الْمَمَالِكِ",
+   "fr": "Ne m’expose pas au Jour du Jugement, négligent que je suis ; et sois mon soutien, ô mon Maître, sauveur des serviteurs.",
+   "tr": "Falâ tafdahan yawmal wuqûfi muqassiran\n Wa kun liya yâ Mawlâya munjîl mamâliki"
+  },
+  {
+   "ar": "فَقَدْ ضَاعَ عُمْرِي وَالسَّفَاهَةُ كَاسْمِهَا\nفَهَلْ مِنْ شَفِيعٍ فِي وَهَلْ مِنْ مُدَارِكِ",
+   "fr": "Ma vie s’est consumée en vain, et la sottise a bien porté son nom. Y a‑t‑il un intercesseur en ma faveur ? Quelqu’un pour rattraper cela ?",
+   "tr": "Fa qad dâ'a 'umrî wa s-safâhatu kasmihâ\n Fa hal min chafî 'in fî wa hal min mudâriki"
+  },
+  {
+   "ar": "وَضَيَّعْتُ عُمْرِي فِي التَّكَاسُلِ وَالْوَنَى\nفَوَيْلَكِ هَذِي النَّفْسُ أَعْظِمْ بِدَائِكِ",
+   "fr": "Et j’ai gâché ma vie dans la paresse et la langueur ; malheur à toi, ô âme, que ton mal est profond.",
+   "tr": "Wa dayya'tu 'umrî fî t-takâsuli wal wanâ\n Fa waylaki hâzî n-nafsu a'zim bi dâ-iki"
+  },
+  {
+   "ar": "وَصَفْتِ لِمَرْضَى النَّاسِ كُلَّ دَوَائِهِمْ\nفَوَيْلَكِ شَرَّ النَّفْسِ مَنْ لِدَوَائِكِ",
+   "fr": "Tu as prescrit aux personnes malades tous leurs remèdes ; malheur à toi, mauvaise âme, qui donc pourra te guérir ?",
+   "tr": "Wa safti li mardâ N-Nâsi kulla dawâ-ihim\n Fa waylaki charra N-Nafsi man li dawâ-iki"
+  },
+  {
+   "ar": "فَآهٍ لِإِبْرَاهِيمَ إِنْ دَامَ هَكَذَا\nوَآهٍ لِإِبْرَاهِيمَ إِنْ لَمْ تُدَارِكِ",
+   "fr": "Malheur à Ibrāhīm, si cela continue ainsi ; et malheur à Ibrāhīm, si tu ne le secoures pas.",
+   "tr": "Fa âhin li Ibrâhîma in dâma hâ kazâ\n Wa âhin li Ibrâhîma in lam tudâriki"
+  },
+  {
+   "ar": "عَلَى أَنَّهُ مِنْ حُسْنِ ظَنٍّ بِرَبِّهِ\nلَيَرْجُو مَنَالاً فَوْقَ كُلِّ سَوَالِكِ",
+   "fr": "Mais en raison de sa présomption positive envers son Seigneur, il espère une faveur supérieure à celle de tous les cheminants.",
+   "tr": "Alâ annahu min husni zannin bi Rabbihi\n La yarjû manâlan fawqa kulli sawâliki"
+  },
+  {
+   "ar": "وَيَشْهَدُ لِلْمَوْلَى عَظِيمَ امْتِنَانِهِ\nبِتَفْوِيضِ أَمْرٍ لِلْعَظِيمِ التَّدَارُكِ",
+   "fr": "Et il témoigne au Seigneur de sa profonde gratitude, en remettant son sort à Celui à l’immense secours réparateur.",
+   "tr": "Wa yach-hadu lil Mawlâ 'azîma-mtinânihi\n Bi tafwîdi amrin lil 'azîmi t-tadâruki"
+  },
+  {
+   "ar": "بِحُبِّ رَسُولِ اللّٰهِ حَقًّا وَذِكْرِهِ\nعَلَيْهِ صَلاَةُ اللّٰهِ رَبِّ الْمَلاَئِكِ",
+   "fr": "Ceci par l’amour véritable porté au Messager d’Allah et par sa mention; sur lui la bénédiction de Dieu, Seigneur des anges.",
+   "tr": "Bi hubbi Rasûlillâhi haqqan wa zikrihi\n 'Alayhi salâtullâhi Rabbil Malâ-iki"
+  },
+  {
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ فِي كُلِّ لَحْظَةٍ\nوَآلٍ وَصَحْبٍ وَالْمُقِيمِي الْمَنَاسِكِ",
+   "fr": "Sur lui la prière d’Allah à chaque instant, ainsi que sur sa famille, ses compagnons, et ceux qui accomplissent les rites.",
+   "tr": "Alayhi salâtullâhi fî kulli lahzatin\n Wa âlin wa sahbin wal muqîmîl manâsiki"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }

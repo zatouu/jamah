@@ -1,0 +1,40 @@
+{
+ "page": 10,
+ "section": "حرف الفاء",
+ "fr": "Poeme en حرف الفاء — 6 vers.",
+ "ar": "قصيدة حرف الفاء — 6 بيتاً.",
+ "passages": [
+  {
+   "ar": "لَقَدْ عَادَنِي شَوْقٌ لِأَحْمَدَ مُدْنِفُ\nفَشَوْقِي لِخَيْرِ النَّاسِ شَوْقٌ مُضَعَّفُ",
+   "fr": "",
+   "tr": "La qad 'âdanî chawqun li Ahmada mudnifu\nFa chawqî li khayri N-Nâsi chawqun muda''afu"
+  },
+  {
+   "ar": "وَلِمْ لاَ وَخَيْرُ النَّاسِ أَكْبَرُ وَاهِبٍ\nوَأَحْسَنُ مَنْ يَمْشِي وَأَفْضَلُ مَنْ يَصْفُو",
+   "fr": "",
+   "tr": "Wa lim lâ wa khayru N-Nâsi akbaru wâhibin\nWa ahsanu man yamchî wa afdalu man yasfû"
+  },
+  {
+   "ar": "رَسُولٌ مِنَ اللّٰهِ الْمُهَيْمِنِ عَبْدُهُ\nوَذَا وَأَبِي أَعْلَى مَقَامٍ وَأَشْرَفُ",
+   "fr": "",
+   "tr": "Rasûlun minallâhil Muhaymini 'Abduhu\nWa zâ wa Abî a'lâ maqâmin wa achrafu"
+  },
+  {
+   "ar": "أَتَانَا وَحَسْبُ الْعَالَمِينَ مَجِيئُهُ\nفَأَحْمَدُ بَحْرُ الْجُودِ وَالْكُلُّ يَغْرِفُ",
+   "fr": "",
+   "tr": "Atânâ wa hasbul 'âlamîna majî-uhu\nFa Ahmadu bahrul jûdi wal kullu yaghrifu"
+  },
+  {
+   "ar": "فَالْإِيجَادُ وَالْإِمْدَادُ لِلْكَوْنِ مَكْسَبٌ\nمِنَ الْمُصْطَفَى فَلْتَعْرِفُوا الْأَصْلَ فَاعْرِفُوا",
+   "fr": "",
+   "tr": "Fal îjâdu wal imdâdu lil kawni maksabun\nMinal Mustafâ fal ta'rifûl asla fa'rifû"
+  },
+  {
+   "ar": "صَلاَةٌ وَتَسْلِيمٌ مِنَ اللّٰهِ دَائِمًا\nعَلَى الْمُصْطَفَى مَنْ حِبُّهُ الدَّهْرَ يَشْرُفُ",
+   "fr": "",
+   "tr": "Salâtun wa taslîmun minallâhi dâ-iman\n 'Alâl Mustafâ man hibbuhu d-dahra yachrufu"
+  }
+ ],
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
+}

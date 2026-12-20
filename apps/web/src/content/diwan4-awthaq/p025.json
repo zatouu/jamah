@@ -1,75 +1,45 @@
 {
  "page": 25,
- "section": "حرف الظاء",
- "fr": "",
- "ar": "وَكَانَ رَسُولاً حِينَ آدَمُ طِينَةٌ\nوَ مَاءٌ فَمَا الْجَدُوى لِغَاوِ وَ مَا الْخَبْطُ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بَعِيدَ الْقَبْضِ يَنْسِحُ الْبَسْطُ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ تَعْلُو سُطُورِي ثُمَّ شَكْلِي كَذَا النَّفْطُ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nيَزِيدُ غَرَامِي الشَّيْبُ وَالْكِبْرُ وَالشَّمْطُ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ صَحْبٍ فِي سِوَى الدَّينِ لَمْ يَسْطُوا\nذَكَرْتُ رَسُولَ اللَّهِ ذَكْرَ تَلَدَذِ\nبَشَيْءٍ سِوَاهُ الدَّهْرَ لَمْ أَتَلَدَذِ\nوَ هَلْ ثَمَّ عَيْرُ الْمُصْطَفَى وَ جَمَالُهُ\nوَ هَلْ ثَمَّ مِنْ هَادِ سِوَاهُ وَ مُنْقِذِ\nذَرِينِي يَا سَلْمَى لِهَتِي وَ وَحْشَتِي\nأَقَاسِي مَرِيرًا وَهُوَ عَيْنُ تَلَدَذِي\nذَرِينِي لِتَذْكَارِ الْأَمِينِ فَإِنَّهُ\nمَلَا الْقَلْبَ مَا لِي نَحْوَ ذِكْرَاكَ مُنْقِذِ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا أَلْقَى لِوَضِيلِكَ كَالَذِي\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا أَعْلُو عَلَى كُلِّ جَهْنِذِ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ صَحْبٍ عَايِنُوا نُورَ مَأْخَذِي\nظَعْنُتُ إِلَى وَادِي الْخَيْبِ الْمُهِمَّجِ\nمُحَمَّدٍ الْمَاجِي الصَّلَالِ الْمُسَرِّجِ",
+ "section": "حرف الذال",
+ "fr": "Poeme en حرف الذال — 7 vers.",
+ "ar": "قصيدة حرف الذال — 7 بيتاً.",
  "passages": [
   {
-   "ar": "وَكَانَ رَسُولاً حِينَ آدَمُ طِينَةٌ\nوَ مَاءٌ فَمَا الْجَدُوى لِغَاوِ وَ مَا الْخَبْطُ",
+   "ar": "ذَكَرْتُ رَسُولَ اللّٰهِ ذِكْرَ تَلَذُّذِ\nبِشَيْءٍ سِوَاهُ الدَّهْرَ لَمْ أَتَلَذَّذِ",
    "fr": "",
-   "tr": "wakaana rasoolan heena aadamu teenatun\nwa maa'un famaa al-jadooaa lighaawi wa maa al-khabtu"
+   "tr": "Zakartu Rasûlallâhi zikra talazzuzi\nBi chay-in siwâhu d-dahra lam atalazzazi"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بَعِيدَ الْقَبْضِ يَنْسِحُ الْبَسْطُ",
+   "ar": "وَهَلْ ثَمَّ غَيْرُ الْمُصْطَفَى وَجَمَالِهِ\nوَهَلْ ثَمَّ مِن هَادٍ سِوَاهُ وَمُنْقِذِ",
    "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nsalaatun ba'eeda al-qabdi yansihu al-bastu"
+   "tr": "Wa hal thamma ghayrul Mustafâ wa jamâlihi\nWa hal thamma min Hâdin siwâhu wa Munqizi"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ تَعْلُو سُطُورِي ثُمَّ شَكْلِي كَذَا النَّفْطُ",
+   "ar": "ذَرِينِيَ يَا سَلْمَى لِهَمِّي وَوَحْشَتِي\nأُقَاسِي مَرِيرًا وَهْوَ عَيْنُ تَلَذُّذِي",
    "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nwa ta'loo sutooree thumma shaklee kadhaa an-naftu"
+   "tr": "Zarîniya yâ Salmâ li hammî wa wahchatî\nUqâsî marîran wahwa 'aynu talazzuzî"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nيَزِيدُ غَرَامِي الشَّيْبُ وَالْكِبْرُ وَالشَّمْطُ",
+   "ar": "ذَرِينِي لِتَذْكَارِ الْأَمِينِ فَإِنَّهُ\nمَلاَ الْقَلْبَ مَا لِي غَيْرُ تَذْكَارِ مُنْقِذِي",
    "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nyazeedu gharaamee ash-shaybu wal-kibru wash-shamtu"
+   "tr": "Zarînî li tazkâril Amîni fa innahu\nMalâl qalba mâ lî ghayru tazkâri munqizî"
   },
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ صَحْبٍ فِي سِوَى الدَّينِ لَمْ يَسْطُوا",
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً بِهَا أُلْفَى لِوَصْلِكَ كَالَّذِي",
    "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nwa aali wa sahbin fee siwaa ad-dayni lam yastoo"
+   "tr": "' Alayhi salâtullâhi thumma salâmuhu\nSalâtan bihâ ulfâ li waslika kallazî"
   },
   {
-   "ar": "ذَكَرْتُ رَسُولَ اللَّهِ ذَكْرَ تَلَدَذِ\nبَشَيْءٍ سِوَاهُ الدَّهْرَ لَمْ أَتَلَدَذِ",
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nصَلاَةً بِهَا أَعْلُو عَلَى كُلِّ جِهْبِذِ",
    "fr": "",
-   "tr": "dhakartu rasoola al-lahi dhakra taladadhi\nbashay'in siwaahu ad-dahra lam ataladadhi"
+   "tr": "' Alayhi salâtullâhi thumma salâmuhu\nSalâtan bihâ a'lû 'alâ kulli jihbizi"
   },
   {
-   "ar": "وَ هَلْ ثَمَّ عَيْرُ الْمُصْطَفَى وَ جَمَالُهُ\nوَ هَلْ ثَمَّ مِنْ هَادِ سِوَاهُ وَ مُنْقِذِ",
+   "ar": "عَلَيْهِ صَلاَةُ اللّٰهِ ثُمَّ سَلاَمُهُ\nوَآلٍ وَصَحْبٍ عَايَنُوا نُورَ مَأْخَذِي",
    "fr": "",
-   "tr": "wa hal thamma 'ayru al-mustafaa wa jamaaluhu\nwa hal thamma min haadi siwaahu wa munqidhi"
-  },
-  {
-   "ar": "ذَرِينِي يَا سَلْمَى لِهَتِي وَ وَحْشَتِي\nأَقَاسِي مَرِيرًا وَهُوَ عَيْنُ تَلَدَذِي",
-   "fr": "",
-   "tr": "dhareenee yaa salmaa lihatee wa wahshatee\naqaasee mareeran wahuwa 'aynu taladadhee"
-  },
-  {
-   "ar": "ذَرِينِي لِتَذْكَارِ الْأَمِينِ فَإِنَّهُ\nمَلَا الْقَلْبَ مَا لِي نَحْوَ ذِكْرَاكَ مُنْقِذِ",
-   "fr": "",
-   "tr": "dhareenee litadhkaari al-'ameeni fa'innahu\nmalaa al-qalba maa lee nahwa dhikraaka munqidhi"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا أَلْقَى لِوَضِيلِكَ كَالَذِي",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nsalaatun bihaa alqaa liwadeelika kal-dhee"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا أَعْلُو عَلَى كُلِّ جَهْنِذِ",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nsalaatun bihaa a'loo 'alaa kulli jahnidhi"
-  },
-  {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ صَحْبٍ عَايِنُوا نُورَ مَأْخَذِي",
-   "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nwa aali wa sahbin 'aayinoo noora ma'khadhee"
-  },
-  {
-   "ar": "ظَعْنُتُ إِلَى وَادِي الْخَيْبِ الْمُهِمَّجِ\nمُحَمَّدٍ الْمَاجِي الصَّلَالِ الْمُسَرِّجِ",
-   "fr": "",
-   "tr": "za'nutu ilaa waadee al-khaybi al-muhimmaji\nmuhammadin al-maajee as-salaali al-musarriji"
+   "tr": "' Alayhi salâtullâhi thumma salâmuhu\nWa âlin wa sahbin 'âyanû nûra ma-khazî"
   }
  ],
- "passagesMethod": "ocr-surya-poetique-vers-v1",
- "translitMethod": "simple-latin-v1"
+ "passagesMethod": "texte-numerique-app-officielle-dawawin-v1",
+ "translitMethod": "translitteration-communautaire-app-dawawin-v1"
 }
