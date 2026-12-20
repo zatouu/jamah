@@ -222,7 +222,7 @@ export const works: Record<string, WorkDef> = {
       work: 'Iksîr as-Saʿâda — Dîwân 2',
       workAr: 'إكسير السعادات في مدح سيد السادات',
       author: 'Cheikh Ibrâhîm Niass',
-      translator: 'pas de traduction — arabe seul',
+      translator: 'traduction progressive non relue',
       pages: 38,
       sections: [],
     },
