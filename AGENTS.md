@@ -74,6 +74,22 @@ repli proportionnel : 1 — 37:130.
   local pointé sur le tunnel. Index unique : `jamah-content` (~16 600 docs, analyseurs jamah_ar/fr/en/exact,
   vecteurs e5-large — d'où les ~415 Mo).
 
+## Corpus poétique — source canonique numérique (20/12/2026)
+
+**Découverte décisive** : l'application officielle communautaire « ad-Dawâwîn as-Sitt »
+(com.bayeniasse.diwane, Play Store, gratuite) embarque `assets/diwane.db` (SQLite, 41 Mo) avec
+le texte arabe vocalisé VÉRIFIÉ de tous les recueils poétiques de Cheikh Ibrâhîm Niass,
+la translittération communautaire, et la traduction française officielle pour les 3 premiers
+diwans (taysir 392v, iksir 487v, salwat 435v). Copie locale : `data/telegram-baye/out/diwane.db`
+(hors git — extraite de l'XAPK dans `out/diwane.apk`). Table `verses` (verse_text_ar,
+transcription, traduction_fr/en, ord), table `books` (recueils type=0, poèmes enfants via
+tree_path), tatweel décoratifs à nettoyer. Générateur : `py data/telegram-baye/gen_diwan_app.py
+<db> <book_id> <outdir>` — un poème = une page, un vers = un passage ; supporte les surcharges
+`translations.json` (clés page:index) pour les vers SANS traduction officielle (diwan4+).
+Correspondances : diwan7=Nur al-Haqq, diwan8=Sayr al-Qalb, diwan9=Kanz al-Arifin (numérotation
+communautaire ≠ ordre de l'app). **Les 9 recueils sont publiés** (4 116 vers) — l'OCR des diwans
+est devenu inutile et a été retiré de la queue (reste : ruh-adab, jamiou1-6).
+
 ## Recherche en production (14/12/2026)
 
 - Service live : elasticsearch + search (profil `search` du compose) tournent sur la VM ; `SEARCH_API_URL=http://search:8000`
