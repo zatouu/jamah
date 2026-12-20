@@ -5,14 +5,69 @@
  "ar": "بِكَاظِمَةٍ أَحْبَابُ قَلْبِي وَسَلْعِهَا\nوَوَادِي التَّقَا مَغْتَى الْكَرِيمِ الْمُتَوَجِجِ\nفَهَلْ لِي مِنْ إِلْمَامٍ بِتَلْكِ وَلِيَتَنِي\nأُوَافِيكَ يَا مَنْ نَهْجُهُ الدَّهْرَ مَنْهَجِي\nأُوَافِي الَّذِي لَوْلَاهُ مَا ذَرَّ شَارِقٌ\nوَلَوْلَاهُ ثُورُ الشَّمْسِ لَمْ يَتَبَلَّجِ\nنِيَّ حَوَى مَا لَمْ يَتَلُهُ مُقَرَبٌ\nوَلَا فِي يُيُوتِ الْحَيِّ بِالْمُتَوَلِجِ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nأَعِيشَ بِهَا دَهْرِي بَغْيَرِ مُرَعَجِ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nفَإِنِّي أَسِيرُ الْحُبِّ دُونَ تَغْفُجِ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nصَلَاهَّ عَلَى طُولِ الْمَدَى لَمْ تُنَسَجِ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nعَلَى ذَلِكَ الْفَخْمِ الْمَهِيبِ الْمُبَهَجِ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nعَلَى ذَلِكَ الْأَقْتَى الْأَرْجِ وَالْأَبْلَجِ\nعَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nوَ مَنْ سَلَكُوا فِي التَّيِنِ أَحْسَنَ مَنْهِجِ\nعَرَامِي دَعَانِي لِلْفَرِيشِ وَرَابِغِ\nوَطَيْبَةِ خَيْرِ الْخُلْقِ مُغْطِي السَّوَابِغِ\nسَلَامٌ عَلَى يِرِيْ أَرِيسِ وَرُومَةِ\nقَمْنُ لِي بِكَأْسِ مِنْ بِضَاعَةِ سَابِغِ\nسَلَامٌ عَلَى زَرْقَاءِ عِيْنِ وَ قَدْ سَمَتْ\nعَلَى الْحُورِ وَا شَوْقِي لِسَلْعٍ وَ رَابِغِ",
  "passages": [
   {
-   "ar": "بِكَاظِمَةٍ أَحْبَابُ قَلْبِي وَسَلْعِهَا\nوَوَادِي التَّقَا مَغْتَى الْكَرِيمِ الْمُتَوَجِجِ\nفَهَلْ لِي مِنْ إِلْمَامٍ بِتَلْكِ وَلِيَتَنِي\nأُوَافِيكَ يَا مَنْ نَهْجُهُ الدَّهْرَ مَنْهَجِي\nأُوَافِي الَّذِي لَوْلَاهُ مَا ذَرَّ شَارِقٌ\nوَلَوْلَاهُ ثُورُ الشَّمْسِ لَمْ يَتَبَلَّجِ\nنِيَّ حَوَى مَا لَمْ يَتَلُهُ مُقَرَبٌ\nوَلَا فِي يُيُوتِ الْحَيِّ بِالْمُتَوَلِجِ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nأَعِيشَ بِهَا دَهْرِي بَغْيَرِ مُرَعَجِ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nفَإِنِّي أَسِيرُ الْحُبِّ دُونَ تَغْفُجِ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nصَلَاهَّ عَلَى طُولِ الْمَدَى لَمْ تُنَسَجِ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nعَلَى ذَلِكَ الْفَخْمِ الْمَهِيبِ الْمُبَهَجِ\nعَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nعَلَى ذَلِكَ الْأَقْتَى الْأَرْجِ وَالْأَبْلَجِ\nعَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nوَ مَنْ سَلَكُوا فِي التَّيِنِ أَحْسَنَ مَنْهِجِ",
+   "ar": "بِكَاظِمَةٍ أَحْبَابُ قَلْبِي وَسَلْعِهَا\nوَوَادِي التَّقَا مَغْتَى الْكَرِيمِ الْمُتَوَجِجِ",
    "fr": "",
-   "tr": "bikaazimatin ahbaabu qalbee wasal'ihaa\nwawaadee at-taqaa maghtaa al-kareemi al-mutawajiji\nfahal lee min ilmaamin bitalki waliyatanee\nuwaafeeka yaa man nahjuhu ad-dahra manhajee\nuwaafee al-dhee lawlaahu maa dharra shaariqun\nwalawlaahu thooru ash-shamsi lam yataballaji\nniyya hawaa maa lam yataluhu muqarabun\nwalaa fee yuyooti al-hayyi bil-mutawaliji\n'alayhi salaahu al-lahu thumma salaamuhu\na'eesha bihaa dahree baghyari mura'aji\n'alayhi salaahu al-lahu thumma salaamuhu\nfa'innee aseeru al-hubbi doona taghfuji\n'alayhi salaahu al-lahu thumma salaamuhu\nsalaahha 'alaa tooli al-madaa lam tunasaji\n'alayhi salaahu al-lahu thumma salaamuhu\n'alaa dhalika al-fakhmi al-maheebi al-mubahaji\n'alayhi salaahu al-lahu thumma salaamuhu\n'alaa dhalika al-'aqtaa al-'arji wal-'ablaji\n'alayhi ma'a al-'aali al-kiraami wa sahbihi\nwa man salakoo fee at-tayini ahsana manhiji"
+   "tr": "bikaazimatin ahbaabu qalbee wasal'ihaa\nwawaadee at-taqaa maghtaa al-kareemi al-mutawajiji"
   },
   {
-   "ar": "عَرَامِي دَعَانِي لِلْفَرِيشِ وَرَابِغِ\nوَطَيْبَةِ خَيْرِ الْخُلْقِ مُغْطِي السَّوَابِغِ\nسَلَامٌ عَلَى يِرِيْ أَرِيسِ وَرُومَةِ\nقَمْنُ لِي بِكَأْسِ مِنْ بِضَاعَةِ سَابِغِ\nسَلَامٌ عَلَى زَرْقَاءِ عِيْنِ وَ قَدْ سَمَتْ\nعَلَى الْحُورِ وَا شَوْقِي لِسَلْعٍ وَ رَابِغِ",
+   "ar": "فَهَلْ لِي مِنْ إِلْمَامٍ بِتَلْكِ وَلِيَتَنِي\nأُوَافِيكَ يَا مَنْ نَهْجُهُ الدَّهْرَ مَنْهَجِي",
    "fr": "",
-   "tr": "'araamee da'aanee lilfareeshi waraabighi\nwataybati khayri al-khulqi mughtee as-sawaabighi\nsalaamun 'alaa yiriy areesi waroomati\nqamnu lee bika'si min bidaa'ati saabighi\nsalaamun 'alaa zarqaa'i 'iyni wa qad samat\n'alaa al-hoori wa shawqee lisal'in wa raabighi"
+   "tr": "fahal lee min ilmaamin bitalki waliyatanee\nuwaafeeka yaa man nahjuhu ad-dahra manhajee"
+  },
+  {
+   "ar": "أُوَافِي الَّذِي لَوْلَاهُ مَا ذَرَّ شَارِقٌ\nوَلَوْلَاهُ ثُورُ الشَّمْسِ لَمْ يَتَبَلَّجِ",
+   "fr": "",
+   "tr": "uwaafee al-dhee lawlaahu maa dharra shaariqun\nwalawlaahu thooru ash-shamsi lam yataballaji"
+  },
+  {
+   "ar": "نِيَّ حَوَى مَا لَمْ يَتَلُهُ مُقَرَبٌ\nوَلَا فِي يُيُوتِ الْحَيِّ بِالْمُتَوَلِجِ",
+   "fr": "",
+   "tr": "niyya hawaa maa lam yataluhu muqarabun\nwalaa fee yuyooti al-hayyi bil-mutawaliji"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nأَعِيشَ بِهَا دَهْرِي بَغْيَرِ مُرَعَجِ",
+   "fr": "",
+   "tr": "'alayhi salaahu al-lahu thumma salaamuhu\na'eesha bihaa dahree baghyari mura'aji"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nفَإِنِّي أَسِيرُ الْحُبِّ دُونَ تَغْفُجِ",
+   "fr": "",
+   "tr": "'alayhi salaahu al-lahu thumma salaamuhu\nfa'innee aseeru al-hubbi doona taghfuji"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nصَلَاهَّ عَلَى طُولِ الْمَدَى لَمْ تُنَسَجِ",
+   "fr": "",
+   "tr": "'alayhi salaahu al-lahu thumma salaamuhu\nsalaahha 'alaa tooli al-madaa lam tunasaji"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nعَلَى ذَلِكَ الْفَخْمِ الْمَهِيبِ الْمُبَهَجِ",
+   "fr": "",
+   "tr": "'alayhi salaahu al-lahu thumma salaamuhu\n'alaa dhalika al-fakhmi al-maheebi al-mubahaji"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاهُ اللَّهُ ثُمَّ سَلَامُهُ\nعَلَى ذَلِكَ الْأَقْتَى الْأَرْجِ وَالْأَبْلَجِ",
+   "fr": "",
+   "tr": "'alayhi salaahu al-lahu thumma salaamuhu\n'alaa dhalika al-'aqtaa al-'arji wal-'ablaji"
+  },
+  {
+   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nوَ مَنْ سَلَكُوا فِي التَّيِنِ أَحْسَنَ مَنْهِجِ",
+   "fr": "",
+   "tr": "'alayhi ma'a al-'aali al-kiraami wa sahbihi\nwa man salakoo fee at-tayini ahsana manhiji"
+  },
+  {
+   "ar": "عَرَامِي دَعَانِي لِلْفَرِيشِ وَرَابِغِ\nوَطَيْبَةِ خَيْرِ الْخُلْقِ مُغْطِي السَّوَابِغِ",
+   "fr": "",
+   "tr": "'araamee da'aanee lilfareeshi waraabighi\nwataybati khayri al-khulqi mughtee as-sawaabighi"
+  },
+  {
+   "ar": "سَلَامٌ عَلَى يِرِيْ أَرِيسِ وَرُومَةِ\nقَمْنُ لِي بِكَأْسِ مِنْ بِضَاعَةِ سَابِغِ",
+   "fr": "",
+   "tr": "salaamun 'alaa yiriy areesi waroomati\nqamnu lee bika'si min bidaa'ati saabighi"
+  },
+  {
+   "ar": "سَلَامٌ عَلَى زَرْقَاءِ عِيْنِ وَ قَدْ سَمَتْ\nعَلَى الْحُورِ وَا شَوْقِي لِسَلْعٍ وَ رَابِغِ",
+   "fr": "",
+   "tr": "salaamun 'alaa zarqaa'i 'iyni wa qad samat\n'alaa al-hoori wa shawqee lisal'in wa raabighi"
   }
  ],
  "passagesMethod": "ocr-surya-poetique-vers-v1",

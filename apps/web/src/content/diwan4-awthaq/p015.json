@@ -5,14 +5,69 @@
  "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nلِسَفْهِي وَ أَمْرَاضِي تَكُونُ شِفَاءًا\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ عَلَى الْهَادِي تَكُونُ جَزَاءًا\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا رُوحِي يَتَالُ غِذَاءًا\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ صَحْبِ مُضْطَفِينَ صَفَاءًا\nلَيْنَ أَحْرَنَ الْأَقْوَامَ هَمَّ وَ أَسْتَتَوا\nفَسَمْلُ هُمُومِي بِالْأَمِينِ مُسْتَتُ\nلَقَدْ جَاءَ خَيْرُ الْخَلْقِ وَالْجَدْبِ شَامِلٌ\nفَأَخْصَبَتِ الدُّنْيَا فَعَاشُوا وَ قُوْتُوا\nفَقَادَ الْبَرَايِّا لِلْهَدَايَةِ نَاصِحًا\nوَ قَدْ سَمِعُوا القُرْآنَ يُثْلَى وَ أَنْصَثُوا\nفَعَمَ هُدَى الْهَادِي الْبَسِيطَةِ كُلَّهَا\nوَ سَلَّ سُيُوفَ النَّصْرِ صَحْبِ وَ أَصْلَتُوا\nفَأَشْرَقَ نُورُ الَّيِّنِ فِي كُلِّ مَوْطِنٍ\nوَ صَدَّ عَنِ الْأَوْثَانِ فَرْضَ مُوقَّتُ\nإِلَيْكَ رَسُولَ اللَّهِ أَشْكُو فَإِنَّ تِي\nقُرُونُ مَحْوَا أَنْوَارَ دِينِ وَ أَشْتَمْتُوا\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا كُلُّ الْوَزَى لَكَ أَخْبَثُوا\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nنَكُونُ بِعَيْشِ حَيْثَمَا الْقَوْمُ أَسْتَتَوا\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا أَبْقَى لِرَبِّي أَقْتُ",
  "passages": [
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nلِسَفْهِي وَ أَمْرَاضِي تَكُونُ شِفَاءًا\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ عَلَى الْهَادِي تَكُونُ جَزَاءًا\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا رُوحِي يَتَالُ غِذَاءًا\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ صَحْبِ مُضْطَفِينَ صَفَاءًا",
+   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nلِسَفْهِي وَ أَمْرَاضِي تَكُونُ شِفَاءًا",
    "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nlisafhee wa amraadee takoonu shifaa'an\n'alayhi salaatu al-lahi thumma salaamuhu\nsalaatun 'alaa al-haadee takoonu jazaa'an\n'alayhi salaatu al-lahi thumma salaamuhu\nsalaatun bihaa roohee yataalu ghidhaa'an\n'alayhi salaatu al-lahi thumma salaamuhu\nwa aali wa sahbi mudtafeena safaa'an"
+   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nlisafhee wa amraadee takoonu shifaa'an"
   },
   {
-   "ar": "لَيْنَ أَحْرَنَ الْأَقْوَامَ هَمَّ وَ أَسْتَتَوا\nفَسَمْلُ هُمُومِي بِالْأَمِينِ مُسْتَتُ\nلَقَدْ جَاءَ خَيْرُ الْخَلْقِ وَالْجَدْبِ شَامِلٌ\nفَأَخْصَبَتِ الدُّنْيَا فَعَاشُوا وَ قُوْتُوا\nفَقَادَ الْبَرَايِّا لِلْهَدَايَةِ نَاصِحًا\nوَ قَدْ سَمِعُوا القُرْآنَ يُثْلَى وَ أَنْصَثُوا\nفَعَمَ هُدَى الْهَادِي الْبَسِيطَةِ كُلَّهَا\nوَ سَلَّ سُيُوفَ النَّصْرِ صَحْبِ وَ أَصْلَتُوا\nفَأَشْرَقَ نُورُ الَّيِّنِ فِي كُلِّ مَوْطِنٍ\nوَ صَدَّ عَنِ الْأَوْثَانِ فَرْضَ مُوقَّتُ\nإِلَيْكَ رَسُولَ اللَّهِ أَشْكُو فَإِنَّ تِي\nقُرُونُ مَحْوَا أَنْوَارَ دِينِ وَ أَشْتَمْتُوا\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا كُلُّ الْوَزَى لَكَ أَخْبَثُوا\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nنَكُونُ بِعَيْشِ حَيْثَمَا الْقَوْمُ أَسْتَتَوا\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا أَبْقَى لِرَبِّي أَقْتُ",
+   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ عَلَى الْهَادِي تَكُونُ جَزَاءًا",
    "fr": "",
-   "tr": "layna ahrana al-'aqwaama hamma wa astataw\nfasamlu humoomee bil-'ameeni mustatu\nlaqad jaa'a khayru al-khalqi wal-jadbi shaamilun\nfa'akhsabati ad-dunyaa fa'aashoo wa quwtoo\nfaqaada al-baraayyi lilhadaayati naasihan\nwa qad sami'oo al-qur'aana yuthlaa wa ansathoo\nfa'ama hudaa al-haadee al-baseetati kullahaa\nwa salla suyoofa an-nasri sahbi wa aslatoo\nfa'ashraqa nooru al-yyini fee kulli mawtinin\nwa sadda 'ani al-'awthaani farda mooqqatu\nilayka rasoola al-lahi ashkoo fa'inna tee\nquroonu mahwa anwaara deeni wa ashtamtoo\n'alayka salaatu al-lahi thumma salaamuhu\nsalaatun bihaa kullu al-wazaa laka akhbathoo\n'alayka salaatu al-lahi thumma salaamuhu\nnakoonu bi'ayshi haythamaa al-qawmu astataw\n'alayka salaatu al-lahi thumma salaamuhu\nsalaatun bihaa abqaa lirabbee aqtu"
+   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nsalaatun 'alaa al-haadee takoonu jazaa'an"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا رُوحِي يَتَالُ غِذَاءًا",
+   "fr": "",
+   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nsalaatun bihaa roohee yataalu ghidhaa'an"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلِ وَ صَحْبِ مُضْطَفِينَ صَفَاءًا",
+   "fr": "",
+   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nwa aali wa sahbi mudtafeena safaa'an"
+  },
+  {
+   "ar": "لَيْنَ أَحْرَنَ الْأَقْوَامَ هَمَّ وَ أَسْتَتَوا\nفَسَمْلُ هُمُومِي بِالْأَمِينِ مُسْتَتُ",
+   "fr": "",
+   "tr": "layna ahrana al-'aqwaama hamma wa astataw\nfasamlu humoomee bil-'ameeni mustatu"
+  },
+  {
+   "ar": "لَقَدْ جَاءَ خَيْرُ الْخَلْقِ وَالْجَدْبِ شَامِلٌ\nفَأَخْصَبَتِ الدُّنْيَا فَعَاشُوا وَ قُوْتُوا",
+   "fr": "",
+   "tr": "laqad jaa'a khayru al-khalqi wal-jadbi shaamilun\nfa'akhsabati ad-dunyaa fa'aashoo wa quwtoo"
+  },
+  {
+   "ar": "فَقَادَ الْبَرَايِّا لِلْهَدَايَةِ نَاصِحًا\nوَ قَدْ سَمِعُوا القُرْآنَ يُثْلَى وَ أَنْصَثُوا",
+   "fr": "",
+   "tr": "faqaada al-baraayyi lilhadaayati naasihan\nwa qad sami'oo al-qur'aana yuthlaa wa ansathoo"
+  },
+  {
+   "ar": "فَعَمَ هُدَى الْهَادِي الْبَسِيطَةِ كُلَّهَا\nوَ سَلَّ سُيُوفَ النَّصْرِ صَحْبِ وَ أَصْلَتُوا",
+   "fr": "",
+   "tr": "fa'ama hudaa al-haadee al-baseetati kullahaa\nwa salla suyoofa an-nasri sahbi wa aslatoo"
+  },
+  {
+   "ar": "فَأَشْرَقَ نُورُ الَّيِّنِ فِي كُلِّ مَوْطِنٍ\nوَ صَدَّ عَنِ الْأَوْثَانِ فَرْضَ مُوقَّتُ",
+   "fr": "",
+   "tr": "fa'ashraqa nooru al-yyini fee kulli mawtinin\nwa sadda 'ani al-'awthaani farda mooqqatu"
+  },
+  {
+   "ar": "إِلَيْكَ رَسُولَ اللَّهِ أَشْكُو فَإِنَّ تِي\nقُرُونُ مَحْوَا أَنْوَارَ دِينِ وَ أَشْتَمْتُوا",
+   "fr": "",
+   "tr": "ilayka rasoola al-lahi ashkoo fa'inna tee\nquroonu mahwa anwaara deeni wa ashtamtoo"
+  },
+  {
+   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا كُلُّ الْوَزَى لَكَ أَخْبَثُوا",
+   "fr": "",
+   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nsalaatun bihaa kullu al-wazaa laka akhbathoo"
+  },
+  {
+   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nنَكُونُ بِعَيْشِ حَيْثَمَا الْقَوْمُ أَسْتَتَوا",
+   "fr": "",
+   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nnakoonu bi'ayshi haythamaa al-qawmu astataw"
+  },
+  {
+   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةٌ بِهَا أَبْقَى لِرَبِّي أَقْتُ",
+   "fr": "",
+   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nsalaatun bihaa abqaa lirabbee aqtu"
   }
  ],
  "passagesMethod": "ocr-surya-poetique-vers-v1",

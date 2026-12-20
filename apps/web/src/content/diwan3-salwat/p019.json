@@ -5,19 +5,69 @@
  "ar": "أَتَنْزِكُ عَبْدًا لَا يُجِبُ سِوَاكُمْ\nعَلَى سُوءِ خَالٍ فَهُوَ لَا يَتَنْغِي الْعَوْضَ\nفَقَرْخَ كُرُوبِي وَاطْوُكُلَّ مَهَامِهِ\nلِفَرْبِ مَزَارِ الْمُصْطَفَى حَيْثُمَا نَهَضَ\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلٍ وَ صَحْبٍ حُمِيمُ خَيْرُ مُفَتَرِضَ\nصَلَاحٌ شُوُونِي لَسَتُ عَنْهُ بِقَانِطِ\nوَ وَصَلُّ حَبِيبِ اللَّهِ وَهُوَ مُبَاسِطِي\nوَ يَرْضَى حَبِيبُ اللَّهِ عَيَّي تَفْضَلَا\nفَمَا ضَرَّ سُخْطَ مِنْ ظَلُومٍ وَ قَاسِطِ\nفَإِنِّي مُحِبَّ أَرْتَجِي رَفْعَ دِينِهِ\nبِعَزْوٍ وَ لِي يَتَقَادُ كُلُّ مُرَابِطِ\nوَإِنَّ النَّبِيَّ الْهَاشِيَّ مُسَاعِدِي\nفَلَمْ أَكُّ يَوْمَا عَنْ عَطَاهُ بِسَاخِطِ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nأَنَالُ عَطَاءَ لَمْ يَكُنْ إِلَشَرَائِطِ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلٍ وَ أَصْحَابٍ خِيَارِ الْوَسَائِطِ\nظَلَعْنُتُ إِلَى خَيْرِ الْعِبَادِ وَ مَا لَفَظُ\nلِسَانِي سِوَاهُ بَلْ فُوَادِي مَا لَحَظُ\nفَعِشَ مَرِحًا مَا دُمَتَ تَدْرِي مُحَمَّدًا\nقَدَارِي سُمَى الْمَأْمُونِ فِي دَهْرِهِ حُفِظُ\nتَبَصَّرُ فَإِنَّ الْأَمْرَ بَادٍ وَ ظَاهِرٌ\nفَأَفْضَلُ مَبْعُوثٍ هَدَى النَّاسِ أَوَ وَعَظَ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالْأَصْحَابِ مَا لَافِظُ لَفَظُ",
  "passages": [
   {
-   "ar": "أَتَنْزِكُ عَبْدًا لَا يُجِبُ سِوَاكُمْ\nعَلَى سُوءِ خَالٍ فَهُوَ لَا يَتَنْغِي الْعَوْضَ\nفَقَرْخَ كُرُوبِي وَاطْوُكُلَّ مَهَامِهِ\nلِفَرْبِ مَزَارِ الْمُصْطَفَى حَيْثُمَا نَهَضَ\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلٍ وَ صَحْبٍ حُمِيمُ خَيْرُ مُفَتَرِضَ",
+   "ar": "أَتَنْزِكُ عَبْدًا لَا يُجِبُ سِوَاكُمْ\nعَلَى سُوءِ خَالٍ فَهُوَ لَا يَتَنْغِي الْعَوْضَ",
    "fr": "",
-   "tr": "atanziku 'abdan laa yujibu siwaakum\n'alaa soo'i khaalin fahuwa laa yatanghee al-'awda\nfaqarkha kuroobee waatwukulla mahaamihi\nlifarbi mazaari al-mustafaa haythumaa nahada\n'alayka salaatu al-lahi thumma salaamuhu\nwa aalin wa sahbin humeemu khayru mufatarida"
+   "tr": "atanziku 'abdan laa yujibu siwaakum\n'alaa soo'i khaalin fahuwa laa yatanghee al-'awda"
   },
   {
-   "ar": "صَلَاحٌ شُوُونِي لَسَتُ عَنْهُ بِقَانِطِ\nوَ وَصَلُّ حَبِيبِ اللَّهِ وَهُوَ مُبَاسِطِي\nوَ يَرْضَى حَبِيبُ اللَّهِ عَيَّي تَفْضَلَا\nفَمَا ضَرَّ سُخْطَ مِنْ ظَلُومٍ وَ قَاسِطِ\nفَإِنِّي مُحِبَّ أَرْتَجِي رَفْعَ دِينِهِ\nبِعَزْوٍ وَ لِي يَتَقَادُ كُلُّ مُرَابِطِ\nوَإِنَّ النَّبِيَّ الْهَاشِيَّ مُسَاعِدِي\nفَلَمْ أَكُّ يَوْمَا عَنْ عَطَاهُ بِسَاخِطِ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nأَنَالُ عَطَاءَ لَمْ يَكُنْ إِلَشَرَائِطِ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلٍ وَ أَصْحَابٍ خِيَارِ الْوَسَائِطِ",
+   "ar": "فَقَرْخَ كُرُوبِي وَاطْوُكُلَّ مَهَامِهِ\nلِفَرْبِ مَزَارِ الْمُصْطَفَى حَيْثُمَا نَهَضَ",
    "fr": "",
-   "tr": "salaahun shuwoonee lasatu 'anhu biqaaniti\nwa wasallu habeebi al-lahi wahuwa mubaasitee\nwa yardaa habeebu al-lahi 'ayyay tafdalaa\nfamaa darra sukhta min zaloomin wa qaasiti\nfa'innee muhibba artajee raf'a deenihi\nbi'azwin wa lee yataqaadu kullu muraabiti\nwa'inna an-nabiyya al-haashiyya musaa'idee\nfalam akku yawmaa 'an 'ataahu bisaakhiti\n'alayhi salaatu al-lahi thumma salaamuhu\nanaalu 'ataa'a lam yakun ilasharaa'iti\n'alayhi salaatu al-lahi thumma salaamuhu\nwa aalin wa ashaabin khiyaari al-wasaa'iti"
+   "tr": "faqarkha kuroobee waatwukulla mahaamihi\nlifarbi mazaari al-mustafaa haythumaa nahada"
   },
   {
-   "ar": "ظَلَعْنُتُ إِلَى خَيْرِ الْعِبَادِ وَ مَا لَفَظُ\nلِسَانِي سِوَاهُ بَلْ فُوَادِي مَا لَحَظُ\nفَعِشَ مَرِحًا مَا دُمَتَ تَدْرِي مُحَمَّدًا\nقَدَارِي سُمَى الْمَأْمُونِ فِي دَهْرِهِ حُفِظُ\nتَبَصَّرُ فَإِنَّ الْأَمْرَ بَادٍ وَ ظَاهِرٌ\nفَأَفْضَلُ مَبْعُوثٍ هَدَى النَّاسِ أَوَ وَعَظَ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالْأَصْحَابِ مَا لَافِظُ لَفَظُ",
+   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلٍ وَ صَحْبٍ حُمِيمُ خَيْرُ مُفَتَرِضَ",
    "fr": "",
-   "tr": "zala'nutu ilaa khayri al-'ibaadi wa maa lafazu\nlisaanee siwaahu bal fuwaadee maa lahazu\nfa'isha marihan maa dumata tadree muhammadan\nqadaaree sumaa al-ma'mooni fee dahrihi hufizu\ntabassaru fa'inna al-'amra baadin wa zaahirun\nfa'afdalu mab'oothin hadaa an-naasi awa wa'aza\n'alayhi salaatu al-lahi thumma salaamuhu\nma'a al-'aali wal-'ashaabi maa laafizu lafazu"
+   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nwa aalin wa sahbin humeemu khayru mufatarida"
+  },
+  {
+   "ar": "صَلَاحٌ شُوُونِي لَسَتُ عَنْهُ بِقَانِطِ\nوَ وَصَلُّ حَبِيبِ اللَّهِ وَهُوَ مُبَاسِطِي",
+   "fr": "",
+   "tr": "salaahun shuwoonee lasatu 'anhu biqaaniti\nwa wasallu habeebi al-lahi wahuwa mubaasitee"
+  },
+  {
+   "ar": "وَ يَرْضَى حَبِيبُ اللَّهِ عَيَّي تَفْضَلَا\nفَمَا ضَرَّ سُخْطَ مِنْ ظَلُومٍ وَ قَاسِطِ",
+   "fr": "",
+   "tr": "wa yardaa habeebu al-lahi 'ayyay tafdalaa\nfamaa darra sukhta min zaloomin wa qaasiti"
+  },
+  {
+   "ar": "فَإِنِّي مُحِبَّ أَرْتَجِي رَفْعَ دِينِهِ\nبِعَزْوٍ وَ لِي يَتَقَادُ كُلُّ مُرَابِطِ",
+   "fr": "",
+   "tr": "fa'innee muhibba artajee raf'a deenihi\nbi'azwin wa lee yataqaadu kullu muraabiti"
+  },
+  {
+   "ar": "وَإِنَّ النَّبِيَّ الْهَاشِيَّ مُسَاعِدِي\nفَلَمْ أَكُّ يَوْمَا عَنْ عَطَاهُ بِسَاخِطِ",
+   "fr": "",
+   "tr": "wa'inna an-nabiyya al-haashiyya musaa'idee\nfalam akku yawmaa 'an 'ataahu bisaakhiti"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nأَنَالُ عَطَاءَ لَمْ يَكُنْ إِلَشَرَائِطِ",
+   "fr": "",
+   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nanaalu 'ataa'a lam yakun ilasharaa'iti"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nوَ آلٍ وَ أَصْحَابٍ خِيَارِ الْوَسَائِطِ",
+   "fr": "",
+   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nwa aalin wa ashaabin khiyaari al-wasaa'iti"
+  },
+  {
+   "ar": "ظَلَعْنُتُ إِلَى خَيْرِ الْعِبَادِ وَ مَا لَفَظُ\nلِسَانِي سِوَاهُ بَلْ فُوَادِي مَا لَحَظُ",
+   "fr": "",
+   "tr": "zala'nutu ilaa khayri al-'ibaadi wa maa lafazu\nlisaanee siwaahu bal fuwaadee maa lahazu"
+  },
+  {
+   "ar": "فَعِشَ مَرِحًا مَا دُمَتَ تَدْرِي مُحَمَّدًا\nقَدَارِي سُمَى الْمَأْمُونِ فِي دَهْرِهِ حُفِظُ",
+   "fr": "",
+   "tr": "fa'isha marihan maa dumata tadree muhammadan\nqadaaree sumaa al-ma'mooni fee dahrihi hufizu"
+  },
+  {
+   "ar": "تَبَصَّرُ فَإِنَّ الْأَمْرَ بَادٍ وَ ظَاهِرٌ\nفَأَفْضَلُ مَبْعُوثٍ هَدَى النَّاسِ أَوَ وَعَظَ",
+   "fr": "",
+   "tr": "tabassaru fa'inna al-'amra baadin wa zaahirun\nfa'afdalu mab'oothin hadaa an-naasi awa wa'aza"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالْأَصْحَابِ مَا لَافِظُ لَفَظُ",
+   "fr": "",
+   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nma'a al-'aali wal-'ashaabi maa laafizu lafazu"
   }
  ],
  "passagesMethod": "ocr-surya-poetique-vers-v1",

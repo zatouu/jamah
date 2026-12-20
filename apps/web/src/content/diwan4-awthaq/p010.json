@@ -5,14 +5,69 @@
  "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nتُعْجِلُ فَتْجِي وَالْمُنَى وَالتَّهَانِي\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nتُضِي وَجَنَانِي أَوْ تُضِي وَمَغَانِي\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nتُمْلِكُنِي تَصْرِيفَ كُلِّ مَعَانِ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةُ تُنْجِينَا بِدُونِ مُعَانِ\nعَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nصَلَاةُ وَ تَسْلِيمُ مُرُورَ الرَّمَانِ\nجَمَايَهُ هَذَا الْعَبْدُ مِنْ كُلِّ خَائِمِ\nمَحَبَّهُ خَيْرُ الْخَلْقِ مَاوَى الْأَكَارِمِ\nهُوَ الْبَحْرُ وَاللَّيْثُ الْجَسُورُ شَجَاعَهُ\nوَ جُودًا فَخَيْرُ الْخَلْقِ بَحْرُ الْمَكَارِمِ\nهُوَ الشَّمْسُ وَالْغَيْثُ الْمَرِيعُ هِدَايَةٌ\nوَ بَذْلَا وَ بَلَأَ الْغَيْثُ غَيْرَ مُدَاوِمِ\nفَسَاسَ جَمِيعَ الْغُرْبِ وَ الْعُجْمِ كُلِّهَا\nفَعَمَ هُدَاهُ الْيَوْمَ كُلِّ الْأَقَالِمِ\nوَ شَنَّتَ شَمْلَ الْمُشْرِكِينَ وَ قَدْ عَلَا\nبِسْطُوتِهِ التَّوْحِيدُ دُونَ مُرَاحِمِ\nإِمَامٍ كَرِيمًا مُنْصِفًا وَ مُقَوِّمًا\nأَدِيمًا مُهِيمًا مُحْسِنًا لِلْمُسَاخِمِ\nجَمِيلًا جَلِيلًا مُنْفِقًا مُتَوَاضِعًا\nوَ لَمْ يَكُ فَطًا لَا وَ لَيْسَ بِظَالِمٍ\nوَ قَدْ كَانَ مَنْصُورًا يُرْغُبِ فَصَحْبُهُ\nبِهِ دَوْخُوا الْبُلْدَانَ لَا بِالصَّوَارِمِ",
  "passages": [
   {
-   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nتُعْجِلُ فَتْجِي وَالْمُنَى وَالتَّهَانِي\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nتُضِي وَجَنَانِي أَوْ تُضِي وَمَغَانِي\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nتُمْلِكُنِي تَصْرِيفَ كُلِّ مَعَانِ\nعَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةُ تُنْجِينَا بِدُونِ مُعَانِ\nعَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nصَلَاةُ وَ تَسْلِيمُ مُرُورَ الرَّمَانِ",
+   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nتُعْجِلُ فَتْجِي وَالْمُنَى وَالتَّهَانِي",
    "fr": "",
-   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\ntu'jilu fatjee wal-munaa wat-tahaanee\n'alayhi salaatu al-lahi thumma salaamuhu\ntudee wajanaanee aw tudee wamaghaanee\n'alayhi salaatu al-lahi thumma salaamuhu\ntumlikunee tasreefa kulli ma'aani\n'alayhi salaatu al-lahi thumma salaamuhu\nsalaatu tunjeenaa bidooni mu'aani\n'alayhi ma'a al-'aali al-kiraami wa sahbihi\nsalaatu wa tasleemu muroora ar-ramaani"
+   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\ntu'jilu fatjee wal-munaa wat-tahaanee"
   },
   {
-   "ar": "جَمَايَهُ هَذَا الْعَبْدُ مِنْ كُلِّ خَائِمِ\nمَحَبَّهُ خَيْرُ الْخَلْقِ مَاوَى الْأَكَارِمِ\nهُوَ الْبَحْرُ وَاللَّيْثُ الْجَسُورُ شَجَاعَهُ\nوَ جُودًا فَخَيْرُ الْخَلْقِ بَحْرُ الْمَكَارِمِ\nهُوَ الشَّمْسُ وَالْغَيْثُ الْمَرِيعُ هِدَايَةٌ\nوَ بَذْلَا وَ بَلَأَ الْغَيْثُ غَيْرَ مُدَاوِمِ\nفَسَاسَ جَمِيعَ الْغُرْبِ وَ الْعُجْمِ كُلِّهَا\nفَعَمَ هُدَاهُ الْيَوْمَ كُلِّ الْأَقَالِمِ\nوَ شَنَّتَ شَمْلَ الْمُشْرِكِينَ وَ قَدْ عَلَا\nبِسْطُوتِهِ التَّوْحِيدُ دُونَ مُرَاحِمِ\nإِمَامٍ كَرِيمًا مُنْصِفًا وَ مُقَوِّمًا\nأَدِيمًا مُهِيمًا مُحْسِنًا لِلْمُسَاخِمِ\nجَمِيلًا جَلِيلًا مُنْفِقًا مُتَوَاضِعًا\nوَ لَمْ يَكُ فَطًا لَا وَ لَيْسَ بِظَالِمٍ\nوَ قَدْ كَانَ مَنْصُورًا يُرْغُبِ فَصَحْبُهُ\nبِهِ دَوْخُوا الْبُلْدَانَ لَا بِالصَّوَارِمِ",
+   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nتُضِي وَجَنَانِي أَوْ تُضِي وَمَغَانِي",
    "fr": "",
-   "tr": "jamaayahu hadhaa al-'abdu min kulli khaa'imi\nmahabbahu khayru al-khalqi maawaa al-'akaarimi\nhuwa al-bahru wal-laythu al-jasooru shajaa'ahu\nwa joodan fakhayru al-khalqi bahru al-makaarimi\nhuwa ash-shamsu wal-ghaythu al-maree'u hidaayatun\nwa badhlaa wa bala'a al-ghaythu ghayra mudaawimi\nfasaasa jamee'a al-ghurbi wa al-'ujmi kullihaa\nfa'ama hudaahu al-yawma kulli al-'aqaalimi\nwa shannata shamla al-mushrikeena wa qad 'alaa\nbistootihi at-tawheedu doona muraahimi\nimaamin kareeman munsifan wa muqawwiman\nadeeman muheeman muhsinan lilmusaakhimi\njameelan jaleelan munfiqan mutawaadi'an\nwa lam yaku fatan laa wa laysa bizaalimin\nwa qad kaana mansooran yurghubi fasahbuhu\nbihi dawkhoo al-buldaana laa bis-sawaarimi"
+   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\ntudee wajanaanee aw tudee wamaghaanee"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nتُمْلِكُنِي تَصْرِيفَ كُلِّ مَعَانِ",
+   "fr": "",
+   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\ntumlikunee tasreefa kulli ma'aani"
+  },
+  {
+   "ar": "عَلَيْهِ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nصَلَاةُ تُنْجِينَا بِدُونِ مُعَانِ",
+   "fr": "",
+   "tr": "'alayhi salaatu al-lahi thumma salaamuhu\nsalaatu tunjeenaa bidooni mu'aani"
+  },
+  {
+   "ar": "عَلَيْهِ مَعَ الْآلِ الْكِرَامِ وَ صَحْبِهِ\nصَلَاةُ وَ تَسْلِيمُ مُرُورَ الرَّمَانِ",
+   "fr": "",
+   "tr": "'alayhi ma'a al-'aali al-kiraami wa sahbihi\nsalaatu wa tasleemu muroora ar-ramaani"
+  },
+  {
+   "ar": "جَمَايَهُ هَذَا الْعَبْدُ مِنْ كُلِّ خَائِمِ\nمَحَبَّهُ خَيْرُ الْخَلْقِ مَاوَى الْأَكَارِمِ",
+   "fr": "",
+   "tr": "jamaayahu hadhaa al-'abdu min kulli khaa'imi\nmahabbahu khayru al-khalqi maawaa al-'akaarimi"
+  },
+  {
+   "ar": "هُوَ الْبَحْرُ وَاللَّيْثُ الْجَسُورُ شَجَاعَهُ\nوَ جُودًا فَخَيْرُ الْخَلْقِ بَحْرُ الْمَكَارِمِ",
+   "fr": "",
+   "tr": "huwa al-bahru wal-laythu al-jasooru shajaa'ahu\nwa joodan fakhayru al-khalqi bahru al-makaarimi"
+  },
+  {
+   "ar": "هُوَ الشَّمْسُ وَالْغَيْثُ الْمَرِيعُ هِدَايَةٌ\nوَ بَذْلَا وَ بَلَأَ الْغَيْثُ غَيْرَ مُدَاوِمِ",
+   "fr": "",
+   "tr": "huwa ash-shamsu wal-ghaythu al-maree'u hidaayatun\nwa badhlaa wa bala'a al-ghaythu ghayra mudaawimi"
+  },
+  {
+   "ar": "فَسَاسَ جَمِيعَ الْغُرْبِ وَ الْعُجْمِ كُلِّهَا\nفَعَمَ هُدَاهُ الْيَوْمَ كُلِّ الْأَقَالِمِ",
+   "fr": "",
+   "tr": "fasaasa jamee'a al-ghurbi wa al-'ujmi kullihaa\nfa'ama hudaahu al-yawma kulli al-'aqaalimi"
+  },
+  {
+   "ar": "وَ شَنَّتَ شَمْلَ الْمُشْرِكِينَ وَ قَدْ عَلَا\nبِسْطُوتِهِ التَّوْحِيدُ دُونَ مُرَاحِمِ",
+   "fr": "",
+   "tr": "wa shannata shamla al-mushrikeena wa qad 'alaa\nbistootihi at-tawheedu doona muraahimi"
+  },
+  {
+   "ar": "إِمَامٍ كَرِيمًا مُنْصِفًا وَ مُقَوِّمًا\nأَدِيمًا مُهِيمًا مُحْسِنًا لِلْمُسَاخِمِ",
+   "fr": "",
+   "tr": "imaamin kareeman munsifan wa muqawwiman\nadeeman muheeman muhsinan lilmusaakhimi"
+  },
+  {
+   "ar": "جَمِيلًا جَلِيلًا مُنْفِقًا مُتَوَاضِعًا\nوَ لَمْ يَكُ فَطًا لَا وَ لَيْسَ بِظَالِمٍ",
+   "fr": "",
+   "tr": "jameelan jaleelan munfiqan mutawaadi'an\nwa lam yaku fatan laa wa laysa bizaalimin"
+  },
+  {
+   "ar": "وَ قَدْ كَانَ مَنْصُورًا يُرْغُبِ فَصَحْبُهُ\nبِهِ دَوْخُوا الْبُلْدَانَ لَا بِالصَّوَارِمِ",
+   "fr": "",
+   "tr": "wa qad kaana mansooran yurghubi fasahbuhu\nbihi dawkhoo al-buldaana laa bis-sawaarimi"
   }
  ],
  "passagesMethod": "ocr-surya-poetique-vers-v1",

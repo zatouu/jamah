@@ -5,14 +5,69 @@
  "ar": "وَلَمْ أَزْجَ مَخْلُوقًا سِوَاهُ فَعَلَهُ\nإِذَا مَا جَفَا جَافِ يَكُونُ خَلِيلًا\nفَإِنِّي مَعَ الْعِلَاتِ حِبْ وَ خَادِمٌ\nوَ لَسْتُ أَرِى عَيْرَ الْحَبِيبِ جَمِيلًا\nوَ مَا لِي إِذَا مَا حَلَّ خَطْبُ سِوَاؤُهُ\nفَطِلْ رَسُولَ اللَّهِ كَانَ طَلِيلًا\nأُنَادِيهِ يَا طَهَ الْأَمِيسُ فَإِنَّنِي\nحَلِيفُ أَسَّسِ مَا إِنْ وَجَدْتُ سَيِلًا\nفَقَدْ شَدَّ فَقْرِي وَاغْتَرَابِي وَ ذِلْتِي\nوَ أُلْفِي سِوَى الْهَدِي الْكَرِيمِ بَخِيلًا\nفَكُنْ لِي فِي الْأَهْلِينَ كُنْ لِي بَغْيَتِنِي\nوَكُنْ وَزَرِي إِنِّي أَرَاكَ جَلِيلًا\nفَإِنْ لَمْ تُدَارِكْ فِي شُوْوِنِي بِعَطْفَةِ\nوَ حَاشَاكَ مَا لِي مِنْ سِوَاكَ وَكِيلًا\nفَأَسِيلُ عَلَيْنَا ذَيْلَ سِنْرٍ وَ عَطْفَةِ\nوَ أَسْدِ إِلَيْنَا مِنْ عَطَاكَ جَزِيلًا\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالصَّحْبِ الْكِرَامِ عُدُولًا\nأَلَا حَيِّ طَلَاً بِالْمُنْقَسِى الَّذِي خَوَى\nجَوَازَ الَّذِي تَهُوَى وَ صَرِّحَ بِمَنْ تَهُوَى\nحَبِيبِي رَسُولُ اللَّهِ أَحْمَدَ سَيِّدِي\nمُفَقِّى أَمِينُ وَهُوَ فِي الرَّسْلِ مُصَطَلَّى\nنَبِّيِ مِنَ الْمُولَى وَ آدَمُ طِينَةٌ\nوَ مَاهُ فَلَا يُلْفِى لِأَحْمَدَ مِنْ شَرُوَى\nفَتَيبَ عَلَيْهِ إِذْ تَوَسَّسَلَ بِالْحَبِ\nبِ حَيِّي خَيْرَ الْخَلْقِ يَاسِينُ مُرْتَصَى",
  "passages": [
   {
-   "ar": "وَلَمْ أَزْجَ مَخْلُوقًا سِوَاهُ فَعَلَهُ\nإِذَا مَا جَفَا جَافِ يَكُونُ خَلِيلًا\nفَإِنِّي مَعَ الْعِلَاتِ حِبْ وَ خَادِمٌ\nوَ لَسْتُ أَرِى عَيْرَ الْحَبِيبِ جَمِيلًا\nوَ مَا لِي إِذَا مَا حَلَّ خَطْبُ سِوَاؤُهُ\nفَطِلْ رَسُولَ اللَّهِ كَانَ طَلِيلًا\nأُنَادِيهِ يَا طَهَ الْأَمِيسُ فَإِنَّنِي\nحَلِيفُ أَسَّسِ مَا إِنْ وَجَدْتُ سَيِلًا\nفَقَدْ شَدَّ فَقْرِي وَاغْتَرَابِي وَ ذِلْتِي\nوَ أُلْفِي سِوَى الْهَدِي الْكَرِيمِ بَخِيلًا\nفَكُنْ لِي فِي الْأَهْلِينَ كُنْ لِي بَغْيَتِنِي\nوَكُنْ وَزَرِي إِنِّي أَرَاكَ جَلِيلًا\nفَإِنْ لَمْ تُدَارِكْ فِي شُوْوِنِي بِعَطْفَةِ\nوَ حَاشَاكَ مَا لِي مِنْ سِوَاكَ وَكِيلًا\nفَأَسِيلُ عَلَيْنَا ذَيْلَ سِنْرٍ وَ عَطْفَةِ\nوَ أَسْدِ إِلَيْنَا مِنْ عَطَاكَ جَزِيلًا\nعَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالصَّحْبِ الْكِرَامِ عُدُولًا",
+   "ar": "وَلَمْ أَزْجَ مَخْلُوقًا سِوَاهُ فَعَلَهُ\nإِذَا مَا جَفَا جَافِ يَكُونُ خَلِيلًا",
    "fr": "",
-   "tr": "walam azja makhlooqan siwaahu fa'alahu\nidhaa maa jafaa jaafi yakoonu khaleelan\nfa'innee ma'a al-'ilaati hib wa khaadimun\nwa lastu ariaa 'ayra al-habeebi jameelan\nwa maa lee idhaa maa halla khatbu siwaa'uhu\nfatil rasoola al-lahi kaana taleelan\nunaadeehi yaa taha al-'ameesu fa'innanee\nhaleefu assasi maa in wajadtu sayilan\nfaqad shadda faqree waaghtaraabee wa dhiltee\nwa ulfee siwaa al-hadee al-kareemi bakheelan\nfakun lee fee al-'ahleena kun lee baghyatinee\nwakun wazaree innee araaka jaleelan\nfa'in lam tudaarik fee shuwwinee bi'atfati\nwa haashaaka maa lee min siwaaka wakeelan\nfa'aseelu 'alaynaa dhayla sinrin wa 'atfati\nwa asdi ilaynaa min 'ataaka jazeelan\n'alayka salaatu al-lahi thumma salaamuhu\nma'a al-'aali was-sahbi al-kiraami 'udoolan"
+   "tr": "walam azja makhlooqan siwaahu fa'alahu\nidhaa maa jafaa jaafi yakoonu khaleelan"
   },
   {
-   "ar": "أَلَا حَيِّ طَلَاً بِالْمُنْقَسِى الَّذِي خَوَى\nجَوَازَ الَّذِي تَهُوَى وَ صَرِّحَ بِمَنْ تَهُوَى\nحَبِيبِي رَسُولُ اللَّهِ أَحْمَدَ سَيِّدِي\nمُفَقِّى أَمِينُ وَهُوَ فِي الرَّسْلِ مُصَطَلَّى\nنَبِّيِ مِنَ الْمُولَى وَ آدَمُ طِينَةٌ\nوَ مَاهُ فَلَا يُلْفِى لِأَحْمَدَ مِنْ شَرُوَى\nفَتَيبَ عَلَيْهِ إِذْ تَوَسَّسَلَ بِالْحَبِ\nبِ حَيِّي خَيْرَ الْخَلْقِ يَاسِينُ مُرْتَصَى",
+   "ar": "فَإِنِّي مَعَ الْعِلَاتِ حِبْ وَ خَادِمٌ\nوَ لَسْتُ أَرِى عَيْرَ الْحَبِيبِ جَمِيلًا",
    "fr": "",
-   "tr": "alaa hayyi talaan bil-munqasiaa al-dhee khawaa\njawaaza al-dhee tahuwaa wa sarriha biman tahuwaa\nhabeebee rasoolu al-lahi ahmada sayyidee\nmufaqqiaa ameenu wahuwa fee ar-rasli musatallaa\nnabbiyi mina al-moolaa wa aadamu teenatun\nwa maahu falaa yulfiaa li'ahmada min sharuwaa\nfatayba 'alayhi idh tawassasala bil-habi\nbi hayyee khayra al-khalqi yaaseenu murtasaa"
+   "tr": "fa'innee ma'a al-'ilaati hib wa khaadimun\nwa lastu ariaa 'ayra al-habeebi jameelan"
+  },
+  {
+   "ar": "وَ مَا لِي إِذَا مَا حَلَّ خَطْبُ سِوَاؤُهُ\nفَطِلْ رَسُولَ اللَّهِ كَانَ طَلِيلًا",
+   "fr": "",
+   "tr": "wa maa lee idhaa maa halla khatbu siwaa'uhu\nfatil rasoola al-lahi kaana taleelan"
+  },
+  {
+   "ar": "أُنَادِيهِ يَا طَهَ الْأَمِيسُ فَإِنَّنِي\nحَلِيفُ أَسَّسِ مَا إِنْ وَجَدْتُ سَيِلًا",
+   "fr": "",
+   "tr": "unaadeehi yaa taha al-'ameesu fa'innanee\nhaleefu assasi maa in wajadtu sayilan"
+  },
+  {
+   "ar": "فَقَدْ شَدَّ فَقْرِي وَاغْتَرَابِي وَ ذِلْتِي\nوَ أُلْفِي سِوَى الْهَدِي الْكَرِيمِ بَخِيلًا",
+   "fr": "",
+   "tr": "faqad shadda faqree waaghtaraabee wa dhiltee\nwa ulfee siwaa al-hadee al-kareemi bakheelan"
+  },
+  {
+   "ar": "فَكُنْ لِي فِي الْأَهْلِينَ كُنْ لِي بَغْيَتِنِي\nوَكُنْ وَزَرِي إِنِّي أَرَاكَ جَلِيلًا",
+   "fr": "",
+   "tr": "fakun lee fee al-'ahleena kun lee baghyatinee\nwakun wazaree innee araaka jaleelan"
+  },
+  {
+   "ar": "فَإِنْ لَمْ تُدَارِكْ فِي شُوْوِنِي بِعَطْفَةِ\nوَ حَاشَاكَ مَا لِي مِنْ سِوَاكَ وَكِيلًا",
+   "fr": "",
+   "tr": "fa'in lam tudaarik fee shuwwinee bi'atfati\nwa haashaaka maa lee min siwaaka wakeelan"
+  },
+  {
+   "ar": "فَأَسِيلُ عَلَيْنَا ذَيْلَ سِنْرٍ وَ عَطْفَةِ\nوَ أَسْدِ إِلَيْنَا مِنْ عَطَاكَ جَزِيلًا",
+   "fr": "",
+   "tr": "fa'aseelu 'alaynaa dhayla sinrin wa 'atfati\nwa asdi ilaynaa min 'ataaka jazeelan"
+  },
+  {
+   "ar": "عَلَيْكَ صَلَاةُ اللَّهِ ثُمَّ سَلَامُهُ\nمَعَ الْآلِ وَالصَّحْبِ الْكِرَامِ عُدُولًا",
+   "fr": "",
+   "tr": "'alayka salaatu al-lahi thumma salaamuhu\nma'a al-'aali was-sahbi al-kiraami 'udoolan"
+  },
+  {
+   "ar": "أَلَا حَيِّ طَلَاً بِالْمُنْقَسِى الَّذِي خَوَى\nجَوَازَ الَّذِي تَهُوَى وَ صَرِّحَ بِمَنْ تَهُوَى",
+   "fr": "",
+   "tr": "alaa hayyi talaan bil-munqasiaa al-dhee khawaa\njawaaza al-dhee tahuwaa wa sarriha biman tahuwaa"
+  },
+  {
+   "ar": "حَبِيبِي رَسُولُ اللَّهِ أَحْمَدَ سَيِّدِي\nمُفَقِّى أَمِينُ وَهُوَ فِي الرَّسْلِ مُصَطَلَّى",
+   "fr": "",
+   "tr": "habeebee rasoolu al-lahi ahmada sayyidee\nmufaqqiaa ameenu wahuwa fee ar-rasli musatallaa"
+  },
+  {
+   "ar": "نَبِّيِ مِنَ الْمُولَى وَ آدَمُ طِينَةٌ\nوَ مَاهُ فَلَا يُلْفِى لِأَحْمَدَ مِنْ شَرُوَى",
+   "fr": "",
+   "tr": "nabbiyi mina al-moolaa wa aadamu teenatun\nwa maahu falaa yulfiaa li'ahmada min sharuwaa"
+  },
+  {
+   "ar": "فَتَيبَ عَلَيْهِ إِذْ تَوَسَّسَلَ بِالْحَبِ\nبِ حَيِّي خَيْرَ الْخَلْقِ يَاسِينُ مُرْتَصَى",
+   "fr": "",
+   "tr": "fatayba 'alayhi idh tawassasala bil-habi\nbi hayyee khayra al-khalqi yaaseenu murtasaa"
   }
  ],
  "passagesMethod": "ocr-surya-poetique-vers-v1",
