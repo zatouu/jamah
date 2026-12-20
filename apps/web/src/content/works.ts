@@ -216,6 +216,37 @@ export const works: Record<string, WorkDef> = {
       }
     },
   },
+  'diwan2-iksir': {
+    slug: 'diwan2-iksir',
+    meta: {
+      work: 'Iksîr as-Saʿâda — Dîwân 2',
+      workAr: 'إكسير السعادات في مدح سيد السادات',
+      author: 'Cheikh Ibrâhîm Niass',
+      translator: 'pas de traduction — arabe seul',
+      pages: 38,
+      sections: [],
+    },
+    notices: {
+      index: {
+        fr: 'Deuxième recueil des Dîwânîn as-Sitta de Cheikh Ibrâhîm Niass — l’élixir des félicités dans la louange du maître des maîtres. Texte arabe vocalisé issu de reconnaissance optique en cours de relecture, vers par vers ; la traduction française sera ajoutée progressivement. Pour consultation et récitation, pas comme texte de référence validé.',
+        ar: 'الديوان الثاني من دواوين الستة للشيخ إبراهيم نياس — إكسير السعادات في مدح سيد السادات. النص العربي مستخرج ضوئياً وقيد المراجعة، بيتاً بيتاً؛ الترجمة الفرنسية ستضاف تدريجياً. للاطلاع والتلاوة لا كمرجع معتمد.',
+        en: 'The second diwan of Cheikh Ibrâhîm Niass’s Dîwânîn as-Sitta — the elixir of felicities in praise of the master of masters. Vocalized Arabic text from OCR under review, verse by verse; French translation will be added progressively. For consultation and recitation, not as a validated reference.',
+      },
+      passage: {
+        fr: 'OCR en cours de relecture · pas de traduction française pour l’instant · translittération automatique',
+        ar: 'نص مستخرج ضوئياً قيد المراجعة · لا ترجمة فرنسية حالياً · التحويل الصوتي آلي',
+        en: 'OCR under review · no French translation yet · automatic transliteration',
+      },
+    },
+    loadIndex: async () => (await import('@/content/diwan2-iksir/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/diwan2-iksir/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
 }
 
 export function getWork(slug: string): WorkDef | null {

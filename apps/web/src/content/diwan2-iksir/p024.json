@@ -1,0 +1,75 @@
+{
+ "page": 24,
+ "section": "حرف الفاء",
+ "fr": "",
+ "ar": "و صلى و صام الصيف حج مجاهدا\nو زكى و شاد الدين والكون ثقفا\nو جاهد فهرا عند بدر محمد\nو جبريل أو ميكال فيه تكشفا\nكذلك إسرافيل جاء مبارزا\nكذلك عزرائيل للحزب لقفا\nبخمسة الآف أتوه بشارة\nو ناصره مولى البرايا و قد كفى\nأبو بكر العالي الإمام و سيدي\nأبو خفص القاروق حبي من صفا\nو عثمان دو الثورين والصنو قد أتى\nعلي أبو المسبطن كالأيث مشرفا\nو طلحة سعد والرئيس سعيدهم\nو نجل لعوف ثم عامر من وفى\nفيا قبر جمع الكافرين جميعهم\nقد أرضيتم المولى بنصرة مصطفى\nيكسركم الأصنام جبر قلوبنا\nو شدتم منار الحق أعلى و أشرفا\nأيا الله يا رحمان يا حي واهيي\nأقم يبي أزكانا لدينك ذا اقتفا\nأرجي يرب البيت منك تداركا\nلقرني و أرجو الدهر منك تعطفا\nرجائي كيئر واسع دون فضله\nأيا رب فضلا منك لطفا تلطفا\nفلا راحة للعبد في عير تيله\nمطالب وافت بخر جود متيفا",
+ "passages": [
+  {
+   "ar": "و صلى و صام الصيف حج مجاهدا\nو زكى و شاد الدين والكون ثقفا",
+   "fr": "",
+   "tr": "w slaa w sm al-syf hj mjhd\nw zkaa w shd al-dyn wlkwn thqf"
+  },
+  {
+   "ar": "و جاهد فهرا عند بدر محمد\nو جبريل أو ميكال فيه تكشفا",
+   "fr": "",
+   "tr": "w jhd fhr 'nd bdr mhmd\nw jbryl aw mykl fyh tkshf"
+  },
+  {
+   "ar": "كذلك إسرافيل جاء مبارزا\nكذلك عزرائيل للحزب لقفا",
+   "fr": "",
+   "tr": "kdhlk isrfyl j' mbrz\nkdhlk 'zr'yl llhzb lqf"
+  },
+  {
+   "ar": "بخمسة الآف أتوه بشارة\nو ناصره مولى البرايا و قد كفى",
+   "fr": "",
+   "tr": "bkhmsh al-'aaf atwh bshrh\nw nsrh mwlaa al-bry w qd kfaa"
+  },
+  {
+   "ar": "أبو بكر العالي الإمام و سيدي\nأبو خفص القاروق حبي من صفا",
+   "fr": "",
+   "tr": "abw bkr al-'ly al-'mm w sydy\nabw khfs al-qrwq hby mn sf"
+  },
+  {
+   "ar": "و عثمان دو الثورين والصنو قد أتى\nعلي أبو المسبطن كالأيث مشرفا",
+   "fr": "",
+   "tr": "w 'thmn dw al-thwryn wlsnw qd ataa\n'ly abw al-msbtn kl'yth mshrf"
+  },
+  {
+   "ar": "و طلحة سعد والرئيس سعيدهم\nو نجل لعوف ثم عامر من وفى",
+   "fr": "",
+   "tr": "w tlhh s'd wlr'ys s'ydhm\nw njl l'wf thm 'mr mn wfaa"
+  },
+  {
+   "ar": "فيا قبر جمع الكافرين جميعهم\nقد أرضيتم المولى بنصرة مصطفى",
+   "fr": "",
+   "tr": "fy qbr jm' al-kfryn jmy'hm\nqd ardytm al-mwlaa bnsrh mstfaa"
+  },
+  {
+   "ar": "يكسركم الأصنام جبر قلوبنا\nو شدتم منار الحق أعلى و أشرفا",
+   "fr": "",
+   "tr": "yksrkm al-'snm jbr qlwbn\nw shdtm mnr al-hq a'laa w ashrf"
+  },
+  {
+   "ar": "أيا الله يا رحمان يا حي واهيي\nأقم يبي أزكانا لدينك ذا اقتفا",
+   "fr": "",
+   "tr": "ay al-lh y rhmn y hy whyy\naqm yby azkn ldynk dh aqtf"
+  },
+  {
+   "ar": "أرجي يرب البيت منك تداركا\nلقرني و أرجو الدهر منك تعطفا",
+   "fr": "",
+   "tr": "arjy yrb al-byt mnk tdrk\nlqrny w arjw al-dhr mnk t'tf"
+  },
+  {
+   "ar": "رجائي كيئر واسع دون فضله\nأيا رب فضلا منك لطفا تلطفا",
+   "fr": "",
+   "tr": "rj'y ky'r ws' dwn fdlh\nay rb fdl mnk ltf tltf"
+  },
+  {
+   "ar": "فلا راحة للعبد في عير تيله\nمطالب وافت بخر جود متيفا",
+   "fr": "",
+   "tr": "fl rhh ll'bd fy 'yr tylh\nmtlb wft bkhr jwd mtyf"
+  }
+ ],
+ "passagesMethod": "ocr-surya-poetique-vers-v1",
+ "translitMethod": "simple-latin-v1"
+}

@@ -1,0 +1,70 @@
+{
+ "page": 16,
+ "section": "حرف الضاد",
+ "fr": "",
+ "ar": "ديائر لمن قد بات عزشًا لعزشه\nو وافى يخميس لن ثمرى سرمدًا تفصا\nأعقر خيّي بالرُّبُوع رُبُوعه\nو أستفى بماء الشأن ثربة من خصا\nو أخبره ما قد لقيت من الأسى\nو إن كان لم يختج إلى ذكره نصا\nفبحر محيط بالعباد و أمرها\nفلم يك في تفصيله يطلب الخرصا\nعليه صلاة الله ثم سلامه\nمع الآل والأصحاب من عم أو خصا\nعليه صلاة الله ثم سلامه\nصلاة بها من بحره نذرك المصا\nمحمد ماحي الكُفر بالهدي مخلصا\nمفيد الجدى والمنتقى المترتصا\nإمام أتى للأنبيا متقدّما\nو عمّ تفعا للبريّة مخلصا\nفسر سرى في الكائنات معيّما\nو بالعز والتمجيد كان مخصصا\nهو الشمس إلا آنه عم نوره\nهو الغيث إلا آنه الدهر قلصا\nعليه صلاة الله ثم سلامه\nصلاة ثرقينا إلى ما تخصصا\nعزامي و شوقي للنبي الذي مخض\nنصيحنه والحب في ذاته قرض",
+ "passages": [
+  {
+   "ar": "ديائر لمن قد بات عزشًا لعزشه\nو وافى يخميس لن ثمرى سرمدًا تفصا",
+   "fr": "",
+   "tr": "dy'r lmn qd bt 'zshan l'zshh\nw wfaa ykhmys ln thmraa srmdan tfs"
+  },
+  {
+   "ar": "أعقر خيّي بالرُّبُوع رُبُوعه\nو أستفى بماء الشأن ثربة من خصا",
+   "fr": "",
+   "tr": "a'qr khyyy blrruboo' ruboo'h\nw astfaa bm' al-sh'n thrbh mn khs"
+  },
+  {
+   "ar": "و أخبره ما قد لقيت من الأسى\nو إن كان لم يختج إلى ذكره نصا",
+   "fr": "",
+   "tr": "w akhbrh m qd lqyt mn al-'saa\nw in kn lm ykhtj ilaa dhkrh ns"
+  },
+  {
+   "ar": "فبحر محيط بالعباد و أمرها\nفلم يك في تفصيله يطلب الخرصا",
+   "fr": "",
+   "tr": "fbhr mhyt bl'bd w amrh\nflm yk fy tfsylh ytlb al-khrs"
+  },
+  {
+   "ar": "عليه صلاة الله ثم سلامه\nمع الآل والأصحاب من عم أو خصا",
+   "fr": "",
+   "tr": "'lyh slh al-lh thm slmh\nm' al-'aal wl'shb mn 'm aw khs"
+  },
+  {
+   "ar": "عليه صلاة الله ثم سلامه\nصلاة بها من بحره نذرك المصا",
+   "fr": "",
+   "tr": "'lyh slh al-lh thm slmh\nslh bh mn bhrh ndhrk al-ms"
+  },
+  {
+   "ar": "محمد ماحي الكُفر بالهدي مخلصا\nمفيد الجدى والمنتقى المترتصا",
+   "fr": "",
+   "tr": "mhmd mhy al-kufr blhdy mkhls\nmfyd al-jdaa wlmntqaa al-mtrts"
+  },
+  {
+   "ar": "إمام أتى للأنبيا متقدّما\nو عمّ تفعا للبريّة مخلصا",
+   "fr": "",
+   "tr": "imm ataa ll'nby mtqddm\nw 'mm tf' llbryyh mkhls"
+  },
+  {
+   "ar": "فسر سرى في الكائنات معيّما\nو بالعز والتمجيد كان مخصصا",
+   "fr": "",
+   "tr": "fsr sraa fy al-k'nt m'yym\nw bl'z wltmjyd kn mkhss"
+  },
+  {
+   "ar": "هو الشمس إلا آنه عم نوره\nهو الغيث إلا آنه الدهر قلصا",
+   "fr": "",
+   "tr": "hw al-shms il aanh 'm nwrh\nhw al-ghyth il aanh al-dhr qls"
+  },
+  {
+   "ar": "عليه صلاة الله ثم سلامه\nصلاة ثرقينا إلى ما تخصصا",
+   "fr": "",
+   "tr": "'lyh slh al-lh thm slmh\nslh thrqyn ilaa m tkhss"
+  },
+  {
+   "ar": "عزامي و شوقي للنبي الذي مخض\nنصيحنه والحب في ذاته قرض",
+   "fr": "",
+   "tr": "'zmy w shwqy llnby al-dhy mkhd\nnsyhnh wlhb fy dhth qrd"
+  }
+ ],
+ "passagesMethod": "ocr-surya-poetique-vers-v1",
+ "translitMethod": "simple-latin-v1"
+}

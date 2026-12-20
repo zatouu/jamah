@@ -1,0 +1,75 @@
+{
+ "page": 10,
+ "section": "حرف الراء",
+ "fr": "",
+ "ar": "عسى المُصطفى يوما يجود بوضيه\nو يغطي مرادي : يا خديم لتأخذا\nعليه صلاة الله ثم سلامه\nأكرر تسليم الحيب تلددا\nعليه صلاة الله ثم سلامه\nمع الآل والأصحاب ما الثور أنقدا\nجعلتك يا خير الأنام سفيرا\nو كل زمان قد أراك مجيرا\nيكفيك ربح الخلق طرا و خسره\nو عيرك لم يأفوا لديه نقيرا\nفأنت حيب الله والملك ملكه\nأراك أمينا للإله وزيرا\nفبرهام هذا العبد بالحقو لائد\nفلم يك يخشى من سواك أميرا\nيزيد أماني مد عكفت يبابه\nرعود عدو إذ أراه حسيرا\nفهل يخشين يوح لدى كبد السما\nنباحا لمغلول الكلاب ضريرا\nفحب رسول الله عنم و زاحة\nو حصن أراه للمحب مصيرا\nتخذت وداد المُصطفى و مديحه\nجوادي و سيفي والقنا و خفيرا\nوذا الجيش والزاد المبلغ للمتى\nو ذاك لعمر الله نعم نصيرا\nوهو خاتم للرسل وهو إمامهم\nفأول تلك الرسل جاء أخيرا",
+ "passages": [
+  {
+   "ar": "عسى المُصطفى يوما يجود بوضيه\nو يغطي مرادي : يا خديم لتأخذا",
+   "fr": "",
+   "tr": "'saa al-mustfaa ywm yjwd bwdyh\nw yghty mrdy : y khdym lt'khdh"
+  },
+  {
+   "ar": "عليه صلاة الله ثم سلامه\nأكرر تسليم الحيب تلددا",
+   "fr": "",
+   "tr": "'lyh slh al-lh thm slmh\nakrr tslym al-hyb tldd"
+  },
+  {
+   "ar": "عليه صلاة الله ثم سلامه\nمع الآل والأصحاب ما الثور أنقدا",
+   "fr": "",
+   "tr": "'lyh slh al-lh thm slmh\nm' al-'aal wl'shb m al-thwr anqd"
+  },
+  {
+   "ar": "جعلتك يا خير الأنام سفيرا\nو كل زمان قد أراك مجيرا",
+   "fr": "",
+   "tr": "j'ltk y khyr al-'nm sfyr\nw kl zmn qd ark mjyr"
+  },
+  {
+   "ar": "يكفيك ربح الخلق طرا و خسره\nو عيرك لم يأفوا لديه نقيرا",
+   "fr": "",
+   "tr": "ykfyk rbh al-khlq tr w khsrh\nw 'yrk lm y'fw ldyh nqyr"
+  },
+  {
+   "ar": "فأنت حيب الله والملك ملكه\nأراك أمينا للإله وزيرا",
+   "fr": "",
+   "tr": "f'nt hyb al-lh wlmlk mlkh\nark amyn ll'lh wzyr"
+  },
+  {
+   "ar": "فبرهام هذا العبد بالحقو لائد\nفلم يك يخشى من سواك أميرا",
+   "fr": "",
+   "tr": "fbrhm hdh al-'bd blhqw l'd\nflm yk ykhshaa mn swk amyr"
+  },
+  {
+   "ar": "يزيد أماني مد عكفت يبابه\nرعود عدو إذ أراه حسيرا",
+   "fr": "",
+   "tr": "yzyd amny md 'kft ybbh\nr'wd 'dw idh arh hsyr"
+  },
+  {
+   "ar": "فهل يخشين يوح لدى كبد السما\nنباحا لمغلول الكلاب ضريرا",
+   "fr": "",
+   "tr": "fhl ykhshyn ywh ldaa kbd al-sm\nnbh lmghlwl al-klb dryr"
+  },
+  {
+   "ar": "فحب رسول الله عنم و زاحة\nو حصن أراه للمحب مصيرا",
+   "fr": "",
+   "tr": "fhb rswl al-lh 'nm w zhh\nw hsn arh llmhb msyr"
+  },
+  {
+   "ar": "تخذت وداد المُصطفى و مديحه\nجوادي و سيفي والقنا و خفيرا",
+   "fr": "",
+   "tr": "tkhdht wdd al-mustfaa w mdyhh\njwdy w syfy wlqn w khfyr"
+  },
+  {
+   "ar": "وذا الجيش والزاد المبلغ للمتى\nو ذاك لعمر الله نعم نصيرا",
+   "fr": "",
+   "tr": "wdh al-jysh wlzd al-mblgh llmtaa\nw dhk l'mr al-lh n'm nsyr"
+  },
+  {
+   "ar": "وهو خاتم للرسل وهو إمامهم\nفأول تلك الرسل جاء أخيرا",
+   "fr": "",
+   "tr": "whw khtm llrsl whw immhm\nf'wl tlk al-rsl j' akhyr"
+  }
+ ],
+ "passagesMethod": "ocr-surya-poetique-vers-v1",
+ "translitMethod": "simple-latin-v1"
+}
