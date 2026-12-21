@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Crée (ou complète) le modèle de contenu Directus du site, les rôles éditoriaux, les droits publics
 // et le flow de mise à jour du site. Idempotent : rien n'est supprimé ; ce qui existe n'est pas modifié, sauf les
-// droits de lecture publics, qui reçoivent les champs ajoutés depuis (ex. traductions anglaises).
+// droits de lecture publics, qui reçoivent les champs ajoutés depuis (ex. traductions anglaises), et le flow,
+// dont la liste des collections surveillées est seulement complétée.
 //
 // Usage (Node >= 22.18) :
 //   DIRECTUS_URL=http://localhost:8055 DIRECTUS_ADMIN_EMAIL=... DIRECTUS_ADMIN_PASSWORD=... \
@@ -40,8 +41,8 @@ const F = {
   sort: () => ({ field: 'sort', type: 'integer', meta: { interface: 'input', hidden: true } }),
   string: (field, fr, opts = {}) => ({
     field, type: 'string',
-    meta: { interface: 'input', width: opts.width ?? 'full', translations: label(fr), note: opts.note, options: opts.options },
-    schema: opts.unique ? { is_unique: true } : {},
+    meta: { interface: 'input', width: opts.width ?? 'full', translations: label(fr), note: opts.note, options: opts.options, required: opts.required ?? false },
+    schema: { ...(opts.unique ? { is_unique: true } : {}), ...(opts.required ? { is_nullable: false } : {}) },
   }),
   textarea: (field, fr, opts = {}) => ({
     field, type: 'text', meta: { interface: 'input-multiline', width: opts.width ?? 'full', translations: label(fr), note: opts.note },
@@ -63,8 +64,8 @@ const F = {
   }),
   bool: (field, fr, opts = {}) => ({
     field, type: 'boolean',
-    meta: { interface: 'boolean', special: ['cast-boolean'], width: 'half', translations: label(fr), note: opts.note },
-    schema: { default_value: opts.default ?? false },
+    meta: { interface: 'boolean', special: ['cast-boolean'], width: 'half', translations: label(fr), note: opts.note, required: opts.required ?? false },
+    schema: { default_value: opts.default ?? false, ...(opts.required ? { is_nullable: false } : {}) },
   }),
   integer: (field, fr, opts = {}) => ({ field, type: 'integer', meta: { interface: 'input', width: 'half', translations: label(fr), note: opts.note } }),
   date: (field, fr, opts = {}) => ({ field, type: 'date', meta: { interface: 'datetime', width: 'half', translations: label(fr), note: opts.note } }),
@@ -242,6 +243,22 @@ const collections = [
     ],
   },
   {
+    collection: 'ouvrages_visibilite', icon: 'visibility', name: 'Visibilité des ouvrages', display: '{{slug}}',
+    note: 'Visibilité des ouvrages de la liseuse. Sans statut de workflow : le site lit toutes les lignes et seul « Visible sur le site » décide.',
+    fields: [
+      F.string('slug', 'Slug de l’ouvrage', {
+        unique: true, required: true, width: 'half',
+        note: 'Clé technique de l’ouvrage dans le registre du site (ex. jawahir-al-maani). Ne pas la changer.',
+      }),
+      F.bool('visible', 'Visible sur le site', {
+        default: true, required: true,
+        note: 'Décocher masque l’ouvrage du catalogue et rend ses pages introuvables, sans supprimer son contenu.',
+      }),
+      F.textarea('note', 'Note interne', { note: 'Contexte de la décision de publication. Jamais affichée sur le site.' }),
+      ...F.audit(),
+    ],
+  },
+  {
     collection: 'videos', icon: 'smart_display', name: 'Vidéos', status: true, display: '{{title}}',
     note: 'Vidéos YouTube référencées (jamais réhébergées).',
     fields: [
@@ -387,7 +404,7 @@ const publicFileFields = [
   'id', 'type', 'title', 'filename_download', 'filesize', 'width', 'height',
   'alt_fr', 'alt_ar', 'alt_en', 'credit_author', 'license', 'license_url', 'source_url', 'position',
 ]
-const internalFields = new Set(['notes', 'media_file', 'source_file'])
+const internalFields = new Set(['notes', 'note', 'media_file', 'source_file'])
 const publicFields = (c) => ['id', ...c.fields.map((f) => f.field).filter((f) => !f.startsWith('user_') && !internalFields.has(f))]
 
 async function ensurePolicy(name, description, icon) {
@@ -425,7 +442,9 @@ async function ensurePermissions(policyId, permissions) {
   }
 }
 
-// Public (visiteurs du site, sans jeton) : lecture des seuls contenus publiés et des fichiers marqués publics.
+// Public (visiteurs du site, sans jeton) : lecture des contenus publiés et des fichiers marqués publics.
+// Les collections sans statut (réglages, visibilité des ouvrages…) restent lisibles sans filtre de lignes,
+// mais leurs champs internes sont exclus.
 const publicPolicy = (await api('GET', `/policies?filter[name][_eq]=${encodeURIComponent('$t:public_label')}&limit=1`))[0]
 if (!publicPolicy) throw new Error('Politique publique introuvable (Directus 11 attendu).')
 await ensurePermissions(publicPolicy.id, [
@@ -483,9 +502,21 @@ if (!settings.project_name || settings.project_name === 'Directus' || (!settings
 const revalidateUrl = process.env.SITE_REVALIDATE_URL
 const revalidateToken = process.env.REVALIDATE_TOKEN
 const flowName = 'Mise à jour du site'
+const flowCollections = [...collections.map((c) => c.collection), 'directus_files']
 const flows = await api('GET', `/flows?filter[name][_eq]=${encodeURIComponent(flowName)}&limit=1`)
 if (flows.length) {
-  log(`Flow « ${flowName} » déjà présent.`)
+  // Un flow créé avant l'ajout d'une collection ne la surveille pas : compléter la liste, sans rien retirer.
+  const flow = flows[0]
+  const options = flow.options && typeof flow.options === 'object' ? flow.options : {}
+  const current = Array.isArray(options.collections) ? options.collections : []
+  const missing = flowCollections.filter((collection) => !current.includes(collection))
+  const canCompleteOptions = Boolean(options.type && options.scope)
+  if (canCompleteOptions && missing.length) {
+    await api('PATCH', `/flows/${flow.id}`, { options: { ...options, collections: [...current, ...missing] } })
+    log(`Flow « ${flowName} » complété : ${missing.length} collection(s) ajoutée(s) à la surveillance.`)
+  } else {
+    log(`Flow « ${flowName} » déjà présent.`)
+  }
 } else if (!revalidateUrl || !revalidateToken) {
   log(`Flow « ${flowName} » non créé : définir SITE_REVALIDATE_URL et REVALIDATE_TOKEN (sinon le site se met à jour sous 5 minutes).`)
 } else {
@@ -494,7 +525,7 @@ if (flows.length) {
     name: flowName, icon: 'sync', color: '#2ECDA7', status: 'active', accountability: 'activity',
     description: 'Demande au site de régénérer ses pages après chaque modification.',
     trigger: 'event',
-    options: { type: 'action', scope: ['items.create', 'items.update', 'items.delete'], collections: [...collections.map((c) => c.collection), 'directus_files'] },
+    options: { type: 'action', scope: ['items.create', 'items.update', 'items.delete'], collections: flowCollections },
   })
   const operation = await api('POST', '/operations', {
     flow: flow.id, key: 'revalidate', name: 'Régénérer le site', type: 'request', position_x: 19, position_y: 1,

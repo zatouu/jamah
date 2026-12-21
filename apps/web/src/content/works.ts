@@ -43,7 +43,8 @@ export type WorkNotices = {
 export type WorkDef = {
   slug: string
   meta: WorkMeta
-  // false = masque du site (catalogue et lecture) — contenu conserve, republier en repassant a true
+  // false = masqué par défaut — la visibilité effective peut être surchargée dans Directus
+  // (fusion dans src/lib/works-visibility.ts) ; contenu conservé dans tous les cas.
   published?: boolean
   notices?: WorkNotices
   loadIndex: () => Promise<{ meta: WorkMeta; pages: WorkIndexEntry[] }>
@@ -499,9 +500,11 @@ export const works: Record<string, WorkDef> = {
 }
 
 export function getWork(slug: string): WorkDef | null {
-  const w = works[slug] ?? null
-  if (!w || w.published === false) return null
-  return w
+  // Recherche dans le registre seulement : la visibilité effective (git + Directus) est asynchrone
+  // et relève de src/lib/works-visibility.ts.
+  return works[slug] ?? null
 }
 
+// Visibilité par défaut du registre git, synchrone — ne pas l'utiliser pour le rendu public :
+// la décision effective doit passer par la fusion asynchrone de src/lib/works-visibility.ts.
 export const isWorkVisible = (w: WorkDef): boolean => w.published !== false

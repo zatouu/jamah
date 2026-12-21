@@ -11,6 +11,7 @@ const { fr } = await siteModule('i18n/dictionaries/fr.ts')
 const { ar } = await siteModule('i18n/dictionaries/ar.ts')
 const { en } = await siteModule('i18n/dictionaries/en.ts')
 const { mediaCatalog } = await siteModule('content/media-catalog.ts')
+const { works } = await siteModule('content/works.ts')
 const log = (msg) => console.log(msg)
 
 /** Valeur multilingue : { champ_fr, champ_ar, champ_en } à partir d'un accès au dictionnaire. */
@@ -158,6 +159,22 @@ await seedCollection('pages', (await sitePaths()).map((p) => ({
   ...both('title', (d) => label(d, p)),
   ...(p.includes('/') ? {} : both('summary', (d) => d.sections[p].intro)),
 })))
+
+/* ---------- Visibilité des ouvrages ---------- */
+
+// Une ligne par ouvrage du registre, créée seulement si absente : un choix déjà fait dans Directus
+// n'est jamais écrasé. Le drapeau git `published` ne sert qu'à la valeur initiale.
+const visibilityRows = await api('GET', '/items/ouvrages_visibilite?limit=-1&fields=id,slug')
+const visibilitySlugs = new Set(visibilityRows.map((row) => row.slug))
+const missingVisibility = Object.values(works)
+  .filter((work) => !visibilitySlugs.has(work.slug))
+  .map((work) => ({ slug: work.slug, visible: work.published !== false }))
+if (missingVisibility.length) {
+  await api('POST', '/items/ouvrages_visibilite', missingVisibility)
+  log(`ouvrages_visibilite : ${missingVisibility.length} ligne(s) créée(s)`)
+} else {
+  log('ouvrages_visibilite : toutes les lignes existent déjà')
+}
 
 /* ---------- Anglais des fiches existantes ---------- */
 

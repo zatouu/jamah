@@ -4,18 +4,20 @@ import Link from 'next/link'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { localePath } from '@/lib/paths'
 import { getWork, works } from '@/content/works'
+import { getVisibleWorks, isWorkVisibleNow } from '@/lib/works-visibility'
 import { WorkIndexExtras, type WorkIndexLabels } from '@/components/work-index-client'
 
 type Params = { params: Promise<{ lang: string; work: string }> }
 
-export function generateStaticParams() {
-  return Object.keys(works).filter((k) => works[k].published !== false).flatMap((work) => [{ lang: 'fr', work }, { lang: 'ar', work }, { lang: 'en', work }])
+export async function generateStaticParams() {
+  const visible = new Set((await getVisibleWorks()).map((work) => work.slug))
+  return Object.keys(works).filter((slug) => visible.has(slug)).flatMap((work) => [{ lang: 'fr', work }, { lang: 'ar', work }, { lang: 'en', work }])
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { work } = await params
   const w = getWork(work)
-  if (!w) return {}
+  if (!w || !(await isWorkVisibleNow(w))) return {}
   return {
     title: `${w.meta.work} — extraits traduits`,
     description: `Lecture bilingue des extraits de ${w.meta.work} de ${w.meta.author}, traduits par le Pr. ${w.meta.translator}.`,
@@ -58,7 +60,7 @@ const digits = (lang: string, n: number) => (lang === 'ar' ? String(n).replace(/
 export default async function WorkIndexPage({ params }: Params) {
   const { lang, work } = await params
   const w = getWork(work)
-  if (!w) notFound()
+  if (!w || !(await isWorkVisibleNow(w))) notFound()
   const l = LABELS[lang as keyof typeof LABELS] ?? LABELS.fr
   const { meta, pages } = await w.loadIndex()
 

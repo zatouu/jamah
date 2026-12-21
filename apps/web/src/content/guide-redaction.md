@@ -316,6 +316,19 @@ Les documents à télécharger, rattachés à une rubrique (ils s'affichent en b
 
 Voir les chapitres 7, 8 et 9.
 
+### 5.10 Visibilité des ouvrages *(relecteurs)*
+
+Une fiche par ouvrage de la liseuse (diwans, invocations, livres en lecture en ligne). Cette collection ne contient
+**pas le texte** des ouvrages : elle sert seulement à les montrer ou les masquer sur le site.
+
+- **Slug de l’ouvrage** : clé technique déjà remplie (ex. `jawahir-al-maani`). Ne jamais la changer.
+- **Visible sur le site** : décocher retire l’ouvrage du catalogue et rend toutes ses pages introuvables ; recocher le
+  rétablit. Le contenu n’est jamais supprimé.
+- **Note interne** : raison de la décision (relecture en cours, droits à vérifier…). Elle n’est pas affichée publiquement.
+
+Cette collection n’a **pas de statut** : la case agit dès l’enregistrement (quelques secondes, ou 5 minutes au plus).
+Ne pas créer ni supprimer de fiche sans consigne technique : les fiches des ouvrages sont créées automatiquement avec le site.
+
 ---
 
 ## 6. Images et fichiers
@@ -489,7 +502,7 @@ Ordre prévu (susceptible d'évoluer). Ce guide sera complété à chaque mise e
 ## 11. Questions fréquentes et dépannage
 
 **J'ai enregistré mais je ne vois rien sur le site.**
-1. La fiche est-elle **Publiée** ? (Sauf Accueil, Réglages et sections, qui n'ont pas de statut.)
+1. La fiche est-elle **Publiée** ? (Sauf Accueil, Réglages, sections et Visibilité des ouvrages, qui n'ont pas de statut.)
 2. L'image est-elle cochée **Visible sur le site** ?
 3. Le texte est-il rempli **dans la langue** de la page consultée (`/fr`, `/ar`, `/en`) ?
 4. Recharger la page du site après quelques secondes ; au pire, attendre 5 minutes.
@@ -539,9 +552,10 @@ relecteurs.
 | **GitHub Actions** | À chaque modification du code : vérifications automatiques, puis mise à jour du serveur sans intervention |
 | **Recherche** (2e partie) | Service dédié (Elasticsearch) qui indexera les contenus publiés |
 
-**Sécurité, en résumé.** Le site ne voit que les contenus *Publiés* et les fichiers *Visibles sur le site* ; les notes
-internes et fichiers de travail ne sont jamais exposés. Les mots de passe des services sont gardés dans GitHub et sur le
-serveur, jamais dans le code.
+**Sécurité, en résumé.** Le site ne voit que les contenus *Publiés* et les fichiers *Visibles sur le site* ; il lit aussi
+la liste technique de visibilité des ouvrages (slug et case, sans la note interne), indispensable pour masquer un ouvrage.
+Les notes internes et fichiers de travail ne sont jamais exposés. Les mots de passe des services sont gardés dans GitHub
+et sur le serveur, jamais dans le code.
 
 Documentation technique : `cms/README.md` (installation de Directus), `AGENTS.md` (déploiement), `docs/feuille-de-route.md`.
 
@@ -551,6 +565,7 @@ Documentation technique : `cms/README.md` (installation de Directus), `AGENTS.md
 
 | Date | Changement |
 |---|---|
+| 21/12/2026 | Visibilité des ouvrages réglable depuis Directus par les relecteurs (§ 5.10) |
 | 16/12/2026 | Translittération latine automatique des passages intercalés de Jawāhir al-Maʿānī (§ 1) |
 | 16/12/2026 | Reprise automatique au verset enregistré à l’ouverture d’une sourate ou d’un juz (§ 1) |
 | 16/12/2026 | Reprise d’accueil compacte dans le panneau de recherche et retour au verset exact du Coran (§ 1) |

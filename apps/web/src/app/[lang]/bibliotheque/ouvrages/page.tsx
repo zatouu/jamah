@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { localePath } from '@/lib/paths'
-import { isWorkVisible, works } from '@/content/works'
+import { getVisibleWorks } from '@/lib/works-visibility'
 
 type Params = { params: Promise<{ lang: string }> }
 
@@ -47,6 +47,7 @@ const digits = (lang: string, n: number) => (lang === 'ar' ? String(n).replace(/
 export default async function OuvragesCatalogPage({ params }: Params) {
   const { lang } = await params
   const l = LABELS[lang as keyof typeof LABELS] ?? LABELS.fr
+  const visibleWorks = await getVisibleWorks()
 
   return (
     <div className="container-page max-w-4xl pb-16">
@@ -65,7 +66,7 @@ export default async function OuvragesCatalogPage({ params }: Params) {
       </header>
 
       <ol className="mt-8 space-y-4">
-        {Object.values(works).filter(isWorkVisible).map((w) => (
+        {visibleWorks.map((w) => (
           <li key={w.slug}>
             <Link
               href={localePath(lang as 'fr', `bibliotheque/ouvrages/${w.slug}`)}

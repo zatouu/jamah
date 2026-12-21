@@ -10,7 +10,7 @@ describe('visibilité des ouvrages', () => {
     }
   })
 
-  it('un ouvrage masqué est exclu de la lecture et du catalogue', () => {
+  it('un ouvrage masqué dans git est invisible par défaut', () => {
     const masque = { ...works['dua-khatm-al-quran'], published: false }
     expect(isWorkVisible(masque)).toBe(false)
   })

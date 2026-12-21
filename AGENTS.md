@@ -487,8 +487,12 @@ Ousmane Mbow (Word d'origine + droits), choix des vidéos publiables.
 ## Liseuse d'ouvrages (15/12/2026)
 
 - Registre `apps/web/src/content/works.ts` — un ouvrage = slug + meta + loadIndex/loadPage. Routes dynamiques
-  `/bibliotheque/ouvrages` (catalogue), `/[work]` (accueil ouvrage), `/[work]/[page]` (lecture). Trois entrées :
-  Jawahir, Du'a khatm al-Qur'an, Du'a al-wazifa ; tout futur texte structuré rejoint le registre (même contrat).
+  `/bibliotheque/ouvrages` (catalogue), `/[work]` (accueil ouvrage), `/[work]/[page]` (lecture). Le registre couvre
+  notamment Jawahir, les duʿāʾ et les diwans ; tout futur texte structuré le rejoint avec le même contrat.
+- Visibilité des ouvrages : collection Directus `ouvrages_visibilite` (sans workflow — le rôle Public lit toutes les
+  lignes ; `note` reste interne), fusionnée au drapeau git `published` par `src/lib/works-visibility.ts`. `getWork` est
+  seulement une recherche brute dans le registre ; catalogue et lecture doivent passer par `getVisibleWorks()` /
+  `isWorkVisibleNow()` pour respecter les bascules CMS dans les deux sens.
 - `src/components/work-reader.tsx` : sommaire latéral persistant desktop / tiroir mobile, barre de progression,
   marque-page par page. `work-index-client.tsx` : reprise + marque-pages sur l'accueil de l'ouvrage.
 - `src/lib/works/progress.ts` : position auto, marque-pages, pages vues — localStorage `jamah-work-reading:<slug>`,

@@ -3,14 +3,17 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { localePath } from '@/lib/paths'
 import { getWork, works } from '@/content/works'
+import { getVisibleWorks, isWorkVisibleNow } from '@/lib/works-visibility'
 import { WorkReaderShell, type ReaderLabels } from '@/components/work-reader'
 
 type Params = { params: Promise<{ lang: string; work: string; page: string }> }
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   const langs = ['fr', 'ar', 'en']
+  const visible = new Set((await getVisibleWorks()).map((work) => work.slug))
   const out: { lang: string; work: string; page: string }[] = []
   for (const slug of Object.keys(works)) {
+    if (!visible.has(slug)) continue
     const w = works[slug]
     for (let p = 1; p <= w.meta.pages; p++) {
       for (const lang of langs) out.push({ lang, work: slug, page: String(p) })
@@ -22,7 +25,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { work, page } = await params
   const w = getWork(work)
-  if (!w) return {}
+  if (!w || !(await isWorkVisibleNow(w))) return {}
   return {
     title: `${w.meta.work} — p. ${page}`,
     description: `Page ${page} des extraits de ${w.meta.work}, lecture bilingue arabe-français.`,
@@ -62,7 +65,7 @@ const digits = (lang: string, n: number) => (lang === 'ar' ? String(n).replace(/
 export default async function WorkPageView({ params }: Params) {
   const { lang, work, page } = await params
   const w = getWork(work)
-  if (!w) notFound()
+  if (!w || !(await isWorkVisibleNow(w))) notFound()
   const n = Number(page)
   const data = Number.isInteger(n) && n >= 1 && n <= w.meta.pages ? await w.loadPage(n) : null
   if (!data) notFound()

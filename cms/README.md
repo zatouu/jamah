@@ -1,7 +1,7 @@
 ﻿# CMS - Directus
 
 Directus gère tout le contenu du site : textes de l'accueil, coordonnées, pages de rubriques (FR/AR/EN), images et
-crédits, galerie, rendez-vous, vidéos, documents. Les données sont dans PostgreSQL.
+crédits, galerie, rendez-vous, vidéos, documents, visibilité des ouvrages de la liseuse. Les données sont dans PostgreSQL.
 
 - Guide des rédacteurs (non technique) : `apps/web/src/content/guide-redaction.md`, en ligne sur `/fr/guide-redaction`.
 - Interface : http://localhost:8055 (identifiants : `DIRECTUS_ADMIN_EMAIL` / `DIRECTUS_ADMIN_PASSWORD` du `.env`).
@@ -23,10 +23,12 @@ docker compose run --rm cms-setup
   recrée ses panneaux (perd les ajustements faits à la main). Le script interroge ensuite chaque panneau.
 
 - `bootstrap.mjs` : collections et champs, champs de crédit sur les fichiers, droits du rôle Public (lecture des seules
-  fiches publiées et des seuls fichiers « Visible sur le site »), rôles Rédacteur et Relecteur, flow « Mise à jour du site ».
+  fiches publiées — exception technique : toutes les lignes de `ouvrages_visibilite`, limitées aux champs publics — et des
+  seuls fichiers « Visible sur le site »), rôles Rédacteur et Relecteur, flow « Mise à jour du site ».
 - `seed.mjs` : importe les textes et images actuels du site dans les champs et collections encore vides.
-  Les 78 pages de rubrique sont créées en brouillon, sans corps. Sur une base déjà remplie, il ajoute l'anglais aux
-  fiches dont le texte français est resté celui d'origine ; un texte français réécrit reste à traduire à la main.
+  Les 78 pages de rubrique sont créées en brouillon, sans corps, et une ligne de visibilité est créée pour chaque ouvrage
+  du registre qui n'en a pas encore. Sur une base déjà remplie, il ajoute l'anglais aux fiches dont le texte français est
+  resté celui d'origine ; un texte français réécrit reste à traduire à la main.
 
 Hors Docker : Node 22.18 minimum, `DIRECTUS_URL`, et `DIRECTUS_TOKEN` (ou e-mail / mot de passe administrateur).
 
@@ -38,8 +40,10 @@ Hors Docker : Node 22.18 minimum, `DIRECTUS_URL`, et `DIRECTUS_TOKEN` (ou e-mail
 | Relecteur | tous droits sur le contenu ; publie (`published`) |
 | Administrateur | modèle, utilisateurs, réglages |
 
-Un contenu n'apparaît sur le site que s'il est `published`. Une image n'apparaît que si « Visible sur le site » est coché.
-Pour chaque image, renseigner l'auteur, la licence et la source : la page Crédits est générée à partir de ces champs.
+Un contenu n'apparaît sur le site que s'il est `published`. Exception sans workflow : `ouvrages_visibilite` n'a pas de
+statut ; sa case `visible` décide directement, car le site doit pouvoir lire aussi les lignes masquées pour appliquer le
+masquage. Une image n'apparaît que si « Visible sur le site » est coché. Pour chaque image, renseigner l'auteur, la
+licence et la source : la page Crédits est générée à partir de ces champs.
 
 ## Règles de saisie
 
