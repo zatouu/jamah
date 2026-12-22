@@ -98,7 +98,14 @@ est devenu inutile et a été retiré de la queue (reste : ruh-adab, jamiou1-6).
   `docker compose exec -e SEARCH_API_URL=http://localhost:8000 -e SEARCH_INDEX_TOKEN=$TOKEN search python ...`).
 - Corpus indexé : Coran 1 594 passages (unité = rukūʿ subdivisé à 1600 car., pas verset isolé — 1 594 couvre tout
   le Coran), hadiths 14 896 (Bukhari+Muslim), Jawāhir al-Maʿānī 155 passages bilingues (OCR arabe + français natif,
-  indexés le 14/12 — OCR brut non relu, trouvable mais **pas affichable comme référence**).
+  indexés le 14/12 — OCR brut non relu, trouvable mais **pas affichable comme référence**),
+  diwans 723 passages (`kind=poem`, ids `diwan:<slug>:<poème>:<versets>` — 9 recueils, chunks à frontières
+  de versets sans jamais traverser un poème, français d'abord pour l'embedding ; anglais officiel des diwans 1-3
+  depuis `diwane.db`, diwans 4-9 en français chantier non relu). Pipeline : `py -m indexing.diwan_documents`
+  (aperçu), `py -m indexing.build_bulk_v5` (vecteurs diwans calculés localement — fastembed 0.7.4, même version
+  que la production, sinon les espaces de vecteurs divergent), `indexing/load_bulk.py` dans le conteneur
+  (lots de 400 sur `/jamah-content/_bulk`). Chargement additif — les docs Jawahir/Coran/hadiths sont préservés ;
+  rollback = suppression par préfixe d'id `diwan:`.
 - Batterie de régression : `py tests/regression_queries.py --api http://localhost:8001` avec tunnel
   `ssh -L 8001:<ip conteneur search>:8000` — 10/10 exigé.
 - **Mémoire** : le modèle e5-large coûte ~1,5 Go au repos (limite 2 Go) ; l'indexation par lots fait monter la
