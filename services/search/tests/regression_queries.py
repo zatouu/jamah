@@ -32,6 +32,13 @@ CASES = [
     ("رحمة", None, ["quran:", "hadith:"], 6, "misericorde en arabe, les deux corpus"),
     # Lexical précis
     ("Ramadan", None, ["quran:2:185-186"], 6, "le mois de Ramadan"),
+    # Diwans — le corpus poétique doit répondre, pas seulement les textes canoniques
+    ("Paris", "poem", ["diwan:diwan6-manasik:24:"], 3, "le fameux poème de Paris du dîwân 6"),
+    ("Nixon", None, ["diwan:sayr-al-qalb:14:"], 3, "référence d'époque, aucun autre corpus ne la contient"),
+    ("Canton Pékin", "poem", ["diwan:sayr-al-qalb:3:"], 3, "le poème du tour du monde"),
+    ("mutayyaman", "poem", ["diwan:diwan1-taysir:1:"], 2, "premier vers du dîwân 1, en translittération"),
+    ("la guérison des maladies", "poem", ["diwan:diwan5-shifa:"], 5, "sémantique fr : le dîwân de la guérison"),
+    ("praise of the Prophet", "poem", ["diwan:diwan1-taysir:", "diwan:diwan2-iksir:", "diwan:diwan3-salwat:"], 4, "anglais officiel des dîwâns 1-3"),
 ]
 
 

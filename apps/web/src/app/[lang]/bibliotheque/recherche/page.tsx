@@ -36,7 +36,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
   const query = (Array.isArray(raw) ? raw[0] : raw)?.trim().slice(0, 200) ?? ''
   const rawKind = (await searchParams).kind
   const kindParam = String(Array.isArray(rawKind) ? rawKind[0] : rawKind ?? '')
-  const kindFilter = ['quran', 'hadith', 'passage'].includes(kindParam) ? kindParam : ''
+  const kindFilter = ['quran', 'hadith', 'passage', 'poem'].includes(kindParam) ? kindParam : ''
   const result = await searchLibrary(query, 20, kindFilter || undefined, lang)
 
   return (
@@ -56,7 +56,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
 
       {result && (
         <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Corpus">
-          {(['quran', 'hadith', 'passage'] as const).map((kind) => {
+          {(['quran', 'hadith', 'passage', 'poem'] as const).map((kind) => {
             const active = !kindFilter || kindFilter === kind
             const solo = kindFilter === kind
             const href = `?q=${encodeURIComponent(query)}${solo ? '' : `&kind=${kind}`}`
@@ -184,10 +184,11 @@ function ResultCard({ hit, dict, lang }: { hit: SearchHit; dict: Dictionary; lan
   )
 }
 
-const CORPUS_LABELS: Record<'quran' | 'hadith' | 'passage', Record<'fr' | 'ar' | 'en', string>> = {
+const CORPUS_LABELS: Record<'quran' | 'hadith' | 'passage' | 'poem', Record<'fr' | 'ar' | 'en', string>> = {
   quran: { fr: 'Coran', ar: 'القرآن', en: 'Quran' },
   hadith: { fr: 'Hadiths', ar: 'الحديث', en: 'Hadiths' },
   passage: { fr: 'Ouvrages', ar: 'المؤلفات', en: 'Works' },
+  poem: { fr: 'Poésie', ar: 'الشعر', en: 'Poetry' },
 }
 
 const WORK_LABELS: Record<string, Record<'fr' | 'ar' | 'en', string>> = {
@@ -210,12 +211,23 @@ const REF_KEYS: Record<string, Record<'fr' | 'ar' | 'en', string>> = {
   revelation: { fr: 'révélation', ar: 'النزول', en: 'revelation' },
   livre: { fr: 'livre', ar: 'كتاب', en: 'book' },
   hadith: { fr: 'hadith', ar: 'حديث', en: 'hadith' },
-  recueil: { fr: 'recueil', ar: 'كتاب', en: 'collection' },
+  recueil: { fr: 'recueil', ar: 'ديوان', en: 'collection' },
+  poeme: { fr: 'poème', ar: 'قصيدة', en: 'poem' },
+  vers: { fr: 'vers', ar: 'أبيات', en: 'verses' },
 }
 
 const REF_VALUES: Record<string, Record<'fr' | 'ar' | 'en', string>> = {
   meccan: { fr: 'mecquoise', ar: 'مكية', en: 'Meccan' },
   medinan: { fr: 'médinoise', ar: 'مدنية', en: 'Medinan' },
+  'diwan1-taysir': { fr: 'Taysîr al-Wusûl', ar: 'تيسير الوصول', en: 'Taysir al-Wusul' },
+  'diwan2-iksir': { fr: 'Iksîr as-Saʿâdât', ar: 'إكسير السعادات', en: "Iksir as-Sa'adat" },
+  'diwan3-salwat': { fr: 'Salwat ash-Shujūn', ar: 'سلوة الشجون', en: 'Salwat ash-Shujun' },
+  'diwan4-awthaq': { fr: 'Awthaq al-ʿUrā', ar: 'أوثق العرى', en: 'Awthaq al-Ura' },
+  'diwan5-shifa': { fr: 'Shifâ al-Asqâm', ar: 'شفاء الأسقام', en: 'Shifa al-Asqam' },
+  'diwan6-manasik': { fr: 'Manâsik Ahl al-Widâd', ar: 'مناسك أهل الوداد', en: 'Manasik Ahl al-Widad' },
+  'kanz-al-arifin': { fr: 'Kanz al-ʿÂrifîn', ar: 'كنز العارفين', en: 'Kanz al-Arifin' },
+  'nur-al-haqq': { fr: 'Nûr al-Haqq', ar: 'نور الحق', en: 'Nur al-Haqq' },
+  'sayr-al-qalb': { fr: 'Sayr al-Qalb', ar: 'سير القلب', en: 'Sayr al-Qalb' },
 }
 
 function formatRefs(refs: string[], lang: string): string {

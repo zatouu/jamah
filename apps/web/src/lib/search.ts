@@ -94,5 +94,9 @@ export function deriveReadingTarget(hit: { id: string }): { path: string; anchor
   if (jawahir) {
     return { path: `bibliotheque/ouvrages/jawahir-al-maani/${Number(jawahir[1])}`, anchor: null }
   }
+  const diwan = hit.id.match(/^diwan:([a-z0-9-]+):(\d+):(\d+)/)
+  if (diwan) {
+    return { path: `bibliotheque/ouvrages/${diwan[1]}/${Number(diwan[2])}`, anchor: null }
+  }
   return null
 }
