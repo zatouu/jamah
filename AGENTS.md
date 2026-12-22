@@ -107,7 +107,14 @@ est devenu inutile et a été retiré de la queue (reste : ruh-adab, jamiou1-6).
   (lots de 400 sur `/jamah-content/_bulk`). Chargement additif — les docs Jawahir/Coran/hadiths sont préservés ;
   rollback = suppression par préfixe d'id `diwan:`.
 - Batterie de régression : `py tests/regression_queries.py --api http://localhost:8001` avec tunnel
-  `ssh -L 8001:<ip conteneur search>:8000` — 10/10 exigé.
+  `ssh -L 8001:<ip conteneur search>:8000` — 16/16 exigé (10 cas historiques + 6 cas diwans).
+- **Seuil sémantique (mesuré 22/12)** : les cosinus e5-large sur ce corpus sont tassés — bruit ≤ 0.818,
+  pertinence ≥ 0.834. `SEARCH_SEMANTIC_MIN_SIMILARITY=0.826` (dans .env prod, passé par compose) coupe le bruit
+  qui noyait les matches lexicaux exacts (la translittération, accès premier aux poèmes, était inutilisable :
+  le poids sémantique ×2 en RRF fait que tout hit sémantique seul bat le meilleur hit lexical seul).
+  ES compare le seuil en cosinus BRUT, avant transformation en score `(1+cos)/2`. Sans mesure nouvelle,
+  ne pas baisser ce seuil. Attention : fastembed ≥ 0.7 passe e5 en mean pooling — vecteurs documents et
+  requêtes doivent être calculés avec la même version (0.7.4 partout actuellement).
 - **Mémoire** : le modèle e5-large coûte ~1,5 Go au repos (limite 2 Go) ; l'indexation par lots fait monter la
   pression — surveiller `docker stats`, redémarrer `search` après une grosse indexation pour repartir d'une base saine.
   Si OOM récurrents : envisager e5-small ou lexical seul. VM 4 Go : disponible total ~500 Mo en régime de croisière.

@@ -12,7 +12,11 @@ class Settings(BaseSettings):
     # Vide = recherche mot à mot seule. Ex. : sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
     embedding_model: str = ""
     embedding_cache_dir: str | None = None
-    semantic_min_similarity: float = 0.20  # cosinus brut e5 : 0.55 bloquait tout (mesuré)
+    # Cosinus brut e5 (ES le compare avant transformation en score). Mesures 22/12 sur la
+    # production : bruit sémantique <= 0.818 (requêtes translittérées hors vocabulaire),
+    # pertinence réelle >= 0.834 (passages canoniques) — 0.826 coupe le bruit au milieu de
+    # l'intervalle. L'ancien 0.20 ne filtrait rien : tout passage e5 dépasse 0.80.
+    semantic_min_similarity: float = 0.826
     # Re-ranking cross-encodeur des premiers candidats (vide = désactivé). Ex. : jinaai/jina-reranker-v2-base-multilingual
     rerank_model: str = ""
     rerank_top_n: int = 12

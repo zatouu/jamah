@@ -115,6 +115,7 @@ services:
       SEARCH_INDEX_PREFIX: ${SEARCH_INDEX_PREFIX:-jamah}
       SEARCH_INDEX_TOKEN: ${SEARCH_INDEX_TOKEN:-}
       SEARCH_EMBEDDING_MODEL: ${SEARCH_EMBEDDING_MODEL:-}
+      SEARCH_SEMANTIC_MIN_SIMILARITY: ${SEARCH_SEMANTIC_MIN_SIMILARITY:-0.826}
     volumes:
       - ../data/models:/home/app/models
     mem_limit: 2g
