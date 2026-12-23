@@ -13,6 +13,7 @@ Usage :
   py -m indexing.build_bulk_v5 --verify   construit sans calculer les vecteurs (contrôle)
 """
 import gzip
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -40,6 +41,33 @@ def load_export(path: Path) -> dict[str, dict]:
     return docs
 
 
+def embedding_input(title: str, text: str) -> str:
+    """Reproduit exactement l'entrée du moteur : prefixe e5 + titre + texte tronqué."""
+    return f"passage: {title}\n{text[:4000]}"
+
+
+def input_hash(title: str, text: str) -> str:
+    return hashlib.sha256(embedding_input(title, text).encode("utf-8")).hexdigest()
+
+
+def load_vector_cache(path: Path) -> dict[str, list[float]]:
+    """Indexe les vecteurs d'un bulk précédent par hash de leur entrée d'embedding.
+
+    Permet de ne recalculer que les chunks dont le texte a changé (ex. ajout de
+    l'anglais) — un build incrémental passe de ~50 min à quelques minutes.
+    """
+    cache: dict[str, list[float]] = {}
+    if not path.exists():
+        return cache
+    for body in load_export(path).values():
+        vector = body.get("embedding")
+        title = body.get("title")
+        text = body.get("text")
+        if vector and title is not None and text:
+            cache[input_hash(title, text)] = vector
+    return cache
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     verify_only = "--verify" in sys.argv
@@ -61,22 +89,33 @@ def main() -> int:
         print("entrée embedding :", f"{sample['title']}\n{sample['text'][:4000]}"[:200])
         return 0
 
-    from fastembed import TextEmbedding
-
-    print(f"chargement du modèle {MODEL}…")
-    model = TextEmbedding(model_name=MODEL)
-    print("modèle chargé, calcul des vecteurs")
-
+    cache = load_vector_cache(TARGET_BULK)
     vectors: dict[str, list[float]] = {}
-    for start in range(0, len(fresh), BATCH):
-        batch = fresh[start : start + BATCH]
-        inputs = [f"passage: {d['title']}\n{d['text'][:4000]}" for d in batch]
-        for doc, vector in zip(batch, model.embed(inputs), strict=True):
-            vectors[doc["id"]] = vector.tolist()
-        print(f"  {min(start + BATCH, len(fresh))}/{len(fresh)}")
+    missing: list[dict] = []
+    for doc in fresh:
+        cached = cache.get(input_hash(doc["title"], doc["text"]))
+        if cached is not None:
+            vectors[doc["id"]] = cached
+        else:
+            missing.append(doc)
+    print(f"vecteurs réutilisés : {len(vectors)} — à calculer : {len(missing)}")
+
+    if missing:
+        from fastembed import TextEmbedding
+
+        print(f"chargement du modèle {MODEL}…")
+        model = TextEmbedding(model_name=MODEL)
+        print("modèle chargé, calcul des vecteurs")
+
+        for start in range(0, len(missing), BATCH):
+            batch = missing[start : start + BATCH]
+            inputs = [embedding_input(d["title"], d["text"]) for d in batch]
+            for doc, vector in zip(batch, model.embed(inputs), strict=True):
+                vectors[doc["id"]] = vector.tolist()
+            print(f"  {min(start + BATCH, len(missing))}/{len(missing)}")
 
     dims = len(next(iter(vectors.values())))
-    print(f"vecteurs calculés : {len(vectors)} (dims {dims})")
+    print(f"vecteurs calculés : {len(missing)} (dims {dims})")
 
     count = 0
     with gzip.open(TARGET_BULK, "wt", encoding="utf-8") as out:
