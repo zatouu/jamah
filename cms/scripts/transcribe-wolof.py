@@ -83,9 +83,38 @@ def appliquer_lexique(texte, lexique):
         texte = motif.sub(rempl, texte)
     return texte
 
+def charger_dictionnaire():
+    """Formes wolof en orthographe officielle récoltées de jangileen.kalam-alami.net
+    (validation interne — voir harvest-wolof-dictionary.py)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wolof-dictionary.json')
+    if not os.path.exists(path):
+        return []
+    try:
+        data = json.load(open(path, encoding='utf-8'))
+        return [e['wo'] for e in data.get('entries', [])]
+    except Exception:
+        return []
+
+
+def build_initial_prompt():
+    """Biaisage en amont (levier prévu dans AGENTS.md) : une phrase en orthographe
+    officielle correcte oriente whisper vers les formes validées. Opt-in via WOLOF_INITIAL_PROMPT :
+    'off' (défaut) = désactivé tant que l'effet n'est pas mesuré sur une vidéo témoin ;
+    'auto' = phrase socle, tout autre texte = utilisé tel quel.
+    Les mots du dictionnaire récolté servent de référence pour écrire la phrase socle."""
+    mode = os.environ.get('WOLOF_INITIAL_PROMPT', 'off')
+    if mode == 'off':
+        return None
+    if mode != 'auto':
+        return mode
+    return ('Asalaam malekum. Maa ngi di wax ci àddina ak àkhirat, ci yoonu àlluwa ak jubaxanti. '
+            'Bëgg naa leen, dimbali nit lu am solo la, te jàmm nga am ci xol.')
+
+
 def transcribe(model, audio):
     segments, _info = model.transcribe(audio, vad_filter=True, beam_size=1, word_timestamps=True,
-        no_repeat_ngram_size=3, repetition_penalty=1.2, task='transcribe')
+        no_repeat_ngram_size=3, repetition_penalty=1.2, task='transcribe',
+        initial_prompt=build_initial_prompt())
     words = []
     for seg in segments:
         for w in (seg.words or []):
