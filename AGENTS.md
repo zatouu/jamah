@@ -188,6 +188,12 @@ l'app. Le PDF archive.org (`20200910_20200910_1741`, 47 p.) a une couche OCR cha
 **Pas de texte numérique libre exploitable** → décision Jamah requise : partenariat Diamiu
 (recommandé) vs extraction APK vs correction de notre OCR Surya (déjà 164 pages en brut).
 
+**Jamiou 7 identifié (24/12/2026)** — lecture directe des images, rapport addendum 2 : la série
+des supplémentaires compte **SEPT diwans** extraits (ملتقط) du « Grand Diwan » (الديوان الكبير),
+**3 627 vers au total** (colophon explicite). Le vol. 7 = « طبيب الأنفاس » en louange d'Ahmad
+al-Tijani — extrait d'édition IMPRIMÉE typographiée (pas le manuscrit 1374H), qasidas ordonnées
+par lettre de rime ; une édition print des supplémentaires circule donc dans la communauté.
+
 **Stratégie par profil** (mesurée sur les documents réels) :
 
 - numérique français → extraction native directe, pas d'OCR ;
