@@ -101,11 +101,27 @@ est devenu inutile et a été retiré de la queue (reste : ruh-adab, jamiou1-6).
   indexés le 14/12 — OCR brut non relu, trouvable mais **pas affichable comme référence**),
   diwans 723 passages (`kind=poem`, ids `diwan:<slug>:<poème>:<versets>` — 9 recueils, chunks à frontières
   de versets sans jamais traverser un poème, français d'abord pour l'embedding ; anglais officiel des diwans 1-3
-  depuis `diwane.db`, diwans 4-9 en français chantier non relu). Pipeline : `py -m indexing.diwan_documents`
+  depuis `diwane.db`, diwans 4-9 : anglais chantier non relu (2 756 vers — marathon terminé 12/2026 :
+  diwan4 367 + diwan5 441 + diwan6 549 + kanz 284 + nur 435 + sayr 680, couverture exacte vers français =
+  vers anglais pour chaque recueil, batches dans `data/telegram-baye/batch_en_*.py`, fusion `merge_en.py <slug>`).
+  Pipeline : `py -m indexing.diwan_documents`
   (aperçu), `py -m indexing.build_bulk_v5` (vecteurs diwans calculés localement — fastembed 0.7.4, même version
   que la production, sinon les espaces de vecteurs divergent), `indexing/load_bulk.py` dans le conteneur
   (lots de 400 sur `/jamah-content/_bulk`). Chargement additif — les docs Jawahir/Coran/hadiths sont préservés ;
   rollback = suppression par préfixe d'id `diwan:`.
+- **Déploiement bulk — chaîne éprouvée 5× en production (12/2026)** : build local (~3 min grâce au cache
+  de vecteurs par hash d'entrée — l'entrée d'embedding = français+arabe, l'anglais vit dans `text_en` au
+  lexical seul, donc ajouter l'anglais ne recalcule rien) → scp vers `jamah-vm:/tmp/` →
+  `docker cp` vers **jamah-search-1**:/tmp (pas /app ni /srv/data — permissions) + copier
+  `/opt/jamah/services/search/indexing/load_bulk.py` de la VM vers /tmp du conteneur →
+  `docker exec -d jamah-search-1 sh -c 'python /tmp/load_bulk.py /tmp/jamah-es-bulk-v5.jsonl.gz http://elasticsearch:9200 jamah-content > /tmp/load-v5.log 2>&1'`
+  (**3 arguments obligatoires**) → suivre le log (~10-12 min, 17 213 actions, 0 erreur exigé) →
+  compte index exact 17 368 → restart via `/opt/jamah/deploy/compose.prod.yml` (`docker compose -f compose.prod.yml restart search`) →
+  vérif bout en bout : `match_phrase` sur `text_en` avec une phrase distinctive dans le conteneur elasticsearch.
+  **Si scp se fige** (arrivé à 99,986 %) : ne pas tout renvoyer — comparer les sha256 par blocs de 4 Mo
+  (44 blocs, un python de chaque côté), ne renvoyer que les blocs corrompus et les écrire à l'offset exact
+  (`open(...,'r+b').seek(bloc*4MiB).write(patch)`), puis vérifier le sha256 total. Prouvé : 1 seul bloc
+  corrompu sur 44, réparé en 1 min au lieu de 20 min de re-upload.
 - Batterie de régression : `py tests/regression_queries.py --api http://localhost:8001` avec tunnel
   `ssh -L 8001:<ip conteneur search>:8000` — 16/16 exigé (10 cas historiques + 6 cas diwans).
 - **Seuil sémantique (mesuré 22/12)** : les cosinus e5-large sur ce corpus sont tassés — bruit ≤ 0.818,
