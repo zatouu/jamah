@@ -175,9 +175,18 @@ site (ne pas confondre avec « الدواوين الست » de l'usage communaut
 Recoupement vérifié par n-grammes consonantiques + filtrage anti-formules (`triage_jamiou.py`) :
 **aucune pièce publiée, tout est additionnel** (~106 pièces : madh, biographie versifiée du Cheikh au
 vol. 2, sagesse gnomique au vol. 4, istighathas au vol. 5). Réemploi ponctuel d'hémistiches isolés =
-pratique du Cheikh, pas des mêmes poèmes. Avant toute correction OCR : vérifier volume par volume si
-une version numérique communautaire circule (dudal, app bayeniasse.diwane, Telegram) — le khassida
-dudal « jalaa as-sudur » est une pièce homonyme DISTINCTE, pas une couverture du vol. 3.
+pratique du Cheikh, pas des mêmes poèmes. Le khassida dudal « jalaa as-sudur » est une pièce
+homonyme DISTINCTE, pas une couverture du vol. 3.
+
+**Vérification numérique faite (24/12/2026)** — voir addendum du rapport. Corpus complet = **SEIZE
+diwans numérotés** (réf. آفاق الشعر عند الشيخ إبراهيم انياس, 2 vol., compil. al-Muritani) : le site a
+les diwans 1-9, les volumes Jamiou couvrent une partie des 10-16 (الكبريت الأحمر = 16e et dernier).
+« Jamiou » = جامع جوامع الدواوين, le recueil intégral — édité en print chez Fayda Digital ; une
+**traduction française print de تحفة أطايب الأنفاس existe** ; l'**app Diamiu** (Mouhammadou BA)
+contient le texte TYPÉ des diwans — la numérisation communautaire existe mais est enfermée dans
+l'app. Le PDF archive.org (`20200910_20200910_1741`, 47 p.) a une couche OCR charabia inutilisable.
+**Pas de texte numérique libre exploitable** → décision Jamah requise : partenariat Diamiu
+(recommandé) vs extraction APK vs correction de notre OCR Surya (déjà 164 pages en brut).
 
 **Stratégie par profil** (mesurée sur les documents réels) :
 
