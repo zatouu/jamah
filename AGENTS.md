@@ -535,7 +535,13 @@ Ousmane Mbow (Word d'origine + droits), choix des vidéos publiables.
   validation humaine puis ajout dans cms/scripts/wolof-lexicon.json. Ne jamais mettre dans le lexique un mot
   courant valide (ex. lu, ci) — clefs = formes erronnees systematiques uniquement.
 - Application : deja en place dans transcribe-wolof.py (charger_lexique/appliquer_lexique, frontieres de mots,
-  casse preservee). Levier futur : initial_prompt whisper avec les formes correctes pour biaiser en amont ;
+  casse preservee). Levier initial_prompt mesure (24/12/2026) — harnais `cms/scripts/mesure-wolof-prompt.py`,
+  temoin mk3Hqw7Pj4Y fenetre 60-540s, artefacts `data/telegram-baye/out/wolof-mesure/` : **pas de benefice,
+  NE PAS ACTIVER** — taux de formes dictionnaire quasi identique (29,9 % vs 30,5 %, non significatif),
+  confiance DEGRADEE (logprob moyen -0,54 -> -0,60, p10 -0,69 -> -0,81), pas d'echo du prompt dans le texte.
+  Le levier reste cable (WOLOF_INITIAL_PROMPT, defaut off) pour re-test futur avec reference humaine corrigee
+  ou meilleure phrase socle ; la voie utile reste la boucle lexique post-hoc alimentee par les relectures.
+  yt-dlp : la rotation de clients ne suffit plus (SABR/403) — **mettre a jour yt-dlp** (2026.12.12 resout) ;
   fine-tuning LoRA si plusieurs heures de segments corriges s accumulent (GPU requis).
 - yt-dlp : rotation de clients tv_embedded/android/web necessaire meme en residentiel (echecs intermittents
   du client par defaut) ; telechargement impossible depuis CI/VM (blocage bot YouTube datacenter).
