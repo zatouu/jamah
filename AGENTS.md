@@ -168,6 +168,17 @@ Surya nocturne), 29 numériques français (extraction directe), 26-27 mixtes, 21
 à re-télécharger lors du re-export complet du canal. Corpus utile déjà riche : Jawahir al-Maani en 2
 versions (éd. Skiredj 557p + autre 961p), Jawahir ar-Rasa'il vol 1, Diwans, etc.
 
+**Tri Jamiou fait (24/12/2026)** — rapport complet `data/telegram-baye/out/jamiou-triage-rapport.md` :
+les 6 volumes Jamiou (OCR Surya intégral, 164 pages dans `out/jamiouN-ocr/`) sont les **six diwans
+supplémentaires** compilés en 1374H « après les cinq précédents » — corpus DISTINCT des 9 recueils du
+site (ne pas confondre avec « الدواوين الست » de l'usage communautaire = les six canoniques déjà publiés).
+Recoupement vérifié par n-grammes consonantiques + filtrage anti-formules (`triage_jamiou.py`) :
+**aucune pièce publiée, tout est additionnel** (~106 pièces : madh, biographie versifiée du Cheikh au
+vol. 2, sagesse gnomique au vol. 4, istighathas au vol. 5). Réemploi ponctuel d'hémistiches isolés =
+pratique du Cheikh, pas des mêmes poèmes. Avant toute correction OCR : vérifier volume par volume si
+une version numérique communautaire circule (dudal, app bayeniasse.diwane, Telegram) — le khassida
+dudal « jalaa as-sudur » est une pièce homonyme DISTINCTE, pas une couverture du vol. 3.
+
 **Stratégie par profil** (mesurée sur les documents réels) :
 
 - numérique français → extraction native directe, pas d'OCR ;
