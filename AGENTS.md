@@ -95,7 +95,12 @@ tree_path), tatweel décoratifs à nettoyer. Générateur : `py data/telegram-ba
 <db> <book_id> <outdir>` — un poème = une page, un vers = un passage ; supporte les surcharges
 `translations.json` (clés page:index) pour les vers SANS traduction officielle (diwan4+).
 Correspondances : diwan7=Nur al-Haqq, diwan8=Sayr al-Qalb, diwan9=Kanz al-Arifin (numérotation
-communautaire ≠ ordre de l'app). **Les 9 recueils sont publiés** (4 116 vers) — l'OCR des diwans
+communautaire ≠ ordre de l'app). **Translittérateur style wolof** (25/12/2026) : `data/telegram-baye/translit_wolof.py` — arabe vocalisé →
+translittération communautaire reproductible (macrons, assimilation solaires, hyphenation article, waqf final).
+Validé sur les vers 1-26 authentiques de Ruh al-Adab ; artefacts mineurs connus (aide de lecture, pas académique).
+Utilisé pour les vers 27-108 de Ruh al-Adab (`fill_ruh_tr.py`) — réutilisable pour le corpus Jamiou.
+
+**Les 9 recueils sont publiés** (4 116 vers) — l'OCR des diwans
 est devenu inutile et a été retiré de la queue (reste : ruh-adab, jamiou1-6).
 
 ## Recherche en production (14/12/2026)
