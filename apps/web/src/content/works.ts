@@ -497,6 +497,37 @@ export const works: Record<string, WorkDef> = {
       }
     },
   },
+  'ruh-al-adab': {
+    slug: 'ruh-al-adab',
+    meta: {
+      work: 'Rūḥ al-Adab',
+      workAr: 'روح الأدب',
+      author: 'Cheikh Ibrâhîm Niass',
+      translator: 'traduction française communautaire',
+      pages: 12,
+      sections: [],
+    },
+    notices: {
+      index: {
+        fr: 'Qasida de conseils spirituels composée par le jeune Cheikh Ibrâhîm Niass vers 1342H (~1924) — « l’esprit du bon comportement », 108 vers réunissant sagesse et éducation, selon son propre colophon. Édition de travail : le texte arabe est une reconstruction vers par vers à partir d’un scan communautaire, recoupée par l’édition wolof mot à mot et par la traduction française communautaire alignée — relecture par la Jamah requise avant validation définitive.',
+        ar: 'قصيدة روح الأدب للشيخ إبراهيم نياس، نظمها في شبابه نحو سنة 1342هـ — مائة وثمانية أبيات في الحكمة والأدب كما ذكر في خاتمتها. طبعة عمل: النص العربي إعادة تركيب بيتاً بيتاً من مصور ورقي مع مقاطعة بالطبعة الولوفية كلمة كلمة والترجمة الفرنسية المعتمدة — يتطلب المراجعة قبل الاعتماد النهائي.',
+        en: 'A qasida of spiritual counsels composed by the young Cheikh Ibrâhîm Niass around 1342H (~1924) — “the spirit of right conduct”, 108 verses of wisdom and education per his own colophon. Working edition: the Arabic text is a verse-by-verse reconstruction from a community scan, cross-checked with the word-by-word Wolof edition and the aligned community French translation — review required before final validation.',
+      },
+      passage: {
+        fr: 'reconstruction de travail non relue · traduction française communautaire',
+        ar: 'إعادة تركيب غير مراجعة · ترجمة فرنسية معتمدة',
+        en: 'unreviewed working reconstruction · community French translation',
+      },
+    },
+    loadIndex: async () => (await import('@/content/ruh-al-adab/index.json')).default as never,
+    loadPage: async (n) => {
+      try {
+        return (await import(`@/content/ruh-al-adab/p${String(n).padStart(3, '0')}.json`)).default as WorkPage
+      } catch {
+        return null
+      }
+    },
+  },
 }
 
 export function getWork(slug: string): WorkDef | null {

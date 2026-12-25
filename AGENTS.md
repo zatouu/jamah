@@ -301,12 +301,20 @@ Les Diwans sont la priorité utilisateur (œuvres majeures) ; DAWAWINOU SITTI 1-
 permettront l'appariement bilingue des diwans 1-2 sans traduction machine. Étape suivante post-OCR :
 segmentation POÉTIQUE (vers, pas prose) — le pipeline digital actuel est prose-only.
 
-**Ruh al-Adab — découverte (19/12)** : c'est une **qasida** (~80 vers), pas de la prose. « Rouhoul Adab
-VF.pdf » (corpus) = traduction française communautaire. Original arabe : scan archive.org/details/ndrame
-(éd. sénégalaise, 8p) récupéré dans inbox/ruh-al-adab-archive.pdf, rendu dans out/ruh-adab-img — à OCRer
-avec Surya (le djvu.txt d'archive est du mauvais OCR, inutilisable ; dudal.org a le texte tapé mais non
-scrappable, dans leur app mobile). Publication idéale : arabe original OCRé + traduction fr du corpus —
-pas de traduction machine. Provenance enrichie : inventory.telegram{msg,date,caption} pour les 184 docs.
+**Ruh al-Adab — PUBLIÉ en édition de travail (04/01)** : qasida de conseils spirituels, **108 vers**
+(pas ~80), composée vers **1342H/~1924** par le jeune Cheikh (colophon : « j'étais petit au pays des
+non-Arabes »). Reconstruction vers par vers par triangulation de trois témoins : scan sénégalais
+(ruh-al-adab-archive.pdf, lecture visuelle directe pages 2-5 + OCR Surya brut), édition wolof mot à mot
+« Firi téere ruuhul adab » (translittération latine complète et ordonnée — 669 tokens, extraite dans
+out/ruh-adab-translit-seq.txt), traduction française communautaire VF1/VF2 quasi identiques (77 items,
+VF2 = ROUHOULADAB-2 retenu). L'app officielle diwane.db ne contient PAS cette qasida. Données source :
+out/ruh-adab-final/ruh_adab_verses.py (hors git) → générateur gen_ruh_adab.py → 12 pages thématiques
+dans apps/web/src/content/ruh-al-adab/ (108 passages), enregistré dans works.ts avec avis « édition de
+travail — relecture Jamah requise ». Lacunes connues du brouillon : translittération non intégrée
+(champ tr vide — séquence archivée pour une passe ultérieure), quelques vers des pages 6-8 reconstruits
+au mieux depuis OCR bruité (marqués implicitement par l'avis global), alignement VF parfois fusionné
+(les 77 items VF couvrent 108 vers — éclatement manuel). Reste : relecture Jamah vers par vers,
+intégration translittération, indexation recherche (pas encore dans le bulk ES).
 
 **Triage Shamela des scans (19/12)** : les 15 vol. de صحيح مسلم بشرح النووي (Shamela book/1711), les
 4 tomes fr de Bukhari (déjà sur le site), les ajza' coraniques (Coran déjà numérique), Hayat al-Hayawan,

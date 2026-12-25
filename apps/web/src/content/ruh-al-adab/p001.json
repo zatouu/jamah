@@ -1,0 +1,28 @@
+{
+ "page": 1,
+ "section": "الافتتاح",
+ "fr": "Ouverture — vers 1 à 4.",
+ "ar": "الافتتاح — الأبيات 1 إلى 4.",
+ "passages": [
+  {
+   "ar": "يَقُولُ إِبْرَاهِيمُ نَجْلُ الْحَاجِّ عَبْدِ اللهِ بَدْرُنَا الْوَهَّاجُ",
+   "fr": "Ibrahim, fils d'El hadj Abdoullah, notre brillante pleine lune, dit :",
+   "tr": "Yaqūlu Ibrāhīmu najlu-l-Ḥājji ʿAbdi-llāhi badrunā al-wahhāj"
+  },
+  {
+   "ar": "مِنْ بَعْدِ بِسْمِ اللهِ ثُمَّ الْحَمْدُ لِلَّهِ ذِي الطَّوْلِ الْعَظِيمِ الْمَجْدِ",
+   "fr": "Après avoir commencé par le nom d'Allah, j'exprime tous mes remerciements à Allah, le Bienfaisant, le Glorieux.",
+   "tr": "Min baʿdi bismi-llāhi thumma-l-ḥamdu li-llāhi dhī-ṭ-ṭawli-l-ʿaẓīmi-l-majd"
+  },
+  {
+   "ar": "نَصِيحَةً مِنِّي إِلَى إِخْوَانِي فَلْتُمْسِكُوا طَرِيقَةَ التِّجَانِي",
+   "fr": "Cet ouvrage est un conseil pour mes frères qui devraient (tenir fermement) prendre la tarikha tidjania,",
+   "tr": "Naṣīḥatan minnī ilā ikhwānī fa-ltumsikū ṭarīqata-t-tijānī"
+  },
+  {
+   "ar": "طَرِيقَ مَحْضِ الْفَضْلِ وَالرِّضْوَانِ أُسِّسَ بِالسُّنَّةِ وَالْفُرْقَانِ",
+   "fr": "le chemin de vertu et la bénédiction établie sur la base de la sounna et du coran.",
+   "tr": "Ṭarīqa maḥḍi-l-faḍli wa-r-riḍwāni ussisa bi-s-sunnati wa-l-furqān"
+  }
+ ]
+}
