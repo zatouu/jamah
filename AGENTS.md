@@ -126,6 +126,12 @@ est devenu inutile et a été retiré de la queue (reste : ruh-adab, jamiou1-6).
   (**3 arguments obligatoires**) → suivre le log (~10-12 min, 17 213 actions, 0 erreur exigé) →
   compte index exact 17 368 → restart via `/opt/jamah/deploy/compose.prod.yml` (`docker compose -f compose.prod.yml restart search`) →
   vérif bout en bout : `match_phrase` sur `text_en` avec une phrase distinctive dans le conteneur elasticsearch.
+  **Piège migration VM (04/01)** : la VM production actuelle (35.180.202.239) avait un index sans les diwans
+  (16 645 docs au lieu de 17 368 — la baseline n'avait jamais reçu le chargement bulk des recueils). Leçon :
+  après toute réinstallation/migration du stack search, rejouer le chargement bulk complet — le loader est
+  additif (upsert par id), rien n'est perdu. Compte de référence à jour : **17 389 documents** (base 16 645
+  + 723 chunks diwans + 21 chunks ruh-al-adab — ruh-al-adab indexé le 04/01 via JSON_WORKS dans
+  diwan_documents.py, même motif d'id → liens liseuse automatiques).
   **Si scp se fige** (arrivé à 99,986 %) : ne pas tout renvoyer — comparer les sha256 par blocs de 4 Mo
   (44 blocs, un python de chaque côté), ne renvoyer que les blocs corrompus et les écrire à l'offset exact
   (`open(...,'r+b').seek(bloc*4MiB).write(patch)`), puis vérifier le sha256 total. Prouvé : 1 seul bloc
