@@ -32,14 +32,14 @@ scp -i "$SSH_KEY" "$STAGE.tgz" "$SSH_TARGET:/tmp/jamah-deploy.tgz"
 ssh -i "$SSH_KEY" "$SSH_TARGET" "bash -s" <<'EOF'
 set -euo pipefail
 rm -rf ~/jamah-site && mkdir -p ~/jamah-site
-tar xzf /tmp/jamah-deploy.tgz -C ~/jamah-site && rm /tmp/jamah-deploy.tgz
+tar xzf /tmp/jamah-deploy.tgz -C ~/jamah-site && rm /tmp/jamah-deploy.tgz && chmod -R a+rX ~/jamah-site/standalone
 mv ~/jamah-site/runtime.env ~/.jamah-web.env && chmod 600 ~/.jamah-web.env
 docker build -q -f ~/jamah-site/Dockerfile.runtime -t jamah-web:latest ~/jamah-site
 docker rm -f jamah-web >/dev/null 2>&1 || true
 docker run -d --name jamah-web --restart unless-stopped --memory 300m --memory-swap 300m \
-  -p 127.0.0.1:8090:3000 --env-file ~/.jamah-web.env jamah-web:latest >/dev/null
+  -p 127.0.0.1:8091:3000 --env-file ~/.jamah-web.env jamah-web:latest >/dev/null
 sleep 5
-curl -fsS -o /dev/null http://127.0.0.1:8090/fr && echo "jamah-web OK"
+curl -fsS -o /dev/null http://127.0.0.1:8091/fr && echo "jamah-web OK"
 docker image prune -f >/dev/null
 EOF
 rm -rf "$STAGE" "$STAGE.tgz"

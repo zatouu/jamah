@@ -27,6 +27,10 @@
   Ne jamais appeler Elasticsearch ni Mongo depuis le site. Ne pas dépendre de MongoDB Atlas.
 - sufi-knowledge (`D:\sufi-knowledge`, Atlas en pause) : **source** de données et de modules à porter, pas un service à raccorder.
 - Déploiement : `cd apps/web && ./deploy/deploy.sh` (VM partagée avec itvision, conteneur `jamah-web` limité à 300 Mo).
+  **Port 8091** (pas 8090) : le service `lifeplus` (binaire /opt/lifeplus, vhost life.itvisionplus.sn, déployé 01/2026)
+  occupe 8090 en wildcard — conflit découvert le 04/01, jamah déplacé sur 127.0.0.1:8091 (vhost jamah + deploy.sh alignés).
+  Ne pas remettre 8090 sans coordonner avec le déploiement itvision. Le script chmod -R a+rX le standalone avant build
+  docker (sinon EACCES — l'umask 077 du tar rend server.js illisible pour l'utilisateur app).
   `SEARCH_API_URL` optionnel (vide = la page de recherche annonce « bientôt »).
 - Versions de dépendances épinglées. Pas de nouvelle dépendance npm sans mettre à jour `package-lock.json` (la CI fait `npm ci`).
 
