@@ -208,6 +208,11 @@ let el: HTMLAudioElement | null = null
 let currentUrl: string | null = null
 let queue: string[] | null = null
 let queueIndex = 0
+// Second élément préchargé sur le verset suivant : à la fin du courant il démarre
+// instantanément — les fichiers ne contiennent aucun silence, la pause perceptible
+// venait de la réinitialisation du pipeline à chaque changement de src.
+let nextEl: HTMLAudioElement | null = null
+let nextElUrl: string | null = null
 let continuation = false
 let loop = false
 let rate = 1
@@ -284,12 +289,69 @@ function emit() {
 
 function applyRate() {
   if (el) el.playbackRate = rate
+  if (nextEl) nextEl.playbackRate = rate
 }
 
 /** Pré-charge les versets qui suivent dans la file pour une écoute sans à-coups. */
 function prefetchAhead() {
   if (!queue) return
   for (const url of queue.slice(queueIndex + 1, queueIndex + 3)) cacheVerseOffline(url)
+}
+
+/** Index du verset qui suivra dans la file courante — boucle comprise,
+ *  sans prolonger la file (la continuation se résout à la transition). */
+function peekNextIndex(): number | null {
+  if (!queue) return null
+  if (queueIndex + 1 < queue.length) return queueIndex + 1
+  return loop ? 0 : null
+}
+
+/**
+ * Précharge le verset suivant dans le second élément : à la transition, démarrer
+ * un élément déjà chargé ne prend que quelques millisecondes — la fluidité d'une
+ * récitation continue, alors que changer la src du même élément réinitialisait
+ * tout le pipeline de lecture (la pause entendue après chaque verset).
+ */
+function prepareNext() {
+  if (typeof window === 'undefined') return
+  const next = peekNextIndex()
+  const url = queue && next !== null ? queue[next] : null
+  if (!url) {
+    if (nextEl) {
+      nextEl.pause()
+      nextEl.removeAttribute('src')
+      nextEl.load()
+    }
+    nextElUrl = null
+    return
+  }
+  if (nextElUrl === url && nextEl) return
+  if (!nextEl) nextEl = wireElement()
+  nextEl.preload = 'auto'
+  nextEl.src = url
+  nextEl.playbackRate = rate
+  nextEl.load()
+  nextElUrl = url
+}
+
+/** Transition de fin de verset : le second élément, déjà chargé, prend le relais
+ *  sans recharge ; l'ancien devient l'emplacement de préchargement du suivant. */
+function advanceWithPreloaded(nextUrl: string): boolean {
+  if (!nextEl || nextElUrl !== nextUrl || nextEl.readyState < 2) return false
+  const previous = el
+  el = nextEl
+  nextEl = previous
+  nextElUrl = null
+  if (el) {
+    el.loop = false
+    el.playbackRate = rate
+    void el.play().catch(() => {})
+  }
+  if (previous) {
+    previous.pause()
+    previous.loop = false
+  }
+  return true
 }
 
 function playCurrent() {
@@ -302,41 +364,55 @@ function playCurrent() {
   void a.play().catch(() => {})
   cacheVerseOffline(currentUrl)
   prefetchAhead()
+  prepareNext()
   persistSession()
   emit()
 }
 
+function wireElement(): HTMLAudioElement {
+  const a = new Audio()
+  a.preload = 'auto'
+  for (const ev of ['play', 'playing', 'pause', 'ended', 'error', 'waiting']) {
+    a.addEventListener(ev, emit)
+  }
+  a.addEventListener('timeupdate', () => {
+    const now = Date.now()
+    if (now - lastTimeSave > 5000) {
+      lastTimeSave = now
+      persistSession()
+    }
+  })
+  // fin de verset : la file avance toute seule — la lecture en chaîne est permise
+  // car l'élément a déjà été débloqué par un geste de l'utilisateur
+  a.addEventListener('ended', () => {
+    if (a !== el) return
+    if (!queue) return
+    let next = nextQueueIndex(queue.length, queueIndex, loop)
+    if (next === null && extendQueue()) next = queueIndex + 1
+    if (next === null) {
+      queue = null
+      emit()
+      return
+    }
+    queueIndex = next
+    currentUrl = queue[queueIndex]
+    // relais instantané par l'élément préchargé — sinon repli sur la lecture simple
+    if (!advanceWithPreloaded(currentUrl)) {
+      playCurrent()
+      return
+    }
+    cacheVerseOffline(currentUrl)
+    prefetchAhead()
+    prepareNext()
+    persistSession()
+    emit()
+  })
+  return a
+}
+
 function shared(): HTMLAudioElement | null {
   if (typeof window === 'undefined') return null
-  if (!el) {
-    el = new Audio()
-    el.preload = 'auto'
-    for (const ev of ['play', 'playing', 'pause', 'ended', 'error', 'waiting']) {
-      el.addEventListener(ev, emit)
-    }
-    el.addEventListener('timeupdate', () => {
-      const now = Date.now()
-      if (now - lastTimeSave > 5000) {
-        lastTimeSave = now
-        persistSession()
-      }
-    })
-    // fin de verset : la file avance toute seule — la lecture en chaîne est permise
-    // car l'élément a déjà été débloqué par un geste de l'utilisateur
-    el.addEventListener('ended', () => {
-      if (!queue) return
-      let next = nextQueueIndex(queue.length, queueIndex, loop)
-      if (next === null && extendQueue()) next = queueIndex + 1
-      if (next === null) {
-        queue = null
-        emit()
-        return
-      }
-      queueIndex = next
-      currentUrl = queue[queueIndex]
-      playCurrent()
-    })
-  }
+  if (!el) el = wireElement()
   return el
 }
 
@@ -490,6 +566,12 @@ export function stopPlayback(): void {
     el.removeAttribute('src')
     el.load()
   }
+  if (nextEl) {
+    nextEl.pause()
+    nextEl.removeAttribute('src')
+    nextEl.load()
+  }
+  nextElUrl = null
   emit()
 }
 
