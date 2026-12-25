@@ -54,6 +54,13 @@ DIWANS: dict[str, tuple[int, str, str, str]] = {
     "sayr-al-qalb": (9, "Sayr al-Qalb", "سير القلب", "Sayr al-Qalb"),
 }
 
+# Œuvres de la liseuse sans entrée dans diwane.db — contenu JSON seul (mêmes champs ar/fr/tr).
+# slug → (nom affiché fr/ar/en). Les ids suivent le même motif diwan:<slug>:<page>:<vers> —
+# le lien de recherche vers bibliotheque/ouvrages/<slug>/<page> est ainsi automatique.
+JSON_WORKS = {
+    "ruh-al-adab": ("Rūḥ al-Adab", "روح الأدب", "Ruh al-Adab"),
+}
+
 AUTHOR = "Cheikh Ibrâhîm Niass"
 AUTHOR_AR = "الشيخ إبراهيم نياس"
 
@@ -161,7 +168,10 @@ def build_documents(content_dir: Path = CONTENT, db_path: Path = DB) -> list[dic
     en_overrides = load_english_overrides(content_dir)
     documents: list[dict[str, Any]] = []
 
-    for slug, (book_id, work_fr, work_ar, work_en) in DIWANS.items():
+    works = dict(DIWANS)
+    for slug, names in JSON_WORKS.items():
+        works.setdefault(slug, (0, *names))
+    for slug, (book_id, work_fr, work_ar, work_en) in works.items():
         folder = content_dir / slug
         if not folder.exists():
             continue
@@ -197,9 +207,12 @@ def build_documents(content_dir: Path = CONTENT, db_path: Path = DB) -> list[dic
                         "id": f"diwan:{slug}:{poem}:{span}",
                         "kind": "poem",
                         "status": "published",
-                        "title": f"{work_fr} — poème {poem} · vers {span}",
-                        "title_ar": f"{work_ar} — قصيدة {poem}",
-                        "title_en": f"{work_en} — poem {poem} · verses {span}",
+                        "title": (f"{work_fr} — poème {poem} · vers {span}" if book_id else
+                                  f"{work_fr} — page {poem} · vers {span}"),
+                        "title_ar": (f"{work_ar} — قصيدة {poem}" if book_id else
+                                     f"{work_ar} — صفحة {poem}"),
+                        "title_en": (f"{work_en} — poem {poem} · verses {span}" if book_id else
+                                     f"{work_en} — page {poem} · verses {span}"),
                         "text": render_text(part),
                         "text_fr": french_block or None,
                         "text_ar": arabic_block,
