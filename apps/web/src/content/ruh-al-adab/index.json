@@ -15,5 +15,79 @@
    "آفات القلب",
    "الخاتمة والصلاة على النبي"
   ]
- }
+ },
+ "pages": [
+  {
+   "page": 1,
+   "section": "الافتتاح",
+   "chars": 665,
+   "hasAr": true
+  },
+  {
+   "page": 2,
+   "section": "شروط الطريقة",
+   "chars": 1443,
+   "hasAr": true
+  },
+  {
+   "page": 3,
+   "section": "الشيخ المربي",
+   "chars": 1692,
+   "hasAr": true
+  },
+  {
+   "page": 4,
+   "section": "الابتلاء والصبر",
+   "chars": 1702,
+   "hasAr": true
+  },
+  {
+   "page": 5,
+   "section": "الرضا والمغفرة والعلم",
+   "chars": 2829,
+   "hasAr": true
+  },
+  {
+   "page": 6,
+   "section": "العلوم الأربعة",
+   "chars": 1604,
+   "hasAr": true
+  },
+  {
+   "page": 7,
+   "section": "التواضع وخصوصية الطريقة",
+   "chars": 1809,
+   "hasAr": true
+  },
+  {
+   "page": 8,
+   "section": "آداب الصحبة",
+   "chars": 1434,
+   "hasAr": true
+  },
+  {
+   "page": 9,
+   "section": "طلب المعرفة",
+   "chars": 2234,
+   "hasAr": true
+  },
+  {
+   "page": 10,
+   "section": "مكفرات السيئات",
+   "chars": 2079,
+   "hasAr": true
+  },
+  {
+   "page": 11,
+   "section": "آفات القلب",
+   "chars": 1482,
+   "hasAr": true
+  },
+  {
+   "page": 12,
+   "section": "الخاتمة والصلاة على النبي",
+   "chars": 1622,
+   "hasAr": true
+  }
+ ]
 }
