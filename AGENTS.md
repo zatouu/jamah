@@ -26,7 +26,11 @@
   Le site appelle `SEARCH_API_URL` côté serveur (`src/lib/search.ts`) ; surlignage par marqueurs `\ue000`/`\ue001`, jamais de HTML.
   Ne jamais appeler Elasticsearch ni Mongo depuis le site. Ne pas dépendre de MongoDB Atlas.
 - sufi-knowledge (`D:\sufi-knowledge`, Atlas en pause) : **source** de données et de modules à porter, pas un service à raccorder.
-- Déploiement : `cd apps/web && ./deploy/deploy.sh` (VM partagée avec itvision, conteneur `jamah-web` limité à 300 Mo).
+- Déploiement production : **push sur main suffit** — la CI puis le workflow `deploy.yml` construisent l'image
+  et déploient sur la VM jamah (35.180.202.239). Site `https://sayroulabad.com`, CMS `https://cms.sayroulabad.com` —
+  ce sont les deux seules adresses de production, le travail prod se fait et se vérifie dessus.
+  NE PAS utiliser `deploy/deploy.sh` vers la VM itvision 52.47.120.35 : script legacy d'une copie de staging
+  (jamah.52-47-120-35.sslip.io) — cette VM partagée n'héberge pas la production jamah.
   **Port 8091** (pas 8090) : le service `lifeplus` (binaire /opt/lifeplus, vhost life.itvisionplus.sn, déployé 01/2026)
   occupe 8090 en wildcard — conflit découvert le 04/01, jamah déplacé sur 127.0.0.1:8091 (vhost jamah + deploy.sh alignés).
   Ne pas remettre 8090 sans coordonner avec le déploiement itvision. Le script chmod -R a+rX le standalone avant build
