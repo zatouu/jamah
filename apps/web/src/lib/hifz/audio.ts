@@ -104,14 +104,22 @@ export function scanSilenceBounds(
   samples: Float32Array,
   sampleRate: number,
   threshold = SILENCE_THRESHOLD
-): { lead: number; tail: number } {
+): { lead: number; tail: number; audible: number } {
   const stride = Math.max(1, Math.floor(sampleRate / 2000))
   let first = 0
   while (first < samples.length && Math.abs(samples[first]) < threshold) first += stride
   let last = samples.length - 1
   while (last > first && Math.abs(samples[last]) < threshold) last -= stride
-  return { lead: first / sampleRate, tail: last / sampleRate }
+  // fin AUDIBLE (-35 dB) : le fondu du verset vit 0,5-0,7 s entre -35 et -46 dB —
+  // une zone déjà perçue comme du silence. La couture doit s'ancrer ici, pas au
+  // plancher technique, sinon il reste une pause perçue d'une demi-seconde.
+  let aud = last
+  while (aud > first && Math.abs(samples[aud]) < AUDIBLE_THRESHOLD) aud -= stride
+  return { lead: first / sampleRate, tail: last / sampleRate, audible: aud / sampleRate }
 }
+
+/** Seuil d'audibilité claire : -35 dBFS — en dessous, l'oreille entend du silence. */
+export const AUDIBLE_THRESHOLD = 0.018
 
 /** Retrouve la sourate et le verset d'un numero global (1–6236) — inverse de globalAyahNumber. */
 export function verseForGlobalAyah(
@@ -436,7 +444,7 @@ function playCurrent() {
 
 /* ---------- analyse des silences (runtime) ---------- */
 
-type Trim = { lead: number; tail: number; dur: number }
+type Trim = { lead: number; tail: number; audible: number; dur: number }
 const trims = new Map<string, Trim>()
 const trimPending = new Map<string, Promise<void>>()
 
@@ -472,8 +480,8 @@ function ensureTrim(url: string): void {
       const buffer = await response.arrayBuffer()
       const decoded = await ctx.decodeAudioData(buffer)
       const mono = decoded.getChannelData(0)
-      const { lead, tail } = scanSilenceBounds(mono, decoded.sampleRate)
-      trims.set(url, { lead, tail, dur: decoded.duration })
+      const { lead, tail, audible } = scanSilenceBounds(mono, decoded.sampleRate)
+      trims.set(url, { lead, tail, audible, dur: decoded.duration })
       // saut du silence de tête si le verset en cours n'a pas encore commencé de parler
       if (el && currentUrl === url && !el.paused && el.currentTime < lead - 0.05) {
         el.currentTime = lead
@@ -504,10 +512,11 @@ function prefetchTrims(): void {
 /* ---------- bascule anticipée : la fin de silence n'attend pas l'événement ended ---------- */
 
 const HANDOFF_INTERVAL_MS = 80
-/** Marge de sécurité après le dernier son mesuré — tout ce qui suit est sous -46 dB,
- *  donc inaudible : la queue filaire est laissée au verset sortant pendant que le
- *  suivant démarre (recouvrement), pas besoin de la garder dans la coupe. */
-const TAIL_MARGIN = 0.03
+/** Respiration gardée après la fin AUDIBLE du verset — le rythme naturel d'une
+ *  récitation continue. Le fondu résiduel (-35 à -46 dB) n'est pas coupé net :
+ *  le verset sortant le file jusqu'au bout pendant que le suivant attaque,
+ *  entièrement masqué par cette attaque — un fondu enchaîné, pas une coupure. */
+const TAIL_MARGIN = 0.2
 /**
  * Avance de déclenchement sur la fin calculée : le verset suivant démarre pendant
  * la queue du verset sortant — une zone garantie sous -46 dB, inaudible. C'est le
@@ -518,8 +527,8 @@ const TAIL_MARGIN = 0.03
 const HANDOFF_EARLY = 0.15
 
 /**
- * Fin de lecture effective d'un verset : le dernier son plus la marge, jamais au-delà
- * de la durée de l'élément (le décalage d'encodage mp3 peut exagérer tail).
+ * Fin de lecture effective d'un verset : la fin audible plus la respiration, jamais
+ * au-delà de la durée de l'élément (le décalage d'encodage mp3 peut exagérer les bornes).
  */
 export function effectiveEnd(elDuration: number, tail: number, margin = TAIL_MARGIN): number {
   return Math.min(elDuration, tail + margin)
@@ -535,7 +544,7 @@ function startHandoffTimer(): void {
     if (!trim) return
     const duration = el.duration
     if (!duration || Number.isNaN(duration)) return
-    const end = effectiveEnd(duration, trim.tail)
+    const end = effectiveEnd(duration, trim.audible)
     const timeLeft = (end - el.currentTime) / rate
     if (timeLeft <= HANDOFF_EARLY) advanceQueue()
   }, HANDOFF_INTERVAL_MS)

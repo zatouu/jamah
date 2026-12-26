@@ -183,11 +183,14 @@ describe('rognage des silences — fluidité de la récitation', () => {
     const rate = 4000
     const samples = new Float32Array(rate * 4) // 4 s : silence | son | silence
     for (let i = rate; i < rate * 3; i++) samples[i] = 0.5 // son de la 1re à la 3e seconde
-    const { lead, tail } = scanSilenceBounds(samples, rate)
+    const { lead, tail, audible } = scanSilenceBounds(samples, rate)
     expect(lead).toBeGreaterThan(0.9)
     expect(lead).toBeLessThan(1.1)
     expect(tail).toBeGreaterThan(2.9)
     expect(tail).toBeLessThan(3.1)
+    // signal franc : fin audible = fin technique (pas de fondu)
+    expect(audible).toBeGreaterThan(2.9)
+    expect(audible).toBeLessThan(3.1)
   })
 
   it('scanSilenceBounds ignore le bruit sous le seuil', async () => {
@@ -201,7 +204,7 @@ describe('rognage des silences — fluidité de la récitation', () => {
 
   it('effectiveEnd reste borné par la durée de l’élément', async () => {
     const { effectiveEnd } = await import('./audio')
-    expect(effectiveEnd(10, 9.5)).toBeCloseTo(9.53, 2)
+    expect(effectiveEnd(10, 9.5)).toBeCloseTo(9.7, 2)
     // tail aberrant au-delà de la durée (décalage d’encodage) : jamais de coupure impossible
     expect(effectiveEnd(10, 10.4)).toBe(10)
   })
