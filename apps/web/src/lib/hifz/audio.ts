@@ -88,8 +88,12 @@ export function analysisUrlFor(
   return `https://everyayah.com/data/${folder}/${pad3(info.surah)}${pad3(info.verse)}.mp3`
 }
 
-/** Seuil de silence : -40 dBFS — sous le souffle du plus discret des enregistrements. */
-export const SILENCE_THRESHOLD = 0.01
+/**
+ * Seuil de silence : -46 dBFS. Un seuil trop haut (-40 dB) coupe dans le fondu final
+ * de la récitation — la fin allongée du verset vit entre -40 et -50 dB, et la trancher
+ * s'entend comme une coupure brutale ; un fondu sous -46 dB est inaudible.
+ */
+export const SILENCE_THRESHOLD = 0.005
 
 /**
  * Mesure les bornes sonores réelles d'un verset décodé : instant du premier et du
@@ -500,8 +504,8 @@ function prefetchTrims(): void {
 /* ---------- bascule anticipée : la fin de silence n'attend pas l'événement ended ---------- */
 
 const HANDOFF_INTERVAL_MS = 80
-/** Marge gardée après le dernier son — une micro-respiration, pas un blanc. */
-const TAIL_MARGIN = 0.06
+/** Marge gardée après le dernier son — le souffle naturel du récitateur, pas un blanc. */
+const TAIL_MARGIN = 0.12
 /** Avance de déclenchement sur la fin calculée — absorbe la latence de la minuterie. */
 const HANDOFF_EARLY = 0.05
 
