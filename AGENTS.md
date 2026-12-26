@@ -70,7 +70,15 @@ repli proportionnel : 1 — 37:130.
   requêtes Range (206). Pour préserver la fluidité, le service worker ne intercepte plus le flux audio :
   le CDN est lu directement et le téléchargement hors connexion volontaire reste un chantier séparé.
   La file d'écoute et la position sont persistées localement (`jamah-audio-session`) puis reprises en pause.
-  CSP : `media-src` et `connect-src` incluent le CDN. `useSyncExternalStore` exige des instantanés stables (`queueState`).
+  CSP : `media-src` et `connect-src` incluent le CDN.
+  **Fluidité entre versets (validée par l'utilisateur 26/12/2026)** : les MP3 du CDN portent 0,1-0,7 s de
+  silence en tête et ~0,2-0,6 s en queue — rognage à l'échantillon près indispensable. Le miroir
+  **everyayah.com** sert les mêmes fichiers à l'octet (vérifié sur les 4 récitateurs) mais avec CORS ouvert
+  (le CDN islamic.network : non) — `analysisUrlFor` construit l'url d'analyse (jamais de lecture dessus),
+  `scanSilenceBounds` mesure les bornes audibles (-46 dBFS — un seuil plus haut tranche le fondu final),
+  bascule anticipée à minuterie 80 ms + **recouvrement** : le verset suivant démarre 150 ms (HANDOFF_EARLY)
+  avant la fin calculée du sortant, pendant sa queue inaudible — l'ancien élément n'est pas interrompu,
+  il file jusqu'à la fin naturelle. Réglages fins : `TAIL_MARGIN`/`HANDOFF_EARLY` dans audio.ts. `useSyncExternalStore` exige des instantanés stables (`queueState`).
 
 ## Accès Elasticsearch production (19/12/2026)
 
