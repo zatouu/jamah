@@ -399,7 +399,10 @@ function advanceWithPreloaded(nextUrl: string): boolean {
   if (!nextEl || nextElUrl !== nextUrl || nextEl.readyState < 2) return false
   const previous = el
   el = nextEl
-  nextEl = previous
+  // l'ancien n'est PAS réutilisé comme emplacement de préchargement : il file
+  // encore sa queue inaudible pendant que le relais démarre — le recouvrement.
+  // Il s'éteint tout seul en fin de fichier (son ended est ignoré : a !== el).
+  nextEl = null
   nextElUrl = null
   if (el) {
     el.loop = false
@@ -410,10 +413,7 @@ function advanceWithPreloaded(nextUrl: string): boolean {
     if (trim && el.currentTime < trim.lead) el.currentTime = trim.lead
     void el.play().catch(() => {})
   }
-  if (previous) {
-    previous.pause()
-    previous.loop = false
-  }
+  if (previous) previous.loop = false
   return true
 }
 
@@ -504,10 +504,18 @@ function prefetchTrims(): void {
 /* ---------- bascule anticipée : la fin de silence n'attend pas l'événement ended ---------- */
 
 const HANDOFF_INTERVAL_MS = 80
-/** Marge gardée après le dernier son — le souffle naturel du récitateur, pas un blanc. */
-const TAIL_MARGIN = 0.12
-/** Avance de déclenchement sur la fin calculée — absorbe la latence de la minuterie. */
-const HANDOFF_EARLY = 0.05
+/** Marge de sécurité après le dernier son mesuré — tout ce qui suit est sous -46 dB,
+ *  donc inaudible : la queue filaire est laissée au verset sortant pendant que le
+ *  suivant démarre (recouvrement), pas besoin de la garder dans la coupe. */
+const TAIL_MARGIN = 0.03
+/**
+ * Avance de déclenchement sur la fin calculée : le verset suivant démarre pendant
+ * la queue du verset sortant — une zone garantie sous -46 dB, inaudible. C'est le
+ * recouvrement qui rend la récitation continue : la latence de démarrage de
+ * l'élément (30-80 ms même préchargé) et la granularité de la minuterie sont
+ * absorbées dans cette zone morte au lieu d'être entendues comme une pause.
+ */
+const HANDOFF_EARLY = 0.15
 
 /**
  * Fin de lecture effective d'un verset : le dernier son plus la marge, jamais au-delà

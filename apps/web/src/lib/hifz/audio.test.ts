@@ -201,7 +201,7 @@ describe('rognage des silences — fluidité de la récitation', () => {
 
   it('effectiveEnd reste borné par la durée de l’élément', async () => {
     const { effectiveEnd } = await import('./audio')
-    expect(effectiveEnd(10, 9.5)).toBeCloseTo(9.62, 2)
+    expect(effectiveEnd(10, 9.5)).toBeCloseTo(9.53, 2)
     // tail aberrant au-delà de la durée (décalage d’encodage) : jamais de coupure impossible
     expect(effectiveEnd(10, 10.4)).toBe(10)
   })
