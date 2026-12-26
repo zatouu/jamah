@@ -167,3 +167,42 @@ describe('saut direct de sourate (double-tap)', () => {
     expect(urls[0]).toBe(verseAudioUrl('ar.alafasy', 8))
   })
 })
+
+describe('rognage des silences — fluidité de la récitation', () => {
+  it('l’url d’analyse pointe le miroir everyayah au format dossier/sssvvv', async () => {
+    const { analysisUrlFor } = await import('./audio')
+    expect(analysisUrlFor(surahIndex, 'ar.husary', 2)).toBe('https://everyayah.com/data/Husary_128kbps/001002.mp3')
+    expect(analysisUrlFor(surahIndex, 'ar.minshawi', 8)).toBe('https://everyayah.com/data/Minshawy_Murattal_128kbps/002001.mp3')
+    // récitateur inconnu ou verset hors limites : pas d'url d'analyse
+    expect(analysisUrlFor(surahIndex, 'ar.inconnu', 2)).toBeNull()
+    expect(analysisUrlFor(surahIndex, 'ar.husary', 9999)).toBeNull()
+  })
+
+  it('scanSilenceBounds trouve les bornes sonores d’un signal synthétique', async () => {
+    const { scanSilenceBounds } = await import('./audio')
+    const rate = 4000
+    const samples = new Float32Array(rate * 4) // 4 s : silence | son | silence
+    for (let i = rate; i < rate * 3; i++) samples[i] = 0.5 // son de la 1re à la 3e seconde
+    const { lead, tail } = scanSilenceBounds(samples, rate)
+    expect(lead).toBeGreaterThan(0.9)
+    expect(lead).toBeLessThan(1.1)
+    expect(tail).toBeGreaterThan(2.9)
+    expect(tail).toBeLessThan(3.1)
+  })
+
+  it('scanSilenceBounds ignore le bruit sous le seuil', async () => {
+    const { scanSilenceBounds, SILENCE_THRESHOLD } = await import('./audio')
+    const rate = 4000
+    const samples = new Float32Array(rate * 2).fill(SILENCE_THRESHOLD / 4) // souffle faible partout
+    const { lead, tail } = scanSilenceBounds(samples, rate)
+    // aucun son au-dessus du seuil : tout le fichier est traité comme silence
+    expect(tail - lead).toBeLessThan(0.5)
+  })
+
+  it('effectiveEnd reste borné par la durée de l’élément', async () => {
+    const { effectiveEnd } = await import('./audio')
+    expect(effectiveEnd(10, 9.5)).toBeCloseTo(9.56, 2)
+    // tail aberrant au-delà de la durée (décalage d’encodage) : jamais de coupure impossible
+    expect(effectiveEnd(10, 10.4)).toBe(10)
+  })
+})

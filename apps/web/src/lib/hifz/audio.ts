@@ -54,6 +54,61 @@ export function verseAudioUrl(reciter: string, globalAyah: number): string {
   return `https://cdn.islamic.network/quran/audio/${bitrate}/${reciter}/${globalAyah}.mp3`
 }
 
+/* ---------- rognage des silences — la fluidité de la récitation continue ---------- */
+
+/**
+ * Dossiers du miroir everyayah.com par récitateur : les fichiers y sont identiques
+ * à l'octet au CDN islamic.network (vérifié par content-length sur les 4 éditions),
+ * mais servis avec Access-Control-Allow-Origin — ce que le CDN ne fait pas. C'est
+ * ce qui permet de les DÉCODER dans le navigateur (Web Audio) pour mesurer les
+ * silences réels de chaque verset : les MP3 portent de 0,1 à 0,7 s de silence en
+ * tête et ~0,2 s en queue — la pause entendue après chaque verset, que seul le
+ * rognage à l'échantillon près supprime.
+ */
+const EVERYAYAH_FOLDER: Record<ReciterId, string> = {
+  'ar.husary': 'Husary_128kbps',
+  'ar.alafasy': 'Alafasy_128kbps',
+  'ar.minshawi': 'Minshawy_Murattal_128kbps',
+  'ar.abdurrahmaansudais': 'Abdurrahmaan_As-Sudais_192kbps',
+}
+
+export function pad3(n: number): string {
+  return String(n).padStart(3, '0')
+}
+
+/** URL du même verset sur le miroir CORS — réservée à l'analyse, jamais à la lecture. */
+export function analysisUrlFor(
+  surahIndex: Array<{ surah: number; verseCount: number }>,
+  reciter: string,
+  globalAyah: number
+): string | null {
+  const folder = EVERYAYAH_FOLDER[reciter as ReciterId]
+  const info = verseForGlobalAyah(surahIndex, globalAyah)
+  if (!folder || !info) return null
+  return `https://everyayah.com/data/${folder}/${pad3(info.surah)}${pad3(info.verse)}.mp3`
+}
+
+/** Seuil de silence : -40 dBFS — sous le souffle du plus discret des enregistrements. */
+export const SILENCE_THRESHOLD = 0.01
+
+/**
+ * Mesure les bornes sonores réelles d'un verset décodé : instant du premier et du
+ * dernier échantillon au-dessus du seuil. Retourne { lead, tail } en secondes —
+ * le silence de tête va de 0 à lead, la voix s'arrête à tail.
+ */
+export function scanSilenceBounds(
+  samples: Float32Array,
+  sampleRate: number,
+  threshold = SILENCE_THRESHOLD
+): { lead: number; tail: number } {
+  const stride = Math.max(1, Math.floor(sampleRate / 2000))
+  let first = 0
+  while (first < samples.length && Math.abs(samples[first]) < threshold) first += stride
+  let last = samples.length - 1
+  while (last > first && Math.abs(samples[last]) < threshold) last -= stride
+  return { lead: first / sampleRate, tail: last / sampleRate }
+}
+
 /** Retrouve la sourate et le verset d'un numero global (1–6236) — inverse de globalAyahNumber. */
 export function verseForGlobalAyah(
   surahIndex: Array<{ surah: number; verseCount: number }>,
@@ -345,6 +400,10 @@ function advanceWithPreloaded(nextUrl: string): boolean {
   if (el) {
     el.loop = false
     el.playbackRate = rate
+    // démarrage au premier son, pas au début du fichier : le silence de tête
+    // est mesuré — sinon le relais recréerait la pause que la bascule vient d'éviter
+    const trim = trimOf(nextUrl)
+    if (trim && el.currentTime < trim.lead) el.currentTime = trim.lead
     void el.play().catch(() => {})
   }
   if (previous) {
@@ -365,6 +424,136 @@ function playCurrent() {
   cacheVerseOffline(currentUrl)
   prefetchAhead()
   prepareNext()
+  prefetchTrims()
+  startHandoffTimer()
+  persistSession()
+  emit()
+}
+
+/* ---------- analyse des silences (runtime) ---------- */
+
+type Trim = { lead: number; tail: number; dur: number }
+const trims = new Map<string, Trim>()
+const trimPending = new Map<string, Promise<void>>()
+
+let actx: AudioContext | null = null
+function audioContext(): AudioContext | null {
+  if (typeof window === 'undefined') return null
+  if (!actx) {
+    const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!Ctor) return null
+    actx = new Ctor()
+  }
+  if (actx.state === 'suspended') void actx.resume().catch(() => {})
+  return actx
+}
+
+/**
+ * Mesure les silences d'un verset si ce n'est pas déjà fait — télécharge le fichier
+ * depuis le miroir CORS, le décode, scanne les bornes. À l'arrivée, si le verset est
+ * celui en cours de lecture et n'a pas encore atteint sa première borne, on saute le
+ * silence de tête — la fluidité vaut aussi pour le tout premier verset.
+ */
+function ensureTrim(url: string): void {
+  if (typeof window === 'undefined' || trims.has(url) || trimPending.has(url)) return
+  const parsed = parseAudioUrl(url)
+  const analysisUrl = parsed && analysisUrlFor(indexData, parsed.reciter, parsed.global)
+  if (!analysisUrl) return
+  const job = (async () => {
+    try {
+      const ctx = audioContext()
+      if (!ctx) return
+      const response = await fetch(analysisUrl)
+      if (!response.ok) return
+      const buffer = await response.arrayBuffer()
+      const decoded = await ctx.decodeAudioData(buffer)
+      const mono = decoded.getChannelData(0)
+      const { lead, tail } = scanSilenceBounds(mono, decoded.sampleRate)
+      trims.set(url, { lead, tail, dur: decoded.duration })
+      // saut du silence de tête si le verset en cours n'a pas encore commencé de parler
+      if (el && currentUrl === url && !el.paused && el.currentTime < lead - 0.05) {
+        el.currentTime = lead
+      }
+    } catch {
+      // hors-ligne, CORS ou decode impossible : la lecture garde ses silences, point
+    } finally {
+      trimPending.delete(url)
+    }
+  })()
+  trimPending.set(url, job)
+}
+
+/** Le rognage connu d'un verset, ou null tant que l'analyse n'est pas arrivée. */
+function trimOf(url: string | null): Trim | null {
+  return url ? trims.get(url) ?? null : null
+}
+
+/** Prépare les mesures des versets à venir — la bascule anticipée en dépend. */
+function prefetchTrims(): void {
+  if (!queue) {
+    if (currentUrl) ensureTrim(currentUrl)
+    return
+  }
+  for (const url of queue.slice(queueIndex, queueIndex + 3)) ensureTrim(url)
+}
+
+/* ---------- bascule anticipée : la fin de silence n'attend pas l'événement ended ---------- */
+
+const HANDOFF_INTERVAL_MS = 80
+/** Marge gardée après le dernier son — une micro-respiration, pas un blanc. */
+const TAIL_MARGIN = 0.06
+/** Avance de déclenchement sur la fin calculée — absorbe la latence de la minuterie. */
+const HANDOFF_EARLY = 0.05
+
+/**
+ * Fin de lecture effective d'un verset : le dernier son plus la marge, jamais au-delà
+ * de la durée de l'élément (le décalage d'encodage mp3 peut exagérer tail).
+ */
+export function effectiveEnd(elDuration: number, tail: number, margin = TAIL_MARGIN): number {
+  return Math.min(elDuration, tail + margin)
+}
+
+let handoffTimer: ReturnType<typeof setInterval> | null = null
+
+function startHandoffTimer(): void {
+  if (handoffTimer || typeof window === 'undefined') return
+  handoffTimer = setInterval(() => {
+    if (!queue || !el || !currentUrl || el.paused || el.ended) return
+    const trim = trimOf(currentUrl)
+    if (!trim) return
+    const duration = el.duration
+    if (!duration || Number.isNaN(duration)) return
+    const end = effectiveEnd(duration, trim.tail)
+    const timeLeft = (end - el.currentTime) / rate
+    if (timeLeft <= HANDOFF_EARLY) advanceQueue()
+  }, HANDOFF_INTERVAL_MS)
+}
+
+/**
+ * Avance au verset suivant de la file — partagée entre la minuterie de bascule
+ * anticipée (chemin normal) et l'événement ended (repli : trim inconnu, onglet
+ * gelé, minuterie étranglée en arrière-plan).
+ */
+function advanceQueue(): void {
+  if (!queue || !el) return
+  let next = nextQueueIndex(queue.length, queueIndex, loop)
+  if (next === null && extendQueue()) next = queueIndex + 1
+  if (next === null) {
+    queue = null
+    emit()
+    return
+  }
+  queueIndex = next
+  currentUrl = queue[queueIndex]
+  // relais instantané par l'élément préchargé — sinon repli sur la lecture simple
+  if (!advanceWithPreloaded(currentUrl)) {
+    playCurrent()
+    return
+  }
+  cacheVerseOffline(currentUrl)
+  prefetchAhead()
+  prepareNext()
+  prefetchTrims()
   persistSession()
   emit()
 }
@@ -387,25 +576,7 @@ function wireElement(): HTMLAudioElement {
   a.addEventListener('ended', () => {
     if (a !== el) return
     if (!queue) return
-    let next = nextQueueIndex(queue.length, queueIndex, loop)
-    if (next === null && extendQueue()) next = queueIndex + 1
-    if (next === null) {
-      queue = null
-      emit()
-      return
-    }
-    queueIndex = next
-    currentUrl = queue[queueIndex]
-    // relais instantané par l'élément préchargé — sinon repli sur la lecture simple
-    if (!advanceWithPreloaded(currentUrl)) {
-      playCurrent()
-      return
-    }
-    cacheVerseOffline(currentUrl)
-    prefetchAhead()
-    prepareNext()
-    persistSession()
-    emit()
+    advanceQueue()
   })
   return a
 }
