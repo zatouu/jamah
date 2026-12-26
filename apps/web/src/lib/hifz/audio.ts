@@ -399,6 +399,23 @@ function prepareNext() {
   nextEl.playbackRate = rate
   nextEl.load()
   nextElUrl = url
+  // préchauffage : un play/pause silencieux initialise le pipeline du mobile
+  // (décodeur, piste audio) pendant le chargement — la reprise au moment du
+  // relais est alors une reprise à chaud, pas un démarrage froid de 200 ms.
+  // Silencieux aussi en cas de refus d'autoplay : le chemin normal prime.
+  const warm = nextEl
+  warm.addEventListener('canplay', () => {
+    if (nextEl !== warm || !warm.paused) return
+    // muet pendant le prime : aucun fragment du verset suivant ne doit être
+    // entendu pendant le verset courant — seul le pipeline est initialisé
+    warm.volume = 0
+    void warm.play().then(() => {
+      if (nextEl !== warm) { warm.volume = 1; return }
+      warm.pause()
+      warm.currentTime = 0
+      warm.volume = 1
+    }).catch(() => { warm.volume = 1 })
+  }, { once: true })
 }
 
 /** Transition de fin de verset : le second élément, déjà chargé, prend le relais
@@ -419,7 +436,9 @@ function advanceWithPreloaded(nextUrl: string): boolean {
     // est mesuré — sinon le relais recréerait la pause que la bascule vient d'éviter
     const trim = trimOf(nextUrl)
     if (trim && el.currentTime < trim.lead) el.currentTime = trim.lead
+    const startPos = el.currentTime
     void el.play().catch(() => {})
+    measurePlayLatency(el, startPos)
   }
   if (previous) previous.loop = false
   return true
@@ -511,20 +530,43 @@ function prefetchTrims(): void {
 
 /* ---------- bascule anticipée : la fin de silence n'attend pas l'événement ended ---------- */
 
-const HANDOFF_INTERVAL_MS = 80
+const HANDOFF_INTERVAL_MS = 50
 /** Respiration gardée après la fin AUDIBLE du verset — le rythme naturel d'une
  *  récitation continue. Le fondu résiduel (-35 à -46 dB) n'est pas coupé net :
  *  le verset sortant le file jusqu'au bout pendant que le suivant attaque,
  *  entièrement masqué par cette attaque — un fondu enchaîné, pas une coupure. */
 const TAIL_MARGIN = 0.2
 /**
- * Avance de déclenchement sur la fin calculée : le verset suivant démarre pendant
- * la queue du verset sortant — une zone garantie sous -46 dB, inaudible. C'est le
- * recouvrement qui rend la récitation continue : la latence de démarrage de
- * l'élément (30-80 ms même préchargé) et la granularité de la minuterie sont
- * absorbées dans cette zone morte au lieu d'être entendues comme une pause.
+ * Respiration visée entre la fin audible du verset et l'attaque du suivant — le
+ * rythme d'une récitation continue naturelle. La bascule compense la latence de
+ * démarrage MESURÉE de l'élément : elle est de ~30 ms sur desktop mais peut
+ * atteindre 200-300 ms dans le pipeline audio mobile — non compensée, elle
+ * recrée exactement la petite pause perçue sur téléphone.
  */
-const HANDOFF_EARLY = 0.15
+const BREATH = 0.08
+
+/** Latence de démarrage mesurée du pipeline (seconde) — prior desktop, adaptée
+ *  à chaque bascule par moyenne mobile : le mobile converge vers sa vraie valeur
+ *  dès la première transition. */
+let playLatency = 0.06
+
+/** Mesure la latence réelle entre play() et le début effectif du rendu, puis
+ *  l'intègre à la moyenne mobile — la compensation de la bascule suivante. */
+function measurePlayLatency(el: HTMLAudioElement, startPos: number): void {
+  if (typeof window === 'undefined') return
+  const t0 = performance.now()
+  let frames = 0
+  const poll = () => {
+    frames += 1
+    if (el.currentTime > startPos + 0.015) {
+      const sample = Math.min(0.6, Math.max(0.01, (performance.now() - t0) / 1000))
+      playLatency = playLatency * 0.6 + sample * 0.4
+      return
+    }
+    if (frames < 40 && !el.paused) requestAnimationFrame(poll)
+  }
+  requestAnimationFrame(poll)
+}
 
 /**
  * Fin de lecture effective d'un verset : la fin audible plus la respiration, jamais
@@ -546,7 +588,10 @@ function startHandoffTimer(): void {
     if (!duration || Number.isNaN(duration)) return
     const end = effectiveEnd(duration, trim.audible)
     const timeLeft = (end - el.currentTime) / rate
-    if (timeLeft <= HANDOFF_EARLY) advanceQueue()
+    // la bascule part d'autant plus tôt que le pipeline est lent à démarrer :
+    // l'attaque du verset suivant vise la fin audible + la respiration, quel que
+    // soit l'appareil — la latence est absorbée au lieu d'être entendue
+    if (timeLeft <= BREATH + playLatency) advanceQueue()
   }, HANDOFF_INTERVAL_MS)
 }
 
