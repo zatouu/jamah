@@ -368,6 +368,24 @@ par groupes consécutifs — les SectionHeader ne cassent PAS les paires (titres
 français sans citation). Regénérer avec `--pages=1-155` quand l'OCR sera complet puis porter meta.pages de
 works.ts à 155. Publié en intermédiaire : 97 pages, ~292 passages, notices « OCR en cours de relecture ».
 
+**Arabe vocalisé de l'édition Skiredj (28/12) — l'OCR non vocalisé est REMPLACÉ** : le PDF numérique
+arabophone 961p (`inbox/jawahir-al-maani (1).pdf`, sha256 d57214a8…, texte embarqué vocalisé mais en
+ordre visuel avec glyphes propriétaires) est la source de l'arabe des 375 passages. Chaîne (tout dans
+`data/telegram-baye/`, hors git) : extraction caractère par caractère PyMuPDF rawdict → alignement mot
+à mot `align_jawahir_vocalise.py` (squelettes sans voyelles, rapidfuzz, cache dans out/jawahir-vocalise/align.json)
+→ `build_jawahir_vocalise.py` (~12 s : rendu continu de l'édition, ellipses aux frontières de suites,
+citations coraniques prises dans le texte de référence du site — scan filtré par longueur de squelette,
+jamais par position du premier mot : les tokens fusionnés uthmaniques type يَٰٓأَيُّهَا cassent ce préfiltre —
+formules صلعم/رضي الله عنه vocalisées, 4 corrections manuelles dans PATCHES) → `apply_jawahir_vocalise.py`
+(réécrit les JSON, translittération simple-latin régénérée — fini Ichkil). **Instantanés immuables** :
+`out/jawahir-vocalise/original/` = l'OCR d'origine extrait de git (commit 87a392b) — build/apply lisent
+TOUJOURS les instantanés, jamais les pages web réécrites (sinon boucle de rétroaction). Recherche réindexée
+(155 docs yawahir-maani, text_tr ajouté). Reste pour la relecture Jamah : ~500 mots marginaux écartés et
+variantes manuscrit/édition consignés dans `out/jawahir-vocalise/rapport.json` ; artefacts connus de la
+translittération simple (لا non vocalisé → « l »). Pièges d'extraction du PDF : doublons de gras simulé à
+dédupliquer, ligatures shadda mappées à la main, ordre RTL à inverser par ligne, voyelles orphelines en
+tête de mot à supprimer — et attention aux octaux Python : `'\1'` = chr(1), le remplacement re.sub exige `r'\1'`.
+
 **Pipeline documents numériques natifs (19/12/2026)** : `data/telegram-baye/digital_pipeline.py` —
 `extract <docid> <pdf> [en-têtes à retirer]` (pdftotext page par page, flux aplati car les PDF communautaires
 justifiés cassent les lignes, segmentation aux fins de phrases ~350 car max) → `skeleton` (translations.json
