@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { localePath } from '@/lib/paths'
+import { groupWorks, translationCredit } from '@/content/works'
 import { getVisibleWorks } from '@/lib/works-visibility'
 
 type Params = { params: Promise<{ lang: string }> }
@@ -22,22 +23,22 @@ const LABELS = {
     home: 'Accueil', crumb: 'Fil d’Ariane', library: 'Bibliothèque', works: 'Ouvrages',
     title: 'Ouvrages en lecture',
     intro: 'Les textes du chemin en lecture bilingue — l’arabe en regard de la traduction française, avec reprise automatique là où vous vous êtes arrêté et marque-pages.',
-    by: 'de', translator: 'traduction du Pr.', pages: 'pages', read: 'Ouvrir l’ouvrage',
-    excerpts: 'extraits traduits',
+    translation: 'Traduction :', pages: 'pages',
+    groups: { treatises: 'Livres de la voie', poetry: 'Poésie de Cheikh Ibrâhîm Niass', prayers: 'Invocations', texts: 'Lettres et récits' },
   },
   ar: {
     home: 'الرئيسية', crumb: 'مسار التنقل', library: 'المكتبة', works: 'المؤلفات',
     title: 'المؤلفات للقراءة',
     intro: 'نصوص الطريق بقراءة ثنائية — العربية في مقابل الترجمة الفرنسية، مع استئناف تلقائي حيث توقفت وعلامات مرجعية.',
-    by: 'لـ', translator: 'ترجمة الأستاذ', pages: 'صفحة', read: 'افتح الكتاب',
-    excerpts: 'مقتطفات مترجمة',
+    translation: 'الترجمة:', pages: 'صفحة',
+    groups: { treatises: 'كتب الطريقة', poetry: 'شعر الشيخ إبراهيم نياس', prayers: 'الأدعية', texts: 'رسائل وأخبار' },
   },
   en: {
     home: 'Home', crumb: 'Breadcrumb', library: 'Library', works: 'Works',
     title: 'Works in reading',
     intro: 'The texts of the path in bilingual reading — Arabic facing the French translation, with automatic resume where you left off and bookmarks.',
-    by: 'by', translator: 'translated by Pr.', pages: 'pages', read: 'Open the work',
-    excerpts: 'translated excerpts',
+    translation: 'Translation:', pages: 'pages',
+    groups: { treatises: 'Books of the path', poetry: 'Poetry of Cheikh Ibrâhîm Niass', prayers: 'Invocations', texts: 'Letters and accounts' },
   },
 }
 
@@ -65,39 +66,35 @@ export default async function OuvragesCatalogPage({ params }: Params) {
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{l.intro}</p>
       </header>
 
-      <ol className="mt-8 space-y-4">
-        {visibleWorks.map((w) => (
-          <li key={w.slug}>
-            <Link
-              href={localePath(lang as 'fr', `bibliotheque/ouvrages/${w.slug}`)}
-              className="group grid gap-4 rounded-panel border border-line/60 bg-paper/70 p-5 transition-colors hover:border-forest-600 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5"
-            >
-              <div className="grid size-16 place-items-center rounded-xl bg-forest-700/10 text-forest-800" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-8">
-                  <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z" strokeLinejoin="round" />
-                  <path d="M4 19a2 2 0 0 1 2-2h13" strokeLinejoin="round" />
-                  <path d="M9 7h7M9 11h5" strokeLinecap="round" />
-                </svg>
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline gap-x-3">
-                  <h2 className="font-serif text-lg font-semibold text-ink group-hover:text-forest-800">{w.meta.work}</h2>
-                  <p lang="ar" dir="rtl" className="font-display text-lg text-forest-900">{w.meta.workAr}</p>
-                </div>
-                <p className="mt-1 text-sm text-muted">
-                  {l.by} {w.meta.author} · {l.translator} {w.meta.translator}
-                </p>
-                <p className="mt-1 text-xs text-muted">
-                  {digits(lang, w.meta.pages)} {l.pages} — {l.excerpts}
-                </p>
-              </div>
-              <span className="inline-flex min-h-11 items-center justify-self-start rounded-full border border-line px-4 py-1.5 text-sm font-medium text-ink/80 transition-colors group-hover:border-forest-600 group-hover:text-forest-800 sm:justify-self-end">
-                {l.read}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      {groupWorks(visibleWorks).map(({ group, works }) => (
+        <section key={group} className="mt-10">
+          <h2 className="font-serif text-xl font-semibold text-ink">{l.groups[group]}</h2>
+          <ol className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            {works.map((w) => (
+              <li key={w.slug}>
+                <Link href={localePath(lang as 'fr', `bibliotheque/ouvrages/${w.slug}`)} className="group flex h-full gap-4">
+                  <span
+                    lang="ar"
+                    dir="rtl"
+                    className="grid h-32 w-24 shrink-0 place-items-center rounded-md border-s-4 border-ochre bg-forest-800 p-2 text-center font-arabic text-base leading-relaxed text-ivory transition-colors group-hover:bg-forest-700"
+                  >
+                    {w.meta.workAr.split(/ (?:في مدح|بمدح|إلى) /)[0]}
+                  </span>
+                  <span className="min-w-0 flex-1 self-center">
+                    <span className="block font-serif text-lg font-semibold leading-snug text-ink group-hover:text-forest-700">{w.meta.work}</span>
+                    {group !== 'poetry' && <span className="mt-1 block text-sm text-ink/80">{w.meta.author}</span>}
+                    <span className="mt-1.5 block text-xs leading-relaxed text-muted">
+                      {digits(lang, w.meta.pages)} {l.pages}
+                      <br />
+                      {l.translation} {translationCredit(w.meta)}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
     </div>
   )
 }

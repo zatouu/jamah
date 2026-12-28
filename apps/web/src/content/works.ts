@@ -539,3 +539,24 @@ export function getWork(slug: string): WorkDef | null {
 // Visibilité par défaut du registre git, synchrone — ne pas l'utiliser pour le rendu public :
 // la décision effective doit passer par la fusion asynchrone de src/lib/works-visibility.ts.
 export const isWorkVisible = (w: WorkDef): boolean => w.published !== false
+
+export type WorkGroup = 'treatises' | 'poetry' | 'prayers' | 'texts'
+
+/** Ordre du catalogue ; un ouvrage non classé rejoint « texts ». */
+const WORK_GROUPS: Record<Exclude<WorkGroup, 'texts'>, string[]> = {
+  treatises: ['jawahir-al-maani'],
+  poetry: ['diwan1-taysir', 'diwan2-iksir', 'diwan3-salwat', 'diwan4-awthaq', 'diwan5-shifa', 'diwan6-manasik', 'nur-al-haqq', 'sayr-al-qalb', 'kanz-al-arifin', 'ruh-al-adab'],
+  prayers: ['dua-khatm-al-quran', 'dua-al-wazifa'],
+}
+
+export function groupWorks(list: WorkDef[]): { group: WorkGroup; works: WorkDef[] }[] {
+  const classified = Object.entries(WORK_GROUPS).map(([group, slugs]) => ({
+    group: group as WorkGroup,
+    works: slugs.flatMap((slug) => list.filter((w) => w.slug === slug)),
+  }))
+  const known = new Set(Object.values(WORK_GROUPS).flat())
+  return [...classified, { group: 'texts' as const, works: list.filter((w) => !known.has(w.slug)) }].filter((g) => g.works.length > 0)
+}
+
+/** « automatique (non relue) », « Pr. … » : le libellé « Traduction » est porté par la page. */
+export const translationCredit = (meta: WorkMeta): string => meta.translator.replace(/^traduction\s+/i, '')

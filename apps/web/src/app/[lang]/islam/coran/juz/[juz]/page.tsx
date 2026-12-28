@@ -64,28 +64,28 @@ export default async function JuzPage({ params }: Params) {
 
   const labels = {
     fr: {
-      arabic: 'Arabe', french: 'Français', transliteration: 'Translittération', verses: 'versets',
+      arabic: 'Arabe', french: 'Français', transliteration: 'Translittération', verses: 'versets', meccan: 'Mecquoise', medinan: 'Médinoise', settings: 'Affichage et voix', jump: 'Aller à la sourate',
       tr: 'Bismillaahir Rahmaanir Raheem', fr: 'Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.',
       en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.',
       home: 'Accueil', crumb: 'Fil d’Ariane', quran: 'Le Coran', juzWord: 'Juz',
       prev: 'Juz précédent', next: 'Juz suivant', allJuz: 'Tous les ajza', listenJuz: 'Écouter le juz',
     },
     ar: {
-      arabic: 'العربية', french: 'الفرنسية', transliteration: 'النطق', verses: 'آية',
+      arabic: 'العربية', french: 'الفرنسية', transliteration: 'النطق', verses: 'آية', meccan: 'مكية', medinan: 'مدنية', settings: 'العرض والصوت', jump: 'الانتقال إلى السورة',
       tr: 'Bismillaahir Rahmaanir Raheem', fr: 'Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.',
       en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.',
       home: 'الرئيسية', crumb: 'مسار التنقل', quran: 'القرآن', juzWord: 'الجزء',
       prev: 'الجزء السابق', next: 'الجزء التالي', allJuz: 'كل الأجزاء', listenJuz: 'استمع إلى الجزء',
     },
     en: {
-      arabic: 'Arabic', french: 'English', transliteration: 'Transliteration', verses: 'verses',
+      arabic: 'Arabic', french: 'English', transliteration: 'Transliteration', verses: 'verses', meccan: 'Meccan', medinan: 'Medinan', settings: 'Display and voice', jump: 'Go to surah',
       tr: 'Bismillaahir Rahmaanir Raheem', fr: 'Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.',
       en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.',
       home: 'Home', crumb: 'Breadcrumb', quran: 'The Quran', juzWord: 'Juz',
       prev: 'Previous juz', next: 'Next juz', allJuz: 'All ajza', listenJuz: 'Listen to the juz',
     },
   }[lang as 'fr' | 'ar' | 'en'] ?? {
-    arabic: 'Arabe', french: 'Français', transliteration: 'Translittération', verses: 'versets',
+    arabic: 'Arabe', french: 'Français', transliteration: 'Translittération', verses: 'versets', meccan: 'Mecquoise', medinan: 'Médinoise', settings: 'Affichage et voix', jump: 'Aller à la sourate',
     tr: 'Bismillaahir Rahmaanir Raheem', fr: 'Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.',
     en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.',
     home: 'Accueil', crumb: 'Fil d’Ariane', quran: 'Le Coran', juzWord: 'Juz',
@@ -116,6 +116,22 @@ export default async function JuzPage({ params }: Params) {
         <div className="mt-4">
           <JuzCompletion juz={n} lang={lang as 'fr' | 'ar' | 'en'} />
         </div>
+        {entry.surahs.length > 1 && (
+          <nav aria-label={labels.jump} className="-mx-4 mt-5 overflow-x-auto px-4 pb-3">
+            <ol className="mx-auto flex w-max gap-2">
+              {entry.surahs.map((id) => (
+                <li key={id}>
+                  <a
+                    href={`#s${id}v${id === entry.startSurah ? entry.startVerse : 1}`}
+                    className="inline-flex min-h-10 items-center rounded-full border border-line bg-paper px-3.5 text-sm text-ink/80 transition-colors hover:border-forest-600 hover:text-forest-800"
+                  >
+                    {id}. {lang === 'ar' ? headings[id].ar.replace(/^سُورَةُ\s*/, '') : headings[id].fr}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
       </header>
 
       <QuranReader

@@ -26,7 +26,7 @@ type Props = {
   bismillah: string | null
   verses: Verse[]
   translationLang: 'fr' | 'en'
-  labels: { arabic: string; french: string; transliteration: string; verses: string; tr: string; fr: string; en: string }
+  labels: { arabic: string; french: string; transliteration: string; verses: string; meccan: string; medinan: string; settings: string; tr: string; fr: string; en: string }
   /** Lecture multi-sourates (juz) : noms par numero de sourate, en-tetes aux frontieres. */
   surahHeadings?: Record<number, SurahHeading>
   /** Le titre de sourate en tete est rendu par la page appelante (juz) — ne pas le dupliquer. */
@@ -85,6 +85,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
   const [showAr, setShowAr] = useState(true)
   const [showFr, setShowFr] = useState(true)
   const [showTr, setShowTr] = useState(false)
+  const [showSettings, setShowSettings] = useState(false)
   const [highlight, setHighlight] = useState<[number, number, number | null] | null>(null)
   const toolbar = useRef<HTMLDivElement>(null)
   const readingTop = useRef(128)
@@ -284,7 +285,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
     if (key === 'tr') setShowTr((v) => !v)
   }
   const pill = (active: boolean) =>
-    `rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+    `min-h-10 shrink-0 rounded-full border px-3 text-sm font-medium transition-colors sm:px-4 ${
       active ? 'border-forest-700 bg-forest-800 text-ivory' : 'border-line bg-paper/70 text-ink/70 hover:border-forest-600'
     }`
   const inHighlight = (n: number, index: number) => highlight !== null && n >= highlight[0] && n <= highlight[1]
@@ -308,7 +309,7 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
           {h.ar}
         </p>
         <p className="mt-1 text-xs text-muted">
-          {h.fr} · {h.verseCount} {labels.verses} · {h.revelation === 'Meccan' ? 'Mecquoise' : 'Médinoise'}
+          {h.fr} · {h.verseCount} {labels.verses} · {h.revelation === 'Meccan' ? labels.meccan : labels.medinan}
         </p>
         {firstVerse === 1 && h.bismillah && (
           <p lang="ar" dir="rtl" className="quran-ar mt-4 font-display text-xl leading-relaxed text-forest-800">
@@ -322,50 +323,61 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
   return (
     <div className="quran-reader" style={{ ['--quran-active-font' as never]: QURAN_FONT_FAMILY[quranFont] }}>
       <ReadingProgress />
-      <div ref={toolbar} className="sticky top-16 z-30 -mx-4 border-b border-line/60 bg-ivory/95 px-4 py-2.5 backdrop-blur-md">
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <button type="button" onClick={() => toggle('ar')} className={pill(showAr)} aria-pressed={showAr}>
-            {labels.arabic}
-          </button>
-          <button type="button" onClick={() => toggle('fr')} className={pill(showFr)} aria-pressed={showFr}>
-            {labels.french}
-          </button>
-          <button type="button" onClick={() => toggle('tr')} className={pill(showTr)} aria-pressed={showTr}>
-            {labels.transliteration}
-          </button>
-          {audioUrls.length > 0 && (
-            <span className="ms-1 flex flex-wrap items-center justify-center gap-1.5 border-s border-line/70 ps-2.5">
-              <select
-                value={quranFont}
-                onChange={(e) => chooseQuranFont(e.target.value as QuranFont)}
-                aria-label={hifz.scriptStyle}
-                title={hifz.scriptStyle}
-                className="h-9 max-w-[6.5rem] rounded-full border border-line bg-paper px-2 text-xs text-ink transition-colors hover:border-forest-600"
-              >
-                <option value="naskh">Naskh — نسخ</option>
-                <option value="amiri">Amiri — أميري</option>
-                <option value="maghribi">Maghribi — مغربي</option>
-              </select>
-              <ReciterSelect label={hifz.reciter} reciter={reciter} onChange={chooseReciter} />
-              <ListenQueueButton urls={audioUrls} label={listenLabel ?? hifz.listenSurah} continueBeyond={!multi} />
-              <LoopToggle label={hifz.loop} />
-              <RateCycler label={hifz.speed} />
-            </span>
-          )}
-        </div>
-      </div>
-
       {!hideHeader && (
-      <header className="mt-8 text-center">
-        <p className="quran-ar font-display text-3xl text-forest-900 md:text-4xl" lang="ar" dir="rtl">
+      <header className="mb-6 mt-6 text-center">
+        <h1 className="quran-ar font-display text-3xl text-forest-900 md:text-4xl" lang="ar" dir="rtl">
           {nameAr}
-        </p>
+        </h1>
         <p className="mt-2 text-sm text-muted">
           {nameFr}
-          {nameMeaning ? <span className="italic"> — {nameMeaning}</span> : null} · {verseCount} {labels.verses} · {revelation === 'Meccan' ? 'Mecquoise' : 'Médinoise'}
+          {nameMeaning ? <span className="italic"> — {nameMeaning}</span> : null} · {verseCount} {labels.verses} · {revelation === 'Meccan' ? labels.meccan : labels.medinan}
         </p>
       </header>
       )}
+
+      <div ref={toolbar} className="sticky top-16 z-30 -mx-4 border-y border-line/60 bg-ivory/95 px-4 py-2 backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <ListenQueueButton urls={audioUrls} label={listenLabel ?? hifz.listenSurah} continueBeyond={!multi} />
+          <button
+            type="button"
+            aria-expanded={showSettings}
+            aria-controls="quran-settings"
+            onClick={() => setShowSettings((v) => !v)}
+            className={pill(showSettings)}
+          >
+            {labels.settings}
+          </button>
+        </div>
+        <div id="quran-settings" hidden={!showSettings} className="mt-2 border-t border-line/60 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" onClick={() => toggle('ar')} className={pill(showAr)} aria-pressed={showAr}>
+              {labels.arabic}
+            </button>
+            <button type="button" onClick={() => toggle('fr')} className={pill(showFr)} aria-pressed={showFr}>
+              {labels.french}
+            </button>
+            <button type="button" onClick={() => toggle('tr')} className={pill(showTr)} aria-pressed={showTr}>
+              {labels.transliteration}
+            </button>
+          </div>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5">
+            <select
+              value={quranFont}
+              onChange={(e) => chooseQuranFont(e.target.value as QuranFont)}
+              aria-label={hifz.scriptStyle}
+              title={hifz.scriptStyle}
+              className="h-9 max-w-[5.75rem] rounded-full border border-line bg-paper px-2 text-xs text-ink transition-colors hover:border-forest-600"
+            >
+              <option value="naskh">Naskh — نسخ</option>
+              <option value="amiri">Amiri — أميري</option>
+              <option value="maghribi">Maghribi — مغربي</option>
+            </select>
+            <ReciterSelect label={hifz.reciter} reciter={reciter} onChange={chooseReciter} />
+            <LoopToggle label={hifz.loop} />
+            <RateCycler label={hifz.speed} />
+          </div>
+        </div>
+      </div>
 
       {!hideHeader && bismillah && (
         <div className="mt-8 text-center">
@@ -406,44 +418,38 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
         : null}
 
       {!showTr &&
-        showAr &&
         groups.map((g) => (
-          <div key={`ar-${g.surah}-${g.verses[0].v.n}`}>
+          <div key={`${g.surah}-${g.verses[0].v.n}`}>
             {heading(g.surah, g.verses[0].v.n)}
-            <section aria-label={labels.arabic} className="mt-8">
-              <p lang="ar" dir="rtl" className="quran-ar text-justify font-display text-[1.55rem] leading-[2.6] text-ink md:text-[1.8rem]">
-                {g.verses.map(({ v, index }) => (
-                  <span key={vid(v)} id={vid(v)} className={hl(v.n, index)}>
-                    {hizbMark(index)}
-                    {v.ar}{' '}
-                    <span className="inline-grid size-7 translate-y-1 place-items-center rounded-full border border-ochre/50 align-middle text-[0.85rem] text-ochre">
-                      {toArabicDigits(v.n)}
-                    </span>{' '}
-                  </span>
-                ))}
-              </p>
-            </section>
-          </div>
-        ))}
-
-
-      {!showTr &&
-        showFr &&
-        groups.map((g) => (
-          <div key={`fr-${g.surah}-${g.verses[0].v.n}`}>
-            {heading(g.surah, g.verses[0].v.n)}
-            <section aria-label={labels.french} className="mt-8">
-              <p className="text-[1.05rem] leading-[2] text-ink/90">
-                {g.verses.map(({ v, index }) => (
-                  <span key={`t${vid(v)}`} id={showAr ? undefined : vid(v)} className={hl(v.n, index)}>
-                    <a href={`#${vid(v)}`} className="font-display text-[0.8rem] text-ochre">
-                      [{v.n}]
-                    </a>{' '}
-                    {trans(v)}{' '}
-                  </span>
-                ))}
-              </p>
-            </section>
+            {showAr && (
+              <section aria-label={labels.arabic} className="mt-8">
+                <p lang="ar" dir="rtl" className="quran-ar text-justify font-display text-[1.55rem] leading-[2.6] text-ink md:text-[1.8rem]">
+                  {g.verses.map(({ v, index }) => (
+                    <span key={vid(v)} id={vid(v)} className={hl(v.n, index)}>
+                      {hizbMark(index)}
+                      {v.ar}{' '}
+                      <span className="inline-grid size-7 translate-y-1 place-items-center rounded-full border border-ochre/50 align-middle text-[0.85rem] text-ochre">
+                        {toArabicDigits(v.n)}
+                      </span>{' '}
+                    </span>
+                  ))}
+                </p>
+              </section>
+            )}
+            {showFr && (
+              <section aria-label={labels.french} className={`mt-8${showAr ? ' border-t border-line/60 pt-6' : ''}`}>
+                <p className="text-[1.05rem] leading-[2] text-ink/90">
+                  {g.verses.map(({ v, index }) => (
+                    <span key={`t${vid(v)}`} id={showAr ? undefined : vid(v)} className={hl(v.n, index)}>
+                      <a href={`#${vid(v)}`} className="font-display text-[0.8rem] text-ochre">
+                        [{v.n}]
+                      </a>{' '}
+                      {trans(v)}{' '}
+                    </span>
+                  ))}
+                </p>
+              </section>
+            )}
           </div>
         ))}
     </div>

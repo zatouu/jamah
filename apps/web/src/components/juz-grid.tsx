@@ -9,10 +9,21 @@ import Link from 'next/link'
 import { useSyncExternalStore } from 'react'
 import { localePath } from '@/lib/paths'
 import { isHizbDone, readingServerSnapshot, readingSnapshot, subscribeReading } from '@/lib/quran/reading-progress'
+import indexData from '@/content/quran/index.json'
 import juzData from '@/content/quran/juz.json'
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const toArabicDigits = (n: number) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d])
+
+const surahName = (lang: string, n: number) =>
+  lang === 'ar' ? indexData[n - 1].nameAr.replace(/^سُورَةُ\s*/, '') : indexData[n - 1].nameFr
+const digits = (lang: string, n: number) => (lang === 'ar' ? toArabicDigits(n) : String(n))
+
+/** « Al Baqarah 142 – 252 » ou « Al Baqarah 253 – Âl ʿImrân 92 ». */
+function passage(lang: string, j: (typeof juzData)[number]) {
+  const end = j.startSurah === j.endSurah ? '' : `${surahName(lang, j.endSurah)} `
+  return `${surahName(lang, j.startSurah)} ${digits(lang, j.startVerse)} – ${end}${digits(lang, j.endVerse)}`
+}
 
 export function JuzGrid({ lang }: { lang: 'fr' | 'ar' | 'en' }) {
   const state = useSyncExternalStore(subscribeReading, readingSnapshot, readingServerSnapshot)
@@ -41,19 +52,19 @@ export function JuzGrid({ lang }: { lang: 'fr' | 'ar' | 'en' }) {
   }
 
   return (
-    <ol className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-6">
+    <ol className="mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
       {juzData.map((j) => (
-        <li key={j.juz} className="relative">
-          {badge(j.juz)}
-          <Link
-            href={localePath(lang, `islam/coran/juz/${j.juz}`)}
-            className="group flex h-full flex-col items-center rounded-panel border border-line/50 bg-paper/60 px-2 py-3 text-center transition-colors hover:border-forest-600 hover:bg-forest-50"
-          >
-            <span className="flex size-8 items-center justify-center rounded-full bg-forest-800 text-xs font-semibold text-ivory">
-              {lang === 'ar' ? toArabicDigits(j.juz) : j.juz}
+        <li key={j.juz} className="border-b border-line/70">
+          <Link href={localePath(lang, `islam/coran/juz/${j.juz}`)} className="group flex h-full min-h-18 items-center gap-3 py-3">
+            <span className="relative grid size-10 shrink-0 place-items-center rounded-full border border-forest-700/30 text-sm font-semibold tabular-nums text-forest-800">
+              {digits(lang, j.juz)}
+              {badge(j.juz)}
             </span>
-            <span lang="ar" dir="rtl" className="mt-1.5 line-clamp-1 font-arabic text-sm leading-snug text-ink/80">
-              {j.nameAr}
+            <span className="min-w-0 flex-1">
+              <span lang="ar" dir="rtl" className={`block ${lang === 'ar' ? 'text-right' : 'text-left'} font-arabic text-lg leading-snug text-ink group-hover:text-forest-700`}>
+                {j.nameAr}
+              </span>
+              <span className="mt-0.5 block text-xs leading-relaxed text-muted">{passage(lang, j)}</span>
             </span>
           </Link>
         </li>
