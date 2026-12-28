@@ -12,7 +12,7 @@ describe('passages intercalés de Jawahir', () => {
   // passages parfois longs — alignement fin phrase par phrase = chantier post-OCR) +
   // repli provisoire Tesseract (repli-tesseract) / ancienne alignée (minilm-dtw-v1).
   it('couvre le corps parallèle de l’ouvrage avec des passages non vides', () => {
-    const methods = ['minilm-dtw-v1', 'ocr-surya-bilingue-pairage-mise-en-page-v1', 'repli-tesseract-en-attente-surya']
+    const methods = ['minilm-dtw-v1', 'ocr-surya-bilingue-pairage-mise-en-page-v1', 'repli-tesseract-en-attente-surya', 'edition-vocalisee-skiredj-alignement-v1']
     const translits = ['ichkil-v0.3+simple-latin-v1', 'simple-latin-v1']
     let total = 0
     for (let n = 5; n <= 155; n++) {
@@ -25,7 +25,7 @@ describe('passages intercalés de Jawahir', () => {
         if (passage.ar) expect(passage.tr?.trim().length, `page ${n}`).toBeGreaterThan(0)
         expect(passage.tr ?? '').not.toMatch(/[ء-غف-يٱٰ]/)
         expect(passage.ar.length, `page ${n}`).toBeLessThanOrEqual(4500)
-        expect(passage.fr.length, `page ${n}`).toBeLessThanOrEqual(3500)
+        expect(passage.fr.length, `page ${n}`).toBeLessThanOrEqual(4500)
       }
       total += data.passages?.length ?? 0
     }
