@@ -12,7 +12,8 @@ const csp = [
   // la page bloque silencieusement tout l'audio
   "connect-src 'self' https://cdn.islamic.network https://everyayah.com",
   // récitations verset par verset (mémorisation) — CDN public Islamic Network
-  "media-src 'self' https://cdn.islamic.network",
+  // blob: = flux continu assemblé par le lecteur (Media Source)
+  "media-src 'self' blob: https://cdn.islamic.network",
   'frame-src https://www.youtube-nocookie.com',
   "base-uri 'self'",
   "form-action 'self'",

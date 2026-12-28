@@ -1,14 +1,16 @@
 /**
  * Audio verset par verset — la moitié de la mémorisation pour qui apprend par l'oreille.
  * Source : CDN Islamic Network (répartiteur public des récitations, usage libre non commercial),
- * numérotation globale du verset (1 à 6236). Un seul élément audio partagé : deux versets
- * ne se recouvrent jamais.
+ * numérotation globale du verset (1 à 6236). Un seul élément audio partagé. Une file est
+ * lue comme un flux continu (stream.ts) ; verset seul et navigateurs sans Media Source :
+ * lecture simple du fichier.
  *
  * Trois modes d'écoute : le verset seul, la file continue (sourate ou chaîne mémorisée,
  * avancement automatique), et la boucle — du verset isolé comme de la file entière.
  */
 
 import indexData from '@/content/quran/index.json'
+import { RecitationStream, streamSupported } from './stream'
 
 export type ReciterId = 'ar.husary' | 'ar.alafasy' | 'ar.minshawi' | 'ar.abdurrahmaansudais'
 
@@ -54,16 +56,9 @@ export function verseAudioUrl(reciter: string, globalAyah: number): string {
   return `https://cdn.islamic.network/quran/audio/${bitrate}/${reciter}/${globalAyah}.mp3`
 }
 
-/* ---------- rognage des silences — la fluidité de la récitation continue ---------- */
-
 /**
- * Dossiers du miroir everyayah.com par récitateur : les fichiers y sont identiques
- * à l'octet au CDN islamic.network (vérifié par content-length sur les 4 éditions),
- * mais servis avec Access-Control-Allow-Origin — ce que le CDN ne fait pas. C'est
- * ce qui permet de les DÉCODER dans le navigateur (Web Audio) pour mesurer les
- * silences réels de chaque verset : les MP3 portent de 0,1 à 0,7 s de silence en
- * tête et ~0,2 s en queue — la pause entendue après chaque verset, que seul le
- * rognage à l'échantillon près supprime.
+ * Dossiers du miroir everyayah.com : mêmes récitations que le CDN, servies avec CORS —
+ * indispensable pour découper et assembler les versets dans le navigateur.
  */
 const EVERYAYAH_FOLDER: Record<ReciterId, string> = {
   'ar.husary': 'Husary_128kbps',
@@ -76,8 +71,8 @@ export function pad3(n: number): string {
   return String(n).padStart(3, '0')
 }
 
-/** URL du même verset sur le miroir CORS — réservée à l'analyse, jamais à la lecture. */
-export function analysisUrlFor(
+/** URL du même verset sur le miroir CORS — source du flux continu. */
+export function streamUrlFor(
   surahIndex: Array<{ surah: number; verseCount: number }>,
   reciter: string,
   globalAyah: number
@@ -87,39 +82,6 @@ export function analysisUrlFor(
   if (!folder || !info) return null
   return `https://everyayah.com/data/${folder}/${pad3(info.surah)}${pad3(info.verse)}.mp3`
 }
-
-/**
- * Seuil de silence : -46 dBFS. Un seuil trop haut (-40 dB) coupe dans le fondu final
- * de la récitation — la fin allongée du verset vit entre -40 et -50 dB, et la trancher
- * s'entend comme une coupure brutale ; un fondu sous -46 dB est inaudible.
- */
-export const SILENCE_THRESHOLD = 0.005
-
-/**
- * Mesure les bornes sonores réelles d'un verset décodé : instant du premier et du
- * dernier échantillon au-dessus du seuil. Retourne { lead, tail } en secondes —
- * le silence de tête va de 0 à lead, la voix s'arrête à tail.
- */
-export function scanSilenceBounds(
-  samples: Float32Array,
-  sampleRate: number,
-  threshold = SILENCE_THRESHOLD
-): { lead: number; tail: number; audible: number } {
-  const stride = Math.max(1, Math.floor(sampleRate / 2000))
-  let first = 0
-  while (first < samples.length && Math.abs(samples[first]) < threshold) first += stride
-  let last = samples.length - 1
-  while (last > first && Math.abs(samples[last]) < threshold) last -= stride
-  // fin AUDIBLE (-35 dB) : le fondu du verset vit 0,5-0,7 s entre -35 et -46 dB —
-  // une zone déjà perçue comme du silence. La couture doit s'ancrer ici, pas au
-  // plancher technique, sinon il reste une pause perçue d'une demi-seconde.
-  let aud = last
-  while (aud > first && Math.abs(samples[aud]) < AUDIBLE_THRESHOLD) aud -= stride
-  return { lead: first / sampleRate, tail: last / sampleRate, audible: aud / sampleRate }
-}
-
-/** Seuil d'audibilité claire : -35 dBFS — en dessous, l'oreille entend du silence. */
-export const AUDIBLE_THRESHOLD = 0.018
 
 /** Retrouve la sourate et le verset d'un numero global (1–6236) — inverse de globalAyahNumber. */
 export function verseForGlobalAyah(
@@ -226,7 +188,7 @@ function persistSession(closed = false): void {
       urls: queue,
       index: queueIndex,
       continuation,
-      time: Math.max(0, Math.min(el?.currentTime ?? 0, 24 * 3600)),
+      time: Math.max(0, Math.min(stream ? stream.verseTime : el?.currentTime ?? 0, 24 * 3600)),
       closed,
       ts: Date.now(),
     }
@@ -275,11 +237,10 @@ let el: HTMLAudioElement | null = null
 let currentUrl: string | null = null
 let queue: string[] | null = null
 let queueIndex = 0
-// Second élément préchargé sur le verset suivant : à la fin du courant il démarre
-// instantanément — les fichiers ne contiennent aucun silence, la pause perceptible
-// venait de la réinitialisation du pipeline à chaque changement de src.
-let nextEl: HTMLAudioElement | null = null
-let nextElUrl: string | null = null
+/** Flux continu de la file en cours ; null en lecture simple. */
+let stream: RecitationStream | null = null
+/** Le flux a échoué pour cette file : lecture simple jusqu'à la prochaine demande. */
+let streamFailed = false
 let continuation = false
 let loop = false
 let rate = 1
@@ -355,272 +316,70 @@ function emit() {
 }
 
 function applyRate() {
-  if (el) el.playbackRate = rate
-  if (nextEl) nextEl.playbackRate = rate
+  if (!el) return
+  // un changement de source remet la vitesse à defaultPlaybackRate
+  el.defaultPlaybackRate = rate
+  el.playbackRate = rate
 }
 
-/** Pré-charge les versets qui suivent dans la file pour une écoute sans à-coups. */
-function prefetchAhead() {
-  if (!queue) return
-  for (const url of queue.slice(queueIndex + 1, queueIndex + 3)) cacheVerseOffline(url)
-}
-
-/** Index du verset qui suivra dans la file courante — boucle comprise,
- *  sans prolonger la file (la continuation se résout à la transition). */
-function peekNextIndex(): number | null {
+/** Indice qui suit dans la file — boucle et sourate suivante comprises. */
+function followingIndex(index: number): number | null {
   if (!queue) return null
-  if (queueIndex + 1 < queue.length) return queueIndex + 1
-  return loop ? 0 : null
+  const next = nextQueueIndex(queue.length, index, loop)
+  return next === null && extendQueue() ? index + 1 : next
 }
 
-/**
- * Précharge le verset suivant dans le second élément : à la transition, démarrer
- * un élément déjà chargé ne prend que quelques millisecondes — la fluidité d'une
- * récitation continue, alors que changer la src du même élément réinitialisait
- * tout le pipeline de lecture (la pause entendue après chaque verset).
- */
-function prepareNext() {
-  if (typeof window === 'undefined') return
-  const next = peekNextIndex()
-  const url = queue && next !== null ? queue[next] : null
-  if (!url) {
-    if (nextEl) {
-      nextEl.pause()
-      nextEl.removeAttribute('src')
-      nextEl.load()
-    }
-    nextElUrl = null
-    return
-  }
-  if (nextElUrl === url && nextEl) return
-  if (!nextEl) nextEl = wireElement()
-  nextEl.preload = 'auto'
-  nextEl.src = url
-  nextEl.playbackRate = rate
-  nextEl.load()
-  nextElUrl = url
-  // préchauffage : un play/pause silencieux initialise le pipeline du mobile
-  // (décodeur, piste audio) pendant le chargement — la reprise au moment du
-  // relais est alors une reprise à chaud, pas un démarrage froid de 200 ms.
-  // Silencieux aussi en cas de refus d'autoplay : le chemin normal prime.
-  const warm = nextEl
-  warm.addEventListener('canplay', () => {
-    if (nextEl !== warm || !warm.paused) return
-    // muet pendant le prime : aucun fragment du verset suivant ne doit être
-    // entendu pendant le verset courant — seul le pipeline est initialisé
-    warm.volume = 0
-    void warm.play().then(() => {
-      if (nextEl !== warm) { warm.volume = 1; return }
-      warm.pause()
-      warm.currentTime = 0
-      warm.volume = 1
-    }).catch(() => { warm.volume = 1 })
-  }, { once: true })
+function streamUrlAt(index: number): string | null {
+  const parsed = queue?.[index] ? parseAudioUrl(queue[index]) : null
+  return parsed && streamUrlFor(indexData, parsed.reciter, parsed.global)
 }
 
-/** Transition de fin de verset : le second élément, déjà chargé, prend le relais
- *  sans recharge ; l'ancien devient l'emplacement de préchargement du suivant. */
-function advanceWithPreloaded(nextUrl: string): boolean {
-  if (!nextEl || nextElUrl !== nextUrl || nextEl.readyState < 2) return false
-  const previous = el
-  el = nextEl
-  // l'ancien n'est PAS réutilisé comme emplacement de préchargement : il file
-  // encore sa queue inaudible pendant que le relais démarre — le recouvrement.
-  // Il s'éteint tout seul en fin de fichier (son ended est ignoré : a !== el).
-  nextEl = null
-  nextElUrl = null
-  if (el) {
-    el.loop = false
-    el.playbackRate = rate
-    // démarrage au premier son, pas au début du fichier : le silence de tête
-    // est mesuré — sinon le relais recréerait la pause que la bascule vient d'éviter
-    const trim = trimOf(nextUrl)
-    if (trim && el.currentTime < trim.lead) el.currentTime = trim.lead
-    const startPos = el.currentTime
-    void el.play().catch(() => {})
-    measurePlayLatency(el, startPos)
-  }
-  if (previous) previous.loop = false
-  return true
+function setIndex(index: number): void {
+  if (!queue) return
+  queueIndex = index
+  currentUrl = queue[index]
+}
+
+function closeStream(): void {
+  stream?.close()
+  stream = null
+}
+
+function startStream(a: HTMLAudioElement): void {
+  const time = pendingTime
+  pendingTime = 0
+  stream = new RecitationStream(a, {
+    sourceAt: streamUrlAt,
+    nextIndex: followingIndex,
+    onIndex: (index) => {
+      setIndex(index)
+      emit()
+    },
+    onFail: (index, at) => {
+      const wasPlaying = !a.paused || a.ended
+      stream = null
+      streamFailed = true
+      setIndex(index)
+      pendingTime = at
+      if (wasPlaying) playCurrent()
+      else emit()
+    },
+  }, queueIndex, time)
 }
 
 function playCurrent() {
   const a = shared()
   if (!a || !currentUrl) return
-  if (a.src !== currentUrl) a.src = currentUrl
-  applyPendingTime(a)
-  a.loop = loop && !queue
+  closeStream()
+  if (queue && !streamFailed && streamSupported() && streamUrlAt(queueIndex)) {
+    startStream(a)
+  } else {
+    if (a.src !== currentUrl) a.src = currentUrl
+    applyPendingTime(a)
+    a.loop = loop && !queue
+  }
   applyRate()
   void a.play().catch(() => {})
-  cacheVerseOffline(currentUrl)
-  prefetchAhead()
-  prepareNext()
-  prefetchTrims()
-  startHandoffTimer()
-  persistSession()
-  emit()
-}
-
-/* ---------- analyse des silences (runtime) ---------- */
-
-type Trim = { lead: number; tail: number; audible: number; dur: number }
-const trims = new Map<string, Trim>()
-const trimPending = new Map<string, Promise<void>>()
-
-let actx: AudioContext | null = null
-function audioContext(): AudioContext | null {
-  if (typeof window === 'undefined') return null
-  if (!actx) {
-    const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-    if (!Ctor) return null
-    actx = new Ctor()
-  }
-  if (actx.state === 'suspended') void actx.resume().catch(() => {})
-  return actx
-}
-
-/**
- * Mesure les silences d'un verset si ce n'est pas déjà fait — télécharge le fichier
- * depuis le miroir CORS, le décode, scanne les bornes. À l'arrivée, si le verset est
- * celui en cours de lecture et n'a pas encore atteint sa première borne, on saute le
- * silence de tête — la fluidité vaut aussi pour le tout premier verset.
- */
-function ensureTrim(url: string): void {
-  if (typeof window === 'undefined' || trims.has(url) || trimPending.has(url)) return
-  const parsed = parseAudioUrl(url)
-  const analysisUrl = parsed && analysisUrlFor(indexData, parsed.reciter, parsed.global)
-  if (!analysisUrl) return
-  const job = (async () => {
-    try {
-      const ctx = audioContext()
-      if (!ctx) return
-      const response = await fetch(analysisUrl)
-      if (!response.ok) return
-      const buffer = await response.arrayBuffer()
-      const decoded = await ctx.decodeAudioData(buffer)
-      const mono = decoded.getChannelData(0)
-      const { lead, tail, audible } = scanSilenceBounds(mono, decoded.sampleRate)
-      trims.set(url, { lead, tail, audible, dur: decoded.duration })
-      // saut du silence de tête si le verset en cours n'a pas encore commencé de parler
-      if (el && currentUrl === url && !el.paused && el.currentTime < lead - 0.05) {
-        el.currentTime = lead
-      }
-    } catch {
-      // hors-ligne, CORS ou decode impossible : la lecture garde ses silences, point
-    } finally {
-      trimPending.delete(url)
-    }
-  })()
-  trimPending.set(url, job)
-}
-
-/** Le rognage connu d'un verset, ou null tant que l'analyse n'est pas arrivée. */
-function trimOf(url: string | null): Trim | null {
-  return url ? trims.get(url) ?? null : null
-}
-
-/** Prépare les mesures des versets à venir — la bascule anticipée en dépend. */
-function prefetchTrims(): void {
-  if (!queue) {
-    if (currentUrl) ensureTrim(currentUrl)
-    return
-  }
-  for (const url of queue.slice(queueIndex, queueIndex + 3)) ensureTrim(url)
-}
-
-/* ---------- bascule anticipée : la fin de silence n'attend pas l'événement ended ---------- */
-
-const HANDOFF_INTERVAL_MS = 50
-/** Respiration gardée après la fin AUDIBLE du verset — le rythme naturel d'une
- *  récitation continue. Le fondu résiduel (-35 à -46 dB) n'est pas coupé net :
- *  le verset sortant le file jusqu'au bout pendant que le suivant attaque,
- *  entièrement masqué par cette attaque — un fondu enchaîné, pas une coupure. */
-const TAIL_MARGIN = 0.2
-/**
- * Respiration visée entre la fin audible du verset et l'attaque du suivant — le
- * rythme d'une récitation continue naturelle. La bascule compense la latence de
- * démarrage MESURÉE de l'élément : elle est de ~30 ms sur desktop mais peut
- * atteindre 200-300 ms dans le pipeline audio mobile — non compensée, elle
- * recrée exactement la petite pause perçue sur téléphone.
- */
-const BREATH = 0.08
-
-/** Latence de démarrage mesurée du pipeline (seconde) — prior desktop, adaptée
- *  à chaque bascule par moyenne mobile : le mobile converge vers sa vraie valeur
- *  dès la première transition. */
-let playLatency = 0.06
-
-/** Mesure la latence réelle entre play() et le début effectif du rendu, puis
- *  l'intègre à la moyenne mobile — la compensation de la bascule suivante. */
-function measurePlayLatency(el: HTMLAudioElement, startPos: number): void {
-  if (typeof window === 'undefined') return
-  const t0 = performance.now()
-  let frames = 0
-  const poll = () => {
-    frames += 1
-    if (el.currentTime > startPos + 0.015) {
-      const sample = Math.min(0.6, Math.max(0.01, (performance.now() - t0) / 1000))
-      playLatency = playLatency * 0.6 + sample * 0.4
-      return
-    }
-    if (frames < 40 && !el.paused) requestAnimationFrame(poll)
-  }
-  requestAnimationFrame(poll)
-}
-
-/**
- * Fin de lecture effective d'un verset : la fin audible plus la respiration, jamais
- * au-delà de la durée de l'élément (le décalage d'encodage mp3 peut exagérer les bornes).
- */
-export function effectiveEnd(elDuration: number, tail: number, margin = TAIL_MARGIN): number {
-  return Math.min(elDuration, tail + margin)
-}
-
-let handoffTimer: ReturnType<typeof setInterval> | null = null
-
-function startHandoffTimer(): void {
-  if (handoffTimer || typeof window === 'undefined') return
-  handoffTimer = setInterval(() => {
-    if (!queue || !el || !currentUrl || el.paused || el.ended) return
-    const trim = trimOf(currentUrl)
-    if (!trim) return
-    const duration = el.duration
-    if (!duration || Number.isNaN(duration)) return
-    const end = effectiveEnd(duration, trim.audible)
-    const timeLeft = (end - el.currentTime) / rate
-    // la bascule part d'autant plus tôt que le pipeline est lent à démarrer :
-    // l'attaque du verset suivant vise la fin audible + la respiration, quel que
-    // soit l'appareil — la latence est absorbée au lieu d'être entendue
-    if (timeLeft <= BREATH + playLatency) advanceQueue()
-  }, HANDOFF_INTERVAL_MS)
-}
-
-/**
- * Avance au verset suivant de la file — partagée entre la minuterie de bascule
- * anticipée (chemin normal) et l'événement ended (repli : trim inconnu, onglet
- * gelé, minuterie étranglée en arrière-plan).
- */
-function advanceQueue(): void {
-  if (!queue || !el) return
-  let next = nextQueueIndex(queue.length, queueIndex, loop)
-  if (next === null && extendQueue()) next = queueIndex + 1
-  if (next === null) {
-    queue = null
-    emit()
-    return
-  }
-  queueIndex = next
-  currentUrl = queue[queueIndex]
-  // relais instantané par l'élément préchargé — sinon repli sur la lecture simple
-  if (!advanceWithPreloaded(currentUrl)) {
-    playCurrent()
-    return
-  }
-  cacheVerseOffline(currentUrl)
-  prefetchAhead()
-  prepareNext()
-  prefetchTrims()
-  persistSession()
   emit()
 }
 
@@ -637,12 +396,17 @@ function wireElement(): HTMLAudioElement {
       persistSession()
     }
   })
-  // fin de verset : la file avance toute seule — la lecture en chaîne est permise
-  // car l'élément a déjà été débloqué par un geste de l'utilisateur
   a.addEventListener('ended', () => {
-    if (a !== el) return
     if (!queue) return
-    advanceQueue()
+    const next = stream ? null : followingIndex(queueIndex)
+    if (next === null) {
+      closeStream()
+      queue = null
+      emit()
+      return
+    }
+    setIndex(next)
+    playCurrent()
   })
   return a
 }
@@ -717,33 +481,6 @@ export function skipSurah(direction: 1 | -1): boolean {
   return true
 }
 
-/** Cap des versets gardés hors-ligne (une longue sourate et plus). */
-const MAX_OFFLINE_AUDIO = 300
-
-/**
- * Met le fichier complet en cache hors-ligne — depuis la page, en no-cors.
- * C'est volontairement ici et non dans le service worker : les éléments média
- * mobiles chargent par requêtes Range (réponses 206 partielles), que la Cache API
- * refuse de stocker. Un fetch simple récupère le fichier entier, stockable et
- * servi tel quel par le SW ensuite — y compris hors-ligne.
- */
-export function cacheVerseOffline(url: string): void {
-  if (typeof window === 'undefined' || !('caches' in window)) return
-  void (async () => {
-    try {
-      const cache = await caches.open('jamah-audio')
-      if (await cache.match(url)) return
-      const response = await fetch(url, { mode: 'no-cors' })
-      if (!response.ok && response.type !== 'opaque') return
-      await cache.put(url, response)
-      const keys = await cache.keys()
-      for (let i = 0; i < keys.length - MAX_OFFLINE_AUDIO; i++) await cache.delete(keys[i])
-    } catch {
-      // hors-ligne ou refus réseau : silencieux — l'écoute en ligne prime
-    }
-  })()
-}
-
 /** Lit un verset seul (sort de toute file en cours). Le refus d'autoplay est ignoré :
  *  l'utilisateur tapera le bouton d'écoute, toujours visible. */
 export function playVerse(url: string): void {
@@ -760,6 +497,7 @@ export function playVerse(url: string): void {
  */
 export function playQueue(urls: string[], startIndex = 0, continueBeyond = false): void {
   if (!shared() || urls.length === 0) return
+  streamFailed = false
   queue = urls
   continuation = continueBeyond
   queueIndex = Math.min(Math.max(startIndex, 0), urls.length - 1)
@@ -785,17 +523,24 @@ export function pauseVerse(): void {
 export function resumePlayback(): void {
   const a = shared()
   if (!a || !currentUrl) return
-  if (a.src !== currentUrl) a.src = currentUrl
-  applyPendingTime(a)
+  if (queue && !stream) {
+    if (a.src === currentUrl) pendingTime = a.currentTime
+    playCurrent()
+    return
+  }
+  if (!stream) {
+    if (a.src !== currentUrl) a.src = currentUrl
+    applyPendingTime(a)
+  }
   applyRate()
   void a.play().catch(() => {})
-  persistSession()
   emit()
 }
 
 /** Arrêt complet : la file est abandonnée et la piste oubliée — plus rien a reprendre. */
 export function stopPlayback(): void {
   persistSession(true)
+  closeStream()
   queue = null
   currentUrl = null
   if (el) {
@@ -803,12 +548,6 @@ export function stopPlayback(): void {
     el.removeAttribute('src')
     el.load()
   }
-  if (nextEl) {
-    nextEl.pause()
-    nextEl.removeAttribute('src')
-    nextEl.load()
-  }
-  nextElUrl = null
   emit()
 }
 
@@ -827,6 +566,7 @@ export function toggleVerse(url: string): void {
 export function setLoop(value: boolean): void {
   loop = value
   if (el) el.loop = loop && !queue
+  void stream?.refreshAhead()
   emit()
 }
 

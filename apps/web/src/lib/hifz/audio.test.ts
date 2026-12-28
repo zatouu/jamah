@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_RECITER, PLAYBACK_RATES, RECITERS, continuationUrls, globalAyahFromUrl, globalAyahNumber, nextQueueIndex, nextRate, surahJumpUrls, verseAudioUrl, verseForGlobalAyah } from './audio'
+import { DEFAULT_RECITER, PLAYBACK_RATES, RECITERS, continuationUrls, globalAyahFromUrl, globalAyahNumber, nextQueueIndex, nextRate, streamUrlFor, surahJumpUrls, verseAudioUrl, verseForGlobalAyah } from './audio'
+import { frameCount, parseMp3, sliceFrames, voicedRange } from './mp3'
+import { audibleBounds } from './stream'
 import surahIndex from '@/content/quran/index.json'
 
 describe('numérotation globale des versets', () => {
@@ -168,44 +170,47 @@ describe('saut direct de sourate (double-tap)', () => {
   })
 })
 
-describe('rognage des silences — fluidité de la récitation', () => {
-  it('l’url d’analyse pointe le miroir everyayah au format dossier/sssvvv', async () => {
-    const { analysisUrlFor } = await import('./audio')
-    expect(analysisUrlFor(surahIndex, 'ar.husary', 2)).toBe('https://everyayah.com/data/Husary_128kbps/001002.mp3')
-    expect(analysisUrlFor(surahIndex, 'ar.minshawi', 8)).toBe('https://everyayah.com/data/Minshawy_Murattal_128kbps/002001.mp3')
-    // récitateur inconnu ou verset hors limites : pas d'url d'analyse
-    expect(analysisUrlFor(surahIndex, 'ar.inconnu', 2)).toBeNull()
-    expect(analysisUrlFor(surahIndex, 'ar.husary', 9999)).toBeNull()
+describe('assemblage des versets en flux continu', () => {
+  it('le miroir CORS est adressé au format dossier/sssvvv', () => {
+    expect(streamUrlFor(surahIndex, 'ar.husary', 2)).toBe('https://everyayah.com/data/Husary_128kbps/001002.mp3')
+    expect(streamUrlFor(surahIndex, 'ar.minshawi', 8)).toBe('https://everyayah.com/data/Minshawy_Murattal_128kbps/002001.mp3')
+    expect(streamUrlFor(surahIndex, 'ar.inconnu', 2)).toBeNull()
+    expect(streamUrlFor(surahIndex, 'ar.husary', 9999)).toBeNull()
   })
 
-  it('scanSilenceBounds trouve les bornes sonores d’un signal synthétique', async () => {
-    const { scanSilenceBounds } = await import('./audio')
-    const rate = 4000
-    const samples = new Float32Array(rate * 4) // 4 s : silence | son | silence
-    for (let i = rate; i < rate * 3; i++) samples[i] = 0.5 // son de la 1re à la 3e seconde
-    const { lead, tail, audible } = scanSilenceBounds(samples, rate)
-    expect(lead).toBeGreaterThan(0.9)
-    expect(lead).toBeLessThan(1.1)
-    expect(tail).toBeGreaterThan(2.9)
-    expect(tail).toBeLessThan(3.1)
-    // signal franc : fin audible = fin technique (pas de fondu)
-    expect(audible).toBeGreaterThan(2.9)
-    expect(audible).toBeLessThan(3.1)
+  // trame MPEG-1 Layer III, 128 kbps, 44,1 kHz : 417 octets
+  const frame = (fill = 0) => {
+    const f = new Uint8Array(417).fill(fill)
+    f.set([0xff, 0xfb, 0x90, 0x00])
+    return f
+  }
+  const join = (...parts: Uint8Array[]) => new Uint8Array(parts.flatMap((p) => [...p]))
+
+  it('écarte l’étiquette ID3, la trame d’information et les octets finaux', () => {
+    const id3 = new Uint8Array(30)
+    id3.set([0x49, 0x44, 0x33, 3, 0, 0, 0, 0, 0, 20])
+    const info = frame()
+    info.set([0x49, 0x6e, 0x66, 0x6f], 36)
+    const mp3 = parseMp3(join(id3, info, frame(1), frame(2), new Uint8Array(50)))!
+    expect(frameCount(mp3)).toBe(2)
+    expect(sliceFrames(mp3, 1, 2)).toEqual(frame(2))
   })
 
-  it('scanSilenceBounds ignore le bruit sous le seuil', async () => {
-    const { scanSilenceBounds, SILENCE_THRESHOLD } = await import('./audio')
-    const rate = 4000
-    const samples = new Float32Array(rate * 2).fill(SILENCE_THRESHOLD / 4) // souffle faible partout
-    const { lead, tail } = scanSilenceBounds(samples, rate)
-    // aucun son au-dessus du seuil : tout le fichier est traité comme silence
-    expect(tail - lead).toBeLessThan(0.5)
+  it('refuse un contenu qui n’est pas du MP3', () => {
+    expect(parseMp3(new Uint8Array(2000))).toBeNull()
   })
 
-  it('effectiveEnd reste borné par la durée de l’élément', async () => {
-    const { effectiveEnd } = await import('./audio')
-    expect(effectiveEnd(10, 9.5)).toBeCloseTo(9.7, 2)
-    // tail aberrant au-delà de la durée (décalage d’encodage) : jamais de coupure impossible
-    expect(effectiveEnd(10, 10.4)).toBe(10)
+  it('garde l’amorce et la résonance, sans sortir du fichier', () => {
+    expect(voicedRange(100, 0.5, 5, 20, 1)).toEqual([8, 42])
+    expect(voicedRange(10, 0.5, 0, 5, 1)).toEqual([0, 10])
+  })
+
+  it('trouve la voix sur tous les canaux', () => {
+    const left = new Float32Array(1000)
+    const right = new Float32Array(1000)
+    left[600] = 0.5
+    right[200] = -0.5
+    expect(audibleBounds([left, right], 1000)).toEqual({ start: 0.2, end: 0.6 })
+    expect(audibleBounds([new Float32Array(10)], 1000)).toBeNull()
   })
 })
