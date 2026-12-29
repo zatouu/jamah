@@ -12,7 +12,7 @@
 import indexData from '@/content/quran/index.json'
 import { RecitationStream, streamSupported } from './stream'
 
-export type ReciterId = 'ar.husary' | 'ar.alafasy' | 'ar.minshawi' | 'ar.abdurrahmaansudais'
+export type ReciterId = 'ar.husary' | 'ar.alafasy' | 'ar.minshawi' | 'ar.abdurrahmaansudais' | 'ar.hudhaify'
 
 // debit par recitateur : le CDN ne publie pas les memes encodages pour tous —
 // Sudais n'existe pas en 128 kbps (403 mesure), il est servi en 192.
@@ -21,6 +21,9 @@ export const RECITERS: Array<{ id: ReciterId; name: string; bitrate: 64 | 128 | 
   { id: 'ar.alafasy', name: 'Mishary Rashid Alafasy', bitrate: 128 },
   { id: 'ar.minshawi', name: 'Mohamed Siddiq al-Minshawi', bitrate: 128 },
   { id: 'ar.abdurrahmaansudais', name: 'Abdurrahman as-Sudais', bitrate: 192 },
+  // le récitateur de l'enregistrement bilingue original — avec lui, le mode arabe+français
+  // reproduit l'expérience exacte Houdhaifi/Leclerc diffusée partout (vidéos, lenoblecoran)
+  { id: 'ar.hudhaify', name: 'Ali al-Houdhaifi', bitrate: 128 },
 ]
 
 /** Husary : récitation mesurée et précise — la référence pédagogique pour le ḥifẓ. */
@@ -117,6 +120,7 @@ const EVERYAYAH_FOLDER: Record<ReciterId, string> = {
   'ar.alafasy': 'Alafasy_128kbps',
   'ar.minshawi': 'Minshawy_Murattal_128kbps',
   'ar.abdurrahmaansudais': 'Abdurrahmaan_As-Sudais_192kbps',
+  'ar.hudhaify': 'Hudhaify_128kbps',
 }
 
 export function pad3(n: number): string {
