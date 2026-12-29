@@ -4,8 +4,8 @@ import type { Dictionary } from './fr'
 // (graphies des noms propres notamment : voir docs/recherche/dossier-biographique.md).
 export const ar: Dictionary = {
   meta: {
-    siteName: 'جماعة سير العبيد',
-    title: 'جماعة سير العبيد — الإسلام والطريقة التجانية والفيضة في ضوء المصادر',
+    siteName: 'جماعة سير الأبد',
+    title: 'جماعة سير الأبد — الإسلام والطريقة التجانية والفيضة في ضوء المصادر',
     description:
       'منصة تحريرية ووثائقية: القرآن والسنة، الطريقة التجانية، الفيضة الإبراهيمية، إرث الشيخ ولد خيري، وتعاليم الشيخ عثمان امبو.',
   },
@@ -16,7 +16,7 @@ export const ar: Dictionary = {
     breadcrumb: 'مسار التصفح',
     switchLanguage: 'اختيار اللغة',
   },
-  brand: { prefix: 'جماعة', name: 'سير العبيد', mark: 'ج' },
+  brand: { prefix: 'جماعة', name: 'سير الأبد', mark: 'ج' },
   home: 'الرئيسية',
   sections: {
     'comprendre-islam': {
@@ -109,7 +109,7 @@ export const ar: Dictionary = {
     },
     jamah: {
       label: 'الجماعة',
-      intro: 'جماعة سير العبيد: تاريخها ورسالتها وأماكنها وحياتها.',
+      intro: 'جماعة سير الأبد: تاريخها ورسالتها وأماكنها وحياتها.',
       children: {
         presentation: 'التعريف بالجماعة',
         histoire: 'التاريخ والتأسيس',
@@ -154,7 +154,7 @@ export const ar: Dictionary = {
   },
   homePage: {
     greeting: 'السلام عليكم ورحمة الله',
-    title: 'مرحبًا بكم في جماعة سير العبيد',
+    title: 'مرحبًا بكم في جماعة سير الأبد',
     lead: 'جماعة من المريدين يجمعهم القرآن والسنة وطريق باي انياس، متمسكون بإرث الشيخ ولد خيري وبتعاليم الشيخ عثمان امبو.',
     ctaPrimary: 'تعرّف على الجماعة',
     ctaSecondary: 'تصفّح التعاليم',
@@ -342,7 +342,7 @@ export const ar: Dictionary = {
       testimony: { label: 'شهادة', body: 'يرويها شخص معروف.' },
       community: { label: 'رواية الجماعة', body: 'متداولة في الجماعة، ولم يثبت مصدرها التاريخي بعد.' },
       interpretation: { label: 'تفسير روحي', body: 'قراءة روحية لواقعة أو نص.' },
-      jamah: { label: 'موقف الجماعة', body: 'توجّه خاص بجماعة سير العبيد.' },
+      jamah: { label: 'موقف الجماعة', body: 'توجّه خاص بجماعة سير الأبد.' },
     },
   },
   searchPage: {
@@ -388,7 +388,7 @@ export const ar: Dictionary = {
     follow: 'تابعونا',
   },
   footer: {
-    tagline: 'منصة تحريرية ووثائقية لجماعة سير العبيد.',
+    tagline: 'منصة تحريرية ووثائقية لجماعة سير الأبد.',
     editorial: 'يُنشر كل نص بمراجعه بعد المراجعة التحريرية.',
     explore: 'استكشف',
     reading: { quran: 'قراءة القرآن', hadiths: 'كتب الحديث', memorize: 'الحفظ' },

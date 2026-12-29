@@ -13,7 +13,7 @@ export function siteJsonLd(locale: Locale, dict: Dictionary) {
         '@type': 'Organization',
         '@id': `${siteUrl}/#organization`,
         name: 'Jamah Sayroul Abad',
-        alternateName: 'جماعة سير العبيد',
+        alternateName: 'جماعة سير الأبد',
         url: siteUrl,
         description: dict.meta.description,
       },
