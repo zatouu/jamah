@@ -79,6 +79,33 @@ repli proportionnel : 1 — 37:130.
   Media Source ou le miroir manque. CSP : `media-src blob:` et `connect-src everyayah.com` obligatoires.
   Réglage de l'enchaînement : `TAIL_MARGIN` dans stream.ts (silence mesuré 135-160 ms). `useSyncExternalStore` exige des instantanés stables (`queueState`).
 
+## Coran audio français (29/12/2026)
+
+**Source** : enregistrement bilingue Al-Houdhaifi (arabe) / Youssouf Leclerc (français, traduction
+Hamidullah révisée du Complexe du Roi Fahd — le texte même affiché par la liseuse). Récupéré sur
+archive.org (`Al_Quran_French_Translation-Recitation_by_Abdour_Rahman_Al-Houdhaifi`, 114 mp3, ~700 Mo,
+da'wa diffusé librement — pas de licence explicite, attribution à soigner). QuranEnc écarté : sa voix
+française lit la traduction Ezzairy, différente du site. Ne JAMAIS substituer une autre traduction audio.
+
+**Pipeline local** (`data/coran-audio-fr/`, hors git) : `src/001-114.mp3` sources ;
+`segmenter.py` (détection de parole memmap, 8 cœurs max, gros fichiers en dernier) ;
+`probe_all.py` (transcription whisper par segment) ; `solver.py` (alignement ordonné fr ↔ référence
+Hamidullah, DP) ; `refine.py` (versets absents/douteux : transcription forcée arabe — le Coran récité
+est verbatim donc vérifiable, le français = espace entre ancres arabes) ; `cut_all.py` →
+`out/fr/{numéro global}.mp3` 44,1 kHz mono 48 kbps (exigé par le parseur MPEG-1 du flux) ;
+`upload.sh` → VM `/opt/jamah/data/audio-fr` servi par Caddy `/audio-fr/*` (handle_path, CORS ouvert).
+Le lecteur rogne les silences à l'échantillon : les bornes de coupe n'ont pas à être parfaites,
+mais aucun fragment d'une autre langue ne doit entrer dans un fichier.
+
+**Modes d'écoute** (`audio.ts`) : `ar`/`fr`/`arfr` persistés (`jamah-audio-mode`). `queueForMode`
+transforme la file : fr remplace chaque url par `/audio-fr/{global}.mp3`, arfr entrelace.
+Suivi du verset par numéro global (`globalAyahFromUrl` marche pour les deux formats d'url),
+sauts par groupe de verset, continuation transformée au mode de la file. Récitateur
+`ar.hudhaify` disponible — avec lui le mode arfr reproduit l'enregistrement original.
+Invariant structurel de l'enregistrement : basmala ar, puis alternance stricte verset ar/fr,
+la basmala française fusionne dans l'unité fr du verset 1 ; le changement de langue n'a lieu
+qu'aux frontières de versets.
+
 ## Accès Elasticsearch production (19/12/2026)
 
 - VM : `ssh jamah-vm` (alias dans ~/.ssh/config — 35.180.202.239, user ubuntu, clé ~/.ssh/utils.pem).

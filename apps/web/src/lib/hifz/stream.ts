@@ -99,6 +99,10 @@ export class RecitationStream {
   private current: number
   private pumping = false
   private closed = false
+  /** Versets introuvables après essais — ignorés pour ne jamais bloquer la lecture. */
+  private readonly missing = new Set<number>()
+  private loadingIndex: number | null = null
+  private attempts = 0
   /** Incrémenté quand la suite de la file change : un chargement en cours devient caduc. */
   private revision = 0
   /** Une seule opération à la fois sur le tampon — contrainte de Media Source. */
@@ -207,7 +211,12 @@ export class RecitationStream {
         const end = last?.end ?? 0
         if (last && end - this.el.currentTime > AHEAD_SECONDS) break
         const revision = this.revision
-        const index = last ? this.host.nextIndex(last.index) : this.current
+        let index = last ? this.host.nextIndex(last.index) : this.current
+        while (index !== null && this.missing.has(index)) index = this.host.nextIndex(index)
+        if (index !== null && index !== this.loadingIndex) {
+          this.loadingIndex = index
+          this.attempts = 0
+        }
         if (index === null) {
           await this.lock
           if (revision !== this.revision) continue
@@ -237,9 +246,16 @@ export class RecitationStream {
         }
       }
     } catch {
-      // un verset à venir manque : on joue ce qui est prêt, nouvel essai au prochain tick
+      // un verset à venir manque : on joue ce qui est prêt, nouvel essai au prochain tick —
+      // mais un fichier définitivement absent (404) est écarté après deux échecs pour
+      // ne jamais bloquer la sourate entière sur un seul verset
+      this.attempts += 1
+      if (this.loadingIndex !== null && this.attempts >= 2) {
+        this.missing.add(this.loadingIndex)
+        this.attempts = 0
+      }
       const end = this.segments.at(-1)?.end ?? 0
-      if (end - this.el.currentTime < 1) this.fail()
+      if (end - this.el.currentTime < 1 && this.loadingIndex === null) this.fail()
     } finally {
       this.pumping = false
     }
