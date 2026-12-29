@@ -423,6 +423,25 @@ script de remplissage (ex. fill_katmiya.py). Pilote publié : **Laylatoul Katmiy
 arabe), premier document fr→ar de la chaîne. Reste à brancher une traduction automatique de masse
 (argostranslate ou autre) pour les gros volumes — les traductions pilotes sont rédigées, non relues.
 
+## Audio coranique français (pipeline local, 29/12/2026)
+
+Corpus en cours de production dans `data/coran-audio-fr/` (hors git — données massives).
+Chaîne idempotente : probes whisper (`probe_all.py`, cache `out/probe-NNN.json`) → raffinement
+→ découpe → audit des fichiers → envoi production, pilotée par `produce_all.py` qui attend
+les 114 probes puis enchaîne tout seul. **Relance après reboot/crash** (processus tués avec
+la machine) — PowerShell, une ligne par pilote :
+```
+Start-Process pythonw -ArgumentList '-X','utf8','data\coran-audio-fr\probe_all.py' -WorkingDirectory 'D:\jamah-site' -RedirectStandardOutput 'D:\jamah-site\data\coran-audio-fr\out\probe-driver.log' -RedirectStandardError 'D:\jamah-site\data\coran-audio-fr\out\probe-driver.err' -WindowStyle Hidden
+Start-Process pythonw -ArgumentList '-X','utf8','data\coran-audio-fr\produce_all.py' -WorkingDirectory 'D:\jamah-site' -RedirectStandardOutput 'D:\jamah-site\data\coran-audio-fr\out\produce.log' -RedirectStandardError 'D:\jamah-site\data\coran-audio-fr\out\produce.err' -WindowStyle Hidden
+```
+**Ne jamais lancer via `cmd /c start` avec python.exe** : les consoles fermées en fin de session
+envoient un window-CLOSE event qui aborte le runtime Fortran d'OpenMP — tout meurt en silence.
+pythonw n'a pas de console, il est insensible. cpu_threads=1 partout (4 coeurs physiques,
+7-8 workers — le parallélisme vient des workers, pas des threads internes).
+Production : fichiers servis sur `/audio-fr/{global}.mp3` (Caddy `/srv/audio-fr`, hôte
+`/opt/jamah/data/audio-fr`) — envoi `data/coran-audio-fr/upload.sh` (rsync direct).
+Attribution dans les crédits du site : Houdhaifi/Leclerc, traduction Hamidullah KFQC.
+
 ## Vocabulaire coranique (dans /memorisation)
 
 - Lecture par juz : `src/content/quran/juz.json` (30 ajza, régénéré par `node apps/web/scripts/build-juz.mjs`,
