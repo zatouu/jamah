@@ -4,6 +4,19 @@
 
 {$SITE_DOMAIN} {
 	encode zstd gzip
+
+	# Audio français du Coran (Leclerc/Hamidullah) — fichiers statiques verset par verset,
+	# assemblés en flux continu par le navigateur : CORS ouvert et requêtes plages exigées.
+	handle /audio-fr/* {
+		root * /srv/audio-fr
+		file_server
+		header Access-Control-Allow-Origin *
+		header Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+		header Access-Control-Allow-Headers "Range, Content-Type"
+		header Access-Control-Expose-Headers "Content-Length, Content-Range, Accept-Ranges"
+		header Cache-Control "public, max-age=31536000, immutable"
+	}
+
 	reverse_proxy web:3000
 }
 

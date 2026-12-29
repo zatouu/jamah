@@ -1,7 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { RECITERS, cycleRate, getRate, isLooping, pauseVerse, playQueue, queueState, resumePlayback, subscribeAudio, toggleLoop, type ReciterId } from '@/lib/hifz/audio'
+import { RECITERS, cycleRate, getRate, isLooping, pauseVerse, playQueue, queueState, resumePlayback, subscribeAudio, toggleLoop, type AudioMode, type ReciterId } from '@/lib/hifz/audio'
 
 /** Icône de boucle — deux flèches en cercle. */
 function LoopIcon({ className = 'size-4' }: { className?: string }) {
@@ -84,6 +84,36 @@ export function ListenQueueButton({ urls, label, continueBeyond = false }: { url
       )}
       {mine ? `${state.index + 1}/${state.length}` : label}
     </button>
+  )
+}
+
+/**
+ * Langue d'écoute : arabe seul, français seul (lecture Youssouf Leclerc de la
+ * traduction affichée), ou chaque verset en arabe puis en français — trois options
+ * exclusives, la préférence est persistée par la liseuse.
+ */
+export function ModeSelect({ label, options, mode, onChange }: {
+  label: string
+  options: Record<AudioMode, string>
+  mode: AudioMode
+  onChange: (mode: AudioMode) => void
+}) {
+  return (
+    <div role="group" aria-label={label} title={label} className="inline-flex overflow-hidden rounded-full border border-line">
+      {(['ar', 'fr', 'arfr'] as const).map((m) => (
+        <button
+          key={m}
+          type="button"
+          onClick={() => onChange(m)}
+          aria-pressed={mode === m}
+          className={`h-9 px-2.5 text-xs font-medium transition-colors ${
+            mode === m ? 'bg-forest-700 text-ivory' : 'bg-paper text-muted hover:text-forest-800'
+          }`}
+        >
+          {options[m]}
+        </button>
+      ))}
+    </div>
   )
 }
 

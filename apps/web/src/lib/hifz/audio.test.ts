@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_RECITER, PLAYBACK_RATES, RECITERS, continuationUrls, globalAyahFromUrl, globalAyahNumber, nextQueueIndex, nextRate, streamUrlFor, surahJumpUrls, verseAudioUrl, verseForGlobalAyah } from './audio'
+import { DEFAULT_RECITER, PLAYBACK_RATES, RECITERS, continuationUrls, globalAyahFromUrl, globalAyahNumber, nextQueueIndex, nextRate, queueForMode, queueModeOf, streamUrlFor, surahJumpUrls, verseAudioUrl, verseForGlobalAyah } from './audio'
 import { frameCount, parseMp3, sliceFrames, voicedRange } from './mp3'
 import { audibleBounds } from './stream'
 import surahIndex from '@/content/quran/index.json'
@@ -212,5 +212,37 @@ describe('assemblage des versets en flux continu', () => {
     right[200] = -0.5
     expect(audibleBounds([left, right], 1000)).toEqual({ start: 0.2, end: 0.6 })
     expect(audibleBounds([new Float32Array(10)], 1000)).toBeNull()
+  })
+})
+
+describe('modes d’écoute français', () => {
+  const ar = (g: number) => verseAudioUrl('ar.husary', g)
+
+  it('le mode arabe ne change rien', () => {
+    const urls = [ar(1), ar(2), ar(3)]
+    expect(queueForMode(urls, 'ar')).toEqual(urls)
+  })
+
+  it('le mode français remplace chaque verset par son fichier du site', () => {
+    expect(queueForMode([ar(1), ar(8)], 'fr')).toEqual(['/audio-fr/1.mp3', '/audio-fr/8.mp3'])
+  })
+
+  it('le mode alterné fait suivre chaque verset arabe de sa traduction', () => {
+    expect(queueForMode([ar(1), ar(2)], 'arfr')).toEqual([ar(1), '/audio-fr/1.mp3', ar(2), '/audio-fr/2.mp3'])
+  })
+
+  it('le numéro global se retrouve dans les deux formats d’url', () => {
+    expect(globalAyahFromUrl(ar(6226))).toBe(6226)
+    expect(globalAyahFromUrl('/audio-fr/6226.mp3')).toBe(6226)
+  })
+
+  it('le mode d’une file se lit dans son contenu — reprise de session comprise', () => {
+    expect(queueModeOf([ar(1), ar(2)])).toBe('ar')
+    expect(queueModeOf(['/audio-fr/1.mp3', '/audio-fr/2.mp3'])).toBe('fr')
+    expect(queueModeOf([ar(1), '/audio-fr/1.mp3', ar(2), '/audio-fr/2.mp3'])).toBe('arfr')
+  })
+
+  it('les entrées méconnues sont conservées', () => {
+    expect(queueForMode(['https://exemple.fr/x.mp3'], 'fr')).toEqual(['https://exemple.fr/x.mp3'])
   })
 })

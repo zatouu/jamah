@@ -3,8 +3,8 @@
 import { ReadingProgress } from '@/components/reading-progress'
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { ListenQueueButton, LoopToggle, RateCycler, ReciterSelect } from '@/components/hifz/player-controls'
-import { globalAyahNumber, loadReciter, queueState, saveReciter, stopPlayback, subscribeAudio, verseAudioUrl, type ReciterId } from '@/lib/hifz/audio'
+import { ListenQueueButton, LoopToggle, ModeSelect, RateCycler, ReciterSelect } from '@/components/hifz/player-controls'
+import { globalAyahFromUrl, globalAyahNumber, loadAudioMode, loadReciter, queueForMode, queueState, saveAudioMode, saveReciter, stopPlayback, subscribeAudio, verseAudioUrl, type AudioMode, type ReciterId } from '@/lib/hifz/audio'
 import type { HifzLabels } from '@/lib/hifz/labels'
 import indexData from '@/content/quran/index.json'
 import { hizbOfVerse } from '@/lib/quran/hizb'
@@ -120,12 +120,25 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
     stopPlayback()
   }
 
+  // langue d'ecoute : arabe, francais ou alterne — preference persistante,
+  // un changement arrete la lecture en cours (les url de la file ne sont plus les memes)
+  const [audioMode, setAudioMode] = useState<AudioMode>(() => loadAudioMode())
+  const chooseAudioMode = (m: AudioMode) => {
+    saveAudioMode(m)
+    setAudioMode(m)
+    stopPlayback()
+  }
+
   // multi-sourates (juz) : chaque verset porte sa sourate, sinon celle du lecteur
   const verseSurah = (v: Verse) => v.surah ?? surah
-  const audioUrls = useMemo(
-    () => verses.map((v) => verseAudioUrl(reciter, globalAyahNumber(indexData, verseSurah(v), v.n)!)),
+  const audioGlobals = useMemo(
+    () => verses.map((v) => globalAyahNumber(indexData, verseSurah(v), v.n)!),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [reciter, verses, surah]
+    [verses, surah]
+  )
+  const audioUrls = useMemo(
+    () => queueForMode(audioGlobals.map((g) => verseAudioUrl(reciter, g)), audioMode),
+    [reciter, audioGlobals, audioMode]
   )
   // groupes consecutifs par sourate : les en-tetes de frontiere et les blocs
   // continus coupent proprement a chaque changement de sourate
@@ -145,7 +158,11 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
   // suivi visuel de l'ecoute continue : le verset en cours est mis en valeur
   // et ramene a l'ecran quand il en sort — la lecture suit la recitation
   const queue = useSyncExternalStore(subscribeAudio, queueState, queueState)
-  const activeIdx = queue.active && queue.url ? audioUrls.indexOf(queue.url) : -1
+  // suivi par numero global : en mode alterne le verset sonne deux fois (arabe puis
+  // francais) mais la mise en valeur vise le meme verset dans les deux cas
+  const activeIdx = queue.active && queue.url
+    ? audioGlobals.indexOf(globalAyahFromUrl(queue.url) ?? -1)
+    : -1
   useEffect(() => {
     if (activeIdx < 0) return
     const target = document.getElementById(vid(verses[activeIdx]))
@@ -373,6 +390,12 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
               <option value="maghribi">Maghribi — مغربي</option>
             </select>
             <ReciterSelect label={hifz.reciter} reciter={reciter} onChange={chooseReciter} />
+            <ModeSelect
+              label={hifz.audioMode}
+              options={{ ar: hifz.modeAr, fr: hifz.modeFr, arfr: hifz.modeArfr }}
+              mode={audioMode}
+              onChange={chooseAudioMode}
+            />
             <LoopToggle label={hifz.loop} />
             <RateCycler label={hifz.speed} />
           </div>

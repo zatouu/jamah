@@ -28,6 +28,58 @@ export const DEFAULT_RECITER: ReciterId = 'ar.husary'
 
 const RECITER_KEY = 'jamah-hifz-reciter'
 const RATE_KEY = 'jamah-hifz-rate'
+const MODE_KEY = 'jamah-audio-mode'
+
+/* ---------- langue d'écoute : arabe, français, ou alterné ---------- */
+
+/**
+ * Mode d'écoute de la lecture coranique. `ar` : récitation seule (comportement
+ * historique). `fr` : la traduction française lue par Youssouf Leclerc (traduction
+ * Hamidullah révisée du Complexe du Roi Fahd — le texte même affiché par la liseuse),
+ * découpée verset par verset et hébergée sur le site. `arfr` : chaque verset en arabe
+ * puis sa traduction — l'expérience de l'enregistrement original Houdhaifi/Leclerc.
+ */
+export type AudioMode = 'ar' | 'fr' | 'arfr'
+
+export function loadAudioMode(): AudioMode {
+  if (typeof window === 'undefined') return 'ar'
+  const saved = window.localStorage.getItem(MODE_KEY)
+  return saved === 'fr' || saved === 'arfr' ? saved : 'ar'
+}
+
+export function saveAudioMode(mode: AudioMode): void {
+  if (typeof window !== 'undefined') window.localStorage.setItem(MODE_KEY, mode)
+}
+
+/** URL du verset en français — fichiers statiques servis par le site lui-même (CORS naturel). */
+export function frenchAudioUrl(globalAyah: number): string {
+  return `/audio-fr/${globalAyah}.mp3`
+}
+
+/**
+ * La file d'écoute selon le mode : inchangée en arabe, remplacée par les versets
+ * français en mode `fr`, entrelacée arabe/français verset par verset en mode `arfr`.
+ * Les entrées non reconnues sont conservées telles quelles.
+ */
+export function queueForMode(arabicUrls: string[], mode: AudioMode): string[] {
+  if (mode === 'ar') return arabicUrls
+  const frenchOf = (url: string): string | null => {
+    const parsed = parseAudioUrl(url)
+    return parsed ? frenchAudioUrl(parsed.global) : null
+  }
+  if (mode === 'fr') return arabicUrls.map((u) => frenchOf(u) ?? u)
+  return arabicUrls.flatMap((u) => {
+    const fr = frenchOf(u)
+    return fr ? [u, fr] : [u]
+  })
+}
+
+/** Mode d'une file existante — les files sont auto-descriptives (reprise de session comprise). */
+export function queueModeOf(urls: string[]): AudioMode {
+  const french = urls.filter((u) => parseAudioUrl(u)?.fr).length
+  if (!french) return 'ar'
+  return french === urls.length ? 'fr' : 'arfr'
+}
 
 export function loadReciter(): ReciterId {
   if (typeof window === 'undefined') return DEFAULT_RECITER
@@ -246,10 +298,13 @@ let loop = false
 let rate = 1
 const listeners = new Set<Listener>()
 
-/** Recuperateur et sourate a partir d'une url audio. */
-function parseAudioUrl(url: string): { reciter: string; global: number } | null {
+/** Recuperateur et sourate a partir d'une url audio — CDN arabe ou fichier français du site. */
+function parseAudioUrl(url: string): { reciter: string; global: number; fr: boolean } | null {
   const m = url.match(/audio\/(?:64|128|192)\/([^/]+)\/(\d+)\.mp3$/)
-  return m ? { reciter: m[1], global: Number(m[2]) } : null
+  if (m) return { reciter: m[1], global: Number(m[2]), fr: false }
+  const f = url.match(/audio-fr\/(\d+)\.mp3$/)
+  if (f) return { reciter: 'fr.leclerc', global: Number(f[1]), fr: true }
+  return null
 }
 
 /**
@@ -261,9 +316,13 @@ function extendQueue(): boolean {
   if (!queue || !continuation) return false
   const last = parseAudioUrl(queue[queue.length - 1])
   if (!last) return false
-  const more = continuationUrls(indexData, last.reciter, last.global)
+  // la continuation est construite en arabe puis transformée selon le mode de la file —
+  // une file française ou alternée se prolonge dans le même mode, la même voix pour l'arabe
+  const mode = queueModeOf(queue)
+  const arabicVoice = queue.map((u) => parseAudioUrl(u)).find((p) => p && !p.fr)?.reciter ?? last.reciter
+  const more = continuationUrls(indexData, arabicVoice === 'fr.leclerc' ? DEFAULT_RECITER : arabicVoice, last.global)
   if (!more) return false
-  queue = [...queue, ...more]
+  queue = [...queue, ...queueForMode(more, mode)]
   return true
 }
 
@@ -330,8 +389,12 @@ function followingIndex(index: number): number | null {
 }
 
 function streamUrlAt(index: number): string | null {
-  const parsed = queue?.[index] ? parseAudioUrl(queue[index]) : null
-  return parsed && streamUrlFor(indexData, parsed.reciter, parsed.global)
+  const url = queue?.[index]
+  const parsed = url ? parseAudioUrl(url) : null
+  if (!parsed) return null
+  // les versets français sont servis par le site même — CORS naturel, pas de miroir
+  if (parsed.fr) return url ?? null
+  return streamUrlFor(indexData, parsed.reciter, parsed.global)
 }
 
 function setIndex(index: number): void {
@@ -447,13 +510,24 @@ export function queueState(): AudioSnapshot {
 export function skipInQueue(direction: 1 | -1): void {
   if (!queue) return
   if (direction === 1 && queueIndex + 1 >= queue.length) extendQueue()
-  const target = queueIndex + direction
+  // en mode alterné chaque verset occupe deux positions (arabe puis français) :
+  // le saut vise le verset différent suivant, pas la moitié du verset en cours
+  const globalAt = (i: number) => (queue && parseAudioUrl(queue[i] ?? '')?.global) ?? null
+  let target = queueIndex + direction
+  if (direction === 1) {
+    while (target < queue.length && globalAt(target) !== null && globalAt(target) === globalAt(queueIndex)) target += 1
+  } else {
+    while (target >= 0 && globalAt(target) !== null && globalAt(target) === globalAt(queueIndex)) target -= 1
+    // se placer au début du groupe du verset visé (sa moitié arabe en mode alterné)
+    while (target > 0 && globalAt(target - 1) !== null && globalAt(target - 1) === globalAt(target)) target -= 1
+  }
   if (target < 0) {
     // lecture continue du Coran : le precedent en tout debut de file ouvre la fin
     // de la sourate precedente — la playlist est ouverte dans les deux sens
     if (continuation && currentUrl) {
       const parsed = parseAudioUrl(currentUrl)
-      const urls = parsed && surahJumpUrls(indexData, parsed.reciter, parsed.global, -1)
+      const arabic = parsed && surahJumpUrls(indexData, parsed.reciter, parsed.global, -1)
+      const urls = arabic && queueForMode(arabic, queueModeOf(queue ?? arabic))
       if (urls) playQueue(urls, urls.length - 1, true)
     }
     return
@@ -475,9 +549,9 @@ export function skipSurah(direction: 1 | -1): boolean {
   if (!queue || !continuation || !currentUrl) return false
   const parsed = parseAudioUrl(currentUrl)
   if (!parsed) return false
-  const urls = surahJumpUrls(indexData, parsed.reciter, parsed.global, direction)
-  if (!urls) return false
-  playQueue(urls, 0, true)
+  const arabic = surahJumpUrls(indexData, parsed.reciter, parsed.global, direction)
+  if (!arabic) return false
+  playQueue(queueForMode(arabic, queueModeOf(queue)), 0, true)
   return true
 }
 

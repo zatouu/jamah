@@ -20,6 +20,7 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ../data/caddy/data:/data
       - ../data/caddy/config:/config
+      - ../data/audio-fr:/srv/audio-fr:ro
     ports:
       - "80:80"
       - "443:443"
