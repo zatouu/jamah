@@ -60,6 +60,10 @@ export default async function CreditsPage({ params }: Params) {
           </li>
         ))}
       </ul>
+      <section className="mt-14 max-w-3xl">
+        <h2 className="font-display text-2xl text-forest-900">{t.audioTitle}</h2>
+        <p className="mt-3 leading-relaxed text-muted">{t.audioBody}</p>
+      </section>
     </div>
   )
 }

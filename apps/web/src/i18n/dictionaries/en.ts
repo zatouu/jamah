@@ -302,6 +302,8 @@ export const en: Dictionary = {
     author: 'Author',
     license: 'Licence',
     source: 'Source',
+    audioTitle: 'Quran audio',
+    audioBody: 'Arabic recitation: Shaykh Ali Abdurrahman al-Hudhaifi (and other reciters to choose from). French reading: Youssouf Leclerc, after Muhammad Hamidullah’s translation as revised by the King Fahd Complex for the Printing of the Holy Quran (Madinah) — the very text displayed in the reader. Bilingual recording distributed freely for da‘wa.',
   },
   placeholder: {
     eyebrow: 'Section in preparation',

@@ -299,6 +299,8 @@ export const fr = {
     author: 'Auteur',
     license: 'Licence',
     source: 'Source',
+    audioTitle: 'Audio du Coran',
+    audioBody: 'Récitation arabe : Cheikh Ali Abdurrahman al-Houdhaifi (et autres récitateurs au choix). Lecture française : Youssouf Leclerc, d’après la traduction de Muhammad Hamidullah révisée par le Complexe du Roi Fahd pour l’impression du Saint Coran (Médine) — le texte même affiché par la liseuse. Enregistrement bilingue diffusé librement pour la da‘wa.',
   },
   placeholder: {
     eyebrow: 'Rubrique en préparation',
