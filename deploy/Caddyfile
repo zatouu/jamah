@@ -7,7 +7,7 @@
 
 	# Audio français du Coran (Leclerc/Hamidullah) — fichiers statiques verset par verset,
 	# assemblés en flux continu par le navigateur : CORS ouvert et requêtes plages exigées.
-	handle /audio-fr/* {
+	handle_path /audio-fr/* {
 		root * /srv/audio-fr
 		file_server
 		header Access-Control-Allow-Origin *
