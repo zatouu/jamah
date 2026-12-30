@@ -101,6 +101,16 @@ mesurée/durée attendue des bornes solved < 0,6.
 Le lecteur rogne les silences à l'échantillon : les bornes de coupe n'ont pas à être parfaites,
 mais aucun fragment d'une autre langue ne doit entrer dans un fichier.
 
+**PRODUCTION COMPLÈTE le 30/12 au soir** : 6 175 versets validés en ligne (61 trous assumés,
+cas fusionnés — un second passage ciblé peut les combler). Audit : chaque fichier ré-écouté
+par whisper et confronté à Hamidullah, moyenne 0,97, seuil 0,55. Pièges documentés :
+`bash` dans un subprocess pythonw tombe sur le bash WSL cassé — l'envoi se fait par
+`upload.py` (scp parallèle incrémental), jamais par le vieux `upload.sh`/rsync (absent sous Windows) ;
+ne jamais lancer un Pool multiprocessing en avant-plan avec timeout (les workers deviennent
+orphelins et volent mémoire+CPU — cause des « bad allocation ») ; probe checkpointé
+tous les 25 segments (`.partial`, reprise après incident) ; `probe_chunk.py` + `merge_chunks.py`
+pour paralléliser une seule sourate par tranches.
+
 **Modes d'écoute** (`audio.ts`) : `ar`/`fr`/`arfr` persistés (`jamah-audio-mode`). `queueForMode`
 transforme la file : fr remplace chaque url par `/audio-fr/{global}.mp3`, arfr entrelace.
 Suivi du verset par numéro global (`globalAyahFromUrl` marche pour les deux formats d'url),
