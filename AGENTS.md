@@ -94,6 +94,10 @@ Hamidullah, DP) ; `refine.py` (versets absents/douteux : transcription forcée a
 est verbatim donc vérifiable, le français = espace entre ancres arabes) ; `cut_all.py` →
 `out/fr/{numéro global}.mp3` 44,1 kHz mono 48 kbps (exigé par le parseur MPEG-1 du flux) ;
 `upload.sh` → VM `/opt/jamah/data/audio-fr` servi par Caddy `/audio-fr/*` (handle_path, CORS ouvert).
+**Piège découpe (30/12)** : les mp3 sources portent un flux mjpeg embarqué (pochette) qui casse
+l'extraction ffmpeg (`-ss/-to` sur le mp3 → fichiers de 0,2 s) — `cut_all.py` découpe donc depuis
+le wav16 PCM (produit par le probe), jamais depuis le mp3. Détection des tronqués : ratio durée
+mesurée/durée attendue des bornes solved < 0,6.
 Le lecteur rogne les silences à l'échantillon : les bornes de coupe n'ont pas à être parfaites,
 mais aucun fragment d'une autre langue ne doit entrer dans un fichier.
 
