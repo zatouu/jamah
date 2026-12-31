@@ -682,12 +682,19 @@ Ousmane Mbow (Word d'origine + droits), choix des vidéos publiables.
 
 ## Boucle d apprentissage transcription wolof
 
-- Original machine preserve : chaque correction dans le CMS cree une revision Directus (verifie) —
-  la version machine reste retrouvable dans /revisions?filter[collection][_eq]=transcriptions.
-- Recolte (a construire quand les premieres corrections existeront) : pour chaque transcription relue,
-  diff segments machine vs corriges, alignment mot a mot, comptage des paires machine->correction recurrentes,
-  validation humaine puis ajout dans cms/scripts/wolof-lexicon.json. Ne jamais mettre dans le lexique un mot
-  courant valide (ex. lu, ci) — clefs = formes erronnees systematiques uniquement.
+- Original machine preserve en DOUBLE (31/12/2026) : revisions Directus + cle `machine` stockee dans chaque
+  segment par transcribe-kiriku.py — la cle survit a la relecture, les recoltes futures n'ont plus besoin
+  des checkpoints locaux.
+- Premiere recolte faite (31/12) sur les corrections 8:30-11:30 du waxtanu — outil `cms/scripts/harvest-wolof-corrections.py`.
+  Lexique v3 : yalla→yAllah (254x dans le corpus !), baay/baayi→Baye (215x, zero usage paternel verifie),
+  tiyan/tiyanii→Tijan, fatou→fathou, reef→aarif, yinantu/yirantu/yinontu/yinuntu/yontu→« Yonentu ﷺ »
+  (salawat automatique demandee par le user — sur chaque occurrence), kamal→xamal. Exclus prudemment :
+  ne/te (accents, mots courants valides), tas/tass, corrections morphologiques et contextuelles uniques.
+- **REGLE DE SECURITE apres incident du 31/12** : une passe de lexique retroactive ne doit JAMAIS reecrire
+  un segment aveuglement. Condition stricte : original == machine brut OU original == machine+une version
+  connue du lexique (chaîne exacte) — sinon c'est une correction humaine, INTOUCHABLE. Une passe aveugle
+  a ecrase 14 corrections (restaurees depuis la sauvegarde locale + revisions) — ne jamais recommencer.
+  Toujours sauvegarder les segments localement avant toute passe massive.
 - Application : deja en place dans transcribe-wolof.py (charger_lexique/appliquer_lexique, frontieres de mots,
   casse preservee). Levier initial_prompt mesure (24/12/2026) — harnais `cms/scripts/mesure-wolof-prompt.py`,
   temoin mk3Hqw7Pj4Y fenetre 60-540s, artefacts `data/telegram-baye/out/wolof-mesure/` : **pas de benefice,

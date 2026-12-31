@@ -188,7 +188,7 @@ def process(model, vid, shard=None):
         texte = appliquer_lexique(d['text'], lexique) if lexique else d['text']
         if not texte.strip():
             continue
-        segs.append({'start': d['start'], 'end': d['end'], 'original': texte,
+        segs.append({'start': d['start'], 'end': d['end'], 'original': texte, 'machine': texte,
                      'fr': '', 'ar': '', 'en': '', 'note': ''})
     if not segs:
         print('    aucun segment, anormal - pas de poussee'); return False
@@ -228,7 +228,7 @@ def fusionner(vid, audio_path_tranches=None):
         texte = appliquer_lexique(d['text'], lexique) if lexique else d['text']
         if not texte.strip():
             continue
-        segs.append({'start': d['start'], 'end': d['end'], 'original': texte,
+        segs.append({'start': d['start'], 'end': d['end'], 'original': texte, 'machine': texte,
                      'fr': '', 'ar': '', 'en': '', 'note': ''})
     if not segs:
         print('aucun segment'); return False
