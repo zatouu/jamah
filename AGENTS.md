@@ -660,6 +660,26 @@ Ousmane Mbow (Word d'origine + droits), choix des vidéos publiables.
   greedy fp16, max_new_tokens=440, no timestamps, chunking 30 s/5 s de recouvrement, WER corpus jiwer.
   Artefacts du test dans `data/kiriku-test/` (hors git) — extrait10.wav + comparaison-prod.txt.
 
+## Worker de transcription wolof piloté depuis le CMS (31/12/2026)
+
+- **Usage côté admin** : créer une transcription en BROUILLON avec segments VIDES liée à une vidéo
+  = demande de transcription. Le worker local (`cms/scripts/wolof-worker.py`, lancé au démarrage Windows
+  via `jamah-wolof-worker.bat` dans Startup) la détecte en 2-3 min, télécharge l'audio (IP résidentielle —
+  YouTube refuse les datacenters), transcrit avec Kiriku et remplit les segments. L'item reste en brouillon :
+  la relecture humaine décide de la publication. Échec : message dans le champ notes ; ré-enregistrer
+  l'item relance une tentative (date_updated change). 3 échecs max sans réédition.
+- **Architecture imposée** : ni la VM ni la CI ne peuvent télécharger YouTube (blocage datacenter documenté) —
+  le worker tourne sur la machine locale ASUS, jeton statique dans `data/wolof-worker/.token` (hors git,
+  jeton du compte admin Directus — récupérable en base : directus_users.token).
+- **Moteur par défaut : Kiriku** (`transcribe-kiriku.py` — chunking grille complète ≤27 s à coupes sur pauses,
+  normalisation ɓ/ɗ/ƴ, checkpointing jsonl par tranche). `WOLOF_ENGINE=small` pour l'ancien pipeline.
+  Le mode non-shardé transcrit et pousse en un processus (~3,5× le temps réel sur cette machine —
+  une vidéo de 2 h = ~7 h de calcul, préférer la nuit). Le sharding manuel (`--shard=k/n` + `--merge`)
+  divise le délai en parallélisant, utilisé pour la première transcription (waxtanu Cheikh Ousmane,
+  xLYSCS9Chdw, 121 min — 412 tranches, item 15). Reprise anti-reboot : `reprise-shards.ps1` +
+  `jamah-shards-resume.bat` dans Startup (idempotent, ne relance que si checkpoints incomplets).
+- **Premier résultat validé** : transcription 15 — 412 segments couvrant 121,5 min, zéro tranche vide.
+
 ## Boucle d apprentissage transcription wolof
 
 - Original machine preserve : chaque correction dans le CMS cree une revision Directus (verifie) —

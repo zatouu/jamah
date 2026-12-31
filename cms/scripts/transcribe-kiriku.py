@@ -143,8 +143,8 @@ def transcrit_tranche(model, audio, deb, fin):
     sg, _info = model.transcribe(span, beam_size=5, vad_filter=False, language='sn', without_timestamps=True)
     return normaliser(' '.join(s.text.strip() for s in sg))
 
-def process(model, vid):
-    print(f'--- {vid} (kiriku)', flush=True)
+def process(model, vid, shard=None):
+    print(f'--- {vid} (kiriku{f" shard {shard}" if shard else ""})', flush=True)
     flt = urllib.parse.quote(json.dumps({'youtube_id': {'_eq': vid}}))
     vids = api(f'/items/videos?limit=1&fields=id&filter={flt}')['data']
     if not vids:
@@ -160,10 +160,13 @@ def process(model, vid):
     print(f'    {duree/60:.0f} min audio — decoupage VAD...', flush=True)
     tranches = decouper(audio)
     print(f'    {len(tranches)} tranches de parole', flush=True)
-    fait = charger_checkpoint(vid)
-    chk = open(os.path.join(WORK, f'chk-{vid}.jsonl'), 'a', encoding='utf-8')
+    suffixe = f'-s{shard[0]}' if shard else ''
+    fait = charger_checkpoint(vid + suffixe)
+    chk = open(os.path.join(WORK, f'chk-{vid}{suffixe}.jsonl'), 'a', encoding='utf-8')
     t0 = time.time()
     for i, (deb, fin) in enumerate(tranches):
+        if shard and i % shard[1] != shard[0]:
+            continue
         if i in fait:
             continue
         texte = transcrit_tranche(model, audio, deb, fin)
@@ -175,6 +178,9 @@ def process(model, vid):
             reste = (len(tranches) - i - 1) * rythme
             print(f'    {i+1}/{len(tranches)} tranches — reste ~{reste/60:.0f} min', flush=True)
     chk.close()
+    if shard:
+        print(f'    shard {shard[0]}/{shard[1]} terminé — {sum(1 for k in fait)} tranches', flush=True)
+        return True
     lexique = charger_lexique()
     segs = []
     for i in sorted(fait):
@@ -196,18 +202,65 @@ def process(model, vid):
         print(f"    transcription {r['data']['id']} creee")
     return True
 
+def fusionner(vid, audio_path_tranches=None):
+    """Assemble tranches du checkpoint principal et des shards dans l'ordre, pousse."""
+    flt = urllib.parse.quote(json.dumps({'youtube_id': {'_eq': vid}}))
+    vids = api(f'/items/videos?limit=1&fields=id&filter={flt}')['data']
+    if not vids:
+        print('video absente'); return False
+    video_id = vids[0]['id']
+    flt2 = urllib.parse.quote(json.dumps({'video': {'_eq': video_id}}))
+    existing = api(f'/items/transcriptions?limit=1&fields=id,status&filter={flt2}')['data']
+    if existing and existing[0].get('status') == 'published':
+        print('transcription publiee, jamais remplacee'); return True
+    import glob
+    fait = {}
+    for f in glob.glob(os.path.join(WORK, f'chk-{vid}*.jsonl')):
+        for ligne in open(f, encoding='utf-8'):
+            ligne = ligne.strip()
+            if ligne:
+                d = json.loads(ligne)
+                fait[d['i']] = d
+    lexique = charger_lexique()
+    segs = []
+    for i in sorted(fait):
+        d = fait[i]
+        texte = appliquer_lexique(d['text'], lexique) if lexique else d['text']
+        if not texte.strip():
+            continue
+        segs.append({'start': d['start'], 'end': d['end'], 'original': texte,
+                     'fr': '', 'ar': '', 'en': '', 'note': ''})
+    if not segs:
+        print('aucun segment'); return False
+    print(f'{len(segs)} segments fusionnes depuis {len(fait)} tranches', flush=True)
+    payload = {'video': video_id, 'spoken_language': 'wo', 'segments': segs, 'status': 'draft'}
+    if existing:
+        api(f"/items/transcriptions/{existing[0]['id']}", 'PATCH', payload)
+        print(f"transcription {existing[0]['id']} mise a jour")
+    else:
+        r = api('/items/transcriptions', 'POST', payload)
+        print(f"transcription {r['data']['id']} creee")
+    return True
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         print('usage: transcribe-kiriku.py <youtube_id> [...]'); return 1
+    if '--merge' in sys.argv:
+        return 0 if fusionner(args[0]) else 1
     os.makedirs(WORK, exist_ok=True)
     from faster_whisper import WhisperModel
     model = WhisperModel(KIRIKU_DIR, device='cpu', compute_type='int8',
                          cpu_threads=int(os.environ.get('WOLOF_THREADS', '4')))
+    shard = None
+    for a in sys.argv:
+        if a.startswith('--shard'):
+            k, n = a.split('=')[1].split('/') if '=' in a else a.replace('--shard', '').split('/')
+            shard = (int(k), int(n))
     ok = True
     for vid in args:
         try:
-            ok = process(model, vid) and ok
+            ok = process(model, vid, shard) and ok
         except Exception as e:
             print(f'    ERREUR: {e}', flush=True)
             ok = False
