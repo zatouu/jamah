@@ -92,9 +92,11 @@ def traiter(item):
         note_echec(item['id'], 'video sans youtube_id')
         return False
     print(f'[worker] item {item["id"]} — video youtube {vid}', flush=True)
-    # reutilise toute la machinerie eprouvee (telechargement multi-clients,
-    # decodage PyAV, resegmentation, lexique, poussee en brouillon)
-    r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(SCRIPTS, 'transcribe-wolof.py'), vid],
+    # moteur : kiriku par defaut (arbitrage 31/12/2026 — plus fidele au vocabulaire
+    # religieux, chunking integre) ; WOLOF_ENGINE=small pour l'ancien pipeline.
+    engine = os.environ.get('WOLOF_ENGINE', 'kiriku')
+    script = 'transcribe-kiriku.py' if engine == 'kiriku' else 'transcribe-wolof.py'
+    r = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(SCRIPTS, script), vid],
         capture_output=True, text=True, encoding='utf-8', errors='replace',
         env={**os.environ, 'DIRECTUS_TOKEN': TOK, 'DIRECTUS_URL': BASE})
     sortie = (r.stdout or '') + (r.stderr or '')
