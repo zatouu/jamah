@@ -638,6 +638,28 @@ Ousmane Mbow (Word d'origine + droits), choix des vidéos publiables.
 - Pieges : /tmp MSYS non resolu par Python natif ; np.concatenate en boucle = quadratique ; HF xet bloque ->
   curl -C - direct ; champ title (pas title_fr) sur videos — Directus 403 pour champ inexistant dans fields.
 
+### Comparatif Kiriku V2 vs small (mesuré 31/12/2026, waxtanu Cheikh Ousmane xLYSCS9Chdw)
+
+- **M-Kiriku-ASR-V2** (AIHubSN, Apache-2.0, whisper-large-v3 + LoRA fusionné, wolof/pulaar/sérère) :
+  conversion ct2 int8 OK — exige `preprocessor_config.json` copié dans le dossier ct2 (128 bandes mel,
+  sinon « Invalid input features shape ») ; forcer `language='sn'` (code shona détourné = wolof, `ln` = pulaar,
+  `yo` = sérère — whisper n'a pas de token wolof ; sans ça il hallucine de la TRADUCTION anglaise).
+- **Limite dure : clips ≤ 30 s** — entraîné sur segments courts, il s'effondre au-delà au lieu d'avancer
+  (« trous » de minutes en transcription continue, avec ou sans vad_filter). En long format il EXIGE
+  un chunking externe (tranches de 20-25 s sur pauses) — la zone test 169→214 s, vide en continu,
+  devient dense quand elle est transcrite isolément.
+- **Qualité** : vocabulaire religieux arabe nettement plus fidèle (« haqiqatu » correct vs « xaqyatu »
+  pour le small) ; zéro caractère parasite (CJK/anglais) ; orthographe mêlant parfois ɓ/ɗ pulaar
+  (à normaliser en post-traitement). Coût : ~3,5× le temps réel sur 4 cœurs CPU int8 (vs ~0,8× pour small).
+- **Le small en config production** (beam 1 + no_repeat_ngram_size=3 + repetition_penalty=1.2) :
+  zéro parasite, zéro boucle, couverture complète — les boucles et mots étrangers observés en beam 5
+  sont un artefact de décodage, pas du modèle. Ne jamais évaluer le small hors config production.
+- Banc Kiriku-ASR-Eval : leurs WER publiés (19,6 % in-domain wolof) ne sont PAS reproduits en ct2 int8
+  sur échantillon aléatoire (~40 % WER corpus, métrique jiwer officielle recalculée) — leur in-domain
+  est optimiste par construction (mêmes locuteurs qu'à l'entraînement) ; leur protocole exact :
+  greedy fp16, max_new_tokens=440, no timestamps, chunking 30 s/5 s de recouvrement, WER corpus jiwer.
+  Artefacts du test dans `data/kiriku-test/` (hors git) — extrait10.wav + comparaison-prod.txt.
+
 ## Boucle d apprentissage transcription wolof
 
 - Original machine preserve : chaque correction dans le CMS cree une revision Directus (verifie) —
