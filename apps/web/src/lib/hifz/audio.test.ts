@@ -122,19 +122,28 @@ describe('lookup inverse du numero global', () => {
 })
 
 describe('continuation inter-sourates (playlist)', () => {
-  it('la fin de la Fatiha ouvre toute la sourate 2', () => {
+  it('la fin de la Fatiha ouvre toute la sourate 2, precedee de la basmala', () => {
     const urls = continuationUrls(surahIndex, 'ar.husary', 7)!
     expect(urls).not.toBeNull()
-    expect(urls.length).toBe(286)
-    expect(urls[0]).toBe(verseAudioUrl('ar.husary', 8))
-    expect(urls[285]).toBe(verseAudioUrl('ar.husary', 293))
+    expect(urls.length).toBe(287)
+    expect(urls[0]).toBe('/audio-fr/basmala-ar.husary.mp3')
+    expect(urls[1]).toBe(verseAudioUrl('ar.husary', 8))
+    expect(urls[286]).toBe(verseAudioUrl('ar.husary', 293))
   })
 
   it('la fin de la sourate 113 ouvre la sourate 114', () => {
     const urls = continuationUrls(surahIndex, 'ar.husary', 6230)!
-    expect(urls!.length).toBe(6)
-    expect(urls![0]).toBe(verseAudioUrl('ar.husary', 6231))
-    expect(urls![5]).toBe(verseAudioUrl('ar.husary', 6236))
+    expect(urls!.length).toBe(7)
+    expect(urls![0]).toBe('/audio-fr/basmala-ar.husary.mp3')
+    expect(urls![1]).toBe(verseAudioUrl('ar.husary', 6231))
+    expect(urls![6]).toBe(verseAudioUrl('ar.husary', 6236))
+  })
+
+  it('le repentir n a pas de basmala inseree', () => {
+    // sourate 9 : pas de basmala — le dernier verset de la sourate 8 est le global 1235
+    const urls = continuationUrls(surahIndex, 'ar.husary', 1235)!
+    expect(urls.every((u) => !u.includes('basmala'))).toBe(true)
+    expect(urls[0]).toBe(verseAudioUrl('ar.husary', 1236))
   })
 
   it('rien apres la derniere sourate', () => {
@@ -149,8 +158,9 @@ describe('continuation inter-sourates (playlist)', () => {
 describe('saut direct de sourate (double-tap)', () => {
   it('depuis n importe quel verset de la Fatiha, le saut avant ouvre la sourate 2 au verset 1', () => {
     const urls = surahJumpUrls(surahIndex, 'ar.husary', 4, 1)!
-    expect(urls.length).toBe(286)
-    expect(urls[0]).toBe(verseAudioUrl('ar.husary', 8))
+    expect(urls.length).toBe(287)
+    expect(urls[0]).toBe('/audio-fr/basmala-ar.husary.mp3')
+    expect(urls[1]).toBe(verseAudioUrl('ar.husary', 8))
   })
 
   it('le saut arriere depuis la Baqara ouvre la Fatiha au verset 1', () => {
@@ -164,9 +174,10 @@ describe('saut direct de sourate (double-tap)', () => {
     expect(surahJumpUrls(surahIndex, 'ar.husary', 6236, 1)).toBeNull()
   })
 
-  it('le recitateur de la file est conserve', () => {
+  it('le recitateur de la file est conserve, basmala comprise', () => {
     const urls = surahJumpUrls(surahIndex, 'ar.alafasy', 4, 1)!
-    expect(urls[0]).toBe(verseAudioUrl('ar.alafasy', 8))
+    expect(urls[0]).toBe('/audio-fr/basmala-ar.alafasy.mp3')
+    expect(urls[1]).toBe(verseAudioUrl('ar.alafasy', 8))
   })
 })
 

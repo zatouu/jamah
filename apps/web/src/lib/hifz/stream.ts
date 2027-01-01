@@ -61,12 +61,30 @@ async function boundsOf(mp3: Mp3Frames, from: number, to: number) {
   return audibleBounds(channels, decoded.sampleRate)
 }
 
+/**
+ * Erreur de chargement classée : `permanent` quand réessayer est vain (fichier
+ * absent, contenu indécodable — déterministe), transitoire sinon (réseau, 5xx).
+ * La distinction est vitale : une micro-coupure réseau ne doit jamais condamner
+ * un verset, alors qu'un 404 doit être écarté vite pour ne pas bloquer la sourate.
+ */
+class LoadError extends Error {
+  constructor(message: string, readonly permanent: boolean) {
+    super(message)
+  }
+}
+
 async function fetchVerse(url: string, signal: AbortSignal): Promise<Uint8Array<ArrayBuffer>> {
   const cache = 'caches' in window ? await caches.open(CACHE).catch(() => null) : null
   const hit = await cache?.match(url)
   if (hit) return new Uint8Array(await hit.arrayBuffer())
-  const response = await fetch(url, { signal })
-  if (!response.ok) throw new Error(`audio ${response.status}`)
+  let response: Response
+  try {
+    response = await fetch(url, { signal })
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'AbortError') throw e
+    throw new LoadError('réseau', false)
+  }
+  if (!response.ok) throw new LoadError(`audio ${response.status}`, response.status < 500)
   const copy = response.clone()
   const bytes = new Uint8Array(await response.arrayBuffer())
   if (cache) {
@@ -80,7 +98,7 @@ async function fetchVerse(url: string, signal: AbortSignal): Promise<Uint8Array<
 
 async function loadClip(url: string, signal: AbortSignal): Promise<Clip> {
   const mp3 = parseMp3(await fetchVerse(url, signal))
-  if (!mp3) throw new Error('mp3 illisible')
+  if (!mp3) throw new LoadError('mp3 illisible', true)
   const count = frameCount(mp3)
   const d = mp3.frameDuration
   const tailFrom = Math.max(0, count - Math.ceil(TAIL_SECONDS / d))
@@ -245,14 +263,23 @@ export class RecitationStream {
           this.el.currentTime = Math.min(this.startTime - clip.lead, Math.max(0, clip.duration - 0.1))
         }
       }
-    } catch {
-      // un verset à venir manque : on joue ce qui est prêt, nouvel essai au prochain tick —
-      // mais un fichier définitivement absent (404) est écarté après deux échecs pour
-      // ne jamais bloquer la sourate entière sur un seul verset
+    } catch (err) {
+      // un verset à venir manque : on joue ce qui est prêt et on réessaie —
+      // mais l'échec n'est pas traité pareil selon sa nature (incident du 31/12 :
+      // deux micro-coupures rapprochées condamnaient un verset existant, en silence) —
+      // un fichier absent (404) ou indécodable est écarté vite, une erreur réseau
+      // est réessayée avec backoff — plusieurs minutes avant l'abandon
       this.attempts += 1
-      if (this.loadingIndex !== null && this.attempts >= 2) {
+      const permanent = !(err instanceof LoadError) || err.permanent
+      const epuise = permanent ? this.attempts >= 2 : this.attempts >= 10
+      if (this.loadingIndex !== null && epuise) {
         this.missing.add(this.loadingIndex)
         this.attempts = 0
+      } else if (this.loadingIndex !== null && !this.closed) {
+        // backoff exponentiel plafonné — et surtout un minuteur : en fin de tampon
+        // timeupdate ne tire plus, le prochain tick ne viendrait jamais
+        const delai = permanent ? 800 : Math.min(2000 * 2 ** (this.attempts - 1), 20000)
+        window.setTimeout(() => void this.pump(), delai)
       }
       const end = this.segments.at(-1)?.end ?? 0
       if (end - this.el.currentTime < 1 && this.loadingIndex === null) this.fail()

@@ -68,7 +68,8 @@ export function queueForMode(arabicUrls: string[], mode: AudioMode): string[] {
   if (mode === 'ar') return arabicUrls
   const frenchOf = (url: string): string | null => {
     const parsed = parseAudioUrl(url)
-    return parsed ? frenchAudioUrl(parsed.global) : null
+    if (!parsed || parsed.basmala || !parsed.global) return null
+    return frenchAudioUrl(parsed.global)
   }
   if (mode === 'fr') return arabicUrls.map((u) => frenchOf(u) ?? u)
   return arabicUrls.flatMap((u) => {
@@ -109,6 +110,40 @@ export function globalAyahNumber(
 export function verseAudioUrl(reciter: string, globalAyah: number): string {
   const bitrate = RECITERS.find((r) => r.id === reciter)?.bitrate ?? 128
   return `https://cdn.islamic.network/quran/audio/${bitrate}/${reciter}/${globalAyah}.mp3`
+}
+
+/**
+ * Basmala récitée en ouverture de sourate, par récitateur — fichiers propres servis
+ * par le site (extrait de la Fatiha, vérifiés : la basmala seule, sans istiʿādha).
+ * Les fichiers verset par verset n'ont pas de basmala — structurel, elle n'est pas
+ * un verset numéroté (sauf Fatiha) — sans insertion la lecture démarre à froid.
+ */
+export function basmalaAudioUrl(reciter: string): string {
+  return `/audio-fr/basmala-${reciter}.mp3`
+}
+
+/** Sourates sans basmala insérée : la 1 (elle EST le verset 1) et la 9 (pas de basmala). */
+const BASMALA_LESS = new Set([1, 9])
+
+/**
+ * Insère la basmala récitée en tête de chaque sourate commencée dans une file
+ * d'url arabes — l'ouverture que toute récitation complète attend. Une url de
+ * verset 1 précédée d'un verset d'une autre sourate (ou du début de file) marque
+ * une ouverture. Le récitateur est lu dans les url elles-mêmes.
+ */
+export function withBasmalas(surahIndex: Array<{ surah: number; verseCount: number }>, arabicUrls: string[]): string[] {
+  const out: string[] = []
+  let prevSurah: number | null = null
+  for (const url of arabicUrls) {
+    const parsed = parseAudioUrl(url)
+    const info = parsed && !parsed.basmala ? verseForGlobalAyah(surahIndex, parsed.global) : null
+    if (parsed && info && info.verse === 1 && !BASMALA_LESS.has(info.surah) && info.surah !== prevSurah) {
+      out.push(basmalaAudioUrl(parsed.reciter))
+    }
+    prevSurah = info?.surah ?? prevSurah
+    out.push(url)
+  }
+  return out
 }
 
 /**
@@ -178,7 +213,7 @@ export function continuationUrls(
   if (!nextMeta) return null
   const base = globalAyahNumber(surahIndex, nextMeta.surah, 1)
   if (!base) return null
-  return Array.from({ length: nextMeta.verseCount }, (_, i) => verseAudioUrl(reciter, base + i))
+  return withBasmalas(surahIndex, Array.from({ length: nextMeta.verseCount }, (_, i) => verseAudioUrl(reciter, base + i)))
 }
 
 /**
@@ -198,7 +233,7 @@ export function surahJumpUrls(
   if (!meta) return null
   const base = globalAyahNumber(surahIndex, meta.surah, 1)
   if (!base) return null
-  return Array.from({ length: meta.verseCount }, (_, i) => verseAudioUrl(reciter, base + i))
+  return withBasmalas(surahIndex, Array.from({ length: meta.verseCount }, (_, i) => verseAudioUrl(reciter, base + i)))
 }
 
 /* ---------- vitesse de lecture ---------- */
@@ -303,7 +338,9 @@ let rate = 1
 const listeners = new Set<Listener>()
 
 /** Recuperateur et sourate a partir d'une url audio — CDN arabe ou fichier français du site. */
-function parseAudioUrl(url: string): { reciter: string; global: number; fr: boolean } | null {
+function parseAudioUrl(url: string): { reciter: string; global: number; fr: boolean; basmala?: boolean } | null {
+  const b = url.match(/audio-fr\/basmala-([\w.]+)\.mp3$/)
+  if (b) return { reciter: b[1], global: 0, fr: false, basmala: true }
   const m = url.match(/audio\/(?:64|128|192)\/([^/]+)\/(\d+)\.mp3$/)
   if (m) return { reciter: m[1], global: Number(m[2]), fr: false }
   const f = url.match(/audio-fr\/(\d+)\.mp3$/)
@@ -396,8 +433,8 @@ function streamUrlAt(index: number): string | null {
   const url = queue?.[index]
   const parsed = url ? parseAudioUrl(url) : null
   if (!parsed) return null
-  // les versets français sont servis par le site même — CORS naturel, pas de miroir
-  if (parsed.fr) return url ?? null
+  // les fichiers servis par le site même (versets français, basmala) — CORS naturel, pas de miroir
+  if (parsed.fr || parsed.basmala) return url ?? null
   return streamUrlFor(indexData, parsed.reciter, parsed.global)
 }
 

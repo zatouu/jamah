@@ -4,7 +4,7 @@ import { ReadingProgress } from '@/components/reading-progress'
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { ListenQueueButton, LoopToggle, ModeSelect, RateCycler, ReciterSelect } from '@/components/hifz/player-controls'
-import { globalAyahFromUrl, globalAyahNumber, loadAudioMode, loadReciter, queueForMode, queueState, saveAudioMode, saveReciter, stopPlayback, subscribeAudio, verseAudioUrl, type AudioMode, type ReciterId } from '@/lib/hifz/audio'
+import { globalAyahFromUrl, globalAyahNumber, loadAudioMode, loadReciter, queueForMode, queueState, saveAudioMode, saveReciter, stopPlayback, subscribeAudio, verseAudioUrl, withBasmalas, type AudioMode, type ReciterId } from '@/lib/hifz/audio'
 import type { HifzLabels } from '@/lib/hifz/labels'
 import indexData from '@/content/quran/index.json'
 import { hizbOfVerse } from '@/lib/quran/hizb'
@@ -137,7 +137,9 @@ export function QuranReader({ surah, hifz, nameFr, nameAr, nameMeaning, revelati
     [verses, surah]
   )
   const audioUrls = useMemo(
-    () => queueForMode(audioGlobals.map((g) => verseAudioUrl(reciter, g)), audioMode),
+    // la basmala récitée ouvre chaque sourate de la file — jamais dans les fichiers
+    // verset par verset (structurel), insérée ici à la construction
+    () => queueForMode(withBasmalas(indexData, audioGlobals.map((g) => verseAudioUrl(reciter, g))), audioMode),
     [reciter, audioGlobals, audioMode]
   )
   // groupes consecutifs par sourate : les en-tetes de frontiere et les blocs
