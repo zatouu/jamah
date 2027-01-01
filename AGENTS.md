@@ -686,10 +686,17 @@ Ousmane Mbow (Word d'origine + droits), choix des vidéos publiables.
   segment par transcribe-kiriku.py — la cle survit a la relecture, les recoltes futures n'ont plus besoin
   des checkpoints locaux.
 - Premiere recolte faite (31/12) sur les corrections 8:30-11:30 du waxtanu — outil `cms/scripts/harvest-wolof-corrections.py`.
-  Lexique v3 : yalla→yAllah (254x dans le corpus !), baay/baayi→Baye (215x, zero usage paternel verifie),
-  tiyan/tiyanii→Tijan, fatou→fathou, reef→aarif, yinantu/yirantu/yinontu/yinuntu/yontu→« Yonentu ﷺ »
-  (salawat automatique demandee par le user — sur chaque occurrence), kamal→xamal. Exclus prudemment :
-  ne/te (accents, mots courants valides), tas/tass, corrections morphologiques et contextuelles uniques.
+  Arbitrages orthographiques du user (31/12, suite a la transcription de reference Lia/Google zone 8:00-14:16,
+  qualite tres superieure — arabe vocalise scientifique, wolof standard) : **yAllah** garde (pas yàlla),
+  **Baye** garde (pas Baay), mais **Seex** (pas Cheikh) et **Tijaan** (pas Tijan) adoptes.
+  Lexique v4 (23 entrees) : yalla→yAllah, baay/baayi→Baye, tiyan/tiyanii→Tijaan, cheikh→Seex,
+  fatou→fathou (habitude user — Lia ecrit fatxu, non adopte), reef→aarif, kamal→xamal,
+  5 formes machine de Yonent→« Yonentu ﷺ » (salawat automatique), respellings systematiques :
+  addina→àdduna, xadaraa→xadara, aliou→aliyu, ñeewa→ñëw, rek→rekk, borom→boroom, senegal→Senegaal,
+  medina→Madiina. Exclus prudemment (contextuels/dangereux en global) : mu/mo→moo, mi→mu, bo→boo,
+  ne→nee, na→nak, si→ci, ta→te, utu→wuutu, tas→tass, ndemee→demee.
+  Application retroactive SECURISEE : `py cms/scripts/apply-lexicon-retro.py <item>` — chaine de versions
+  v1..v4 connue, jamais aveugle. Formes reperees non encore au lexique (prochaine recolte) : yenantu, seertiyaan.
 - **REGLE DE SECURITE apres incident du 31/12** : une passe de lexique retroactive ne doit JAMAIS reecrire
   un segment aveuglement. Condition stricte : original == machine brut OU original == machine+une version
   connue du lexique (chaîne exacte) — sinon c'est une correction humaine, INTOUCHABLE. Une passe aveugle
