@@ -106,6 +106,10 @@ cas fusionnés — un second passage ciblé peut les combler). Audit : chaque fi
 par whisper et confronté à Hamidullah, moyenne 0,97, seuil 0,55. Pièges documentés :
 `bash` dans un subprocess pythonw tombe sur le bash WSL cassé — l'envoi se fait par
 `upload.py` (scp parallèle incrémental), jamais par le vieux `upload.sh`/rsync (absent sous Windows) ;
+**vad_filter=True est OBLIGATOIRE pour toute transcription whisper d'audio long mixte ar/fr** —
+sans lui, whisper boucle des hallucinations (« Réjeuner » répété pour les basmalas arabes)
+et perd 90 % du contenu français (mesuré 01/01 : sourate 7 = 18 mots sans vad vs 119 avec,
+transcription parfaite) ; sur les zones courtes déjà découpées le problème ne se pose pas ;
 ne jamais lancer un Pool multiprocessing en avant-plan avec timeout (les workers deviennent
 orphelins et volent mémoire+CPU — cause des « bad allocation ») ; probe checkpointé
 tous les 25 segments (`.partial`, reprise après incident) ; `probe_chunk.py` + `merge_chunks.py`
@@ -118,7 +122,55 @@ sauts par groupe de verset, continuation transformée au mode de la file. Récit
 `ar.hudhaify` disponible — avec lui le mode arfr reproduit l'enregistrement original.
 Invariant structurel de l'enregistrement : basmala ar, puis alternance stricte verset ar/fr,
 la basmala française fusionne dans l'unité fr du verset 1 ; le changement de langue n'a lieu
-qu'aux frontières de versets.
+qu'aux frontières de versets. NUANCE (02/01) : pour quelques sourates (87 avéré) la basmala
+française précède le verset 1 arabe — l'unité v1 est alors DEUX plages concaténées
+(champ `spans` dans le solved, produit par ffmpeg atrim+concat dans produce_openings.py).
+
+**Réparation des ouvertures (01-02/01/2027)** — les unités v1 du premier pipeline étaient
+corrompues pour ~30 sourates (basmala tronquée/absente, contenu mélangé) : le solver DP
+échouait sur les transcriptions d'ouverture bruitées et son repli « ancres arabes »
+estimait faux. Méthode de réparation validée — FRANÇAIS D'ABORD : le français est verbatim
+(lecture de la traduction publiée), on transcrit l'ouverture en FR forcé mot à mot
+(`frtrans_chunk.py` → `out/frtrans-NNN.json`), on repère la basmala à ses deux
+« miséricordieux » et on aligne le verset 1 sur la référence — aucune ancre arabe requise
+(`solve_openings_v4.py`). La transcription arabe forcée (`repair_openings.py` →
+`out/repair-NNN.json`) reste utile structurellement : les passages FRANÇAIS y apparaissent
+en pseudo-arabe phonétique, ce qui dessine l'alternance des langues. Pièges : whisper
+émet des blocs fusionnés aux timestamps grossières — seuls les word_timestamps sont fiables ;
+les lettres initiales (muqattaʿat) sont répétées par le réciteur ET prononcées en français —
+matching textuel ambigu, vérifier la zone par l'énergie (creux de silence) ; la vérification
+d'une coupure exige beam≥3 + vad_filter (beam 1 laisse tomber la basmala — faux rejets) ;
+le critère basmala doit exiger les DEUX « miséricordieux » (la tronquée n'en a qu'un fragment) ;
+ne JAMAIS clamper la zone v1 par le v2 legacy des solved (données incohérentes — coupures
+à 0,3 s). Production vérifiée : `produce_openings.py` découpe depuis wav16, vérifie contre
+basmala+v1 Hamidullah (sim ≥ 0,5 ET basmala stricte) AVANT de remplacer — rien n'est livré
+non vérifié.
+
+**Réparation des trous intérieurs (02/01/2027)** — 46 versets manquants comblés, méthode :
+transcription FR mot à mot beam 5 de fenêtres LARGES (±20 s autour des voisins — whisper
+meurt de faim sur les fenêtres étroites, hallucinations numériques « 2. 6. 15. » sur les
+zones denses), alignement multi-ancre de la référence (`solve_holes.py` — le premier mot
+est souvent mal entendu : « vois »/« vous », « quiconque »/« qui congue »), puis rezonnage
+par l'ÉNERGIE (`rezone_trous.py`) car les word_timestamps whisper S'EFFONDRENT sur les
+versets courts (tous les mots à la même seconde — zones de 0,2 s !). Garde-fous appris :
+difflib.SequenceMatcher est INUTILISABLE comme métrique sur longs textes bruités
+(autojunk — mesuré 0,21 sur un fichier parfait noté 0,93 en alignement ordonné de tokens —
+`produce_trous.py` utilise l'alignement ordonné) ; les zones héritées du vieux solver sont
+souvent FAUSSES pour les voisins — la fenêtre peut amputer le verset cherché, il faut
+transcrire large et lire le flux ; l'audit qualité (`qa_trous.py`) exige verset complet +
+début dans la 1re seconde + fin dans la dernière — les contaminations de bord (parole
+étrangère en tête/queue) se corrigent par trim ffmpeg du FICHIER (pas besoin de rezoner) ;
+les versets de lettres (42:2 « Aîn Sîn Qâf ») ne sont pas vérifiables par whisper — acceptation
+structurelle documentée ; les refrains répétés (sourate 55) se départagent uniquement par
+la contrainte des voisins. Cas manuels notables : 60:1 (arabe 82 s, français à 87-127 s) ;
+23:117/118 fusionnés en un seul fichier — splittés par trim ; 4:94 verset de 35 s dont la
+fenêtre héritée était entièrement fausse.
+**TROU ASSUMÉ DÉFINITIF : 20:16** — le bloc 242-250 s de la sourate 20 est intégralement
+ARABE (transcription ar exacte du verset, whisper-fr vide sur tous réglages, pas de silence
+interne) : le français du verset 16 est ABSENT de l'enregistrement source — défaut de montage
+de l'original archive.org. Ne jamais livrer de fichier pour ce verset (un fichier arabe dans
+le flux français est pire qu'un trou). Une copie alternative de la sourate 20 sur archive.org
+pourrait un jour le combler.
 
 ## Accès Elasticsearch production (19/12/2026)
 
